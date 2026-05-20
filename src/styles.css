@@ -149,14 +149,14 @@
 }
 
 @keyframes word-cycle {
-  0%, 26%   { opacity: 0; transform: translateY(8px); }
-  4%, 22%   { opacity: 1; transform: translateY(0); }
-  30%, 100% { opacity: 0; transform: translateY(-8px); }
+  0%, 28%    { opacity: 0; transform: translateY(10px); }
+  4%, 30%    { opacity: 1; transform: translateY(0); }
+  33%, 100%  { opacity: 0; transform: translateY(-10px); }
 }
 
 .word-cycle {
   display: inline-block;
-  animation: word-cycle 4.5s infinite both;
+  animation: word-cycle 9s infinite both;
   will-change: opacity, transform;
 }
 
