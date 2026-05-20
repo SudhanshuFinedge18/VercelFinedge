@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+// @ts-expect-error - side-effect font import
 import "@fontsource-variable/geist";
 
 import appCss from "../styles.css?url";
