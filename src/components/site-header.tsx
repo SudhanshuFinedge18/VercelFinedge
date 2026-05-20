@@ -13,7 +13,7 @@ const NAV = [
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const LOGIN_URL = "https://www.finedge.in/login";
-const CTA_LABEL = "Get an Investment Plan";
+const CTA_LABEL = "Sign up";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);

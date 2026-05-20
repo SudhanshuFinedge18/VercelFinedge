@@ -15,8 +15,8 @@
  */
 
 @theme inline {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -140,4 +140,21 @@
 @layer utilities {
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
+}
+
+@keyframes word-cycle {
+  0%, 26%   { opacity: 0; transform: translateY(8px); }
+  4%, 22%   { opacity: 1; transform: translateY(0); }
+  30%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.word-cycle {
+  display: inline-block;
+  animation: word-cycle 4.5s infinite both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-cycle { animation: none; opacity: 1; transform: none; }
+  .word-cycle + .word-cycle { display: none; }
 }
