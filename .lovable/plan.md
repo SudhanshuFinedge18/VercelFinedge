@@ -1,107 +1,82 @@
+## Goal
 
-# FinEdge Homepage Rebuild — Locked Plan
+Shift the FinEdge homepage from the current dark navy theme to a **light-mode editorial aesthetic with disciplined pops of colour**, inspired by the three reference screenshots (Senses Inc., Stripe agentic commerce cards, "Payment Made Easy" freelance hero). Swap in the official FinEdge wordmark, simplify the top nav, and update the primary CTA copy.
 
-## 1. Decisions locked from this round
+## Visual direction
 
-- **Audience**: Professionals 30+, NRIs, experienced/ex-DIY investors, serious long-term wealth creators. Women investors removed as a named segment.
-- **Visual dial**: 70% Stripe-modern (structured, diagrammatic, calm-premium, modular layouts, restrained motion) / 30% fiduciary-restraint (editorial typography, generous whitespace, no hype chrome).
-- **DiA**: Named explicitly as FinEdge's proprietary co-browsing platform. Positioned as **one component** of the Technology Infrastructure layer — not the AI layer, not the whole tech story.
-- **Education**: Yes — the homepage actively teaches the Human + AI + Technology model. The operating-model section is the page's centerpiece, not a slogan band.
-- **Density**: Modular over dense. More distinct, well-spaced blocks; each block does one job.
-- **SSR rule**: All primary content (copy, headings, links, schema) rendered server-side in initial HTML. Interactivity (mobile menu, accordion expansions, diagram hover states) may hydrate on the client, but never gates content visibility.
-- **Testimonials**: Hard cap of 3, statically rendered side-by-side on desktop, stacked on mobile. No carousel anywhere on the page, ever.
+**Palette — light base, vivid accents**
+- Background: warm off-white `oklch(0.985 0.005 95)` (paper, not pure white — matches Stripe/Senses tone)
+- Surface: pure white cards with soft shadow
+- Foreground: near-black ink `oklch(0.18 0.02 260)`
+- Muted text: `oklch(0.5 0.015 260)`
+- **Primary accent (lime green from logo)**: `oklch(0.82 0.19 130)` — reserved for CTAs and key emphasis only
+- **Secondary accent (deep forest green from logo)**: `oklch(0.42 0.12 150)` — for headings emphasis, link hovers
+- **Atmospheric gradient accent**: soft pink→lavender→peach orb (Stripe-style), used once in the hero as a background "aura" behind a product visual, and once more sparingly downstream. Never on text.
+- Borders: hairline `oklch(0.92 0.005 95)`
 
-## 2. URL and nav parity (preserve authority)
+**Typography — closer to the reference screenshots**
+- Display (headings): switch from Space Grotesk to a heavier geometric sans with tighter tracking — **"Bricolage Grotesque"** or **"General Sans"** style. Concretely: keep Space Grotesk but bump display weight to 600/700 and tighten tracking to -0.03em for the hero, matching the "Payment Made Easy" / "Automate Smarter" rhythm.
+- Body: DM Sans stays, but on light bg with `oklch(0.35 0.015 260)` for comfortable reading.
+- Hero headline: large, two-line, left-aligned, with one word italicised for editorial accent (per "Work *Faster*" reference).
 
-Header links point at the live finedge.in URLs so authority flow and crawl pathways stay intact:
+**Pops of colour — usage rules (from references)**
+- Reference 1 (Senses): single soft blue-violet aurora gradient behind hero, otherwise near-monochrome. → Apply to hero background.
+- Reference 2 (Stripe agentic): each module card gets ONE distinct coloured visual (pink particle bloom, iridescent card, purple/orange globe). Text stays black on white. → Apply to the 3-pillar "Human + AI + Tech" section: each pillar card gets its own coloured visual motif.
+- Reference 3 (Payment Made Easy): floating glassy product cards over a pastel gradient orb. → Apply to hero's right-side visual: a small cluster of "investment plan" UI cards floating over a soft lime/peach gradient orb.
 
-- Why FinEdge → `/why-finedge`
-- DiA → `/dreams-into-action` (legacy slug preserved; "DiA" is the visible label)
-- Services → `/services`
-- Success Stories → `/success-stories`
-- About Us → `/about-us`
-- Investing Insights → `/blog`
-- Careers → `/careers`
-- Contact Us → `/contact-us`
+## Logo & navigation
 
-Footer mirrors the existing footer's nav + legal block (Privacy, Terms, Disclosure, AMFI ARN, grievance officer). Sign Up and Log In CTAs in the header match the existing site's destinations.
+- Copy `user-uploads://finedge_logo.png` → `src/assets/finedge-logo.png`, import as ES6 module, render in `SiteHeader` replacing the current text wordmark. Height ~28px desktop / 24px mobile. Keep the small ™ aware of trim.
+- Trim primary nav to: **Why FinEdge · DiA · Services · Success Stories · About**. Remove "Investing Insights" and "Careers".
+- Footer keeps all links (Investing Insights and Careers move there only if not already present).
 
-## 3. Narrative spine (section order, modular)
+## Hero CTA
 
-Each section is one self-contained block. The page reads as nine distinct modules, not a dense scroll.
+- Primary button copy changes from "Create account" to **"Get an Investment Plan"** (links to existing `https://www.finedge.in/sign-up`).
+- Secondary CTA "Talk to an advisor" stays.
 
-1. **Hero — the reframe.** One sentence naming the category ("a modern intelligent investing ecosystem"), one sentence naming the model (Human Expertise + AI Intelligence + Technology Infrastructure). Single primary CTA `Sign Up`. Quiet secondary text link `Talk to an advisor`. No logo wall, no dual buttons of equal weight.
-2. **The problem with how investing is sold today.** Calm comparison: DIY apps / banks / distributors / robo-advisors / traditional advisors — what each optimizes for, what the investor is left holding. Sets up why a *system* is needed.
-3. **The FinEdge operating model.** The centerpiece. A diagrammatic section showing the three interlocking layers — Human Expertise, AI Intelligence, Technology Infrastructure — orbiting the investor. Each layer has a short caption; DiA is named under the Technology Infrastructure layer as the proprietary co-browsing platform that lets advisors and investors work together in real time.
-4. **What this means for you.** Three to four outcome-framed pillars (goal-based planning, behavioral discipline, personalized portfolios, long-term wealth creation). Outcome language, not feature lists.
-5. **Who FinEdge is for.** Compact segment grid — professionals 30+, NRIs, ex-DIY investors, families planning long-term goals. Each card links to the most relevant existing page or blog cluster (preserves internal linking).
-6. **Proof and trust.** Credentials, regulatory posture (AMFI ARN, grievance officer), tenure, scale indicators, plus **exactly 3** representative client voices rendered as a static 3-up grid. Placeholder values clearly marked for the client to fill.
-7. **From the FinEdge desk.** Three to six handpicked links into the existing blog ecosystem, chosen to reinforce the homepage's narrative spine and feed crawl depth into the authority engine.
-8. **Final conversion band.** Restates the reframe in one line, same single `Sign Up` CTA. Mirrors the hero — no new offer, no new vocabulary.
-9. **Footer.** Full regulatory block, ARN, grievance officer, disclosures, complete nav parity with the existing site.
+## Section-by-section impact
 
-## 4. Conversion model
+1. **Hero** — light bg, soft lime/peach aurora orb behind a floating cluster of 2–3 glassy "investment plan" cards (goal card, allocation card, advisor card). Headline restated with one italicised word. CTA copy updated.
+2. **Problem reframe** — flat white, ink type, lime underline accents.
+3. **Operating model diagram (Human + AI + Tech)** — three-column layout, each column gets its own coloured visual motif (lime bloom for Human, soft blue particle field for AI, warm peach grid for Tech). Text stays mono-ink.
+4. **Pillars / outcomes** — white cards with hairline borders, lime check-marks.
+5. **Who it's for** (NRIs, professionals, ex-DIYers) — three quiet cards, no colour.
+6. **Proof strip** — AMFI ARN, tenure, scale; mono.
+7. **Blog desk** — three handpicked posts, white cards.
+8. **Final CTA** — full-width band with a soft lime gradient wash, "Get an Investment Plan" button.
+9. **Footer** — light variant, ink text, lime hover state for links.
 
-- Primary CTA everywhere: `Sign Up`. One label, one destination, repeated in hero, model section, and final band.
-- Secondary path: quiet `Talk to an advisor` text link. Never styled as a competing button.
-- No popups, no exit-intent modals, no countdowns, no carousels.
+## Technical details
 
-## 5. Visual direction (70/30 dial)
+- Update `src/styles.css` `:root` tokens: invert background/foreground, add `--accent-lime`, `--accent-forest`, `--accent-aura-pink`, `--accent-aura-lavender`, `--accent-aura-peach`. Remove `.dark` class application from `<html>` if present (verify in `__root.tsx`).
+- Replace text wordmark in `src/components/site-header.tsx` with `<img>` from imported asset; keep accessible `aria-label="FinEdge home"`.
+- Update `NAV` array in `site-header.tsx` to drop two items.
+- Update hero CTA label in `src/routes/index.tsx`.
+- Aurora orbs: implemented as a single absolutely-positioned `<div>` with a radial-gradient background, blurred via `filter: blur(80px)`, behind hero content. No images, no JS.
+- Floating hero cards: pure CSS/HTML, SSR-safe, no client JS required.
+- Per pillar visuals: lightweight SVG motifs authored inline (also SSR-safe).
+- All primary content remains in initial SSR HTML (no change to crawlability contract).
+- No changes to JSON-LD, canonical, routes, or URL structure.
 
-Refresh within current brand (FinEdge wordmark + lime accent preserved).
+## Out of scope
 
-- **Type**: editorial serif or refined display face for section leads + a precise modern sans for UI/body. Generous line-height, restrained weight palette.
-- **Color**: dark neutral base consistent with the existing site, single disciplined accent (the existing lime) reserved for CTAs and key emphasis. No decorative gradients, no fintech neon, no dashboard chrome.
-- **Layout**: modular blocks with generous breathing room; structured grids; clear section rhythm. Stripe-like diagrammatic clarity, fiduciary-grade restraint on density.
-- **Motion**: section-scoped, reduced-motion safe, never gates content reveal. No hero animation that delays the headline.
-- **Imagery**: diagrams and system illustrations for the operating-model section; real photography slots elsewhere. No generic AI/abstract hero art.
+- No new routes, no blog page build, no design directions tool call (changes are token/layout-level, not a full visual rethink).
+- Content copy unchanged except the hero CTA label.
 
-Exact tokens (palette, type pair, layout cadence) will be pinned in a short visual preference round, then three rendered homepage directions sharing locked tokens will be generated for you to pick one.
-
-## 6. SEO, AI-search, and YMYL guardrails
-
-- Homepage URL stays `/`. No redirects introduced.
-- SSR via TanStack Start; all primary content in initial HTML. Interactivity hydrates without hiding content.
-- One `<h1>` (the reframe), clean `h2`/`h3` hierarchy per section.
-- Manually authored `<head>`: route-specific `title`, `description`, `og:title`, `og:description`, canonical, `og:type=website`.
-- Manually authored JSON-LD: `Organization` (with ARN, contact, sameAs) and `WebSite`. No auto-generated schema.
-- Internal links from sections 5 and 7 preserve authority flow into existing blog clusters and landing pages.
-- No misleading return language, no implied guarantees. Disclosures remain prominent in footer.
-
-## 7. Accessibility and performance
-
-- WCAG-aware contrast on the refreshed palette, keyboard-navigable nav and CTAs, visible focus rings, semantic landmarks.
-- Mobile-first; nothing important behind hover.
-- Images sized, lazy-loaded below the fold, meaningful alt text.
-- Motion respects `prefers-reduced-motion`.
-- Performance budget: no heavy client libraries added for decoration.
-
-## 8. Content handling
-
-Placeholder copy in v1, clearly labeled per section with intent and tone so the client team can fill it without re-architecting. Regulatory text (ARN, grievance officer, disclosures) is treated as real content from day one — wire to live values you provide.
-
-## 9. Out of scope for v1 (explicit)
-
-- All other pages (Why FinEdge, DiA, Services, Success Stories, About, Blog, Careers, Contact) — header keeps linking to existing live URLs.
-- Auth flows and signup backend — CTA links to the existing signup destination.
-- Blog redesign or migration.
-- Analytics, CMS, or third-party integrations beyond what currently exists.
-
-## 10. Build sequence after this plan is approved
-
-1. Visual preference round — palette, type pair, layout cadence (locked tokens).
-2. Three rendered homepage directions sharing those tokens; you pick one.
-3. Implementation of the chosen direction as `/` with SSR-safe markup, manual head + JSON-LD, refreshed token set in `src/styles.css`, and header/footer parity with the existing site.
-4. Accessibility and SEO pass before handoff.
-
----
-
-### Technical notes (implementation phase)
-
-- Stack stays TanStack Start + Tailwind v4 tokens in `src/styles.css`; no new framework or routing library.
-- Homepage lives at `src/routes/index.tsx`. `head()` returns route-specific `meta`, `links` (canonical), and `scripts` (JSON-LD) inline.
-- Refreshed tokens added to `:root` in `src/styles.css` using `oklch`. No hard-coded colors in components.
-- Header and footer extracted into `src/components/site-header.tsx` and `src/components/site-footer.tsx`.
-- External nav links to existing site sections and blog use plain `<a href>` with absolute paths so they resolve against the live domain without TanStack route registration.
-- Interactivity (mobile nav drawer, diagram hover/expand states) may hydrate; underlying content remains in SSR HTML so disabling JS still shows the full page.
-- No new dependencies required for v1.
+```text
+HERO LAYOUT (desktop)
+┌────────────────────────────────────────────────────┐
+│  [logo]   Why · DiA · Services · Stories · About  Login [Get an Investment Plan] │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│   An intelligent investing      ╭─── card ───╮    │
+│   ecosystem.                    │ Goal: Home │    │
+│   Human + AI + Tech, in         ╰────────────╯    │
+│   one calm experience.            ╭── card ──╮    │
+│                                   │ Allocation│   │
+│   [Get an Investment Plan]        ╰──────────╯    │
+│   Talk to an advisor              (lime/peach orb │
+│                                    glow behind)   │
+└────────────────────────────────────────────────────┘
+```
