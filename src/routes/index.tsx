@@ -207,14 +207,58 @@ function RotatingWords() {
 function HeroAura() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+      {/* Soft pastel wash on white */}
       <div
-        className="absolute -top-40 -left-32 h-[640px] w-[900px] opacity-80"
+        className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(closest-side at 30% 40%, var(--aura-lavender) 0%, transparent 65%), radial-gradient(closest-side at 60% 30%, var(--aura-mint) 0%, transparent 60%), radial-gradient(closest-side at 45% 65%, var(--aura-peach) 0%, transparent 60%), radial-gradient(closest-side at 75% 60%, var(--aura-sky) 0%, transparent 55%)",
-          filter: "blur(90px)",
+            "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, #DDEFE6 75%, #C1CAE8 100%)",
+          opacity: 0.55,
         }}
       />
+      {/* Upward-trending market waves */}
+      <svg
+        className="absolute inset-x-0 bottom-0 h-full w-full"
+        viewBox="0 0 1440 600"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="wave-mint" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#DDEFE6" stopOpacity="0" />
+            <stop offset="50%" stopColor="#DDEFE6" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#C1CAE8" stopOpacity="0.95" />
+          </linearGradient>
+          <linearGradient id="wave-peri" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#C1CAE8" stopOpacity="0" />
+            <stop offset="60%" stopColor="#C1CAE8" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#C1CAE8" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id="wave-line" x1="0" x2="1" y1="1" y2="0">
+            <stop offset="0%" stopColor="#C1CAE8" />
+            <stop offset="100%" stopColor="#DDEFE6" />
+          </linearGradient>
+        </defs>
+        {/* back wave — gentle upward sweep */}
+        <path
+          d="M0,520 C260,500 460,460 720,400 C980,340 1200,260 1440,180 L1440,600 L0,600 Z"
+          fill="url(#wave-mint)"
+        />
+        {/* front wave — steeper rise */}
+        <path
+          d="M0,560 C300,540 520,500 780,440 C1040,380 1240,300 1440,240 L1440,600 L0,600 Z"
+          fill="url(#wave-peri)"
+          opacity="0.7"
+        />
+        {/* thin trendline */}
+        <path
+          d="M0,540 C260,520 460,480 720,420 C980,360 1200,280 1440,200"
+          fill="none"
+          stroke="url(#wave-line)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 }
