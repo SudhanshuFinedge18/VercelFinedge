@@ -116,67 +116,94 @@ function HomePage() {
 
 /* ---------------- 1. Hero ---------------- */
 
+const ROTATING_WORDS = [
+  { word: "plan", color: "oklch(0.72 0.18 35)" },     // warm coral
+  { word: "invest", color: "oklch(0.68 0.20 350)" },  // magenta-pink
+  { word: "achieve", color: "oklch(0.62 0.18 290)" }, // violet
+];
+
 function Hero() {
   return (
     <section className="relative overflow-hidden">
       <HeroAura />
-      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:pb-28 lg:pt-24">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-3 py-1 text-xs font-medium text-foreground/70 backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-              Human Expertise · AI Intelligence · Technology Infrastructure
-            </span>
-            <h1 className="mt-6 text-balance font-display text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.5rem]">
-              Investing,{" "}
-              <span className="italic text-secondary">reimagined</span>{" "}
-              as an intelligent ecosystem.
-            </h1>
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              FinEdge combines seasoned human advisors, applied AI, and our
-              proprietary DiA platform into one disciplined system — built for
-              long-term wealth that compounds across decades.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4">
-              <a
-                href={SIGNUP_URL}
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-[0_8px_28px_-12px_oklch(0.20_0.02_260/0.4)] transition-transform hover:-translate-y-0.5"
-              >
-                Get an Investment Plan <ArrowRight size={16} />
-              </a>
-              <a
-                href={CONTACT_URL}
-                className="text-sm font-medium text-foreground underline-offset-4 hover:text-secondary hover:underline"
-              >
-                Or talk to an advisor →
-              </a>
-            </div>
+      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 text-center sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-3 py-1 text-xs font-medium text-foreground/70 backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+          Human Expertise · AI Intelligence · Technology Infrastructure
+        </span>
 
-            <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-6 border-t border-border pt-8 sm:grid-cols-4">
-              {[
-                { v: "13+", l: "Years AMFI-registered" },
-                { v: "Human", l: "+ AI + Technology" },
-                { v: "DiA", l: "Proprietary platform" },
-                { v: "Goal-led", l: "Investing system" },
-              ].map((s) => (
-                <div key={s.l}>
-                  <dt className="font-display text-2xl font-semibold text-foreground">
-                    {s.v}
-                  </dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                    {s.l}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <h1 className="mx-auto mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
+          An investing process built to help you{" "}
+          <RotatingWords />
+        </h1>
 
-          <div className="lg:col-span-5">
-            <HeroVisual />
-          </div>
+        <p className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Human expertise and AI-enabled technology come together to help
+          investors build long-term wealth with clarity and discipline.
+        </p>
+
+        <div className="mt-10 flex justify-center">
+          <a
+            href={SIGNUP_URL}
+            className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
+          >
+            Get an Investment plan made <ArrowRight size={16} />
+          </a>
         </div>
+
+        <dl className="mx-auto mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
+          {[
+            { v: "1,600 Cr+", l: "Assets Under Management" },
+            { v: "22,000+", l: "Clients Investing With Purpose" },
+            { v: "1,800+", l: "Cities with Our Clients" },
+            { v: "2,000+", l: "Google Reviews" },
+          ].map((s) => (
+            <div key={s.l} className="text-center">
+              <dt className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                {s.v}
+              </dt>
+              <dd className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                {s.l}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
+  );
+}
+
+function RotatingWords() {
+  // Reserve width based on the longest word to prevent layout shift.
+  const longest = ROTATING_WORDS.reduce((a, b) =>
+    a.word.length >= b.word.length ? a : b,
+  ).word;
+  const cycle = ROTATING_WORDS.length * 1.5; // 1.5s per word
+
+  return (
+    <span
+      className="relative inline-block align-baseline italic"
+      style={{ minWidth: `${longest.length}ch` }}
+      aria-label={ROTATING_WORDS.map((w) => w.word).join(", ")}
+    >
+      <span aria-hidden className="invisible">
+        {longest}
+      </span>
+      {ROTATING_WORDS.map((w, i) => (
+        <span
+          key={w.word}
+          aria-hidden
+          className="word-cycle absolute inset-0 text-left"
+          style={{
+            color: w.color,
+            animationDuration: `${cycle}s`,
+            animationDelay: `${i * 1.5}s`,
+          }}
+        >
+          {w.word}
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -184,15 +211,15 @@ function HeroAura() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
       <div
-        className="absolute -top-32 left-1/2 h-[680px] w-[1100px] -translate-x-1/2 opacity-70"
+        className="absolute -top-32 left-1/2 h-[720px] w-[1200px] -translate-x-1/2 opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, var(--aura-lime) 0%, transparent 65%), radial-gradient(closest-side at 70% 40%, var(--aura-peach) 0%, transparent 60%), radial-gradient(closest-side at 25% 55%, var(--aura-lavender) 0%, transparent 60%)",
-          filter: "blur(70px)",
+            "radial-gradient(closest-side, var(--aura-lime) 0%, transparent 65%), radial-gradient(closest-side at 72% 38%, var(--aura-peach) 0%, transparent 60%), radial-gradient(closest-side at 25% 55%, var(--aura-lavender) 0%, transparent 60%), radial-gradient(closest-side at 55% 70%, var(--aura-pink) 0%, transparent 55%)",
+          filter: "blur(80px)",
         }}
       />
       <div
-        className="absolute inset-x-0 top-0 h-[680px] opacity-[0.06]"
+        className="absolute inset-x-0 top-0 h-[720px] opacity-[0.05]"
         style={{
           backgroundImage:
             "linear-gradient(to right, oklch(0.20 0.02 260 / 1) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.20 0.02 260 / 1) 1px, transparent 1px)",
@@ -205,72 +232,7 @@ function HeroAura() {
   );
 }
 
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
-      {/* Aura behind cards */}
-      <div
-        className="absolute inset-6 rounded-full opacity-90"
-        style={{
-          background:
-            "radial-gradient(closest-side at 30% 30%, var(--aura-pink) 0%, transparent 65%), radial-gradient(closest-side at 75% 60%, var(--aura-lavender) 0%, transparent 60%), radial-gradient(closest-side at 50% 80%, var(--aura-peach) 0%, transparent 60%)",
-          filter: "blur(40px)",
-        }}
-        aria-hidden
-      />
 
-      {/* Card 1 — Goal */}
-      <div className="absolute left-2 top-6 w-[64%] rotate-[-4deg] rounded-2xl border border-border bg-surface/95 p-4 shadow-[0_20px_50px_-20px_oklch(0.20_0.02_260/0.35)] backdrop-blur">
-        <div className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-          <Target size={12} className="text-secondary" /> Life goal
-        </div>
-        <div className="mt-2 font-display text-base font-semibold text-foreground">
-          Children's education · 2038
-        </div>
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-[42%] rounded-full bg-primary" />
-        </div>
-        <div className="mt-2 flex justify-between text-[0.7rem] text-muted-foreground">
-          <span>On track</span>
-          <span className="font-medium text-foreground">42%</span>
-        </div>
-      </div>
-
-      {/* Card 2 — Allocation */}
-      <div className="absolute right-0 top-[34%] w-[62%] rotate-[3deg] rounded-2xl border border-border bg-surface/95 p-4 shadow-[0_20px_50px_-20px_oklch(0.20_0.02_260/0.35)] backdrop-blur">
-        <div className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-          <BrainCircuit size={12} className="text-secondary" /> AI allocation
-        </div>
-        <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full">
-          <div className="h-full bg-secondary" style={{ width: "55%" }} />
-          <div className="h-full bg-primary" style={{ width: "30%" }} />
-          <div className="h-full bg-foreground/30" style={{ width: "15%" }} />
-        </div>
-        <ul className="mt-3 space-y-1 text-[0.7rem] text-muted-foreground">
-          <li className="flex justify-between"><span>Equity</span><span className="text-foreground">55%</span></li>
-          <li className="flex justify-between"><span>Debt</span><span className="text-foreground">30%</span></li>
-          <li className="flex justify-between"><span>Cash</span><span className="text-foreground">15%</span></li>
-        </ul>
-      </div>
-
-      {/* Card 3 — Advisor */}
-      <div className="absolute bottom-2 left-6 w-[58%] rotate-[-2deg] rounded-2xl border border-border bg-surface/95 p-4 shadow-[0_20px_50px_-20px_oklch(0.20_0.02_260/0.35)] backdrop-blur">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-secondary/15 text-secondary">
-            <Users size={14} />
-          </span>
-          <div className="leading-tight">
-            <div className="font-display text-sm font-semibold text-foreground">Your advisor</div>
-            <div className="text-[0.7rem] text-muted-foreground">Available · DiA session</div>
-          </div>
-        </div>
-        <div className="mt-3 rounded-lg bg-muted px-3 py-2 text-[0.7rem] text-foreground/80">
-          "Let's rebalance towards your 2030 goal this quarter."
-        </div>
-      </div>
-    </div>
-  );
-}
 
 
 /* ---------------- 2. Problem ---------------- */
