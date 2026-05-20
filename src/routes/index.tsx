@@ -117,32 +117,32 @@ function HomePage() {
 /* ---------------- 1. Hero ---------------- */
 
 const ROTATING_WORDS = [
-  { word: "plan", color: "oklch(0.72 0.18 35)" },     // warm coral
-  { word: "invest", color: "oklch(0.68 0.20 350)" },  // magenta-pink
-  { word: "achieve", color: "oklch(0.62 0.18 290)" }, // violet
+  { word: "plan", color: "var(--pop-lavender)" },
+  { word: "invest", color: "var(--pop-peach)" },
+  { word: "achieve", color: "var(--pop-mint)" },
 ];
 
 function Hero() {
   return (
     <section className="relative overflow-hidden">
       <HeroAura />
-      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 text-center sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
+      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
         <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-3 py-1 text-xs font-medium text-foreground/70 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
           Human Expertise · AI Intelligence · Technology Infrastructure
         </span>
 
-        <h1 className="mx-auto mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
+        <h1 className="mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
           An investing process built to help you{" "}
           <RotatingWords />
         </h1>
 
-        <p className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           Human expertise and AI-enabled technology come together to help
           investors build long-term wealth with clarity and discipline.
         </p>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex">
           <a
             href={SIGNUP_URL}
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
@@ -151,14 +151,14 @@ function Hero() {
           </a>
         </div>
 
-        <dl className="mx-auto mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
+        <dl className="mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
           {[
             { v: "1,600 Cr+", l: "Assets Under Management" },
             { v: "22,000+", l: "Clients Investing With Purpose" },
             { v: "1,800+", l: "Cities with Our Clients" },
             { v: "2,000+", l: "Google Reviews" },
           ].map((s) => (
-            <div key={s.l} className="text-center">
+            <div key={s.l} className="text-left">
               <dt className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {s.v}
               </dt>
@@ -174,11 +174,9 @@ function Hero() {
 }
 
 function RotatingWords() {
-  // Reserve width based on the longest word to prevent layout shift.
   const longest = ROTATING_WORDS.reduce((a, b) =>
     a.word.length >= b.word.length ? a : b,
   ).word;
-  const cycle = ROTATING_WORDS.length * 1.5; // 1.5s per word
 
   return (
     <span
@@ -196,8 +194,7 @@ function RotatingWords() {
           className="word-cycle absolute inset-0 text-left"
           style={{
             color: w.color,
-            animationDuration: `${cycle}s`,
-            animationDelay: `${i * 1.5}s`,
+            animationDelay: `${i * 3}s`,
           }}
         >
           {w.word}
@@ -211,21 +208,11 @@ function HeroAura() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
       <div
-        className="absolute -top-32 left-1/2 h-[720px] w-[1200px] -translate-x-1/2 opacity-70"
+        className="absolute -top-40 -left-32 h-[640px] w-[900px] opacity-80"
         style={{
           background:
-            "radial-gradient(closest-side, var(--aura-lime) 0%, transparent 65%), radial-gradient(closest-side at 72% 38%, var(--aura-peach) 0%, transparent 60%), radial-gradient(closest-side at 25% 55%, var(--aura-lavender) 0%, transparent 60%), radial-gradient(closest-side at 55% 70%, var(--aura-pink) 0%, transparent 55%)",
-          filter: "blur(80px)",
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-[720px] opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, oklch(0.20 0.02 260 / 1) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.20 0.02 260 / 1) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage:
-            "radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%)",
+            "radial-gradient(closest-side at 30% 40%, var(--aura-lavender) 0%, transparent 65%), radial-gradient(closest-side at 60% 30%, var(--aura-mint) 0%, transparent 60%), radial-gradient(closest-side at 45% 65%, var(--aura-peach) 0%, transparent 60%), radial-gradient(closest-side at 75% 60%, var(--aura-sky) 0%, transparent 55%)",
+          filter: "blur(90px)",
         }}
       />
     </div>
