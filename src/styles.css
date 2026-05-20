@@ -149,18 +149,20 @@
 }
 
 @keyframes word-cycle {
-  0%, 28%    { opacity: 0; transform: translateY(10px); }
-  4%, 30%    { opacity: 1; transform: translateY(0); }
-  33%, 100%  { opacity: 0; transform: translateY(-10px); }
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  30%  { opacity: 1; }
+  33%  { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 .word-cycle {
   display: inline-block;
   animation: word-cycle 9s infinite both;
-  will-change: opacity, transform;
+  will-change: opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .word-cycle { animation: none; opacity: 1; transform: none; }
+  .word-cycle { animation: none; opacity: 1; }
   .word-cycle + .word-cycle { display: none; }
 }
