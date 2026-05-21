@@ -454,21 +454,24 @@ function BionicOrbital() {
       color: "#8AA7D6", // soft blue
       label: "Dedicated Investment Managers",
       desc: "Personal conversations, judgement, and behavioural guidance.",
-      tilt: 0,
+      tiltZ: 0,
+      tiltY: 68,
       duration: 22,
     },
     {
-      color: "#7FB8AC", // aqua green
+      color: "#6FBFAE", // aqua green (slightly richer)
       label: "Structured Technology",
       desc: "Planning, tracking, reviews, and continuity across the investing journey.",
-      tilt: 60,
+      tiltZ: 62,
+      tiltY: 74,
       duration: 28,
     },
     {
       color: "#A99BCB", // muted purple
       label: "AI-Driven Insights",
       desc: "Monitoring, consistency, intelligent support, and timely nudges.",
-      tilt: -60,
+      tiltZ: -58,
+      tiltY: 62,
       duration: 34,
     },
   ];
