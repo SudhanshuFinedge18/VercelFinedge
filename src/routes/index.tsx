@@ -447,198 +447,253 @@ function OperatingModel() {
 }
 
 function BionicOrbital() {
+  const [active, setActive] = useState<number | null>(null);
+
+  const rings = [
+    {
+      color: "#8AA7D6", // soft blue
+      label: "Dedicated Investment Managers",
+      desc: "Personal conversations, judgement, and behavioural guidance.",
+      tilt: 0,
+      duration: 22,
+    },
+    {
+      color: "#7FB8AC", // aqua green
+      label: "Structured Technology",
+      desc: "Planning, tracking, reviews, and continuity across the investing journey.",
+      tilt: 60,
+      duration: 28,
+    },
+    {
+      color: "#A99BCB", // muted purple
+      label: "AI-Driven Insights",
+      desc: "Monitoring, consistency, intelligent support, and timely nudges.",
+      tilt: -60,
+      duration: 34,
+    },
+  ];
+
   return (
-    <div className="relative mx-auto mt-16 w-full max-w-[1040px]">
-      {/* Atmospheric radial glows — rendered as soft blurred blobs that
-          dissolve seamlessly into the page background. No rectangular
-          containers, no visible edges. */}
+    <div className="relative mx-auto mt-14 grid w-full max-w-5xl items-center gap-10 lg:grid-cols-3 lg:gap-6">
+      {/* Top block — spans full row on desktop */}
+      <div className="order-2 lg:order-1 lg:col-span-3 lg:flex lg:justify-center">
+        <ContentBlock
+          {...rings[0]}
+          index={0}
+          active={active}
+          setActive={setActive}
+          align="center"
+        />
+      </div>
+
+      {/* Bottom-left block */}
+      <div className="order-3 lg:order-3 lg:col-start-1 lg:row-start-3 lg:flex lg:justify-end">
+        <ContentBlock
+          {...rings[1]}
+          index={1}
+          active={active}
+          setActive={setActive}
+          align="right"
+        />
+      </div>
+
+      {/* Atom — center */}
+      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2 lg:row-span-2">
+        <Atom rings={rings} active={active} />
+      </div>
+
+      {/* Bottom-right block */}
+      <div className="order-4 lg:order-4 lg:col-start-3 lg:row-start-3 lg:flex lg:justify-start">
+        <ContentBlock
+          {...rings[2]}
+          index={2}
+          active={active}
+          setActive={setActive}
+          align="left"
+        />
+      </div>
+    </div>
+  );
+}
+
+type RingDef = {
+  color: string;
+  label: string;
+  desc: string;
+  tilt: number;
+  duration: number;
+};
+
+function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
+  return (
+    <div
+      className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]"
+      style={{ perspective: "1400px" }}
+    >
+      {/* Soft ambient halo */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-0 overflow-visible"
+        className="absolute inset-[-10%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(170,200,235,0.32), rgba(170,200,235,0.08) 45%, transparent 70%)",
+          filter: "blur(30px)",
+        }}
+      />
+
+      {/* Rings */}
+      <div
+        className="absolute inset-0"
+        style={{ transformStyle: "preserve-3d" }}
       >
+        {rings.map((r, i) => (
+          <Ring
+            key={i}
+            color={r.color}
+            tilt={r.tilt}
+            duration={r.duration}
+            active={active === i}
+            dim={active !== null && active !== i}
+          />
+        ))}
+      </div>
+
+      {/* Glowing core */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <div
-          className="bionic-aura bionic-aura-1 absolute rounded-full"
+          className="relative h-24 w-24 rounded-full sm:h-28 sm:w-28"
           style={{
-            top: "-22%",
-            left: "50%",
-            width: "62%",
-            aspectRatio: "1 / 1",
-            transform: "translateX(-50%)",
             background:
-              "radial-gradient(closest-side, rgba(138,167,214,0.55), rgba(138,167,214,0.18) 45%, rgba(138,167,214,0) 72%)",
-            filter: "blur(36px)",
-          }}
-        />
-        <div
-          className="bionic-aura bionic-aura-2 absolute rounded-full"
-          style={{
-            top: "42%",
-            left: "-14%",
-            width: "60%",
-            aspectRatio: "1 / 1",
-            background:
-              "radial-gradient(closest-side, rgba(169,155,203,0.50), rgba(169,155,203,0.15) 45%, rgba(169,155,203,0) 72%)",
-            filter: "blur(40px)",
-          }}
-        />
-        <div
-          className="bionic-aura bionic-aura-3 absolute rounded-full"
-          style={{
-            top: "42%",
-            right: "-14%",
-            width: "60%",
-            aspectRatio: "1 / 1",
-            background:
-              "radial-gradient(closest-side, rgba(127,184,172,0.50), rgba(127,184,172,0.15) 45%, rgba(127,184,172,0) 72%)",
-            filter: "blur(40px)",
+              "radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f6fd 45%, #d6e3f3 100%)",
+            boxShadow:
+              "0 0 50px 8px rgba(170,200,235,0.55), 0 0 110px 28px rgba(170,200,235,0.25), inset 0 0 18px rgba(255,255,255,0.95)",
           }}
         />
       </div>
-
-      <svg
-        viewBox="0 0 1040 720"
-        className="relative z-10 block h-auto w-full"
-        style={{ overflow: "visible" }}
-        role="img"
-        aria-label="FinEdge Bionic Model — Human Expertise, Structured Technology, and AI Intelligence converging into one investing system."
-      >
-        <defs>
-          <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-            <stop offset="60%" stopColor="#EEF2F7" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#EEF2F7" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="conn-blue" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#8AA7D6" stopOpacity="0" />
-            <stop offset="55%" stopColor="#8AA7D6" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#8AA7D6" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        <g fill="none" stroke="rgba(60,72,108,0.10)" strokeWidth="1">
-          <ellipse cx="520" cy="360" rx="430" ry="270" />
-          <ellipse cx="520" cy="360" rx="330" ry="205" />
-          <ellipse cx="520" cy="360" rx="220" ry="140" strokeDasharray="2 6" />
-        </g>
-
-
-        <g fill="none" strokeWidth="1.4">
-          <path d="M 520 150 C 520 240, 520 280, 520 320" stroke="url(#conn-blue)" />
-        </g>
-
-        <circle cx="520" cy="360" r="180" fill="url(#core-glow)" />
-
-        <g>
-          <circle cx="520" cy="360" r="118" fill="white" stroke="rgba(60,72,108,0.16)" />
-          <circle cx="520" cy="360" r="118" fill="none" stroke="rgba(60,72,108,0.05)" strokeWidth="14" />
-          <text x="520" y="346" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11" fontWeight="600" letterSpacing="3.5" fill="rgba(110,120,150,0.85)">
-            FINEDGE
-          </text>
-          <text x="520" y="372" textAnchor="middle" fontFamily="var(--font-display)" fontSize="20" fontWeight="700" fill="rgba(28,38,68,1)">
-            Bionic Model
-          </text>
-          <text x="520" y="394" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fill="rgba(110,120,150,0.9)">
-            One integrated system
-          </text>
-        </g>
-
-        <g>
-          <circle cx="520" cy="150" r="6" fill="#8AA7D6" />
-          <circle cx="520" cy="150" r="12" fill="none" stroke="#8AA7D6" strokeOpacity="0.35" />
-          <circle cx="250" cy="540" r="6" fill="#A99BCB" />
-          <circle cx="250" cy="540" r="12" fill="none" stroke="#A99BCB" strokeOpacity="0.35" />
-          <circle cx="790" cy="540" r="6" fill="#7FB8AC" />
-          <circle cx="790" cy="540" r="12" fill="none" stroke="#7FB8AC" strokeOpacity="0.35" />
-        </g>
-      </svg>
-
-      <OrbitalPanel
-        style={{ left: "50%", top: "4%", transform: "translate(-50%, 0)" }}
-        tintSolid="#8AA7D6"
-        eyebrow="Human Expertise"
-        desc="Judgement, context, and behavioural guidance."
-        align="center"
-      />
-      <OrbitalPanel
-        style={{ left: "10%", top: "78%", transform: "translate(0, -50%)" }}
-        tintSolid="#A99BCB"
-        eyebrow="AI-Driven Insights"
-        desc="Monitoring, consistency, and intelligent support."
-        align="left"
-      />
-      <OrbitalPanel
-        style={{ right: "10%", top: "78%", transform: "translate(0, -50%)" }}
-        tintSolid="#7FB8AC"
-        eyebrow="Structured Technology"
-        desc="Planning, tracking, and continuity."
-        align="right"
-      />
     </div>
   );
 }
 
-function OrbitalPanel({
-  style,
-  tintSolid,
-  eyebrow,
+function Ring({
+  color,
+  tilt,
+  duration,
+  active,
+  dim,
+}: {
+  color: string;
+  tilt: number;
+  duration: number;
+  active: boolean;
+  dim: boolean;
+}) {
+  const pathOpacity = active ? 0.9 : dim ? 0.18 : 0.4;
+  const glow = active
+    ? `0 0 22px ${color}aa, inset 0 0 22px ${color}55`
+    : `0 0 6px ${color}33`;
+
+  return (
+    <div
+      className="absolute inset-0 flex items-center justify-center"
+      style={{
+        transform: `rotateZ(${tilt}deg) rotateY(72deg)`,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      {/* Static orbit path */}
+      <div
+        className="h-full w-full rounded-full transition-all duration-700 ease-in-out"
+        style={{
+          border: `1px solid ${color}`,
+          opacity: pathOpacity,
+          boxShadow: glow,
+        }}
+      />
+
+      {/* Spinning electron */}
+      <div
+        className="absolute inset-0"
+        style={{ animation: `atom-spin ${duration}s linear infinite` }}
+      >
+        <div
+          className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-700"
+          style={{
+            background: color,
+            opacity: dim ? 0.35 : 1,
+            boxShadow: active
+              ? `0 0 14px ${color}, 0 0 28px ${color}aa`
+              : `0 0 8px ${color}cc`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function ContentBlock({
+  color,
+  label,
   desc,
+  index,
+  active,
+  setActive,
   align,
 }: {
-  style: React.CSSProperties;
-  tintSolid: string;
-  eyebrow: string;
+  color: string;
+  label: string;
   desc: string;
+  index: number;
+  active: number | null;
+  setActive: (i: number | null) => void;
   align: "left" | "right" | "center";
 }) {
+  const isActive = active === index;
   const textAlign =
-    align === "center" ? "text-center" : align === "right" ? "text-right" : "text-left";
-  const justify =
     align === "center"
-      ? "justify-center"
+      ? "text-center items-center"
       : align === "right"
-        ? "justify-end"
-        : "justify-start";
+        ? "text-right items-end"
+        : "text-left items-start";
+
   return (
-    <div className="absolute z-20 w-[240px] sm:w-[280px]" style={style}>
+    <div
+      onMouseEnter={() => setActive(index)}
+      onMouseLeave={() => setActive(null)}
+      onFocus={() => setActive(index)}
+      onBlur={() => setActive(null)}
+      tabIndex={0}
+      className={`group flex max-w-[280px] flex-col gap-2 outline-none transition-all duration-500 ${textAlign}`}
+    >
       <div
-        className={`group relative rounded-2xl border border-border/70 bg-white p-5 transition-all duration-500 ease-in-out hover:scale-[1.04] active:scale-[1.02] ${textAlign}`}
-        style={{
-          boxShadow: `0 18px 48px -24px ${tintSolid}66, 0 1px 0 rgba(255,255,255,0.8) inset`,
-        }}
+        className={`flex items-center gap-2 ${align === "right" ? "flex-row-reverse" : ""}`}
       >
-        {/* Soft glow behind the card on hover */}
-        <div
-          aria-hidden
-          className="absolute -inset-2 rounded-[20px] opacity-0 blur-xl transition-opacity duration-500 ease-in-out group-hover:opacity-50"
-          style={{ background: tintSolid }}
-        />
-        {/* Rich gradient overlay on hover */}
-        <div
-          aria-hidden
-          className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100"
+        <span
+          className="h-1.5 w-1.5 rounded-full transition-all duration-500"
           style={{
-            background: `linear-gradient(135deg, ${tintSolid}f0, ${tintSolid}c8)`,
+            background: color,
+            boxShadow: isActive ? `0 0 10px ${color}` : "none",
+            transform: isActive ? "scale(1.4)" : "scale(1)",
           }}
         />
-        {/* Content */}
-        <div className="relative z-10">
-          <div className={`flex items-center gap-2 ${justify}`}>
-            <span
-              className="h-1.5 w-1.5 rounded-full transition-colors duration-500 group-hover:bg-white/90"
-              style={{ background: tintSolid }}
-            />
-          </div>
-          <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-foreground transition-colors duration-500 group-hover:text-white sm:text-lg">
-            {eyebrow}
-          </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground transition-colors duration-500 group-hover:text-white/90">
-            {desc}
-          </p>
-        </div>
+        <span
+          className="h-px w-10 transition-all duration-500"
+          style={{
+            background: `linear-gradient(${align === "right" ? "270deg" : "90deg"}, ${color}, transparent)`,
+            opacity: isActive ? 1 : 0.4,
+          }}
+        />
       </div>
+      <h3
+        className="font-display text-base font-semibold tracking-[-0.01em] text-foreground transition-colors duration-500 sm:text-lg"
+        style={{ color: isActive ? color : undefined }}
+      >
+        {label}
+      </h3>
+      <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
     </div>
   );
 }
+
 
 /* ---------------- 4. Outcome pillars ---------------- */
 
