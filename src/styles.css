@@ -197,9 +197,16 @@
   [style*="atom-spin"], [style*="atom-wobble"] { animation: none !important; }
 }
 
+/* Sweep pauses briefly at each of the 3 nodes (top, bottom-right, bottom-left).
+   Sweep starts pointing up (rotate 0) = node 0. +120° = node 1. +240° = node 2. */
 @keyframes radar-sweep {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  0%   { transform: rotate(0deg); }
+  22%  { transform: rotate(120deg); }
+  33%  { transform: rotate(120deg); }   /* pause on node 1 */
+  55%  { transform: rotate(240deg); }
+  66%  { transform: rotate(240deg); }   /* pause on node 2 */
+  88%  { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }   /* pause on node 0 */
 }
 
 @media (prefers-reduced-motion: reduce) {

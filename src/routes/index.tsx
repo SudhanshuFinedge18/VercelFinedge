@@ -442,7 +442,7 @@ const RADAR_NODES = [
   },
 ] as const;
 
-const SWEEP_PERIOD_MS = 12000; // one full revolution
+const SWEEP_PERIOD_MS = 18000; // one full revolution with pauses at each node
 
 function OperatingModel() {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -460,7 +460,7 @@ function OperatingModel() {
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
             The Bionic Model That Helps You{" "}
@@ -476,7 +476,7 @@ function OperatingModel() {
 
         <BionicRadarLayout active={active} setHovered={setHovered} />
 
-        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:mt-24 sm:text-lg">
+        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
           So you can plan with clarity, invest with discipline, and work towards
           meaningful goals — from a comfortable retirement to your child's
           future and long-term wealth creation.
@@ -494,24 +494,24 @@ function BionicRadarLayout({
   setHovered: (i: number | null) => void;
 }) {
   return (
-    <div className="relative mx-auto mt-14 grid w-full max-w-5xl items-center gap-10 lg:grid-cols-3 lg:gap-6">
+    <div className="relative mx-auto mt-20 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
       {/* Top — Dedicated Investment Managers */}
       <div className="order-2 lg:order-1 lg:col-span-3 lg:flex lg:justify-center">
         <RadarBlock node={RADAR_NODES[0]} index={0} active={active} setHovered={setHovered} align="center" />
       </div>
 
       {/* Bottom-left — Enterprise-Wide AI */}
-      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-3 lg:flex lg:justify-end">
+      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-2 lg:flex lg:justify-end">
         <RadarBlock node={RADAR_NODES[2]} index={2} active={active} setHovered={setHovered} align="right" />
       </div>
 
       {/* Radar — center */}
-      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2 lg:row-span-2">
+      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2">
         <Radar active={active} />
       </div>
 
       {/* Bottom-right — Intelligent Tech Stack */}
-      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-3 lg:flex lg:justify-start">
+      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-2 lg:flex lg:justify-start">
         <RadarBlock node={RADAR_NODES[1]} index={1} active={active} setHovered={setHovered} align="left" />
       </div>
     </div>
@@ -521,37 +521,67 @@ function BionicRadarLayout({
 function Radar({ active }: { active: number }) {
   const node = RADAR_NODES[active];
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[480px] sm:max-w-[540px]">
-      {/* Soft ambient halo */}
+    <div className="relative mx-auto aspect-square w-full max-w-[560px] sm:max-w-[720px] lg:max-w-[820px]">
+      {/* Outer ambient halo — large bleed for premium presence */}
       <div
         aria-hidden
-        className="absolute inset-[-10%] rounded-full"
+        className="absolute inset-[-18%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(170,200,235,0.28), rgba(170,200,235,0.06) 45%, transparent 70%)",
-          filter: "blur(36px)",
+            "radial-gradient(circle at 50% 50%, rgba(150,185,230,0.42), rgba(150,185,230,0.10) 45%, transparent 72%)",
+          filter: "blur(60px)",
         }}
       />
+      {/* Tri-color soft wash — aqua + purple bleeds */}
       <div
         aria-hidden
-        className="absolute inset-[-6%] rounded-full mix-blend-multiply"
+        className="absolute inset-[-12%] rounded-full mix-blend-multiply"
         style={{
           background:
-            "radial-gradient(circle at 30% 70%, rgba(111,191,174,0.16), transparent 55%), radial-gradient(circle at 75% 30%, rgba(169,155,203,0.16), transparent 55%)",
-          filter: "blur(28px)",
+            "radial-gradient(circle at 28% 72%, rgba(79,168,150,0.28), transparent 55%), radial-gradient(circle at 75% 28%, rgba(142,124,184,0.26), transparent 55%), radial-gradient(circle at 50% 50%, rgba(107,141,201,0.18), transparent 60%)",
+          filter: "blur(44px)",
         }}
       />
 
-      {/* Glass disc */}
+      {/* Outer thin chrome ring — adds intentional framing */}
       <div
         aria-hidden
-        className="absolute inset-[6%] rounded-full"
+        className="absolute inset-[2%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(244,248,253,0.7) 60%, rgba(232,240,250,0.55) 100%)",
-          boxShadow:
-            "inset 0 1px 2px rgba(255,255,255,0.9), 0 14px 40px -18px rgba(80,110,160,0.28), 0 0 0 1px rgba(140,165,200,0.10)",
-          backdropFilter: "blur(6px)",
+            "conic-gradient(from 220deg, rgba(107,141,201,0.35), rgba(79,168,150,0.35), rgba(142,124,184,0.35), rgba(107,141,201,0.35))",
+          padding: "1px",
+          WebkitMask:
+            "radial-gradient(circle, transparent calc(50% - 1.5px), black calc(50% - 0.5px), black 50%, transparent calc(50% + 0.5px))",
+          mask: "radial-gradient(circle, transparent calc(50% - 1.5px), black calc(50% - 0.5px), black 50%, transparent calc(50% + 0.5px))",
+        }}
+      />
+
+      {/* Glass disc — primary radar face */}
+      <div
+        aria-hidden
+        className="absolute inset-[5%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 32% 26%, rgba(255,255,255,0.98), rgba(245,250,255,0.85) 50%, rgba(228,238,250,0.7) 100%)",
+          boxShadow: [
+            "inset 0 2px 4px rgba(255,255,255,0.95)",
+            "inset 0 -20px 60px rgba(140,170,210,0.18)",
+            "0 30px 80px -28px rgba(70,100,150,0.4)",
+            "0 0 0 1px rgba(140,170,210,0.18)",
+          ].join(", "),
+          backdropFilter: "blur(8px)",
+        }}
+      />
+
+      {/* Inner specular highlight */}
+      <div
+        aria-hidden
+        className="absolute left-[12%] top-[10%] h-[26%] w-[36%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%)",
+          filter: "blur(8px)",
         }}
       />
 
@@ -563,93 +593,142 @@ function Radar({ active }: { active: number }) {
       >
         <defs>
           <radialGradient id="radarSweep" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={node.color} stopOpacity="0.0" />
-            <stop offset="55%" stopColor={node.color} stopOpacity="0.0" />
-            <stop offset="85%" stopColor={node.color} stopOpacity="0.28" />
-            <stop offset="100%" stopColor={node.color} stopOpacity="0.55" />
+            <stop offset="0%" stopColor={node.color} stopOpacity="0" />
+            <stop offset="50%" stopColor={node.color} stopOpacity="0" />
+            <stop offset="80%" stopColor={node.color} stopOpacity="0.32" />
+            <stop offset="100%" stopColor={node.color} stopOpacity="0.7" />
           </radialGradient>
           <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.7" />
           </linearGradient>
+          <linearGradient id="ringStrokeSoft" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.4" />
+          </linearGradient>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="40%" stopColor={node.color} stopOpacity="0.55" />
+            <stop offset="100%" stopColor={node.color} stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* Concentric rings */}
-        {[78, 60, 42, 24].map((r) => (
+        {/* Central soft glow */}
+        <circle cx="100" cy="100" r="46" fill="url(#coreGlow)" style={{ transition: "all 1s ease" }} />
+
+        {/* Concentric rings — layered weights for depth */}
+        {[88, 72, 56, 40, 24].map((r, idx) => (
           <circle
             key={r}
             cx="100"
             cy="100"
             r={r}
             fill="none"
-            stroke="url(#ringStroke)"
-            strokeWidth="0.6"
+            stroke={idx % 2 === 0 ? "url(#ringStroke)" : "url(#ringStrokeSoft)"}
+            strokeWidth={idx === 0 ? 0.9 : 0.6}
           />
         ))}
+        {/* Tick marks on outermost ring — adds precision/instrument feel */}
+        {Array.from({ length: 36 }).map((_, i) => {
+          const a = (i * 10 * Math.PI) / 180;
+          const x1 = 100 + Math.cos(a) * 88;
+          const y1 = 100 + Math.sin(a) * 88;
+          const x2 = 100 + Math.cos(a) * (i % 3 === 0 ? 84 : 86);
+          const y2 = 100 + Math.sin(a) * (i % 3 === 0 ? 84 : 86);
+          return (
+            <line
+              key={i}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="rgba(110,135,175,0.45)"
+              strokeWidth="0.4"
+            />
+          );
+        })}
         {/* Crosshairs */}
-        <line x1="100" y1="20" x2="100" y2="180" stroke="rgba(120,140,180,0.18)" strokeWidth="0.4" />
-        <line x1="20" y1="100" x2="180" y2="100" stroke="rgba(120,140,180,0.18)" strokeWidth="0.4" />
+        <line x1="100" y1="12" x2="100" y2="188" stroke="rgba(110,135,175,0.22)" strokeWidth="0.4" strokeDasharray="1.5 2.5" />
+        <line x1="12" y1="100" x2="188" y2="100" stroke="rgba(110,135,175,0.22)" strokeWidth="0.4" strokeDasharray="1.5 2.5" />
 
-        {/* Rotating sweep group */}
+        {/* Rotating sweep group — pauses at each node */}
         <g
           style={{
             transformOrigin: "100px 100px",
-            animation: `radar-sweep ${SWEEP_PERIOD_MS}ms linear infinite`,
+            transformBox: "fill-box" as React.CSSProperties["transformBox"],
+            animation: `radar-sweep ${SWEEP_PERIOD_MS}ms ease-in-out infinite`,
           }}
         >
-          {/* Sweep wedge: a soft triangular sector */}
+          {/* Sweep wedge — wide soft cone with trailing fade */}
           <path
-            d="M100,100 L100,22 A78,78 0 0 1 167.5,61 Z"
+            d="M100,100 L100,12 A88,88 0 0 1 162.2,37.8 Z"
             fill="url(#radarSweep)"
-            opacity="0.9"
+            opacity="0.95"
             style={{ transition: "fill 1.2s ease" }}
           />
-          {/* Leading edge line */}
+          {/* Leading edge — crisp line */}
           <line
             x1="100"
             y1="100"
-            x2="167.5"
-            y2="61"
+            x2="162.2"
+            y2="37.8"
             stroke={node.color}
-            strokeOpacity="0.55"
-            strokeWidth="0.8"
+            strokeOpacity="0.65"
+            strokeWidth="0.9"
             style={{ transition: "stroke 1.2s ease" }}
           />
         </g>
 
-        {/* Center core */}
-        <circle cx="100" cy="100" r="5" fill="#ffffff" stroke="rgba(120,140,180,0.35)" strokeWidth="0.6" />
-        <circle cx="100" cy="100" r="2.2" fill={node.color} style={{ transition: "fill 1s ease" }} />
+        {/* Center core — layered: outer halo, white disc, colored pulse */}
+        <circle cx="100" cy="100" r="9" fill="#ffffff" opacity="0.6" />
+        <circle cx="100" cy="100" r="6" fill="#ffffff" stroke="rgba(120,145,185,0.45)" strokeWidth="0.6" />
+        <circle
+          cx="100"
+          cy="100"
+          r="2.6"
+          fill={node.color}
+          style={{ transition: "fill 1s ease", filter: `drop-shadow(0 0 4px ${node.color})` }}
+        />
 
-        {/* Three nodes */}
+        {/* Three nodes on outer ring */}
         {RADAR_NODES.map((n, i) => {
           const rad = (n.angle * Math.PI) / 180;
-          const cx = 100 + Math.cos(rad) * 78;
-          const cy = 100 + Math.sin(rad) * 78;
+          const cx = 100 + Math.cos(rad) * 88;
+          const cy = 100 + Math.sin(rad) * 88;
           const isActive = i === active;
           return (
-            <g key={i} style={{ transition: "opacity 0.8s ease" }}>
-              {/* Glow halo */}
+            <g key={i}>
+              {/* Outer pulse halo */}
               <circle
                 cx={cx}
                 cy={cy}
-                r={isActive ? 11 : 6}
+                r={isActive ? 14 : 7}
                 fill={n.color}
                 opacity={isActive ? 0.22 : 0.08}
-                style={{ transition: "all 0.9s ease" }}
+                style={{ transition: "all 1s ease" }}
+              />
+              {/* Inner halo */}
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isActive ? 7 : 4.5}
+                fill={n.color}
+                opacity={isActive ? 0.35 : 0.18}
+                style={{ transition: "all 1s ease" }}
               />
               {/* Node dot */}
               <circle
                 cx={cx}
                 cy={cy}
-                r={isActive ? 3.6 : 2.6}
+                r={isActive ? 4.2 : 3}
                 fill="#ffffff"
                 stroke={n.color}
-                strokeWidth={isActive ? 1.4 : 1}
+                strokeWidth={isActive ? 1.6 : 1.1}
                 style={{
-                  transition: "all 0.9s ease",
-                  filter: isActive ? `drop-shadow(0 0 4px ${n.color})` : "none",
+                  transition: "all 1s ease",
+                  filter: isActive ? `drop-shadow(0 0 6px ${n.color})` : `drop-shadow(0 0 2px ${n.color}88)`,
                 }}
               />
             </g>
