@@ -442,7 +442,7 @@ const RADAR_NODES = [
   },
 ] as const;
 
-const SWEEP_PERIOD_MS = 12000; // one full revolution
+const SWEEP_PERIOD_MS = 18000; // one full revolution with pauses at each node
 
 function OperatingModel() {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -460,7 +460,7 @@ function OperatingModel() {
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
             The Bionic Model That Helps You{" "}
@@ -476,7 +476,7 @@ function OperatingModel() {
 
         <BionicRadarLayout active={active} setHovered={setHovered} />
 
-        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:mt-24 sm:text-lg">
+        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
           So you can plan with clarity, invest with discipline, and work towards
           meaningful goals — from a comfortable retirement to your child's
           future and long-term wealth creation.
@@ -494,24 +494,24 @@ function BionicRadarLayout({
   setHovered: (i: number | null) => void;
 }) {
   return (
-    <div className="relative mx-auto mt-14 grid w-full max-w-5xl items-center gap-10 lg:grid-cols-3 lg:gap-6">
+    <div className="relative mx-auto mt-20 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
       {/* Top — Dedicated Investment Managers */}
       <div className="order-2 lg:order-1 lg:col-span-3 lg:flex lg:justify-center">
         <RadarBlock node={RADAR_NODES[0]} index={0} active={active} setHovered={setHovered} align="center" />
       </div>
 
       {/* Bottom-left — Enterprise-Wide AI */}
-      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-3 lg:flex lg:justify-end">
+      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-2 lg:flex lg:justify-end">
         <RadarBlock node={RADAR_NODES[2]} index={2} active={active} setHovered={setHovered} align="right" />
       </div>
 
       {/* Radar — center */}
-      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2 lg:row-span-2">
+      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2">
         <Radar active={active} />
       </div>
 
       {/* Bottom-right — Intelligent Tech Stack */}
-      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-3 lg:flex lg:justify-start">
+      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-2 lg:flex lg:justify-start">
         <RadarBlock node={RADAR_NODES[1]} index={1} active={active} setHovered={setHovered} align="left" />
       </div>
     </div>
