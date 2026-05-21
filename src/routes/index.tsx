@@ -440,28 +440,60 @@ function OperatingModel() {
 function BionicOrbital() {
   return (
     <div className="relative mx-auto mt-16 w-full max-w-[1040px]">
+      {/* Atmospheric radial glows — rendered as soft blurred blobs that
+          dissolve seamlessly into the page background. No rectangular
+          containers, no visible edges. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-0 overflow-visible"
+      >
+        <div
+          className="bionic-aura bionic-aura-1 absolute rounded-full"
+          style={{
+            top: "-22%",
+            left: "50%",
+            width: "62%",
+            aspectRatio: "1 / 1",
+            transform: "translateX(-50%)",
+            background:
+              "radial-gradient(closest-side, rgba(138,167,214,0.55), rgba(138,167,214,0.18) 45%, rgba(138,167,214,0) 72%)",
+            filter: "blur(36px)",
+          }}
+        />
+        <div
+          className="bionic-aura bionic-aura-2 absolute rounded-full"
+          style={{
+            top: "42%",
+            left: "-14%",
+            width: "60%",
+            aspectRatio: "1 / 1",
+            background:
+              "radial-gradient(closest-side, rgba(169,155,203,0.50), rgba(169,155,203,0.15) 45%, rgba(169,155,203,0) 72%)",
+            filter: "blur(40px)",
+          }}
+        />
+        <div
+          className="bionic-aura bionic-aura-3 absolute rounded-full"
+          style={{
+            top: "42%",
+            right: "-14%",
+            width: "60%",
+            aspectRatio: "1 / 1",
+            background:
+              "radial-gradient(closest-side, rgba(127,184,172,0.50), rgba(127,184,172,0.15) 45%, rgba(127,184,172,0) 72%)",
+            filter: "blur(40px)",
+          }}
+        />
+      </div>
+
       <svg
         viewBox="0 0 1040 720"
-        className="block h-auto w-full"
+        className="relative z-10 block h-auto w-full"
+        style={{ overflow: "visible" }}
         role="img"
         aria-label="FinEdge Bionic Model — Human Expertise, Structured Technology, and AI Intelligence converging into one investing system."
       >
         <defs>
-          <radialGradient id="aura-blue" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#8AA7D6" stopOpacity="0.55" />
-            <stop offset="60%" stopColor="#8AA7D6" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#8AA7D6" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="aura-aqua" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#7FB8AC" stopOpacity="0.55" />
-            <stop offset="60%" stopColor="#7FB8AC" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#7FB8AC" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="aura-purple" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#A99BCB" stopOpacity="0.55" />
-            <stop offset="60%" stopColor="#A99BCB" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#A99BCB" stopOpacity="0" />
-          </radialGradient>
           <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
             <stop offset="60%" stopColor="#EEF2F7" stopOpacity="0.7" />
@@ -472,16 +504,6 @@ function BionicOrbital() {
             <stop offset="55%" stopColor="#8AA7D6" stopOpacity="0.55" />
             <stop offset="100%" stopColor="#8AA7D6" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="conn-purple" x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0%" stopColor="#A99BCB" stopOpacity="0" />
-            <stop offset="55%" stopColor="#A99BCB" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#A99BCB" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="conn-aqua" x1="1" x2="0" y1="1" y2="0">
-            <stop offset="0%" stopColor="#7FB8AC" stopOpacity="0" />
-            <stop offset="55%" stopColor="#7FB8AC" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#7FB8AC" stopOpacity="0" />
-          </linearGradient>
         </defs>
 
         <g fill="none" stroke="rgba(60,72,108,0.10)" strokeWidth="1">
@@ -490,9 +512,6 @@ function BionicOrbital() {
           <ellipse cx="520" cy="360" rx="220" ry="140" strokeDasharray="2 6" />
         </g>
 
-        <circle cx="520" cy="90" r="190" fill="url(#aura-blue)" className="bionic-aura bionic-aura-1" style={{ transformOrigin: "520px 90px" }} />
-        <circle cx="160" cy="560" r="210" fill="url(#aura-purple)" className="bionic-aura bionic-aura-2" style={{ transformOrigin: "160px 560px" }} />
-        <circle cx="880" cy="560" r="210" fill="url(#aura-aqua)" className="bionic-aura bionic-aura-3" style={{ transformOrigin: "880px 560px" }} />
 
         <g fill="none" strokeWidth="1.4">
           <path d="M 520 150 C 520 240, 520 280, 520 320" stroke="url(#conn-blue)" />
