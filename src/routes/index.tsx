@@ -523,7 +523,8 @@ type RingDef = {
   color: string;
   label: string;
   desc: string;
-  tilt: number;
+  tiltZ: number;
+  tiltY: number;
   duration: number;
 };
 
@@ -531,47 +532,97 @@ function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
   return (
     <div
       className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]"
-      style={{ perspective: "1400px" }}
+      style={{ perspective: "1600px" }}
     >
-      {/* Soft ambient halo */}
+      {/* Ambient layered halos — blue, aqua hint, purple hint */}
       <div
         aria-hidden
-        className="absolute inset-[-10%] rounded-full"
+        className="absolute inset-[-12%] rounded-full"
         style={{
           background:
             "radial-gradient(circle at 50% 50%, rgba(170,200,235,0.32), rgba(170,200,235,0.08) 45%, transparent 70%)",
-          filter: "blur(30px)",
+          filter: "blur(34px)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-[-8%] rounded-full mix-blend-multiply"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 70%, rgba(111,191,174,0.18), transparent 55%), radial-gradient(circle at 75% 30%, rgba(169,155,203,0.16), transparent 55%)",
+          filter: "blur(28px)",
         }}
       />
 
-      {/* Rings */}
+      {/* Atom assembly — tilted + gentle wobble for 3D feel */}
       <div
         className="absolute inset-0"
-        style={{ transformStyle: "preserve-3d" }}
+        style={{
+          transformStyle: "preserve-3d",
+          transform: "rotateX(14deg)",
+          animation: "atom-wobble 22s ease-in-out infinite",
+        }}
       >
         {rings.map((r, i) => (
           <Ring
             key={i}
             color={r.color}
-            tilt={r.tilt}
+            tiltZ={r.tiltZ}
+            tiltY={r.tiltY}
             duration={r.duration}
+            depthIndex={i}
             active={active === i}
             dim={active !== null && active !== i}
           />
         ))}
-      </div>
 
-      {/* Glowing core */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        {/* Glowing core — multi-layer for depth */}
         <div
-          className="relative h-24 w-24 rounded-full sm:h-28 sm:w-28"
-          style={{
-            background:
-              "radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f6fd 45%, #d6e3f3 100%)",
-            boxShadow:
-              "0 0 50px 8px rgba(170,200,235,0.55), 0 0 110px 28px rgba(170,200,235,0.25), inset 0 0 18px rgba(255,255,255,0.95)",
-          }}
-        />
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{ transform: "translate(-50%, -50%) translateZ(1px)" }}
+        >
+          {/* Outer soft glow ring */}
+          <div
+            aria-hidden
+            className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-52 sm:w-52"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(170,200,235,0.45) 0%, rgba(170,200,235,0.18) 40%, transparent 70%)",
+              filter: "blur(18px)",
+            }}
+          />
+          {/* Aqua tint */}
+          <div
+            aria-hidden
+            className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-36 sm:w-36"
+            style={{
+              background:
+                "radial-gradient(circle at 65% 70%, rgba(111,191,174,0.35), transparent 65%)",
+              filter: "blur(12px)",
+            }}
+          />
+          {/* Core sphere */}
+          <div
+            className="relative h-24 w-24 rounded-full sm:h-28 sm:w-28"
+            style={{
+              background:
+                "radial-gradient(circle at 32% 28%, #ffffff 0%, #eef4fc 35%, #c8d8ee 80%, #aac1de 100%)",
+              boxShadow:
+                "0 10px 30px -8px rgba(80,110,160,0.35), 0 0 60px 10px rgba(170,200,235,0.5), inset -8px -10px 22px rgba(120,150,190,0.35), inset 6px 8px 16px rgba(255,255,255,0.95)",
+            }}
+          >
+            {/* Specular highlight */}
+            <div
+              aria-hidden
+              className="absolute left-[22%] top-[18%] h-4 w-5 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
+                filter: "blur(1px)",
+              }}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -579,53 +630,77 @@ function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
 
 function Ring({
   color,
-  tilt,
+  tiltZ,
+  tiltY,
   duration,
+  depthIndex,
   active,
   dim,
 }: {
   color: string;
-  tilt: number;
+  tiltZ: number;
+  tiltY: number;
   duration: number;
+  depthIndex: number;
   active: boolean;
   dim: boolean;
 }) {
-  const pathOpacity = active ? 0.9 : dim ? 0.18 : 0.4;
+  const pathOpacity = active ? 1 : dim ? 0.18 : 0.55;
   const glow = active
-    ? `0 0 22px ${color}aa, inset 0 0 22px ${color}55`
-    : `0 0 6px ${color}33`;
+    ? `0 0 26px ${color}aa, 0 0 60px ${color}55, inset 0 0 22px ${color}55`
+    : `0 0 10px ${color}40, inset 0 0 14px ${color}22`;
+
+  // Slight z-offset per ring for visible depth layering
+  const z = depthIndex * 4;
 
   return (
     <div
       className="absolute inset-0 flex items-center justify-center"
       style={{
-        transform: `rotateZ(${tilt}deg) rotateY(72deg)`,
+        transform: `translateZ(${z}px) rotateZ(${tiltZ}deg) rotateY(${tiltY}deg)`,
         transformStyle: "preserve-3d",
       }}
     >
-      {/* Static orbit path */}
+      {/* Orbit path — thin elegant ring with directional glow */}
       <div
         className="h-full w-full rounded-full transition-all duration-700 ease-in-out"
         style={{
-          border: `1px solid ${color}`,
+          border: `1.5px solid ${color}`,
           opacity: pathOpacity,
           boxShadow: glow,
+          backgroundImage: `conic-gradient(from 90deg, ${color}00, ${color}55 18%, ${color}00 35%, ${color}00 65%, ${color}55 82%, ${color}00)`,
+          WebkitMaskImage:
+            "radial-gradient(circle, transparent 49.2%, black 49.6%, black 50%, transparent 50.4%)",
+          maskImage:
+            "radial-gradient(circle, transparent 49.2%, black 49.6%, black 50%, transparent 50.4%)",
         }}
       />
 
-      {/* Spinning electron */}
+      {/* Spinning electron with soft trail */}
       <div
         className="absolute inset-0"
         style={{ animation: `atom-spin ${duration}s linear infinite` }}
       >
+        {/* Trail */}
         <div
-          className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-700"
+          aria-hidden
+          className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background: color,
-            opacity: dim ? 0.35 : 1,
+            opacity: dim ? 0.1 : 0.35,
+            filter: "blur(6px)",
+            transform: "translate(-50%, -50%) translateX(-10px)",
+          }}
+        />
+        {/* Electron */}
+        <div
+          className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-700"
+          style={{
+            background: `radial-gradient(circle at 30% 30%, #ffffff, ${color} 70%)`,
+            opacity: dim ? 0.4 : 1,
             boxShadow: active
-              ? `0 0 14px ${color}, 0 0 28px ${color}aa`
-              : `0 0 8px ${color}cc`,
+              ? `0 0 16px ${color}, 0 0 32px ${color}aa`
+              : `0 0 10px ${color}cc`,
           }}
         />
       </div>
