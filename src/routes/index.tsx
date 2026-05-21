@@ -117,9 +117,9 @@ function HomePage() {
 /* ---------------- 1. Hero ---------------- */
 
 const ROTATING_WORDS = [
-  { word: "plan", color: "var(--pop-lavender)" },
-  { word: "invest", color: "var(--pop-peach)" },
-  { word: "achieve", color: "var(--pop-mint)" },
+  { word: "human expertise", color: "var(--pop-lavender)" },
+  { word: "technology", color: "var(--pop-peach)" },
+  { word: "AI", color: "var(--pop-mint)" },
 ];
 
 function Hero() {
@@ -133,14 +133,15 @@ function Hero() {
         </span>
 
         <h1 className="mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
-          An investing process built to help you{" "}
+          Investing powered by{" "}
           <RotatingWords />
         </h1>
 
         <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Human expertise and AI-enabled technology come together to help
-          investors build long-term wealth with clarity and discipline.
+          Built to help investors stay invested, stay disciplined, and build
+          long-term wealth with clarity and confidence.
         </p>
+
 
         <div className="mt-10 flex">
           <a
