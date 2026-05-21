@@ -432,6 +432,11 @@ function OperatingModel() {
         </div>
 
         <BionicOrbital />
+
+        <p className="mx-auto mt-12 max-w-2xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Helping investors achieve meaningful life goals, from retirement and
+          children's education to long-term wealth creation.
+        </p>
       </div>
     </section>
   );
