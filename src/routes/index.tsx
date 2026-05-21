@@ -484,41 +484,45 @@ function BionicOrbital() {
           </linearGradient>
         </defs>
 
-        <g fill="none" stroke="rgba(60,72,108,0.09)" strokeWidth="1">
-          <ellipse cx="520" cy="360" rx="360" ry="220" />
-          <ellipse cx="520" cy="360" rx="260" ry="160" />
-          <ellipse cx="520" cy="360" rx="160" ry="100" strokeDasharray="2 6" />
+        <g fill="none" stroke="rgba(60,72,108,0.10)" strokeWidth="1">
+          <ellipse cx="520" cy="360" rx="430" ry="270" />
+          <ellipse cx="520" cy="360" rx="330" ry="205" />
+          <ellipse cx="520" cy="360" rx="220" ry="140" strokeDasharray="2 6" />
         </g>
 
-        <circle cx="520" cy="140" r="140" fill="url(#aura-blue)" />
-        <circle cx="220" cy="540" r="150" fill="url(#aura-purple)" />
-        <circle cx="820" cy="540" r="150" fill="url(#aura-aqua)" />
+        <circle cx="520" cy="90" r="190" fill="url(#aura-blue)" />
+        <circle cx="160" cy="560" r="210" fill="url(#aura-purple)" />
+        <circle cx="880" cy="560" r="210" fill="url(#aura-aqua)" />
 
         <g fill="none" strokeWidth="1.4">
-          <path d="M 520 190 C 520 250, 520 290, 520 330" stroke="url(#conn-blue)" />
-          <path d="M 300 510 C 360 460, 420 410, 470 380" stroke="url(#conn-purple)" />
-          <path d="M 740 510 C 680 460, 620 410, 570 380" stroke="url(#conn-aqua)" />
+          <path d="M 520 150 C 520 240, 520 280, 520 320" stroke="url(#conn-blue)" />
+          <path d="M 250 540 C 340 480, 420 420, 470 380" stroke="url(#conn-purple)" />
+          <path d="M 790 540 C 700 480, 620 420, 570 380" stroke="url(#conn-aqua)" />
         </g>
 
+        <circle cx="520" cy="360" r="180" fill="url(#core-glow)" />
+
         <g>
-          <text x="520" y="348" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13" fontWeight="600" letterSpacing="4" fill="rgba(110,120,150,0.9)">
+          <circle cx="520" cy="360" r="118" fill="white" stroke="rgba(60,72,108,0.16)" />
+          <circle cx="520" cy="360" r="118" fill="none" stroke="rgba(60,72,108,0.05)" strokeWidth="14" />
+          <text x="520" y="346" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11" fontWeight="600" letterSpacing="3.5" fill="rgba(110,120,150,0.85)">
             FINEDGE
           </text>
-          <text x="520" y="380" textAnchor="middle" fontFamily="var(--font-display)" fontSize="28" fontWeight="700" fill="rgba(28,38,68,1)">
+          <text x="520" y="372" textAnchor="middle" fontFamily="var(--font-display)" fontSize="20" fontWeight="700" fill="rgba(28,38,68,1)">
             Bionic Model
           </text>
-          <text x="520" y="406" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="13" fill="rgba(110,120,150,0.95)">
+          <text x="520" y="394" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fill="rgba(110,120,150,0.9)">
             One integrated system
           </text>
         </g>
 
         <g>
-          <circle cx="520" cy="190" r="5" fill="#8AA7D6" />
-          <circle cx="520" cy="190" r="10" fill="none" stroke="#8AA7D6" strokeOpacity="0.35" />
-          <circle cx="300" cy="510" r="5" fill="#A99BCB" />
-          <circle cx="300" cy="510" r="10" fill="none" stroke="#A99BCB" strokeOpacity="0.35" />
-          <circle cx="740" cy="510" r="5" fill="#7FB8AC" />
-          <circle cx="740" cy="510" r="10" fill="none" stroke="#7FB8AC" strokeOpacity="0.35" />
+          <circle cx="520" cy="150" r="6" fill="#8AA7D6" />
+          <circle cx="520" cy="150" r="12" fill="none" stroke="#8AA7D6" strokeOpacity="0.35" />
+          <circle cx="250" cy="540" r="6" fill="#A99BCB" />
+          <circle cx="250" cy="540" r="12" fill="none" stroke="#A99BCB" strokeOpacity="0.35" />
+          <circle cx="790" cy="540" r="6" fill="#7FB8AC" />
+          <circle cx="790" cy="540" r="12" fill="none" stroke="#7FB8AC" strokeOpacity="0.35" />
         </g>
       </svg>
 
