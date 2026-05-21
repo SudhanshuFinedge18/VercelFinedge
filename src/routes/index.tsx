@@ -1220,44 +1220,46 @@ function FivePsFramework() {
           {FIVE_PS.map((p) => (
             <article
               key={p.n}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 p-5 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 p-5 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03]"
               style={{
                 ['--accent' as string]: p.color,
               }}
             >
-              {/* Hover tint overlay */}
+              {/* Soft radial gradient tint on hover */}
               <span
                 aria-hidden
                 className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
-                style={{ backgroundColor: p.color }}
+                style={{
+                  background: `radial-gradient(120% 90% at 0% 0%, ${p.color}33 0%, ${p.color}14 35%, rgba(255,255,255,0) 75%), linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9))`,
+                }}
               />
-              {/* Hover glow */}
+              {/* Soft outer glow */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute -inset-2 -z-10 rounded-3xl opacity-0 blur-2xl transition-opacity duration-500 ease-out group-hover:opacity-30"
+                className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl opacity-0 blur-2xl transition-opacity duration-500 ease-out group-hover:opacity-25"
                 style={{ backgroundColor: p.color }}
               />
 
               <div className="relative">
                 {/* Mobile number badge */}
                 <div
-                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 transition-colors duration-500 group-hover:border-white/70 group-hover:text-white lg:hidden"
+                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 transition-colors duration-500 lg:hidden"
                   style={{ borderColor: p.color }}
                 >
                   {p.n}
                 </div>
 
-                <h3 className="font-display text-[1.35rem] font-semibold tracking-tight text-foreground transition-colors duration-500 group-hover:text-white">
+                <h3 className="font-display text-[1.35rem] font-semibold tracking-tight text-foreground transition-colors duration-500">
                   {p.title}
                 </h3>
 
                 <span
                   aria-hidden
-                  className="mt-2.5 block h-px w-10 transition-all duration-500 group-hover:w-14 group-hover:bg-white/90"
+                  className="mt-2.5 block h-px w-10 transition-all duration-500 group-hover:w-16 group-hover:opacity-90"
                   style={{ backgroundColor: p.color }}
                 />
 
-                <p className="mt-3 text-[13.5px] leading-[1.55] text-muted-foreground transition-colors duration-500 group-hover:text-white/95">
+                <p className="mt-3 text-[13.5px] leading-[1.55] text-muted-foreground transition-colors duration-500 group-hover:text-foreground/80">
                   {p.body}
                 </p>
               </div>
