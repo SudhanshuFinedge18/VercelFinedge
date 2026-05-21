@@ -432,6 +432,11 @@ function OperatingModel() {
         </div>
 
         <BionicOrbital />
+
+        <p className="mx-auto mt-12 max-w-2xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Helping investors achieve meaningful life goals, from retirement and
+          children's education to long-term wealth creation.
+        </p>
       </div>
     </section>
   );
@@ -592,7 +597,7 @@ function OrbitalPanel({
   return (
     <div className="absolute w-[240px] sm:w-[280px]" style={style}>
       <div
-        className={`relative rounded-2xl border border-border/70 bg-white/75 p-5 backdrop-blur-xl ${textAlign}`}
+        className={`relative rounded-2xl border border-border/70 bg-white p-5 ${textAlign}`}
         style={{
           boxShadow: `0 18px 48px -24px ${tintSolid}66, 0 1px 0 rgba(255,255,255,0.8) inset`,
         }}
