@@ -527,21 +527,21 @@ function BionicOrbital() {
       </svg>
 
       <OrbitalPanel
-        style={{ left: "50%", top: "0%", transform: "translate(-50%, -10%)" }}
+        style={{ left: "50%", top: "4%", transform: "translate(-50%, 0)" }}
         tintSolid="#8AA7D6"
         eyebrow="Human Expertise"
         desc="Judgement, context, and behavioural guidance."
         align="center"
       />
       <OrbitalPanel
-        style={{ left: "0%", top: "82%", transform: "translate(0, -50%)" }}
+        style={{ left: "10%", top: "78%", transform: "translate(0, -50%)" }}
         tintSolid="#A99BCB"
         eyebrow="AI Intelligence"
         desc="Insights, monitoring, and consistency."
         align="left"
       />
       <OrbitalPanel
-        style={{ right: "0%", top: "82%", transform: "translate(0, -50%)" }}
+        style={{ right: "10%", top: "78%", transform: "translate(0, -50%)" }}
         tintSolid="#7FB8AC"
         eyebrow="Structured Technology"
         desc="Planning, tracking, and continuity."
