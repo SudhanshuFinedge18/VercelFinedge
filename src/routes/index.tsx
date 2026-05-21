@@ -592,7 +592,7 @@ function OrbitalPanel({
   return (
     <div className="absolute w-[240px] sm:w-[280px]" style={style}>
       <div
-        className={`relative rounded-2xl border border-border/70 bg-white/75 p-5 backdrop-blur-xl ${textAlign}`}
+        className={`relative rounded-2xl border border-border/70 bg-white p-5 ${textAlign}`}
         style={{
           boxShadow: `0 18px 48px -24px ${tintSolid}66, 0 1px 0 rgba(255,255,255,0.8) inset`,
         }}
