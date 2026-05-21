@@ -117,9 +117,9 @@ function HomePage() {
 /* ---------------- 1. Hero ---------------- */
 
 const ROTATING_WORDS = [
-  { word: "plan", color: "var(--pop-lavender)" },
-  { word: "invest", color: "var(--pop-peach)" },
-  { word: "achieve", color: "var(--pop-mint)" },
+  { word: "human expertise", color: "var(--pop-lavender)" },
+  { word: "technology", color: "var(--pop-peach)" },
+  { word: "AI", color: "var(--pop-mint)" },
 ];
 
 function Hero() {
@@ -133,14 +133,15 @@ function Hero() {
         </span>
 
         <h1 className="mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
-          An investing process built to help you{" "}
+          Investing powered by{" "}
           <RotatingWords />
         </h1>
 
         <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Human expertise and AI-enabled technology come together to help
-          investors build long-term wealth with clarity and discipline.
+          Built to help investors stay invested, stay disciplined, and build
+          long-term wealth with clarity and confidence.
         </p>
+
 
         <div className="mt-10 flex">
           <a
@@ -212,8 +213,7 @@ function HeroAura() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, #DDEFE6 75%, #C1CAE8 100%)",
-          opacity: 0.55,
+            "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 30%, #DDEFE6 70%, #C1CAE8 100%)",
         }}
       />
       {/* Upward-trending market waves */}
@@ -224,39 +224,39 @@ function HeroAura() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="wave-mint" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#DDEFE6" stopOpacity="0" />
-            <stop offset="50%" stopColor="#DDEFE6" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#C1CAE8" stopOpacity="0.95" />
+          <linearGradient id="wave-back" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#DDEFE6" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#DDEFE6" stopOpacity="1" />
+            <stop offset="100%" stopColor="#C1CAE8" stopOpacity="1" />
           </linearGradient>
-          <linearGradient id="wave-peri" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#C1CAE8" stopOpacity="0" />
-            <stop offset="60%" stopColor="#C1CAE8" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#C1CAE8" stopOpacity="0.9" />
+          <linearGradient id="wave-front" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#C1CAE8" stopOpacity="0.5" />
+            <stop offset="60%" stopColor="#C1CAE8" stopOpacity="1" />
+            <stop offset="100%" stopColor="#A8B6DE" stopOpacity="1" />
           </linearGradient>
           <linearGradient id="wave-line" x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0%" stopColor="#C1CAE8" />
-            <stop offset="100%" stopColor="#DDEFE6" />
+            <stop offset="0%" stopColor="#A8B6DE" />
+            <stop offset="100%" stopColor="#6F86C9" />
           </linearGradient>
         </defs>
         {/* back wave — gentle upward sweep */}
         <path
-          d="M0,520 C260,500 460,460 720,400 C980,340 1200,260 1440,180 L1440,600 L0,600 Z"
-          fill="url(#wave-mint)"
+          d="M0,500 C260,470 460,420 720,360 C980,300 1200,210 1440,130 L1440,600 L0,600 Z"
+          fill="url(#wave-back)"
         />
         {/* front wave — steeper rise */}
         <path
-          d="M0,560 C300,540 520,500 780,440 C1040,380 1240,300 1440,240 L1440,600 L0,600 Z"
-          fill="url(#wave-peri)"
-          opacity="0.7"
+          d="M0,560 C300,540 520,490 780,420 C1040,350 1240,260 1440,190 L1440,600 L0,600 Z"
+          fill="url(#wave-front)"
         />
-        {/* thin trendline */}
+        {/* trendline */}
         <path
-          d="M0,540 C260,520 460,480 720,420 C980,360 1200,280 1440,200"
+          d="M0,520 C260,490 460,440 720,380 C980,320 1200,230 1440,150"
           fill="none"
           stroke="url(#wave-line)"
-          strokeWidth="2"
+          strokeWidth="3"
           strokeLinecap="round"
+          opacity="0.85"
         />
       </svg>
     </div>
