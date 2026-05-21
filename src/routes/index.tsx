@@ -597,21 +597,40 @@ function OrbitalPanel({
   return (
     <div className="absolute z-20 w-[240px] sm:w-[280px]" style={style}>
       <div
-        className={`relative rounded-2xl border border-border/70 bg-white p-5 ${textAlign}`}
+        className={`group relative rounded-2xl border border-border/70 bg-white p-5 transition-all duration-500 ease-in-out hover:scale-[1.04] active:scale-[1.02] ${textAlign}`}
         style={{
           boxShadow: `0 18px 48px -24px ${tintSolid}66, 0 1px 0 rgba(255,255,255,0.8) inset`,
         }}
       >
+        {/* Soft glow behind the card on hover */}
         <div
           aria-hidden
-          className={`flex items-center gap-2 ${justify}`}
-        >
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: tintSolid }} />
+          className="absolute -inset-2 rounded-[20px] opacity-0 blur-xl transition-opacity duration-500 ease-in-out group-hover:opacity-50"
+          style={{ background: tintSolid }}
+        />
+        {/* Rich gradient overlay on hover */}
+        <div
+          aria-hidden
+          className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100"
+          style={{
+            background: `linear-gradient(135deg, ${tintSolid}f0, ${tintSolid}c8)`,
+          }}
+        />
+        {/* Content */}
+        <div className="relative z-10">
+          <div className={`flex items-center gap-2 ${justify}`}>
+            <span
+              className="h-1.5 w-1.5 rounded-full transition-colors duration-500 group-hover:bg-white/90"
+              style={{ background: tintSolid }}
+            />
+          </div>
+          <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-foreground transition-colors duration-500 group-hover:text-white sm:text-lg">
+            {eyebrow}
+          </h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground transition-colors duration-500 group-hover:text-white/90">
+            {desc}
+          </p>
         </div>
-        <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
-          {eyebrow}
-        </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{desc}</p>
       </div>
     </div>
   );
