@@ -531,8 +531,8 @@ type RingDef = {
 function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
   return (
     <div
-      className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]"
-      style={{ perspective: "1600px" }}
+      className="relative mx-auto aspect-square w-full max-w-[500px] sm:max-w-[560px]"
+      style={{ perspective: "1800px" }}
     >
       {/* Ambient layered halos — blue, aqua hint, purple hint */}
       <div
