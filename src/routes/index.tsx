@@ -425,9 +425,9 @@ function OperatingModel() {
             <span className="text-muted-foreground">stay invested.</span>
           </h2>
           <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Not three separate services — one bionic investing model where human
-            judgement, structured technology, and AI intelligence work as a single
-            system for clarity, discipline, and confidence.
+            Human expertise, structured technology, and AI-enabled intelligence
+            work together to deliver a superior investing experience and successful
+            investor outcomes.
           </p>
         </div>
 
@@ -527,21 +527,21 @@ function BionicOrbital() {
       </svg>
 
       <OrbitalPanel
-        style={{ left: "50%", top: "0%", transform: "translate(-50%, -10%)" }}
+        style={{ left: "50%", top: "4%", transform: "translate(-50%, 0)" }}
         tintSolid="#8AA7D6"
         eyebrow="Human Expertise"
         desc="Judgement, context, and behavioural guidance."
         align="center"
       />
       <OrbitalPanel
-        style={{ left: "0%", top: "82%", transform: "translate(0, -50%)" }}
+        style={{ left: "10%", top: "78%", transform: "translate(0, -50%)" }}
         tintSolid="#A99BCB"
         eyebrow="AI Intelligence"
         desc="Insights, monitoring, and consistency."
         align="left"
       />
       <OrbitalPanel
-        style={{ right: "0%", top: "82%", transform: "translate(0, -50%)" }}
+        style={{ right: "10%", top: "78%", transform: "translate(0, -50%)" }}
         tintSolid="#7FB8AC"
         eyebrow="Structured Technology"
         desc="Planning, tracking, and continuity."
@@ -582,10 +582,9 @@ function OrbitalPanel({
       >
         <div
           aria-hidden
-          className={`flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground ${justify}`}
+          className={`flex items-center gap-2 ${justify}`}
         >
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: tintSolid }} />
-          Layer
         </div>
         <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
           {eyebrow}
