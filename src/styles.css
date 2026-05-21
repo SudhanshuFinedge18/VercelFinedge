@@ -196,3 +196,12 @@
 @media (prefers-reduced-motion: reduce) {
   [style*="atom-spin"], [style*="atom-wobble"] { animation: none !important; }
 }
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="radar-sweep"] { animation: none !important; }
+}
