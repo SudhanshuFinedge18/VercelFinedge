@@ -101,6 +101,7 @@ function HomePage() {
         <Hero />
         <ProblemSection />
         <OperatingModel />
+        <FivePsFramework />
         <OutcomePillars />
         <WhoFor />
         <ProofTrust />
