@@ -197,18 +197,16 @@
   [style*="atom-spin"], [style*="atom-wobble"] { animation: none !important; }
 }
 
-/* Sweep oscillates across the LEFT arc of the radar, pausing at each of the 3 nodes.
-   Wedge centerline starts pointing LEFT (180° in SVG = node 1, Intelligent Tech Stack).
-   +35° → node 0 (upper-left, 215°, Dedicated Investment Managers).
-   -35° → node 2 (lower-left, 145°, Enterprise-Wide AI). */
+/* Sweep pauses briefly at each of the 3 nodes (top, bottom-right, bottom-left).
+   Sweep starts pointing up (rotate 0) = node 0. +120° = node 1. +240° = node 2. */
 @keyframes radar-sweep {
-  0%   { transform: rotate(35deg); }   /* arrived node 0 */
-  10%  { transform: rotate(35deg); }   /* pause */
-  40%  { transform: rotate(0deg); }    /* arrived node 1 */
-  50%  { transform: rotate(0deg); }    /* pause */
-  80%  { transform: rotate(-35deg); }  /* arrived node 2 */
-  90%  { transform: rotate(-35deg); }  /* pause */
-  100% { transform: rotate(35deg); }   /* loop back to node 0 */
+  0%   { transform: rotate(0deg); }
+  22%  { transform: rotate(120deg); }
+  33%  { transform: rotate(120deg); }   /* pause on node 1 */
+  55%  { transform: rotate(240deg); }
+  66%  { transform: rotate(240deg); }   /* pause on node 2 */
+  88%  { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }   /* pause on node 0 */
 }
 
 @media (prefers-reduced-motion: reduce) {

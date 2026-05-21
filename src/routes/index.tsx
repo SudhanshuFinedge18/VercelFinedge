@@ -426,19 +426,19 @@ const RADAR_NODES = [
     color: "#6B8DC9", // soft blue
     label: "Dedicated Investment Managers",
     desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
-    angle: 215, // upper-left of radar
+    angle: 270, // top
   },
   {
     color: "#4FA896", // aqua green
     label: "Intelligent Tech Stack",
     desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
-    angle: 180, // left of radar
+    angle: 30, // bottom-right
   },
   {
     color: "#8E7CB8", // muted purple
     label: "Enterprise-Wide AI Deployment",
     desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
-    angle: 145, // lower-left of radar
+    angle: 150, // bottom-left
   },
 ] as const;
 
@@ -459,48 +459,62 @@ function OperatingModel() {
   const active = hovered ?? swept;
 
   return (
-    <section className="overflow-hidden border-b border-border bg-background">
+    <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
-          {/* LEFT — heading + stacked content blocks */}
-          <div className="relative z-10">
-            <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
-              The Bionic Model That Helps You{" "}
-              <span className="text-muted-foreground">Become a Better Investor.</span>
-            </h2>
-            <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              FinEdge combines dedicated investment managers, intelligent
-              technology, and enterprise-wide AI deployment to bring better
-              context, stronger structure, deeper insights, and more consistent
-              portfolio guidance.
-            </p>
-
-            <div className="mt-10 flex flex-col gap-4">
-              {RADAR_NODES.map((node, i) => (
-                <RadarBlock
-                  key={node.label}
-                  node={node}
-                  index={i}
-                  active={active}
-                  setHovered={setHovered}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* RIGHT — oversized radar, bleeds beyond right edge */}
-          <div className="relative -mr-[12%] sm:-mr-[18%] lg:-mr-[22%] xl:-mr-[18%]">
-            <Radar active={active} />
-          </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
+            The Bionic Model That Helps You{" "}
+            <span className="text-muted-foreground">Become a Better Investor.</span>
+          </h2>
+          <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            FinEdge combines dedicated investment managers, intelligent
+            technology, and enterprise-wide AI deployment to bring better
+            context, stronger structure, deeper insights, and more consistent
+            portfolio guidance.
+          </p>
         </div>
 
-        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <BionicRadarLayout active={active} setHovered={setHovered} />
+
+        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
           So you can plan with clarity, invest with discipline, and work towards
           meaningful goals — from a comfortable retirement to your child's
           future and long-term wealth creation.
         </p>
       </div>
     </section>
+  );
+}
+
+function BionicRadarLayout({
+  active,
+  setHovered,
+}: {
+  active: number;
+  setHovered: (i: number | null) => void;
+}) {
+  return (
+    <div className="relative mx-auto mt-20 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+      {/* Top — Dedicated Investment Managers */}
+      <div className="order-2 lg:order-1 lg:col-span-3 lg:flex lg:justify-center">
+        <RadarBlock node={RADAR_NODES[0]} index={0} active={active} setHovered={setHovered} align="center" />
+      </div>
+
+      {/* Bottom-left — Enterprise-Wide AI */}
+      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-2 lg:flex lg:justify-end">
+        <RadarBlock node={RADAR_NODES[2]} index={2} active={active} setHovered={setHovered} align="right" />
+      </div>
+
+      {/* Radar — center */}
+      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2">
+        <Radar active={active} />
+      </div>
+
+      {/* Bottom-right — Intelligent Tech Stack */}
+      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-2 lg:flex lg:justify-start">
+        <RadarBlock node={RADAR_NODES[1]} index={1} active={active} setHovered={setHovered} align="left" />
+      </div>
+    </div>
   );
 }
 
@@ -647,9 +661,9 @@ function Radar({ active }: { active: number }) {
             animation: `radar-sweep ${SWEEP_PERIOD_MS}ms ease-in-out infinite`,
           }}
         >
-          {/* Sweep wedge — wide soft cone pointing LEFT initially (centered at 180°) */}
+          {/* Sweep wedge — wide soft cone with trailing fade */}
           <path
-            d="M100,100 L23.8,56 A88,88 0 0 0 23.8,144 Z"
+            d="M100,100 L100,12 A88,88 0 0 1 162.2,37.8 Z"
             fill="url(#radarSweep)"
             opacity="0.95"
             style={{ transition: "fill 1.2s ease" }}
@@ -658,8 +672,8 @@ function Radar({ active }: { active: number }) {
           <line
             x1="100"
             y1="100"
-            x2="23.8"
-            y2="56"
+            x2="162.2"
+            y2="37.8"
             stroke={node.color}
             strokeOpacity="0.65"
             strokeWidth="0.9"
@@ -730,13 +744,21 @@ function RadarBlock({
   index,
   active,
   setHovered,
+  align,
 }: {
   node: (typeof RADAR_NODES)[number];
   index: number;
   active: number;
   setHovered: (i: number | null) => void;
+  align: "left" | "right" | "center";
 }) {
   const isActive = active === index;
+  const textAlign =
+    align === "center"
+      ? "text-center items-center"
+      : align === "right"
+        ? "text-right items-end"
+        : "text-left items-start";
 
   return (
     <div
@@ -745,39 +767,33 @@ function RadarBlock({
       onFocus={() => setHovered(index)}
       onBlur={() => setHovered(null)}
       tabIndex={0}
-      className="group relative flex flex-col gap-2 rounded-2xl border p-5 outline-none transition-all duration-700"
+      className={`group flex max-w-[300px] flex-col gap-2 rounded-2xl p-4 outline-none transition-all duration-700 ${textAlign}`}
       style={{
         background: isActive
-          ? `linear-gradient(110deg, ${node.color}14 0%, ${node.color}06 45%, transparent 100%)`
+          ? `linear-gradient(180deg, ${node.color}10, transparent)`
           : "transparent",
-        borderColor: isActive ? `${node.color}55` : "var(--border)",
-        boxShadow: isActive
-          ? `0 10px 30px -18px ${node.color}66, 0 0 0 1px ${node.color}22 inset`
-          : "none",
-        transform: isActive ? "translateX(2px)" : "translateX(0)",
+        boxShadow: isActive ? `0 0 0 1px ${node.color}22` : "none",
       }}
     >
-      <div className="flex items-center gap-3">
+      <div className={`flex items-center gap-2 ${align === "right" ? "flex-row-reverse" : ""}`}>
         <span
-          className="h-2 w-2 rounded-full transition-all duration-700"
+          className="h-1.5 w-1.5 rounded-full transition-all duration-700"
           style={{
             background: node.color,
-            boxShadow: isActive
-              ? `0 0 12px ${node.color}, 0 0 24px ${node.color}66`
-              : `0 0 6px ${node.color}55`,
+            boxShadow: isActive ? `0 0 10px ${node.color}` : "none",
             transform: isActive ? "scale(1.5)" : "scale(1)",
           }}
         />
         <span
-          className="h-px flex-1 max-w-[60px] transition-all duration-700"
+          className="h-px w-10 transition-all duration-700"
           style={{
-            background: `linear-gradient(90deg, ${node.color}, transparent)`,
-            opacity: isActive ? 1 : 0.3,
+            background: `linear-gradient(${align === "right" ? "270deg" : "90deg"}, ${node.color}, transparent)`,
+            opacity: isActive ? 1 : 0.35,
           }}
         />
       </div>
       <h3
-        className="font-display text-lg font-semibold tracking-[-0.01em] transition-colors duration-700"
+        className="font-display text-base font-semibold tracking-[-0.01em] transition-colors duration-700 sm:text-lg"
         style={{ color: isActive ? node.color : "var(--foreground)" }}
       >
         {node.label}
@@ -785,7 +801,9 @@ function RadarBlock({
       <p
         className="text-sm leading-relaxed transition-colors duration-700"
         style={{
-          color: isActive ? "var(--foreground)" : "var(--muted-foreground)",
+          color: isActive
+            ? "var(--foreground)"
+            : "var(--muted-foreground)",
         }}
       >
         {node.desc}
