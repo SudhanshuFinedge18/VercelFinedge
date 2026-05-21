@@ -188,6 +188,11 @@
   to   { transform: rotateZ(360deg); }
 }
 
+@keyframes atom-wobble {
+  0%, 100% { transform: rotateX(14deg) rotateY(-6deg); }
+  50%      { transform: rotateX(14deg) rotateY(6deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [style*="atom-spin"] { animation: none !important; }
+  [style*="atom-spin"], [style*="atom-wobble"] { animation: none !important; }
 }
