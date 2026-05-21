@@ -101,6 +101,7 @@ function HomePage() {
         <Hero />
         <ProblemSection />
         <OperatingModel />
+        <FivePs />
         <OutcomePillars />
         <WhoFor />
         <ProofTrust />
@@ -1086,5 +1087,98 @@ function SectionLead({
         {intro}
       </p>
     </div>
+  );
+}
+
+/* ---------------- 5Ps of Investing ---------------- */
+
+const FIVE_PS = [
+  {
+    n: "01",
+    title: "People",
+    body: "Dedicated Investment Managers focused on keeping your interests first and co-owning your financial goals.",
+    auraVar: "--aura-lavender",
+    numVar: "--pop-lavender",
+  },
+  {
+    n: "02",
+    title: "Personalisation",
+    body: "Investment solutions designed around your goals, financial realities, and life stage — customised to your unique requirements.",
+    auraVar: "--aura-mint",
+    numVar: "--pop-mint",
+  },
+  {
+    n: "03",
+    title: "Purpose",
+    body: "Goal-based investing that gives every decision greater meaning, direction, and the clarity to absorb market volatility.",
+    auraVar: "--aura-peach",
+    numVar: "--pop-peach",
+  },
+  {
+    n: "04",
+    title: "Process",
+    body: "A structured framework that accounts for your cash flows, goals, portfolio, and life events — imbibing the best practices of personal finance.",
+    auraVar: "--aura-sky",
+    numVar: "--pop-sky",
+  },
+  {
+    n: "05",
+    title: "Products",
+    body: "The right products for you, chosen after weighing your goals, risk and return required, expectations, and scenario calculations.",
+    auraVar: "--primary",
+    numVar: "--secondary",
+  },
+] as const;
+
+function FivePs() {
+  return (
+    <section className="relative border-t border-border bg-background py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionLead
+          eyebrow="The Operating Principles"
+          title="The 5Ps of Investing."
+          intro="Five core principles that shape every FinEdge investing journey — from the people guiding you to the products built around your goals."
+        />
+
+        <ol className="relative mt-24 space-y-28 sm:space-y-36 md:pl-24">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-[7.5rem] top-4 bottom-4 hidden w-px bg-border md:block"
+          />
+          {FIVE_PS.map((p) => (
+            <li key={p.n} className="group relative">
+              {/* Numeral + aura */}
+              <div className="pointer-events-none absolute -top-10 left-0 -z-0 md:-left-24 md:-top-14">
+                <span
+                  className="select-none font-display text-[8rem] font-bold leading-none tracking-tighter opacity-40 transition-opacity duration-500 group-hover:opacity-100 md:text-[12rem]"
+                  style={{ color: `var(${p.numVar})` }}
+                >
+                  {p.n}
+                </span>
+                <div
+                  aria-hidden
+                  className="bionic-aura absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-60"
+                  style={{ backgroundColor: `var(${p.auraVar})` }}
+                />
+              </div>
+
+              {/* Copy */}
+              <div className="relative z-10 max-w-xl">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  {p.title}
+                </h3>
+                <div
+                  className="mt-3 h-px w-10 transition-all duration-500 group-hover:w-20"
+                  style={{ backgroundColor: `var(${p.numVar})` }}
+                />
+                <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  {p.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
