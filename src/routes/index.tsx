@@ -1174,20 +1174,29 @@ function FivePsFramework() {
         </div>
 
         {/* Curved journey line + numbered nodes (desktop only) */}
-        <div className="relative mt-12 hidden h-24 lg:block" aria-hidden>
+        <div className="relative mt-12 hidden h-28 lg:block" aria-hidden>
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full overflow-visible"
           >
+            <defs>
+              <linearGradient id="fivePsCurve" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#6FBFAE" />
+                <stop offset="25%" stopColor="#6B8DC9" />
+                <stop offset="50%" stopColor="#4FA896" />
+                <stop offset="75%" stopColor="#8E7CB8" />
+                <stop offset="100%" stopColor="#D69A7A" />
+              </linearGradient>
+            </defs>
             <path
               d={curvePath}
               fill="none"
-              stroke="currentColor"
-              strokeWidth="0.25"
+              stroke="url(#fivePsCurve)"
+              strokeWidth="2"
               strokeLinecap="round"
-              className="text-border"
               vectorEffect="non-scaling-stroke"
+              opacity="0.85"
             />
           </svg>
           {FIVE_PS.map((p, i) => (
@@ -1197,7 +1206,7 @@ function FivePsFramework() {
               style={{ left: `${10 + i * 20}%`, top: `${p.y}%` }}
             >
               <div
-                className="flex h-12 w-12 items-center justify-center rounded-full border bg-background text-[13px] font-medium tracking-wide text-foreground/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 bg-background text-[13px] font-medium tracking-wide text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
                 style={{ borderColor: p.color }}
               >
                 {p.n}
