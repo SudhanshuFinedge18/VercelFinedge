@@ -647,9 +647,9 @@ function Radar({ active }: { active: number }) {
             animation: `radar-sweep ${SWEEP_PERIOD_MS}ms ease-in-out infinite`,
           }}
         >
-          {/* Sweep wedge — wide soft cone with trailing fade */}
+          {/* Sweep wedge — wide soft cone pointing LEFT initially (centered at 180°) */}
           <path
-            d="M100,100 L100,12 A88,88 0 0 1 162.2,37.8 Z"
+            d="M100,100 L23.8,56 A88,88 0 0 0 23.8,144 Z"
             fill="url(#radarSweep)"
             opacity="0.95"
             style={{ transition: "fill 1.2s ease" }}
@@ -658,8 +658,8 @@ function Radar({ active }: { active: number }) {
           <line
             x1="100"
             y1="100"
-            x2="162.2"
-            y2="37.8"
+            x2="23.8"
+            y2="56"
             stroke={node.color}
             strokeOpacity="0.65"
             strokeWidth="0.9"
