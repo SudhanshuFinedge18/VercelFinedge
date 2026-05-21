@@ -101,6 +101,7 @@ function HomePage() {
         <Hero />
         <ProblemSection />
         <OperatingModel />
+        <FivePsFramework />
         <OutcomePillars />
         <WhoFor />
         <ProofTrust />
@@ -1086,5 +1087,211 @@ function SectionLead({
         {intro}
       </p>
     </div>
+  );
+}
+
+/* ---------------- 4. 5Ps Framework ---------------- */
+
+function FivePsFramework() {
+  const ps = [
+    {
+      letter: "P",
+      label: "People",
+      color: "#6B8DC9",
+      desc: "Our investment managers are guided by what is right for the investor, not sales targets or product incentives.",
+    },
+    {
+      letter: "P",
+      label: "Personalisation",
+      color: "#4FA896",
+      desc: "Every plan is shaped around the investor's life stage, goals, risk comfort, and financial reality.",
+    },
+    {
+      letter: "P",
+      label: "Purpose",
+      color: "#8E7CB8",
+      desc: "Investing begins with goals like retirement, children's future, wealth creation, and long-term financial security, helping investors stay aligned even during market volatility.",
+    },
+    {
+      letter: "P",
+      label: "Process",
+      color: "#D98A7A",
+      desc: "Ongoing guidance, nudges, portfolio reviews, and tracking help investors stay disciplined through changing market conditions.",
+    },
+    {
+      letter: "P",
+      label: "Products",
+      color: "#B8A24F",
+      desc: "Products are an outcome of the process, selected based on what best fits the investor, never the starting point.",
+    },
+  ];
+
+  // Evenly spaced angles around circle, starting from top (-90deg)
+  const angles = ps.map((_, i) => -90 + (i * 360) / ps.length);
+
+  return (
+    <section className="border-b border-border bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            Our Investing Philosophy
+          </span>
+          <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]">
+            The 5Ps Investing Framework
+          </h2>
+          <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Five interconnected principles that shape every FinEdge investing journey — from the people guiding you, to the products built around your goals.
+          </p>
+        </div>
+
+        {/* Central orbital visual */}
+        <div className="relative mx-auto mt-16 aspect-square w-full max-w-[520px] sm:max-w-[600px]">
+          {/* Soft ambient halo */}
+          <div
+            aria-hidden
+            className="absolute inset-[-10%] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(170,200,235,0.22), rgba(170,200,235,0.05) 45%, transparent 70%)",
+              filter: "blur(30px)",
+            }}
+          />
+
+          {/* Orbit ring + connectors */}
+          <svg
+            aria-hidden
+            viewBox="0 0 400 400"
+            className="absolute inset-0 h-full w-full"
+          >
+            <defs>
+              <radialGradient id="fiveps-core" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="55%" stopColor="#eef2fa" />
+                <stop offset="100%" stopColor="#cbd6ea" />
+              </radialGradient>
+            </defs>
+
+            {/* Outer dashed orbit */}
+            <circle
+              cx="200"
+              cy="200"
+              r="150"
+              fill="none"
+              stroke="rgba(120,140,180,0.35)"
+              strokeWidth="1"
+              strokeDasharray="2 6"
+            />
+            {/* Inner subtle orbit */}
+            <circle
+              cx="200"
+              cy="200"
+              r="105"
+              fill="none"
+              stroke="rgba(120,140,180,0.18)"
+              strokeWidth="1"
+            />
+
+            {/* Connector lines from center to each node */}
+            {angles.map((a, i) => {
+              const rad = (a * Math.PI) / 180;
+              const x = 200 + Math.cos(rad) * 150;
+              const y = 200 + Math.sin(rad) * 150;
+              return (
+                <line
+                  key={i}
+                  x1="200"
+                  y1="200"
+                  x2={x}
+                  y2={y}
+                  stroke={ps[i].color}
+                  strokeOpacity="0.28"
+                  strokeWidth="1"
+                />
+              );
+            })}
+
+            {/* Central core */}
+            <circle cx="200" cy="200" r="62" fill="url(#fiveps-core)" />
+            <circle
+              cx="200"
+              cy="200"
+              r="62"
+              fill="none"
+              stroke="rgba(120,140,180,0.4)"
+              strokeWidth="1"
+            />
+          </svg>
+
+          {/* Center label */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+            <div className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              5Ps
+            </div>
+            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
+              Framework
+            </div>
+          </div>
+
+          {/* Nodes around the circle */}
+          {ps.map((p, i) => {
+            const rad = (angles[i] * Math.PI) / 180;
+            // 37.5% of container = 150/400 in SVG space
+            const xPct = 50 + Math.cos(rad) * 37.5;
+            const yPct = 50 + Math.sin(rad) * 37.5;
+            return (
+              <div
+                key={p.label}
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${xPct}%`, top: `${yPct}%` }}
+              >
+                <div className="flex flex-col items-center">
+                  <div
+                    className="flex h-14 w-14 items-center justify-center rounded-full bg-background font-display text-lg font-semibold sm:h-16 sm:w-16 sm:text-xl"
+                    style={{
+                      color: p.color,
+                      border: `1.5px solid ${p.color}`,
+                      boxShadow: `0 0 0 6px rgba(255,255,255,0.9), 0 8px 24px -8px ${p.color}66`,
+                    }}
+                  >
+                    {p.letter}
+                  </div>
+                  <div className="mt-2 rounded-full bg-background/95 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground sm:text-xs">
+                    {p.label}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Descriptive cards */}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {ps.map((p) => (
+            <article
+              key={p.label}
+              className="rounded-2xl border border-border bg-surface p-6"
+            >
+              <div className="flex items-center gap-3">
+                <span
+                  className="flex h-9 w-9 items-center justify-center rounded-full font-display text-sm font-semibold"
+                  style={{
+                    color: p.color,
+                    border: `1.5px solid ${p.color}`,
+                  }}
+                >
+                  {p.letter}
+                </span>
+                <h3 className="font-display text-base font-semibold text-foreground">
+                  {p.label}
+                </h3>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                {p.desc}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
