@@ -1214,21 +1214,6 @@ function FivePsFramework() {
             </div>
           ))}
         </div>
-          {FIVE_PS.map((p, i) => (
-            <div
-              key={p.n}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${10 + i * 20}%`, top: `${p.y}%` }}
-            >
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-full border bg-background text-[13px] font-medium tracking-wide text-foreground/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-                style={{ borderColor: p.color }}
-              >
-                {p.n}
-              </div>
-            </div>
-          ))}
-        </div>
 
         {/* Cards row */}
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-5 lg:gap-4">
