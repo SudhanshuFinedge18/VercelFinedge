@@ -182,3 +182,12 @@
 @media (prefers-reduced-motion: reduce) {
   .bionic-aura { animation: none; }
 }
+
+@keyframes atom-spin {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="atom-spin"] { animation: none !important; }
+}
