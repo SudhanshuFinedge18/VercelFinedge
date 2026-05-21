@@ -2,9 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  Users,
-  BrainCircuit,
-  Cpu,
   Target,
   Compass,
   Shield,
