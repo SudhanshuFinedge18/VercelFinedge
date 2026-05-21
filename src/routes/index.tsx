@@ -730,21 +730,13 @@ function RadarBlock({
   index,
   active,
   setHovered,
-  align,
 }: {
   node: (typeof RADAR_NODES)[number];
   index: number;
   active: number;
   setHovered: (i: number | null) => void;
-  align: "left" | "right" | "center";
 }) {
   const isActive = active === index;
-  const textAlign =
-    align === "center"
-      ? "text-center items-center"
-      : align === "right"
-        ? "text-right items-end"
-        : "text-left items-start";
 
   return (
     <div
@@ -753,33 +745,39 @@ function RadarBlock({
       onFocus={() => setHovered(index)}
       onBlur={() => setHovered(null)}
       tabIndex={0}
-      className={`group flex max-w-[300px] flex-col gap-2 rounded-2xl p-4 outline-none transition-all duration-700 ${textAlign}`}
+      className="group relative flex flex-col gap-2 rounded-2xl border p-5 outline-none transition-all duration-700"
       style={{
         background: isActive
-          ? `linear-gradient(180deg, ${node.color}10, transparent)`
+          ? `linear-gradient(110deg, ${node.color}14 0%, ${node.color}06 45%, transparent 100%)`
           : "transparent",
-        boxShadow: isActive ? `0 0 0 1px ${node.color}22` : "none",
+        borderColor: isActive ? `${node.color}55` : "var(--border)",
+        boxShadow: isActive
+          ? `0 10px 30px -18px ${node.color}66, 0 0 0 1px ${node.color}22 inset`
+          : "none",
+        transform: isActive ? "translateX(2px)" : "translateX(0)",
       }}
     >
-      <div className={`flex items-center gap-2 ${align === "right" ? "flex-row-reverse" : ""}`}>
+      <div className="flex items-center gap-3">
         <span
-          className="h-1.5 w-1.5 rounded-full transition-all duration-700"
+          className="h-2 w-2 rounded-full transition-all duration-700"
           style={{
             background: node.color,
-            boxShadow: isActive ? `0 0 10px ${node.color}` : "none",
+            boxShadow: isActive
+              ? `0 0 12px ${node.color}, 0 0 24px ${node.color}66`
+              : `0 0 6px ${node.color}55`,
             transform: isActive ? "scale(1.5)" : "scale(1)",
           }}
         />
         <span
-          className="h-px w-10 transition-all duration-700"
+          className="h-px flex-1 max-w-[60px] transition-all duration-700"
           style={{
-            background: `linear-gradient(${align === "right" ? "270deg" : "90deg"}, ${node.color}, transparent)`,
-            opacity: isActive ? 1 : 0.35,
+            background: `linear-gradient(90deg, ${node.color}, transparent)`,
+            opacity: isActive ? 1 : 0.3,
           }}
         />
       </div>
       <h3
-        className="font-display text-base font-semibold tracking-[-0.01em] transition-colors duration-700 sm:text-lg"
+        className="font-display text-lg font-semibold tracking-[-0.01em] transition-colors duration-700"
         style={{ color: isActive ? node.color : "var(--foreground)" }}
       >
         {node.label}
@@ -787,9 +785,7 @@ function RadarBlock({
       <p
         className="text-sm leading-relaxed transition-colors duration-700"
         style={{
-          color: isActive
-            ? "var(--foreground)"
-            : "var(--muted-foreground)",
+          color: isActive ? "var(--foreground)" : "var(--muted-foreground)",
         }}
       >
         {node.desc}
