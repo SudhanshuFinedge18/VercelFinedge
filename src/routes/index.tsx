@@ -127,12 +127,7 @@ function Hero() {
     <section className="relative overflow-hidden">
       <HeroAura />
       <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-3 py-1 text-xs font-medium text-foreground/70 backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-          Human Expertise · AI Intelligence · Technology Infrastructure
-        </span>
-
-        <h1 className="mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
+        <h1 className="max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
           Investing powered by{" "}
           <RotatingWords />
         </h1>
@@ -142,15 +137,15 @@ function Hero() {
           long-term wealth with clarity and confidence.
         </p>
 
-
         <div className="mt-10 flex">
           <a
             href={SIGNUP_URL}
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
           >
-            Get an Investment plan made <ArrowRight size={16} />
+            Get an Investment Plan <ArrowRight size={16} />
           </a>
         </div>
+
 
         <dl className="mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
           {[
