@@ -101,7 +101,9 @@ function HomePage() {
         <Hero />
         <ProblemSection />
         <OperatingModel />
+        <FivePsFramework />
         <OutcomePillars />
+
         <WhoFor />
         <ProofTrust />
         <FromTheDesk />
@@ -1088,3 +1090,120 @@ function SectionLead({
     </div>
   );
 }
+
+/* ---------------- 5Ps Investing Framework ---------------- */
+
+const FIVE_PS = [
+  {
+    n: "01",
+    title: "People",
+    body:
+      "Our investment managers are guided by what is right for the investor, not sales targets or product incentives.",
+    color: "var(--pop-mint, #6FBFAE)",
+  },
+  {
+    n: "02",
+    title: "Personalisation",
+    body:
+      "Every plan is shaped around the investor's life stage, goals, risk comfort, and financial reality.",
+    color: "var(--pop-blue, #6B8DC9)",
+  },
+  {
+    n: "03",
+    title: "Purpose",
+    body:
+      "Investing begins with goals like retirement, children's future, wealth creation, and long-term financial security, helping investors stay aligned even during market volatility.",
+    color: "var(--pop-aqua, #4FA896)",
+  },
+  {
+    n: "04",
+    title: "Process",
+    body:
+      "Ongoing guidance, nudges, portfolio reviews, and tracking help investors stay disciplined through changing market conditions.",
+    color: "var(--pop-lavender, #8E7CB8)",
+  },
+  {
+    n: "05",
+    title: "Products",
+    body:
+      "Products are an outcome of the process, selected based on what best fits the investor, never the starting point.",
+    color: "var(--pop-peach, #D69A7A)",
+  },
+];
+
+function FivePsFramework() {
+  return (
+    <section className="border-b border-border bg-background">
+      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-28 lg:px-8 lg:py-32">
+        {/* Header — centred with thin hairlines flanking the eyebrow */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span aria-hidden className="h-px w-12 bg-border sm:w-16" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              Our Investing Philosophy
+            </span>
+            <span aria-hidden className="h-px w-12 bg-border sm:w-16" />
+          </div>
+          <h2 className="mt-6 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]">
+            The 5Ps Investing Framework
+          </h2>
+          <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Five core principles that shape every FinEdge investing journey —
+            from the people guiding you to the products selected around your goals.
+          </p>
+        </div>
+
+        {/* Journey line + numbered nodes (desktop only) */}
+        <div className="relative mt-20 hidden lg:block" aria-hidden>
+          {/* Horizontal hairline running across the row */}
+          <div className="absolute left-[10%] right-[10%] top-7 h-px bg-border" />
+          <div className="relative grid grid-cols-5 gap-6">
+            {FIVE_PS.map((p) => (
+              <div key={p.n} className="flex justify-center">
+                <div
+                  className="flex h-14 w-14 items-center justify-center rounded-full border bg-background text-sm font-medium tracking-wide text-foreground/70"
+                  style={{ borderColor: p.color }}
+                >
+                  {p.n}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Cards row */}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-8 lg:grid-cols-5 lg:gap-5">
+          {FIVE_PS.map((p) => (
+            <article
+              key={p.n}
+              className="group relative flex flex-col rounded-2xl border border-border bg-surface/40 p-7 transition-colors duration-300 hover:bg-background lg:p-6"
+            >
+              {/* Mobile/tablet number badge (visible when journey row is hidden) */}
+              <div
+                className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 lg:hidden"
+                style={{ borderColor: p.color }}
+              >
+                {p.n}
+              </div>
+
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                {p.title}
+              </h3>
+
+              <span
+                aria-hidden
+                className="mt-3 block h-px w-10 transition-all duration-300 group-hover:w-16"
+                style={{ backgroundColor: p.color }}
+              />
+
+              <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+                {p.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
