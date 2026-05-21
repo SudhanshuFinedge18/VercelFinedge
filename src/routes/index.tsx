@@ -595,7 +595,7 @@ function OrbitalPanel({
         ? "justify-end"
         : "justify-start";
   return (
-    <div className="absolute w-[240px] sm:w-[280px]" style={style}>
+    <div className="absolute z-20 w-[240px] sm:w-[280px]" style={style}>
       <div
         className={`relative rounded-2xl border border-border/70 bg-white p-5 ${textAlign}`}
         style={{
