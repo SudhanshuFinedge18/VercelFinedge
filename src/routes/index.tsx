@@ -297,53 +297,119 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  const rows = [
-    { who: "DIY apps", optimize: "Transaction volume", left: "No guidance, no behavioral discipline" },
-    { who: "Banks", optimize: "Cross-sell quotas", left: "Conflicted advice, generic portfolios" },
-    { who: "Distributors", optimize: "Product commissions", left: "Push-driven, not goal-driven" },
-    { who: "Robo-advisors", optimize: "Algorithmic allocation", left: "No human in the loop when it matters" },
-    { who: "Traditional advisors", optimize: "Relationship + paperwork", left: "Limited scale, limited technology" },
+  const noise = [
+    { label: "Products", top: "6%", left: "4%", rotate: "-6deg" },
+    { label: "Returns", top: "22%", left: "38%", rotate: "3deg" },
+    { label: "Hot Tips", top: "44%", left: "10%", rotate: "-2deg" },
+    { label: "Apps", top: "58%", left: "52%", rotate: "5deg" },
+    { label: "Comparisons", top: "74%", left: "18%", rotate: "-4deg" },
+    { label: "Market Noise", top: "86%", left: "44%", rotate: "2deg" },
+  ];
+
+  const clarity = [
+    "Clarity",
+    "Structure",
+    "Discipline",
+    "Guidance",
+    "Continuity",
+    "Goal Alignment",
   ];
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-        <SectionLead
-          eyebrow="The gap"
-          title="Most investors are sold products. Very few are given a system."
-          intro="The Indian investing landscape optimizes for what's easy to sell — not for what compounds your wealth. A modern investor needs a system, not another product pitch."
-        />
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
+            Investing is easy. <span className="text-muted-foreground">Staying invested is hard.</span>
+          </h2>
+          <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Today, investors have more products, platforms, opinions, and data than ever before.
+            But wealth is rarely created by access alone. It is created by staying aligned to a
+            plan through market cycles, emotions, comparisons, and uncertainty.
+          </p>
+        </div>
 
-        <div className="mt-12 overflow-hidden rounded-2xl border border-border bg-surface">
-          <div className="hidden grid-cols-12 gap-4 border-b border-border bg-surface-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:grid">
-            <div className="col-span-3">Model</div>
-            <div className="col-span-4">Optimizes for</div>
-            <div className="col-span-5">What the investor is left holding</div>
-          </div>
-          <ul>
-            {rows.map((r) => (
-              <li
-                key={r.who}
-                className="grid grid-cols-1 gap-2 border-b border-border px-6 py-5 last:border-b-0 sm:grid-cols-12 sm:gap-4 sm:py-6"
+        <div className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6">
+          {/* LEFT — noise */}
+          <div className="relative h-[420px] overflow-hidden rounded-3xl border border-border/70 bg-[radial-gradient(circle_at_30%_30%,#F4F1FA_0%,#FAFBFC_70%)] sm:h-[460px]">
+            <span className="absolute left-6 top-5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              What surrounds the investor
+            </span>
+            {noise.map((n) => (
+              <span
+                key={n.label}
+                className="absolute inline-flex items-center rounded-full border border-border/70 bg-white/85 px-4 py-2 text-sm text-foreground/80 shadow-[0_8px_24px_-16px_rgba(80,70,140,0.25)] backdrop-blur"
+                style={{ top: n.top, left: n.left, transform: `rotate(${n.rotate})` }}
               >
-                <div className="col-span-3 font-display text-base font-semibold text-foreground">{r.who}</div>
-                <div className="col-span-4 flex items-center gap-2 text-sm text-muted-foreground">
-                  <XCircle size={14} className="shrink-0 text-muted-foreground/70" aria-hidden />
-                  {r.optimize}
-                </div>
-                <div className="col-span-5 text-sm text-foreground/85">{r.left}</div>
-              </li>
+                {n.label}
+              </span>
             ))}
-          </ul>
-          <div className="grid grid-cols-1 gap-2 bg-primary/[0.08] px-6 py-6 sm:grid-cols-12 sm:gap-4">
-            <div className="col-span-3 font-display text-base font-semibold text-primary">FinEdge</div>
-            <div className="col-span-4 flex items-center gap-2 text-sm text-foreground">
-              <CheckCircle2 size={14} className="shrink-0 text-primary" aria-hidden />
-              Investor outcomes, over decades
+            {/* faint scattered dots */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-[0.5]"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
+                backgroundSize: "22px 22px",
+              }}
+            />
+          </div>
+
+          {/* TRANSITION arrow */}
+          <div className="hidden lg:flex lg:flex-col lg:items-center lg:justify-center lg:px-2">
+            <div
+              className="h-px w-24"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(180,170,210,0.0), rgba(150,180,210,0.6), rgba(140,200,190,0.8))",
+              }}
+            />
+            <div
+              className="my-3 flex h-10 w-10 items-center justify-center rounded-full text-foreground/80"
+              style={{
+                background:
+                  "linear-gradient(135deg, #E6EEF8 0%, #DDF1EA 100%)",
+              }}
+            >
+              <ArrowRight size={16} />
             </div>
-            <div className="col-span-5 text-sm text-foreground">
-              A disciplined Human + AI + Technology system, not a product pitch.
-            </div>
+            <div
+              className="h-px w-24"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(180,170,210,0.0), rgba(150,180,210,0.6), rgba(140,200,190,0.8))",
+              }}
+            />
+          </div>
+
+          {/* RIGHT — clarity */}
+          <div className="relative h-[420px] overflow-hidden rounded-3xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] sm:h-[460px]">
+            <span className="absolute left-6 top-5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              What investors actually need
+            </span>
+            <ul className="absolute inset-x-6 bottom-6 top-16 flex flex-col justify-center gap-3">
+              {clarity.map((c, i) => (
+                <li
+                  key={c}
+                  className="flex items-center gap-3 rounded-xl border border-border/70 bg-white px-4 py-3 text-sm font-medium text-foreground shadow-[0_4px_14px_-10px_rgba(60,90,120,0.25)]"
+                >
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{
+                      background:
+                        i % 3 === 0
+                          ? "#7FB8AC"
+                          : i % 3 === 1
+                            ? "#8AA7D6"
+                            : "#A99BCB",
+                    }}
+                    aria-hidden
+                  />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
