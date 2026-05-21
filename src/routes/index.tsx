@@ -116,7 +116,7 @@ function HomePage() {
 const ROTATING_WORDS = [
   { word: "human expertise", color: "var(--pop-lavender)" },
   { word: "technology", color: "var(--pop-peach)" },
-  { word: "AI", color: "var(--pop-mint)" },
+  { word: "artificial intelligence", color: "var(--pop-mint)" },
 ];
 
 function Hero() {
