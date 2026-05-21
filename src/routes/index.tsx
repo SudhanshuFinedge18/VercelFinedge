@@ -416,24 +416,6 @@ function ProblemSection() {
 /* ---------------- 3. Bionic Model ---------------- */
 
 function OperatingModel() {
-  const parts = [
-    {
-      title: "Human Expertise",
-      desc: "Judgement, context, and behavioural guidance.",
-      dot: "#8AA7D6",
-    },
-    {
-      title: "Structured Technology",
-      desc: "Planning, tracking, and continuity.",
-      dot: "#7FB8AC",
-    },
-    {
-      title: "AI Intelligence",
-      desc: "Insights, monitoring, and consistency.",
-      dot: "#A99BCB",
-    },
-  ];
-
   return (
     <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
@@ -443,145 +425,174 @@ function OperatingModel() {
             <span className="text-muted-foreground">stay invested.</span>
           </h2>
           <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Human expertise, structured technology, and AI-enabled intelligence work
-            together to deliver a superior investing experience and successful investor
-            outcomes.
+            Not three separate services — one bionic investing model where human
+            judgement, structured technology, and AI intelligence work as a single
+            system for clarity, discipline, and confidence.
           </p>
         </div>
 
-        {/* Overlapping circles visual */}
-        <div className="relative mx-auto mt-14 flex h-[360px] w-full max-w-[560px] items-center justify-center sm:h-[440px]">
-          {/* soft ambient glow */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 50%, rgba(180,210,235,0.55) 0%, rgba(255,255,255,0) 65%)",
-            }}
-          />
-          <BionicCircles />
-        </div>
-
-        {/* Supporting cards */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
-          {parts.map((p) => (
-            <article
-              key={p.title}
-              className="rounded-2xl border border-border/70 bg-white/70 p-6 backdrop-blur-sm"
-            >
-              <span className="inline-flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ background: p.dot }}
-                  aria-hidden
-                />
-                Layer
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">
-                {p.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {p.desc}
-              </p>
-            </article>
-          ))}
-        </div>
+        <BionicOrbital />
       </div>
     </section>
   );
 }
 
-function BionicCircles() {
+function BionicOrbital() {
   return (
-    <svg
-      viewBox="0 0 560 440"
-      className="h-full w-full"
-      role="img"
-      aria-label="Three overlapping circles representing Human Expertise, Structured Technology, and AI Intelligence converging into the FinEdge Bionic Model"
-    >
-      <defs>
-        <radialGradient id="bc-blue" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#B6CDED" stopOpacity="0.85" />
-          <stop offset="70%" stopColor="#B6CDED" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#B6CDED" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="bc-aqua" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#A8DCCF" stopOpacity="0.85" />
-          <stop offset="70%" stopColor="#A8DCCF" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#A8DCCF" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="bc-purple" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#C8BCE5" stopOpacity="0.85" />
-          <stop offset="70%" stopColor="#C8BCE5" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#C8BCE5" stopOpacity="0" />
-        </radialGradient>
-        <filter id="bc-blur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2" />
-        </filter>
-      </defs>
-
-      <g style={{ mixBlendMode: "multiply" }} filter="url(#bc-blur)">
-        {/* Human — top */}
-        <circle cx="280" cy="160" r="140" fill="url(#bc-blue)" />
-        {/* Technology — bottom left */}
-        <circle cx="200" cy="290" r="140" fill="url(#bc-aqua)" />
-        {/* AI — bottom right */}
-        <circle cx="360" cy="290" r="140" fill="url(#bc-purple)" />
-      </g>
-
-      {/* hairline outlines */}
-      <g fill="none" stroke="rgba(80,90,120,0.18)" strokeWidth="1">
-        <circle cx="280" cy="160" r="140" />
-        <circle cx="200" cy="290" r="140" />
-        <circle cx="360" cy="290" r="140" />
-      </g>
-
-      {/* outer labels */}
-      <g
-        fontFamily="var(--font-display)"
-        fontSize="13"
-        fontWeight="600"
-        fill="rgba(40,45,70,0.85)"
-        textAnchor="middle"
+    <div className="relative mx-auto mt-16 w-full max-w-[1040px]">
+      <svg
+        viewBox="0 0 1040 720"
+        className="block h-auto w-full"
+        role="img"
+        aria-label="FinEdge Bionic Model — Human Expertise, Structured Technology, and AI Intelligence converging into one investing system."
       >
-        <text x="280" y="40">Human Expertise</text>
-        <text x="70" y="395">Structured Technology</text>
-        <text x="490" y="395">AI Intelligence</text>
-      </g>
+        <defs>
+          <radialGradient id="aura-blue" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#8AA7D6" stopOpacity="0.55" />
+            <stop offset="60%" stopColor="#8AA7D6" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="#8AA7D6" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="aura-aqua" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#7FB8AC" stopOpacity="0.55" />
+            <stop offset="60%" stopColor="#7FB8AC" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="#7FB8AC" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="aura-purple" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#A99BCB" stopOpacity="0.55" />
+            <stop offset="60%" stopColor="#A99BCB" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="#A99BCB" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+            <stop offset="60%" stopColor="#EEF2F7" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#EEF2F7" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="conn-blue" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#8AA7D6" stopOpacity="0" />
+            <stop offset="55%" stopColor="#8AA7D6" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#8AA7D6" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="conn-purple" x1="0" x2="1" y1="1" y2="0">
+            <stop offset="0%" stopColor="#A99BCB" stopOpacity="0" />
+            <stop offset="55%" stopColor="#A99BCB" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#A99BCB" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="conn-aqua" x1="1" x2="0" y1="1" y2="0">
+            <stop offset="0%" stopColor="#7FB8AC" stopOpacity="0" />
+            <stop offset="55%" stopColor="#7FB8AC" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#7FB8AC" stopOpacity="0" />
+          </linearGradient>
+        </defs>
 
-      {/* center label */}
-      <g textAnchor="middle">
-        <circle
-          cx="280"
-          cy="230"
-          r="58"
-          fill="white"
-          stroke="rgba(80,90,120,0.18)"
-        />
-        <text
-          x="280"
-          y="224"
-          fontFamily="var(--font-display)"
-          fontSize="11"
-          fontWeight="600"
-          letterSpacing="2"
-          fill="rgba(110,120,150,0.9)"
+        <g fill="none" stroke="rgba(60,72,108,0.10)" strokeWidth="1">
+          <ellipse cx="520" cy="360" rx="430" ry="270" />
+          <ellipse cx="520" cy="360" rx="330" ry="205" />
+          <ellipse cx="520" cy="360" rx="220" ry="140" strokeDasharray="2 6" />
+        </g>
+
+        <circle cx="520" cy="90" r="190" fill="url(#aura-blue)" />
+        <circle cx="160" cy="560" r="210" fill="url(#aura-purple)" />
+        <circle cx="880" cy="560" r="210" fill="url(#aura-aqua)" />
+
+        <g fill="none" strokeWidth="1.4">
+          <path d="M 520 150 C 520 240, 520 280, 520 320" stroke="url(#conn-blue)" />
+          <path d="M 250 540 C 340 480, 420 420, 470 380" stroke="url(#conn-purple)" />
+          <path d="M 790 540 C 700 480, 620 420, 570 380" stroke="url(#conn-aqua)" />
+        </g>
+
+        <circle cx="520" cy="360" r="180" fill="url(#core-glow)" />
+
+        <g>
+          <circle cx="520" cy="360" r="118" fill="white" stroke="rgba(60,72,108,0.16)" />
+          <circle cx="520" cy="360" r="118" fill="none" stroke="rgba(60,72,108,0.05)" strokeWidth="14" />
+          <text x="520" y="346" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11" fontWeight="600" letterSpacing="3.5" fill="rgba(110,120,150,0.85)">
+            FINEDGE
+          </text>
+          <text x="520" y="372" textAnchor="middle" fontFamily="var(--font-display)" fontSize="20" fontWeight="700" fill="rgba(28,38,68,1)">
+            Bionic Model
+          </text>
+          <text x="520" y="394" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fill="rgba(110,120,150,0.9)">
+            One integrated system
+          </text>
+        </g>
+
+        <g>
+          <circle cx="520" cy="150" r="6" fill="#8AA7D6" />
+          <circle cx="520" cy="150" r="12" fill="none" stroke="#8AA7D6" strokeOpacity="0.35" />
+          <circle cx="250" cy="540" r="6" fill="#A99BCB" />
+          <circle cx="250" cy="540" r="12" fill="none" stroke="#A99BCB" strokeOpacity="0.35" />
+          <circle cx="790" cy="540" r="6" fill="#7FB8AC" />
+          <circle cx="790" cy="540" r="12" fill="none" stroke="#7FB8AC" strokeOpacity="0.35" />
+        </g>
+      </svg>
+
+      <OrbitalPanel
+        style={{ left: "50%", top: "0%", transform: "translate(-50%, -10%)" }}
+        tintSolid="#8AA7D6"
+        eyebrow="Human Expertise"
+        desc="Judgement, context, and behavioural guidance."
+        align="center"
+      />
+      <OrbitalPanel
+        style={{ left: "0%", top: "82%", transform: "translate(0, -50%)" }}
+        tintSolid="#A99BCB"
+        eyebrow="AI Intelligence"
+        desc="Insights, monitoring, and consistency."
+        align="left"
+      />
+      <OrbitalPanel
+        style={{ right: "0%", top: "82%", transform: "translate(0, -50%)" }}
+        tintSolid="#7FB8AC"
+        eyebrow="Structured Technology"
+        desc="Planning, tracking, and continuity."
+        align="right"
+      />
+    </div>
+  );
+}
+
+function OrbitalPanel({
+  style,
+  tintSolid,
+  eyebrow,
+  desc,
+  align,
+}: {
+  style: React.CSSProperties;
+  tintSolid: string;
+  eyebrow: string;
+  desc: string;
+  align: "left" | "right" | "center";
+}) {
+  const textAlign =
+    align === "center" ? "text-center" : align === "right" ? "text-right" : "text-left";
+  const justify =
+    align === "center"
+      ? "justify-center"
+      : align === "right"
+        ? "justify-end"
+        : "justify-start";
+  return (
+    <div className="absolute w-[240px] sm:w-[280px]" style={style}>
+      <div
+        className={`relative rounded-2xl border border-border/70 bg-white/75 p-5 backdrop-blur-xl ${textAlign}`}
+        style={{
+          boxShadow: `0 18px 48px -24px ${tintSolid}66, 0 1px 0 rgba(255,255,255,0.8) inset`,
+        }}
+      >
+        <div
+          aria-hidden
+          className={`flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground ${justify}`}
         >
-          FINEDGE
-        </text>
-        <text
-          x="280"
-          y="244"
-          fontFamily="var(--font-display)"
-          fontSize="14"
-          fontWeight="700"
-          fill="rgba(30,40,70,1)"
-        >
-          Bionic Model
-        </text>
-      </g>
-    </svg>
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: tintSolid }} />
+          Layer
+        </div>
+        <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
+          {eyebrow}
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+      </div>
+    </div>
   );
 }
 
