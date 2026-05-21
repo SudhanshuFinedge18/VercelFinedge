@@ -1099,43 +1099,63 @@ const FIVE_PS = [
     title: "People",
     body:
       "Our investment managers are guided by what is right for the investor, not sales targets or product incentives.",
-    color: "var(--pop-mint, #6FBFAE)",
+    color: "#6FBFAE",
+    // node y in 0–100 viewBox
+    y: 56,
   },
   {
     n: "02",
     title: "Personalisation",
     body:
       "Every plan is shaped around the investor's life stage, goals, risk comfort, and financial reality.",
-    color: "var(--pop-blue, #6B8DC9)",
+    color: "#6B8DC9",
+    y: 40,
   },
   {
     n: "03",
     title: "Purpose",
     body:
       "Investing begins with goals like retirement, children's future, wealth creation, and long-term financial security, helping investors stay aligned even during market volatility.",
-    color: "var(--pop-aqua, #4FA896)",
+    color: "#4FA896",
+    y: 60,
   },
   {
     n: "04",
     title: "Process",
     body:
       "Ongoing guidance, nudges, portfolio reviews, and tracking help investors stay disciplined through changing market conditions.",
-    color: "var(--pop-lavender, #8E7CB8)",
+    color: "#8E7CB8",
+    y: 42,
   },
   {
     n: "05",
     title: "Products",
     body:
       "Products are an outcome of the process, selected based on what best fits the investor, never the starting point.",
-    color: "var(--pop-peach, #D69A7A)",
+    color: "#D69A7A",
+    y: 54,
   },
 ];
 
 function FivePsFramework() {
+  // Smooth curved path through the 5 node points (x: 10,30,50,70,90)
+  const pts = FIVE_PS.map((p, i) => ({ x: 10 + i * 20, y: p.y }));
+  const curvePath = (() => {
+    let d = `M ${pts[0].x},${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i];
+      const p1 = pts[i + 1];
+      const cx1 = p0.x + (p1.x - p0.x) / 2;
+      const cx2 = p0.x + (p1.x - p0.x) / 2;
+      d += ` C ${cx1},${p0.y} ${cx2},${p1.y} ${p1.x},${p1.y}`;
+    }
+    return d;
+  })();
+
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-28 lg:px-8 lg:py-32">
-        {/* Header — centred with thin hairlines flanking the eyebrow */}
+      <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
+        {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-4">
             <span aria-hidden className="h-px w-12 bg-border sm:w-16" />
@@ -1144,61 +1164,94 @@ function FivePsFramework() {
             </span>
             <span aria-hidden className="h-px w-12 bg-border sm:w-16" />
           </div>
-          <h2 className="mt-6 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3rem]">
             The 5Ps Investing Framework
           </h2>
-          <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
             Five core principles that shape every FinEdge investing journey —
             from the people guiding you to the products selected around your goals.
           </p>
         </div>
 
-        {/* Journey line + numbered nodes (desktop only) */}
-        <div className="relative mt-20 hidden lg:block" aria-hidden>
-          {/* Horizontal hairline running across the row */}
-          <div className="absolute left-[10%] right-[10%] top-7 h-px bg-border" />
-          <div className="relative grid grid-cols-5 gap-6">
-            {FIVE_PS.map((p) => (
-              <div key={p.n} className="flex justify-center">
-                <div
-                  className="flex h-14 w-14 items-center justify-center rounded-full border bg-background text-sm font-medium tracking-wide text-foreground/70"
-                  style={{ borderColor: p.color }}
-                >
-                  {p.n}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Cards row */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-8 lg:grid-cols-5 lg:gap-5">
-          {FIVE_PS.map((p) => (
-            <article
+        {/* Curved journey line + numbered nodes (desktop only) */}
+        <div className="relative mt-12 hidden h-24 lg:block" aria-hidden>
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full"
+          >
+            <path
+              d={curvePath}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.25"
+              strokeLinecap="round"
+              className="text-border"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          {FIVE_PS.map((p, i) => (
+            <div
               key={p.n}
-              className="group relative flex flex-col rounded-2xl border border-border bg-surface/40 p-7 transition-colors duration-300 hover:bg-background lg:p-6"
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${10 + i * 20}%`, top: `${p.y}%` }}
             >
-              {/* Mobile/tablet number badge (visible when journey row is hidden) */}
               <div
-                className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 lg:hidden"
+                className="flex h-12 w-12 items-center justify-center rounded-full border bg-background text-[13px] font-medium tracking-wide text-foreground/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                 style={{ borderColor: p.color }}
               >
                 {p.n}
               </div>
+            </div>
+          ))}
+        </div>
 
-              <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-                {p.title}
-              </h3>
-
+        {/* Cards row */}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-5 lg:gap-4">
+          {FIVE_PS.map((p) => (
+            <article
+              key={p.n}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 p-5 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
+              style={{
+                ['--accent' as string]: p.color,
+              }}
+            >
+              {/* Hover tint overlay */}
               <span
                 aria-hidden
-                className="mt-3 block h-px w-10 transition-all duration-300 group-hover:w-16"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+                style={{ backgroundColor: p.color }}
+              />
+              {/* Hover glow */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -inset-2 -z-10 rounded-3xl opacity-0 blur-2xl transition-opacity duration-500 ease-out group-hover:opacity-30"
                 style={{ backgroundColor: p.color }}
               />
 
-              <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-                {p.body}
-              </p>
+              <div className="relative">
+                {/* Mobile number badge */}
+                <div
+                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 transition-colors duration-500 group-hover:border-white/70 group-hover:text-white lg:hidden"
+                  style={{ borderColor: p.color }}
+                >
+                  {p.n}
+                </div>
+
+                <h3 className="font-display text-[1.35rem] font-semibold tracking-tight text-foreground transition-colors duration-500 group-hover:text-white">
+                  {p.title}
+                </h3>
+
+                <span
+                  aria-hidden
+                  className="mt-2.5 block h-px w-10 transition-all duration-500 group-hover:w-14 group-hover:bg-white/90"
+                  style={{ backgroundColor: p.color }}
+                />
+
+                <p className="mt-3 text-[13.5px] leading-[1.55] text-muted-foreground transition-colors duration-500 group-hover:text-white/95">
+                  {p.body}
+                </p>
+              </div>
             </article>
           ))}
         </div>
