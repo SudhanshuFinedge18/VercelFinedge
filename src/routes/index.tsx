@@ -425,9 +425,9 @@ function OperatingModel() {
             <span className="text-muted-foreground">stay invested.</span>
           </h2>
           <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Not three separate services — one bionic investing model where human
-            judgement, structured technology, and AI intelligence work as a single
-            system for clarity, discipline, and confidence.
+            Human expertise, structured technology, and AI-enabled intelligence
+            work together to deliver a superior investing experience and successful
+            investor outcomes.
           </p>
         </div>
 
