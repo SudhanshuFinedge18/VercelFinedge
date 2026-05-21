@@ -582,10 +582,9 @@ function OrbitalPanel({
       >
         <div
           aria-hidden
-          className={`flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground ${justify}`}
+          className={`flex items-center gap-2 ${justify}`}
         >
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: tintSolid }} />
-          Layer
         </div>
         <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
           {eyebrow}
