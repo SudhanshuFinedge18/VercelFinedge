@@ -451,28 +451,28 @@ function BionicOrbital() {
 
   const rings = [
     {
-      color: "#8AA7D6", // soft blue
+      color: "#6B8DC9", // soft blue
       label: "Dedicated Investment Managers",
       desc: "Personal conversations, judgement, and behavioural guidance.",
       tiltZ: 0,
       tiltY: 68,
-      duration: 22,
+      duration: 28,
     },
     {
-      color: "#6FBFAE", // aqua green (slightly richer)
+      color: "#4FA896", // aqua green
       label: "Structured Technology",
       desc: "Planning, tracking, reviews, and continuity across the investing journey.",
       tiltZ: 62,
       tiltY: 74,
-      duration: 28,
+      duration: 36,
     },
     {
-      color: "#A99BCB", // muted purple
+      color: "#8E7CB8", // muted purple
       label: "AI-Driven Insights",
       desc: "Monitoring, consistency, intelligent support, and timely nudges.",
       tiltZ: -58,
       tiltY: 62,
-      duration: 34,
+      duration: 44,
     },
   ];
 
