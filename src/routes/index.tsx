@@ -2,9 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  Users,
-  BrainCircuit,
-  Cpu,
   Target,
   Compass,
   Shield,
@@ -298,118 +295,117 @@ function HeroAura() {
 
 function ProblemSection() {
   const noise = [
-    { label: "Products", top: "6%", left: "4%", rotate: "-6deg" },
-    { label: "Returns", top: "22%", left: "38%", rotate: "3deg" },
-    { label: "Hot Tips", top: "44%", left: "10%", rotate: "-2deg" },
-    { label: "Apps", top: "58%", left: "52%", rotate: "5deg" },
-    { label: "Comparisons", top: "74%", left: "18%", rotate: "-4deg" },
-    { label: "Market Noise", top: "86%", left: "44%", rotate: "2deg" },
+    { label: "Products", top: "8%", left: "6%", rotate: "-7deg" },
+    { label: "Returns", top: "20%", left: "54%", rotate: "4deg" },
+    { label: "Tips", top: "38%", left: "20%", rotate: "-3deg" },
+    { label: "Comparisons", top: "52%", left: "48%", rotate: "5deg" },
+    { label: "Market Noise", top: "72%", left: "10%", rotate: "-4deg" },
+    { label: "Opinions", top: "84%", left: "52%", rotate: "3deg" },
   ];
 
-  const clarity = [
-    "Clarity",
-    "Structure",
-    "Discipline",
-    "Guidance",
-    "Continuity",
-    "Goal Alignment",
-  ];
+  const clarity = ["Clarity", "Structure", "Discipline", "Guidance"];
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
-            Investing is easy. <span className="text-muted-foreground">Staying invested is hard.</span>
-          </h2>
-          <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Today, investors have more products, platforms, opinions, and data than ever before.
-            But wealth is rarely created by access alone. It is created by staying aligned to a
-            plan through market cycles, emotions, comparisons, and uncertainty.
-          </p>
-        </div>
-
-        <div className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6">
-          {/* LEFT — noise */}
-          <div className="relative h-[420px] overflow-hidden rounded-3xl border border-border/70 bg-[radial-gradient(circle_at_30%_30%,#F4F1FA_0%,#FAFBFC_70%)] sm:h-[460px]">
-            <span className="absolute left-6 top-5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              What surrounds the investor
-            </span>
-            {noise.map((n) => (
-              <span
-                key={n.label}
-                className="absolute inline-flex items-center rounded-full border border-border/70 bg-white/85 px-4 py-2 text-sm text-foreground/80 shadow-[0_8px_24px_-16px_rgba(80,70,140,0.25)] backdrop-blur"
-                style={{ top: n.top, left: n.left, transform: `rotate(${n.rotate})` }}
-              >
-                {n.label}
-              </span>
-            ))}
-            {/* faint scattered dots */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-[0.5]"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
-                backgroundSize: "22px 22px",
-              }}
-            />
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
+          {/* LEFT — copy */}
+          <div className="max-w-xl">
+            <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
+              Investing is easy.{" "}
+              <span className="text-muted-foreground">Staying invested is hard.</span>
+            </h2>
+            <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Today, investors have more products, platforms, opinions, and data than
+              ever before. But wealth is rarely created by access alone. It is created
+              by staying aligned to a plan through market cycles, emotions, comparisons,
+              and uncertainty.
+            </p>
           </div>
 
-          {/* TRANSITION arrow */}
-          <div className="hidden lg:flex lg:flex-col lg:items-center lg:justify-center lg:px-2">
-            <div
-              className="h-px w-24"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(180,170,210,0.0), rgba(150,180,210,0.6), rgba(140,200,190,0.8))",
-              }}
-            />
-            <div
-              className="my-3 flex h-10 w-10 items-center justify-center rounded-full text-foreground/80"
-              style={{
-                background:
-                  "linear-gradient(135deg, #E6EEF8 0%, #DDF1EA 100%)",
-              }}
-            >
-              <ArrowRight size={16} />
-            </div>
-            <div
-              className="h-px w-24"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(180,170,210,0.0), rgba(150,180,210,0.6), rgba(140,200,190,0.8))",
-              }}
-            />
-          </div>
-
-          {/* RIGHT — clarity */}
-          <div className="relative h-[420px] overflow-hidden rounded-3xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] sm:h-[460px]">
-            <span className="absolute left-6 top-5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              What investors actually need
-            </span>
-            <ul className="absolute inset-x-6 bottom-6 top-16 flex flex-col justify-center gap-3">
-              {clarity.map((c, i) => (
-                <li
-                  key={c}
-                  className="flex items-center gap-3 rounded-xl border border-border/70 bg-white px-4 py-3 text-sm font-medium text-foreground shadow-[0_4px_14px_-10px_rgba(60,90,120,0.25)]"
-                >
+          {/* RIGHT — compact noise → clarity visual */}
+          <div className="relative">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 sm:gap-4">
+              {/* noise */}
+              <div className="relative h-[360px] overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_30%,#F4F1FA_0%,#FAFBFC_70%)]">
+                <span className="absolute left-4 top-3 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Noise
+                </span>
+                {noise.map((n) => (
                   <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{
-                      background:
-                        i % 3 === 0
-                          ? "#7FB8AC"
-                          : i % 3 === 1
-                            ? "#8AA7D6"
-                            : "#A99BCB",
-                    }}
-                    aria-hidden
-                  />
-                  {c}
-                </li>
-              ))}
-            </ul>
+                    key={n.label}
+                    className="absolute inline-flex items-center rounded-full border border-border/70 bg-white/85 px-2.5 py-1 text-[0.7rem] text-foreground/75 shadow-[0_6px_18px_-14px_rgba(80,70,140,0.3)] backdrop-blur"
+                    style={{ top: n.top, left: n.left, transform: `rotate(${n.rotate})` }}
+                  >
+                    {n.label}
+                  </span>
+                ))}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 opacity-[0.45]"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
+                    backgroundSize: "18px 18px",
+                  }}
+                />
+              </div>
+
+              {/* arrow */}
+              <div className="flex flex-col items-center justify-center px-1">
+                <div
+                  className="h-px w-6"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(180,170,210,0), rgba(140,200,190,0.7))",
+                  }}
+                />
+                <div
+                  className="my-2 flex h-8 w-8 items-center justify-center rounded-full text-foreground/80"
+                  style={{
+                    background: "linear-gradient(135deg, #E6EEF8 0%, #DDF1EA 100%)",
+                  }}
+                >
+                  <ArrowRight size={14} />
+                </div>
+                <div
+                  className="h-px w-6"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(180,170,210,0), rgba(140,200,190,0.7))",
+                  }}
+                />
+              </div>
+
+              {/* clarity */}
+              <div className="relative h-[360px] overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)]">
+                <span className="absolute left-4 top-3 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Clarity
+                </span>
+                <ul className="absolute inset-x-4 bottom-4 top-10 flex flex-col justify-center gap-2.5">
+                  {clarity.map((c, i) => (
+                    <li
+                      key={c}
+                      className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-white px-3 py-2 text-[0.8rem] font-medium text-foreground shadow-[0_4px_12px_-10px_rgba(60,90,120,0.25)]"
+                    >
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{
+                          background:
+                            i % 3 === 0
+                              ? "#7FB8AC"
+                              : i % 3 === 1
+                                ? "#8AA7D6"
+                                : "#A99BCB",
+                        }}
+                        aria-hidden
+                      />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -417,78 +413,175 @@ function ProblemSection() {
   );
 }
 
-/* ---------------- 3. Operating model (centerpiece) ---------------- */
+/* ---------------- 3. Bionic Model ---------------- */
 
 function OperatingModel() {
-  const layers = [
+  const parts = [
     {
-      Icon: Users,
-      tag: "Layer 01",
       title: "Human Expertise",
-      desc: "Seasoned advisors who own the relationship, the goals, and the behavioral discipline. The human is never optional in your financial journey.",
-      points: ["Goal-based planning", "Behavioral coaching", "Personalised guidance"],
+      desc: "Judgement, context, and behavioural guidance.",
+      dot: "#8AA7D6",
     },
     {
-      Icon: BrainCircuit,
-      tag: "Layer 02",
+      title: "Structured Technology",
+      desc: "Planning, tracking, and continuity.",
+      dot: "#7FB8AC",
+    },
+    {
       title: "AI Intelligence",
-      desc: "Applied AI that supports advisors with portfolio analytics, risk diagnostics, and personalisation at scale — so every recommendation is sharper.",
-      points: ["Portfolio analytics", "Risk diagnostics", "Personalisation at scale"],
-    },
-    {
-      Icon: Cpu,
-      tag: "Layer 03",
-      title: "Technology Infrastructure",
-      desc: "A modern investing infrastructure — including DiA, our proprietary co-browsing platform — that lets advisor and investor work together in real time.",
-      points: ["DiA co-browsing platform", "Secure transactions", "Always-on access"],
+      desc: "Insights, monitoring, and consistency.",
+      dot: "#A99BCB",
     },
   ];
 
   return (
-    <section className="border-b border-border bg-surface/40">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-        <SectionLead
-          eyebrow="The FinEdge operating model"
-          title="Three interlocking layers, built around the investor."
-          intro="Each layer reinforces the others. Human expertise sets the direction, AI intelligence sharpens the decisions, and the technology infrastructure makes the entire system available to you, every day."
-        />
+    <section className="border-b border-border bg-background">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
+            How our bionic model is built to help you{" "}
+            <span className="text-muted-foreground">stay invested.</span>
+          </h2>
+          <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Human expertise, structured technology, and AI-enabled intelligence work
+            together to deliver a superior investing experience and successful investor
+            outcomes.
+          </p>
+        </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {layers.map(({ Icon, tag, title, desc, points }) => (
+        {/* Overlapping circles visual */}
+        <div className="relative mx-auto mt-14 flex h-[360px] w-full max-w-[560px] items-center justify-center sm:h-[440px]">
+          {/* soft ambient glow */}
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(180,210,235,0.55) 0%, rgba(255,255,255,0) 65%)",
+            }}
+          />
+          <BionicCircles />
+        </div>
+
+        {/* Supporting cards */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+          {parts.map((p) => (
             <article
-              key={title}
-              className="group relative flex flex-col rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-border-strong"
+              key={p.title}
+              className="rounded-2xl border border-border/70 bg-white/70 p-6 backdrop-blur-sm"
             >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                  <Icon size={20} />
-                </span>
-                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  {tag}
-                </span>
-              </div>
-              <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-              <ul className="mt-6 space-y-2.5 border-t border-border pt-5 text-sm">
-                {points.map((p) => (
-                  <li key={p} className="flex items-start gap-2.5 text-foreground/90">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
-                    {p}
-                  </li>
-                ))}
-              </ul>
+              <span className="inline-flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ background: p.dot }}
+                  aria-hidden
+                />
+                Layer
+              </span>
+              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">
+                {p.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {p.desc}
+              </p>
             </article>
           ))}
         </div>
-
-        <div className="mt-10 flex items-center justify-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-border-strong bg-background px-5 py-2.5 text-sm text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-            Orchestrated around <span className="font-semibold text-foreground">you</span>, the investor
-          </div>
-        </div>
       </div>
     </section>
+  );
+}
+
+function BionicCircles() {
+  return (
+    <svg
+      viewBox="0 0 560 440"
+      className="h-full w-full"
+      role="img"
+      aria-label="Three overlapping circles representing Human Expertise, Structured Technology, and AI Intelligence converging into the FinEdge Bionic Model"
+    >
+      <defs>
+        <radialGradient id="bc-blue" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#B6CDED" stopOpacity="0.85" />
+          <stop offset="70%" stopColor="#B6CDED" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#B6CDED" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="bc-aqua" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#A8DCCF" stopOpacity="0.85" />
+          <stop offset="70%" stopColor="#A8DCCF" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#A8DCCF" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="bc-purple" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#C8BCE5" stopOpacity="0.85" />
+          <stop offset="70%" stopColor="#C8BCE5" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#C8BCE5" stopOpacity="0" />
+        </radialGradient>
+        <filter id="bc-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2" />
+        </filter>
+      </defs>
+
+      <g style={{ mixBlendMode: "multiply" }} filter="url(#bc-blur)">
+        {/* Human — top */}
+        <circle cx="280" cy="160" r="140" fill="url(#bc-blue)" />
+        {/* Technology — bottom left */}
+        <circle cx="200" cy="290" r="140" fill="url(#bc-aqua)" />
+        {/* AI — bottom right */}
+        <circle cx="360" cy="290" r="140" fill="url(#bc-purple)" />
+      </g>
+
+      {/* hairline outlines */}
+      <g fill="none" stroke="rgba(80,90,120,0.18)" strokeWidth="1">
+        <circle cx="280" cy="160" r="140" />
+        <circle cx="200" cy="290" r="140" />
+        <circle cx="360" cy="290" r="140" />
+      </g>
+
+      {/* outer labels */}
+      <g
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="600"
+        fill="rgba(40,45,70,0.85)"
+        textAnchor="middle"
+      >
+        <text x="280" y="40">Human Expertise</text>
+        <text x="70" y="395">Structured Technology</text>
+        <text x="490" y="395">AI Intelligence</text>
+      </g>
+
+      {/* center label */}
+      <g textAnchor="middle">
+        <circle
+          cx="280"
+          cy="230"
+          r="58"
+          fill="white"
+          stroke="rgba(80,90,120,0.18)"
+        />
+        <text
+          x="280"
+          y="224"
+          fontFamily="var(--font-display)"
+          fontSize="11"
+          fontWeight="600"
+          letterSpacing="2"
+          fill="rgba(110,120,150,0.9)"
+        >
+          FINEDGE
+        </text>
+        <text
+          x="280"
+          y="244"
+          fontFamily="var(--font-display)"
+          fontSize="14"
+          fontWeight="700"
+          fill="rgba(30,40,70,1)"
+        >
+          Bionic Model
+        </text>
+      </g>
+    </svg>
   );
 }
 
