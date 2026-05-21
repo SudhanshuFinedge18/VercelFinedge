@@ -513,12 +513,12 @@ function BionicOrbital() {
         </g>
 
         <g>
-          <circle cx="520" cy="150" r="6" fill="#8AA7D6" />
-          <circle cx="520" cy="150" r="12" fill="none" stroke="#8AA7D6" strokeOpacity="0.35" />
-          <circle cx="250" cy="540" r="6" fill="#A99BCB" />
-          <circle cx="250" cy="540" r="12" fill="none" stroke="#A99BCB" strokeOpacity="0.35" />
-          <circle cx="790" cy="540" r="6" fill="#7FB8AC" />
-          <circle cx="790" cy="540" r="12" fill="none" stroke="#7FB8AC" strokeOpacity="0.35" />
+          <circle cx="520" cy="190" r="5" fill="#8AA7D6" />
+          <circle cx="520" cy="190" r="10" fill="none" stroke="#8AA7D6" strokeOpacity="0.35" />
+          <circle cx="300" cy="510" r="5" fill="#A99BCB" />
+          <circle cx="300" cy="510" r="10" fill="none" stroke="#A99BCB" strokeOpacity="0.35" />
+          <circle cx="740" cy="510" r="5" fill="#7FB8AC" />
+          <circle cx="740" cy="510" r="10" fill="none" stroke="#7FB8AC" strokeOpacity="0.35" />
         </g>
       </svg>
 
