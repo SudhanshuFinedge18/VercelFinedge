@@ -490,14 +490,12 @@ function BionicOrbital() {
           <ellipse cx="520" cy="360" rx="220" ry="140" strokeDasharray="2 6" />
         </g>
 
-        <circle cx="520" cy="90" r="190" fill="url(#aura-blue)" />
-        <circle cx="160" cy="560" r="210" fill="url(#aura-purple)" />
-        <circle cx="880" cy="560" r="210" fill="url(#aura-aqua)" />
+        <circle cx="520" cy="90" r="190" fill="url(#aura-blue)" className="bionic-aura bionic-aura-1" style={{ transformOrigin: "520px 90px" }} />
+        <circle cx="160" cy="560" r="210" fill="url(#aura-purple)" className="bionic-aura bionic-aura-2" style={{ transformOrigin: "160px 560px" }} />
+        <circle cx="880" cy="560" r="210" fill="url(#aura-aqua)" className="bionic-aura bionic-aura-3" style={{ transformOrigin: "880px 560px" }} />
 
         <g fill="none" strokeWidth="1.4">
           <path d="M 520 150 C 520 240, 520 280, 520 320" stroke="url(#conn-blue)" />
-          <path d="M 250 540 C 340 480, 420 420, 470 380" stroke="url(#conn-purple)" />
-          <path d="M 790 540 C 700 480, 620 420, 570 380" stroke="url(#conn-aqua)" />
         </g>
 
         <circle cx="520" cy="360" r="180" fill="url(#core-glow)" />
@@ -536,8 +534,8 @@ function BionicOrbital() {
       <OrbitalPanel
         style={{ left: "10%", top: "78%", transform: "translate(0, -50%)" }}
         tintSolid="#A99BCB"
-        eyebrow="AI Intelligence"
-        desc="Insights, monitoring, and consistency."
+        eyebrow="AI-Driven Insights"
+        desc="Monitoring, consistency, and intelligent support."
         align="left"
       />
       <OrbitalPanel
