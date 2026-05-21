@@ -783,6 +783,367 @@ function ContentBlock({
 }
 
 
+/* ---------------- 3b. 5Ps Investing Framework ---------------- */
+
+const FIVE_PS = [
+  {
+    title: "People",
+    desc: "Our investment managers are guided by what is right for the investor, not sales targets or product incentives.",
+    color: "#6B8DC9",
+    soft: "rgba(107,141,201,0.14)",
+  },
+  {
+    title: "Personalisation",
+    desc: "Every plan is shaped around the investor's life stage, goals, risk comfort, and financial reality.",
+    color: "#4FA896",
+    soft: "rgba(79,168,150,0.14)",
+  },
+  {
+    title: "Purpose",
+    desc: "Investing begins with goals — retirement, children's future, wealth creation, long-term security — helping investors stay aligned through market volatility.",
+    color: "#8E7CB8",
+    soft: "rgba(142,124,184,0.14)",
+  },
+  {
+    title: "Process",
+    desc: "Ongoing guidance, nudges, portfolio reviews, and tracking help investors stay disciplined through changing market conditions.",
+    color: "#7AA8C9",
+    soft: "rgba(122,168,201,0.14)",
+  },
+  {
+    title: "Products",
+    desc: "Products are an outcome of the process, selected based on what best fits the investor — never the starting point.",
+    color: "#6FBFAE",
+    soft: "rgba(111,191,174,0.14)",
+  },
+];
+
+function FivePsFramework() {
+  const [active, setActive] = useState<number | null>(null);
+
+  return (
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(200,220,240,0.35) 0%, rgba(200,220,240,0) 65%), radial-gradient(ellipse 50% 40% at 25% 80%, rgba(196,228,220,0.30) 0%, rgba(196,228,220,0) 65%), radial-gradient(ellipse 45% 40% at 80% 20%, rgba(214,202,232,0.25) 0%, rgba(214,202,232,0) 65%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <SectionLead
+          eyebrow="Our Investing Philosophy"
+          title={
+            <>
+              The{" "}
+              <span className="italic" style={{ color: "var(--pop-sky)" }}>
+                5Ps
+              </span>{" "}
+              Investing Framework
+            </>
+          }
+          intro="Five disciplined principles that work together as one continuous investing philosophy — starting with people and purpose, anchored by process, and ending with products."
+        />
+
+        <div className="mt-14 hidden lg:block">
+          <FivePsOrbit active={active} setActive={setActive} />
+        </div>
+
+        <div className="mt-12 lg:hidden">
+          <FivePsStepFlow />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FivePsOrbit({
+  active,
+  setActive,
+}: {
+  active: number | null;
+  setActive: (i: number | null) => void;
+}) {
+  const radiusPct = 38;
+  const positions = FIVE_PS.map((_, i) => {
+    const angle = (-90 + i * 72) * (Math.PI / 180);
+    return {
+      x: 50 + radiusPct * Math.cos(angle),
+      y: 50 + radiusPct * Math.sin(angle),
+    };
+  });
+
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[760px]">
+      <div
+        aria-hidden
+        className="absolute inset-[-6%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(180,205,235,0.30) 0%, rgba(180,205,235,0.08) 45%, transparent 72%)",
+          filter: "blur(28px)",
+        }}
+      />
+
+      <svg
+        viewBox="0 0 100 100"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden
+      >
+        <defs>
+          <linearGradient id="orbit-stroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.55" />
+          </linearGradient>
+          <marker
+            id="flow-arrow"
+            viewBox="0 0 10 10"
+            refX="6"
+            refY="5"
+            markerWidth="4"
+            markerHeight="4"
+            orient="auto-start-reverse"
+          >
+            <path d="M0,0 L10,5 L0,10 z" fill="#9AB3D4" />
+          </marker>
+        </defs>
+
+        <circle
+          cx="50"
+          cy="50"
+          r={radiusPct + 4}
+          fill="none"
+          stroke="rgba(150,175,210,0.18)"
+          strokeWidth="0.35"
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r={radiusPct}
+          fill="none"
+          stroke="url(#orbit-stroke)"
+          strokeWidth="0.6"
+          strokeDasharray="1.2 1.4"
+          strokeLinecap="round"
+        />
+
+        {positions.map((_, i) => {
+          const cur = positions[i];
+          const next = positions[(i + 1) % positions.length];
+          const mx = (cur.x + next.x) / 2;
+          const my = (cur.y + next.y) / 2;
+          const dx = mx - 50;
+          const dy = my - 50;
+          const len = Math.hypot(dx, dy) || 1;
+          const cpx = 50 + (dx / len) * (radiusPct - 4);
+          const cpy = 50 + (dy / len) * (radiusPct - 4);
+
+          const shorten = 0.14;
+          const sx = cur.x + (cpx - cur.x) * shorten;
+          const sy = cur.y + (cpy - cur.y) * shorten;
+          const ex = next.x + (cpx - next.x) * shorten;
+          const ey = next.y + (cpy - next.y) * shorten;
+
+          return (
+            <path
+              key={i}
+              d={`M ${sx} ${sy} Q ${cpx} ${cpy} ${ex} ${ey}`}
+              fill="none"
+              stroke="#9AB3D4"
+              strokeOpacity="0.45"
+              strokeWidth="0.4"
+              markerEnd="url(#flow-arrow)"
+            />
+          );
+        })}
+      </svg>
+
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="relative">
+          <div
+            aria-hidden
+            className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(150,185,230,0.40) 0%, rgba(150,185,230,0.10) 50%, transparent 78%)",
+              filter: "blur(18px)",
+            }}
+          />
+          <div
+            className="relative grid h-36 w-36 place-items-center rounded-full text-center sm:h-40 sm:w-40"
+            style={{
+              background:
+                "radial-gradient(circle at 32% 28%, #ffffff 0%, #f3f7fc 45%, #e3ecf6 100%)",
+              boxShadow: [
+                "0 18px 40px -16px rgba(60,90,140,0.30)",
+                "0 0 0 1px rgba(150,180,215,0.30) inset",
+                "0 0 50px rgba(160,190,225,0.30)",
+              ].join(", "),
+            }}
+          >
+            <div>
+              <div className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                5Ps
+              </div>
+              <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                Framework
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {FIVE_PS.map((p, i) => (
+        <FivePsNode
+          key={p.title}
+          {...p}
+          index={i}
+          x={positions[i].x}
+          y={positions[i].y}
+          active={active}
+          setActive={setActive}
+        />
+      ))}
+    </div>
+  );
+}
+
+function FivePsNode({
+  title,
+  desc,
+  color,
+  soft,
+  index,
+  x,
+  y,
+  active,
+  setActive,
+}: {
+  title: string;
+  desc: string;
+  color: string;
+  soft: string;
+  index: number;
+  x: number;
+  y: number;
+  active: number | null;
+  setActive: (i: number | null) => void;
+}) {
+  const isActive = active === index;
+  const dim = active !== null && !isActive;
+
+  const side: "left" | "right" =
+    x < 45 ? "left" : x > 55 ? "right" : index === 0 ? "right" : "left";
+
+  return (
+    <div
+      className="absolute"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        transform: "translate(-50%, -50%)",
+      }}
+    >
+      <div
+        onMouseEnter={() => setActive(index)}
+        onMouseLeave={() => setActive(null)}
+        onFocus={() => setActive(index)}
+        onBlur={() => setActive(null)}
+        tabIndex={0}
+        className="group relative flex items-center outline-none"
+        style={{ flexDirection: side === "left" ? "row-reverse" : "row" }}
+      >
+        <div
+          className="relative grid h-20 w-20 shrink-0 place-items-center rounded-full transition-all duration-500 sm:h-24 sm:w-24"
+          style={{
+            background: `radial-gradient(circle at 32% 28%, #ffffff 0%, #fbfdff 50%, ${soft} 100%)`,
+            boxShadow: isActive
+              ? `0 0 0 1px ${color}55 inset, 0 18px 38px -14px ${color}55, 0 0 40px ${color}33`
+              : `0 0 0 1px rgba(150,170,200,0.18) inset, 0 10px 24px -14px rgba(60,90,140,0.25)`,
+            transform: isActive ? "scale(1.06)" : "scale(1)",
+            opacity: dim ? 0.55 : 1,
+          }}
+        >
+          <span
+            className="font-display text-sm font-semibold tracking-tight transition-colors duration-500"
+            style={{ color }}
+          >
+            {title}
+          </span>
+        </div>
+
+        <div
+          className="pointer-events-none transition-all duration-500"
+          style={{
+            width: "200px",
+            marginLeft: side === "right" ? "14px" : 0,
+            marginRight: side === "left" ? "14px" : 0,
+            opacity: isActive ? 1 : 0.7,
+          }}
+        >
+          <p
+            className="text-xs leading-relaxed text-muted-foreground sm:text-[13px]"
+            style={{
+              textAlign: side === "left" ? "right" : "left",
+              color: isActive ? "var(--foreground)" : undefined,
+            }}
+          >
+            {desc}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FivePsStepFlow() {
+  return (
+    <ol className="relative mx-auto max-w-md space-y-3">
+      {FIVE_PS.map((p, i) => (
+        <li key={p.title} className="relative">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_8px_24px_-18px_rgba(60,90,140,0.35)]">
+            <div className="flex items-center gap-3">
+              <span
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-semibold"
+                style={{
+                  background: p.soft,
+                  color: p.color,
+                  boxShadow: `0 0 0 1px ${p.color}33 inset`,
+                }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3
+                className="font-display text-base font-semibold tracking-tight"
+                style={{ color: p.color }}
+              >
+                {p.title}
+              </h3>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {p.desc}
+            </p>
+          </div>
+          {i < FIVE_PS.length - 1 && (
+            <div
+              aria-hidden
+              className="mx-auto my-1 h-4 w-px"
+              style={{
+                background:
+                  "linear-gradient(to bottom, rgba(120,150,190,0.45), transparent)",
+              }}
+            />
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+
 /* ---------------- 4. Outcome pillars ---------------- */
 
 function OutcomePillars() {
