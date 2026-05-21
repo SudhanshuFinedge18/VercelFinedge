@@ -204,7 +204,7 @@ function RotatingWords() {
 function HeroAura() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       aria-hidden
     >
       {/* Clean off-white base */}
