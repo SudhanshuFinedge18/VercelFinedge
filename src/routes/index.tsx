@@ -421,319 +421,256 @@ function ProblemSection() {
 
 /* ---------------- 3. Bionic Model ---------------- */
 
+const RADAR_NODES = [
+  {
+    color: "#6B8DC9", // soft blue
+    label: "Dedicated Investment Managers",
+    desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
+    angle: 270, // top
+  },
+  {
+    color: "#4FA896", // aqua green
+    label: "Intelligent Tech Stack",
+    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
+    angle: 30, // bottom-right
+  },
+  {
+    color: "#8E7CB8", // muted purple
+    label: "Enterprise-Wide AI Deployment",
+    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
+    angle: 150, // bottom-left
+  },
+] as const;
+
+const SWEEP_PERIOD_MS = 12000; // one full revolution
+
 function OperatingModel() {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [swept, setSwept] = useState<number>(0);
+
+  useEffect(() => {
+    const step = SWEEP_PERIOD_MS / RADAR_NODES.length;
+    const id = setInterval(() => {
+      setSwept((s) => (s + 1) % RADAR_NODES.length);
+    }, step);
+    return () => clearInterval(id);
+  }, []);
+
+  const active = hovered ?? swept;
+
   return (
     <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
-            How our bionic model is built to help you{" "}
-            <span className="text-muted-foreground">stay invested.</span>
+            The Bionic Model That Helps You{" "}
+            <span className="text-muted-foreground">Become a Better Investor.</span>
           </h2>
           <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Human expertise, structured technology, and AI-enabled intelligence
-            work together to deliver a superior investing experience and successful
-            investor outcomes.
+            FinEdge combines dedicated investment managers, intelligent
+            technology, and enterprise-wide AI deployment to bring better
+            context, stronger structure, deeper insights, and more consistent
+            portfolio guidance.
           </p>
         </div>
 
-        <BionicOrbital />
+        <BionicRadarLayout active={active} setHovered={setHovered} />
 
-        <p className="mx-auto mt-20 max-w-2xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:mt-28 sm:text-lg">
-          Helping investors achieve meaningful life goals, from retirement and
-          children's education to long-term wealth creation.
+        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:mt-24 sm:text-lg">
+          So you can plan with clarity, invest with discipline, and work towards
+          meaningful goals — from a comfortable retirement to your child's
+          future and long-term wealth creation.
         </p>
       </div>
     </section>
   );
 }
 
-function BionicOrbital() {
-  const [active, setActive] = useState<number | null>(null);
-
-  const rings = [
-    {
-      color: "#6B8DC9", // soft blue
-      label: "Dedicated Investment Managers",
-      desc: "Personal conversations, judgement, and behavioural guidance.",
-      tiltZ: 0,
-      tiltY: 68,
-      duration: 28,
-    },
-    {
-      color: "#4FA896", // aqua green
-      label: "Structured Technology",
-      desc: "Planning, tracking, reviews, and continuity across the investing journey.",
-      tiltZ: 62,
-      tiltY: 74,
-      duration: 36,
-    },
-    {
-      color: "#8E7CB8", // muted purple
-      label: "AI-Driven Insights",
-      desc: "Monitoring, consistency, intelligent support, and timely nudges.",
-      tiltZ: -58,
-      tiltY: 62,
-      duration: 44,
-    },
-  ];
-
+function BionicRadarLayout({
+  active,
+  setHovered,
+}: {
+  active: number;
+  setHovered: (i: number | null) => void;
+}) {
   return (
     <div className="relative mx-auto mt-14 grid w-full max-w-5xl items-center gap-10 lg:grid-cols-3 lg:gap-6">
-      {/* Top block — spans full row on desktop */}
+      {/* Top — Dedicated Investment Managers */}
       <div className="order-2 lg:order-1 lg:col-span-3 lg:flex lg:justify-center">
-        <ContentBlock
-          {...rings[0]}
-          index={0}
-          active={active}
-          setActive={setActive}
-          align="center"
-        />
+        <RadarBlock node={RADAR_NODES[0]} index={0} active={active} setHovered={setHovered} align="center" />
       </div>
 
-      {/* Bottom-left block */}
-      <div className="order-3 lg:order-3 lg:col-start-1 lg:row-start-3 lg:flex lg:justify-end">
-        <ContentBlock
-          {...rings[1]}
-          index={1}
-          active={active}
-          setActive={setActive}
-          align="right"
-        />
+      {/* Bottom-left — Enterprise-Wide AI */}
+      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-3 lg:flex lg:justify-end">
+        <RadarBlock node={RADAR_NODES[2]} index={2} active={active} setHovered={setHovered} align="right" />
       </div>
 
-      {/* Atom — center */}
+      {/* Radar — center */}
       <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2 lg:row-span-2">
-        <Atom rings={rings} active={active} />
+        <Radar active={active} />
       </div>
 
-      {/* Bottom-right block */}
-      <div className="order-4 lg:order-4 lg:col-start-3 lg:row-start-3 lg:flex lg:justify-start">
-        <ContentBlock
-          {...rings[2]}
-          index={2}
-          active={active}
-          setActive={setActive}
-          align="left"
-        />
+      {/* Bottom-right — Intelligent Tech Stack */}
+      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-3 lg:flex lg:justify-start">
+        <RadarBlock node={RADAR_NODES[1]} index={1} active={active} setHovered={setHovered} align="left" />
       </div>
     </div>
   );
 }
 
-type RingDef = {
-  color: string;
-  label: string;
-  desc: string;
-  tiltZ: number;
-  tiltY: number;
-  duration: number;
-};
-
-function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
+function Radar({ active }: { active: number }) {
+  const node = RADAR_NODES[active];
   return (
-    <div
-      className="relative mx-auto aspect-square w-full max-w-[500px] sm:max-w-[560px]"
-      style={{ perspective: "1800px" }}
-    >
-      {/* Ambient layered halos — blue, aqua hint, purple hint */}
+    <div className="relative mx-auto aspect-square w-full max-w-[480px] sm:max-w-[540px]">
+      {/* Soft ambient halo */}
       <div
         aria-hidden
-        className="absolute inset-[-12%] rounded-full"
+        className="absolute inset-[-10%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(170,200,235,0.32), rgba(170,200,235,0.08) 45%, transparent 70%)",
-          filter: "blur(34px)",
+            "radial-gradient(circle at 50% 50%, rgba(170,200,235,0.28), rgba(170,200,235,0.06) 45%, transparent 70%)",
+          filter: "blur(36px)",
         }}
       />
       <div
         aria-hidden
-        className="absolute inset-[-8%] rounded-full mix-blend-multiply"
+        className="absolute inset-[-6%] rounded-full mix-blend-multiply"
         style={{
           background:
-            "radial-gradient(circle at 30% 70%, rgba(111,191,174,0.18), transparent 55%), radial-gradient(circle at 75% 30%, rgba(169,155,203,0.16), transparent 55%)",
+            "radial-gradient(circle at 30% 70%, rgba(111,191,174,0.16), transparent 55%), radial-gradient(circle at 75% 30%, rgba(169,155,203,0.16), transparent 55%)",
           filter: "blur(28px)",
         }}
       />
 
-      {/* Atom assembly — tilted + gentle wobble for 3D feel */}
+      {/* Glass disc */}
       <div
-        className="absolute inset-0"
+        aria-hidden
+        className="absolute inset-[6%] rounded-full"
         style={{
-          transformStyle: "preserve-3d",
-          transform: "rotateX(14deg)",
-          animation: "atom-wobble 22s ease-in-out infinite",
-        }}
-      >
-        {rings.map((r, i) => (
-          <Ring
-            key={i}
-            color={r.color}
-            tiltZ={r.tiltZ}
-            tiltY={r.tiltY}
-            duration={r.duration}
-            depthIndex={i}
-            active={active === i}
-            dim={active !== null && active !== i}
-          />
-        ))}
-
-        {/* Glowing core — multi-layer for depth, centered via flex like the rings */}
-        <div
-          className="absolute inset-0 flex items-center justify-center"
-          style={{ transform: "translateZ(2px)" }}
-        >
-          {/* Outer soft blue-white glow */}
-          <div
-            aria-hidden
-            className="absolute h-56 w-56 rounded-full sm:h-64 sm:w-64"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(150,185,230,0.55) 0%, rgba(150,185,230,0.20) 38%, transparent 72%)",
-              filter: "blur(22px)",
-            }}
-          />
-          {/* Inner bright halo */}
-          <div
-            aria-hidden
-            className="absolute h-36 w-36 rounded-full sm:h-40 sm:w-40"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(200,220,245,0.4) 45%, transparent 75%)",
-              filter: "blur(10px)",
-            }}
-          />
-          {/* Core sphere */}
-          <div
-            className="relative h-28 w-28 rounded-full sm:h-32 sm:w-32"
-            style={{
-              background:
-                "radial-gradient(circle at 32% 26%, #ffffff 0%, #e8f0fb 28%, #b6cce6 70%, #87a3c6 100%)",
-              boxShadow: [
-                "0 18px 40px -10px rgba(60,90,140,0.45)",
-                "0 0 70px 14px rgba(150,185,230,0.55)",
-                "0 0 140px 30px rgba(150,185,230,0.25)",
-                "inset -10px -14px 26px rgba(90,120,165,0.45)",
-                "inset 8px 10px 20px rgba(255,255,255,1)",
-              ].join(", "),
-            }}
-          >
-            {/* Specular highlight */}
-            <div
-              aria-hidden
-              className="absolute left-[20%] top-[16%] h-5 w-7 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(ellipse, rgba(255,255,255,1), rgba(255,255,255,0) 70%)",
-                filter: "blur(1.5px)",
-              }}
-            />
-            {/* Rim light bottom-right */}
-            <div
-              aria-hidden
-              className="absolute inset-0 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle at 78% 80%, rgba(160,190,225,0.55), transparent 45%)",
-                mixBlendMode: "screen",
-              }}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Ring({
-  color,
-  tiltZ,
-  tiltY,
-  duration,
-  depthIndex,
-  active,
-  dim,
-}: {
-  color: string;
-  tiltZ: number;
-  tiltY: number;
-  duration: number;
-  depthIndex: number;
-  active: boolean;
-  dim: boolean;
-}) {
-  const pathOpacity = active ? 1 : dim ? 0.35 : 0.85;
-  const glow = active
-    ? `0 0 28px ${color}aa, 0 0 60px ${color}55, inset 0 0 22px ${color}66`
-    : `0 0 14px ${color}55, inset 0 0 18px ${color}33`;
-
-  // Slight z-offset per ring for visible depth layering
-  const z = depthIndex * 6;
-
-  return (
-    <div
-      className="absolute inset-0 flex items-center justify-center"
-      style={{
-        transform: `translateZ(${z}px) rotateZ(${tiltZ}deg) rotateY(${tiltY}deg)`,
-        transformStyle: "preserve-3d",
-      }}
-    >
-      {/* Orbit path — clean continuous ring */}
-      <div
-        className="h-full w-full rounded-full transition-all duration-700 ease-in-out"
-        style={{
-          border: `2px solid ${color}`,
-          opacity: pathOpacity,
-          boxShadow: glow,
+          background:
+            "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(244,248,253,0.7) 60%, rgba(232,240,250,0.55) 100%)",
+          boxShadow:
+            "inset 0 1px 2px rgba(255,255,255,0.9), 0 14px 40px -18px rgba(80,110,160,0.28), 0 0 0 1px rgba(140,165,200,0.10)",
+          backdropFilter: "blur(6px)",
         }}
       />
 
-      {/* Spinning electron with soft trail */}
-      <div
-        className="absolute inset-0"
-        style={{ animation: `atom-spin ${duration}s linear infinite` }}
+      {/* Rings + sweep + nodes */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden
       >
-        {/* Trail */}
-        <div
-          aria-hidden
-          className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        <defs>
+          <radialGradient id="radarSweep" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={node.color} stopOpacity="0.0" />
+            <stop offset="55%" stopColor={node.color} stopOpacity="0.0" />
+            <stop offset="85%" stopColor={node.color} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={node.color} stopOpacity="0.55" />
+          </radialGradient>
+          <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.35" />
+            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.35" />
+          </linearGradient>
+        </defs>
+
+        {/* Concentric rings */}
+        {[78, 60, 42, 24].map((r) => (
+          <circle
+            key={r}
+            cx="100"
+            cy="100"
+            r={r}
+            fill="none"
+            stroke="url(#ringStroke)"
+            strokeWidth="0.6"
+          />
+        ))}
+        {/* Crosshairs */}
+        <line x1="100" y1="20" x2="100" y2="180" stroke="rgba(120,140,180,0.18)" strokeWidth="0.4" />
+        <line x1="20" y1="100" x2="180" y2="100" stroke="rgba(120,140,180,0.18)" strokeWidth="0.4" />
+
+        {/* Rotating sweep group */}
+        <g
           style={{
-            background: color,
-            opacity: dim ? 0.15 : 0.45,
-            filter: "blur(8px)",
+            transformOrigin: "100px 100px",
+            animation: `radar-sweep ${SWEEP_PERIOD_MS}ms linear infinite`,
           }}
-        />
-        {/* Electron */}
-        <div
-          className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-700"
-          style={{
-            background: `radial-gradient(circle at 30% 30%, #ffffff, ${color} 70%)`,
-            opacity: dim ? 0.5 : 1,
-            boxShadow: active
-              ? `0 0 18px ${color}, 0 0 36px ${color}aa`
-              : `0 0 12px ${color}cc`,
-          }}
-        />
-      </div>
+        >
+          {/* Sweep wedge: a soft triangular sector */}
+          <path
+            d="M100,100 L100,22 A78,78 0 0 1 167.5,61 Z"
+            fill="url(#radarSweep)"
+            opacity="0.9"
+            style={{ transition: "fill 1.2s ease" }}
+          />
+          {/* Leading edge line */}
+          <line
+            x1="100"
+            y1="100"
+            x2="167.5"
+            y2="61"
+            stroke={node.color}
+            strokeOpacity="0.55"
+            strokeWidth="0.8"
+            style={{ transition: "stroke 1.2s ease" }}
+          />
+        </g>
+
+        {/* Center core */}
+        <circle cx="100" cy="100" r="5" fill="#ffffff" stroke="rgba(120,140,180,0.35)" strokeWidth="0.6" />
+        <circle cx="100" cy="100" r="2.2" fill={node.color} style={{ transition: "fill 1s ease" }} />
+
+        {/* Three nodes */}
+        {RADAR_NODES.map((n, i) => {
+          const rad = (n.angle * Math.PI) / 180;
+          const cx = 100 + Math.cos(rad) * 78;
+          const cy = 100 + Math.sin(rad) * 78;
+          const isActive = i === active;
+          return (
+            <g key={i} style={{ transition: "opacity 0.8s ease" }}>
+              {/* Glow halo */}
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isActive ? 11 : 6}
+                fill={n.color}
+                opacity={isActive ? 0.22 : 0.08}
+                style={{ transition: "all 0.9s ease" }}
+              />
+              {/* Node dot */}
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isActive ? 3.6 : 2.6}
+                fill="#ffffff"
+                stroke={n.color}
+                strokeWidth={isActive ? 1.4 : 1}
+                style={{
+                  transition: "all 0.9s ease",
+                  filter: isActive ? `drop-shadow(0 0 4px ${n.color})` : "none",
+                }}
+              />
+            </g>
+          );
+        })}
+      </svg>
     </div>
   );
 }
 
-function ContentBlock({
-  color,
-  label,
-  desc,
+function RadarBlock({
+  node,
   index,
   active,
-  setActive,
+  setHovered,
   align,
 }: {
-  color: string;
-  label: string;
-  desc: string;
+  node: (typeof RADAR_NODES)[number];
   index: number;
-  active: number | null;
-  setActive: (i: number | null) => void;
+  active: number;
+  setHovered: (i: number | null) => void;
   align: "left" | "right" | "center";
 }) {
   const isActive = active === index;
@@ -746,39 +683,52 @@ function ContentBlock({
 
   return (
     <div
-      onMouseEnter={() => setActive(index)}
-      onMouseLeave={() => setActive(null)}
-      onFocus={() => setActive(index)}
-      onBlur={() => setActive(null)}
+      onMouseEnter={() => setHovered(index)}
+      onMouseLeave={() => setHovered(null)}
+      onFocus={() => setHovered(index)}
+      onBlur={() => setHovered(null)}
       tabIndex={0}
-      className={`group flex max-w-[280px] flex-col gap-2 outline-none transition-all duration-500 ${textAlign}`}
+      className={`group flex max-w-[300px] flex-col gap-2 rounded-2xl p-4 outline-none transition-all duration-700 ${textAlign}`}
+      style={{
+        background: isActive
+          ? `linear-gradient(180deg, ${node.color}10, transparent)`
+          : "transparent",
+        boxShadow: isActive ? `0 0 0 1px ${node.color}22` : "none",
+      }}
     >
-      <div
-        className={`flex items-center gap-2 ${align === "right" ? "flex-row-reverse" : ""}`}
-      >
+      <div className={`flex items-center gap-2 ${align === "right" ? "flex-row-reverse" : ""}`}>
         <span
-          className="h-1.5 w-1.5 rounded-full transition-all duration-500"
+          className="h-1.5 w-1.5 rounded-full transition-all duration-700"
           style={{
-            background: color,
-            boxShadow: isActive ? `0 0 10px ${color}` : "none",
-            transform: isActive ? "scale(1.4)" : "scale(1)",
+            background: node.color,
+            boxShadow: isActive ? `0 0 10px ${node.color}` : "none",
+            transform: isActive ? "scale(1.5)" : "scale(1)",
           }}
         />
         <span
-          className="h-px w-10 transition-all duration-500"
+          className="h-px w-10 transition-all duration-700"
           style={{
-            background: `linear-gradient(${align === "right" ? "270deg" : "90deg"}, ${color}, transparent)`,
-            opacity: isActive ? 1 : 0.4,
+            background: `linear-gradient(${align === "right" ? "270deg" : "90deg"}, ${node.color}, transparent)`,
+            opacity: isActive ? 1 : 0.35,
           }}
         />
       </div>
       <h3
-        className="font-display text-base font-semibold tracking-[-0.01em] text-foreground transition-colors duration-500 sm:text-lg"
-        style={{ color: isActive ? color : undefined }}
+        className="font-display text-base font-semibold tracking-[-0.01em] transition-colors duration-700 sm:text-lg"
+        style={{ color: isActive ? node.color : "var(--foreground)" }}
       >
-        {label}
+        {node.label}
       </h3>
-      <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
+      <p
+        className="text-sm leading-relaxed transition-colors duration-700"
+        style={{
+          color: isActive
+            ? "var(--foreground)"
+            : "var(--muted-foreground)",
+        }}
+      >
+        {node.desc}
+      </p>
     </div>
   );
 }
