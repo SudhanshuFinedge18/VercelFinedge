@@ -426,19 +426,19 @@ const RADAR_NODES = [
     color: "#6B8DC9", // soft blue
     label: "Dedicated Investment Managers",
     desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
-    angle: 270, // top
+    angle: 215, // upper-left of radar
   },
   {
     color: "#4FA896", // aqua green
     label: "Intelligent Tech Stack",
     desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
-    angle: 30, // bottom-right
+    angle: 180, // left of radar
   },
   {
     color: "#8E7CB8", // muted purple
     label: "Enterprise-Wide AI Deployment",
     desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
-    angle: 150, // bottom-left
+    angle: 145, // lower-left of radar
   },
 ] as const;
 
