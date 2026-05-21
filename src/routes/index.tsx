@@ -311,6 +311,9 @@ function ProblemSection() {
         <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
           {/* LEFT — copy */}
           <div className="max-w-xl">
+            <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Why Choose Us?
+            </span>
             <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
               Investing is easy.{" "}
               <span className="text-muted-foreground">Staying invested is hard.</span>
