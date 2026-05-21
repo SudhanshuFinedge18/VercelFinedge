@@ -1432,7 +1432,7 @@ function SectionLead({
   className = "",
 }: {
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   intro: string;
   className?: string;
 }) {
