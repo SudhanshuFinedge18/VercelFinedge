@@ -203,56 +203,90 @@ function RotatingWords() {
 
 function HeroAura() {
   return (
-    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-      {/* Soft pastel wash on white */}
+    <div
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      aria-hidden
+    >
+      {/* Clean off-white base */}
+      <div className="absolute inset-0 bg-[#FAFBFC]" />
+
+      {/* Atmospheric glow blobs — soft aqua, blue, muted purple */}
       <div
-        className="absolute inset-0"
+        className="absolute -right-[10%] top-[20%] h-[55%] w-[55%] rounded-full opacity-60 blur-[110px] sm:opacity-70"
         style={{
           background:
-            "linear-gradient(180deg, #FFFFFF 0%, #F4F8FB 25%, #DDEFE6 60%, #C1CAE8 100%)",
+            "radial-gradient(circle at 50% 50%, #BFE3DB 0%, rgba(191,227,219,0) 70%)",
         }}
       />
-      {/* Upward-trending market waves */}
+      <div
+        className="absolute right-[5%] top-[45%] h-[60%] w-[60%] rounded-full opacity-50 blur-[120px] sm:opacity-60"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, #C8D3F0 0%, rgba(200,211,240,0) 70%)",
+        }}
+      />
+      <div
+        className="absolute -bottom-[15%] right-[15%] h-[50%] w-[55%] rounded-full opacity-40 blur-[120px] sm:opacity-50"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, #D4C8EC 0%, rgba(212,200,236,0) 70%)",
+        }}
+      />
+
+      {/* Abstract glassy ribbon — rising from lower-left to upper-right */}
       <svg
-        className="absolute inset-x-0 bottom-0 h-[78%] w-full"
-        viewBox="0 0 1440 600"
-        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-80 sm:opacity-90"
+        viewBox="0 0 1440 800"
+        preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="wave-back" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#DDEFE6" />
-            <stop offset="100%" stopColor="#C1CAE8" />
+          <linearGradient id="ribbon-a" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="#A8D8CD" stopOpacity="0" />
+            <stop offset="35%" stopColor="#A8D8CD" stopOpacity="0.55" />
+            <stop offset="70%" stopColor="#9FB4E8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#B9A8E0" stopOpacity="0.45" />
           </linearGradient>
-          <linearGradient id="wave-front" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#C1CAE8" />
-            <stop offset="100%" stopColor="#8FA1D4" />
+          <linearGradient id="ribbon-b" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="#C9E4DC" stopOpacity="0" />
+            <stop offset="50%" stopColor="#B6C9EE" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#D2C2EC" stopOpacity="0.55" />
           </linearGradient>
-          <linearGradient id="wave-line" x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0%" stopColor="#8FA1D4" />
-            <stop offset="100%" stopColor="#5872C2" />
+          <linearGradient id="ribbon-c" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="#DDEFE6" stopOpacity="0" />
+            <stop offset="60%" stopColor="#DCE5F6" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#E5DCF2" stopOpacity="0.6" />
           </linearGradient>
+          <filter id="ribbon-blur" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+          <filter id="ribbon-blur-soft" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="28" />
+          </filter>
         </defs>
-        {/* back wave */}
+
+        {/* Wide diffused base ribbon */}
         <path
-          d="M0,470 C260,430 460,360 720,290 C980,220 1200,130 1440,70 L1440,600 L0,600 Z"
-          fill="url(#wave-back)"
+          d="M-50,720 C300,680 560,580 820,460 C1080,340 1280,240 1500,160 L1500,820 L-50,820 Z"
+          fill="url(#ribbon-c)"
+          filter="url(#ribbon-blur-soft)"
         />
-        {/* front wave */}
+        {/* Mid ribbon */}
         <path
-          d="M0,550 C300,520 520,460 780,380 C1040,300 1240,200 1440,130 L1440,600 L0,600 Z"
-          fill="url(#wave-front)"
-          opacity="0.9"
+          d="M-50,680 C280,640 540,540 800,420 C1060,300 1280,190 1500,110 L1500,820 L-50,820 Z"
+          fill="url(#ribbon-b)"
+          filter="url(#ribbon-blur)"
         />
-        {/* trendline */}
+        {/* Foreground ribbon — the upward arc */}
         <path
-          d="M0,500 C260,470 460,400 720,330 C980,260 1200,170 1440,100"
-          fill="none"
-          stroke="url(#wave-line)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
+          d="M-50,640 C260,620 520,520 780,400 C1040,280 1260,170 1500,90 L1500,820 L-50,820 Z"
+          fill="url(#ribbon-a)"
+          filter="url(#ribbon-blur)"
         />
       </svg>
+
+      {/* Top fade to keep nav crisp */}
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FAFBFC] to-transparent" />
     </div>
   );
 }
