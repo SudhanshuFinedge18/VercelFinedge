@@ -576,15 +576,15 @@ function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
           />
         ))}
 
-        {/* Glowing core — multi-layer for depth */}
+        {/* Glowing core — multi-layer for depth, centered via flex like the rings */}
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ transform: "translate(-50%, -50%) translateZ(2px)" }}
+          className="absolute inset-0 flex items-center justify-center"
+          style={{ transform: "translateZ(2px)" }}
         >
           {/* Outer soft blue-white glow */}
           <div
             aria-hidden
-            className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-64 sm:w-64"
+            className="absolute h-56 w-56 rounded-full sm:h-64 sm:w-64"
             style={{
               background:
                 "radial-gradient(circle, rgba(150,185,230,0.55) 0%, rgba(150,185,230,0.20) 38%, transparent 72%)",
@@ -594,7 +594,7 @@ function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
           {/* Inner bright halo */}
           <div
             aria-hidden
-            className="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-40 sm:w-40"
+            className="absolute h-36 w-36 rounded-full sm:h-40 sm:w-40"
             style={{
               background:
                 "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(200,220,245,0.4) 45%, transparent 75%)",
