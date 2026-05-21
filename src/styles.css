@@ -166,3 +166,19 @@
   .word-cycle { animation: none; opacity: 1; }
   .word-cycle + .word-cycle { display: none; }
 }
+
+@keyframes bionic-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+.bionic-aura {
+  animation: bionic-breathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.bionic-aura-2 { animation-delay: -2.3s; animation-duration: 8s; }
+.bionic-aura-3 { animation-delay: -4.6s; animation-duration: 9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bionic-aura { animation: none; }
+}
