@@ -534,8 +534,8 @@ function BionicOrbital() {
       <OrbitalPanel
         style={{ left: "10%", top: "78%", transform: "translate(0, -50%)" }}
         tintSolid="#A99BCB"
-        eyebrow="AI Intelligence"
-        desc="Insights, monitoring, and consistency."
+        eyebrow="AI-Driven Insights"
+        desc="Monitoring, consistency, and intelligent support."
         align="left"
       />
       <OrbitalPanel
