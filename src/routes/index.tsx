@@ -176,7 +176,8 @@ function RotatingWords() {
 
   return (
     <span
-      className="relative inline-block align-baseline italic"
+      className="relative inline-block align-baseline"
+
       style={{ minWidth: `${longest.length}ch` }}
       aria-label={ROTATING_WORDS.map((w) => w.word).join(", ")}
     >
