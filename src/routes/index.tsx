@@ -451,28 +451,28 @@ function BionicOrbital() {
 
   const rings = [
     {
-      color: "#8AA7D6", // soft blue
+      color: "#6B8DC9", // soft blue
       label: "Dedicated Investment Managers",
       desc: "Personal conversations, judgement, and behavioural guidance.",
       tiltZ: 0,
       tiltY: 68,
-      duration: 22,
+      duration: 28,
     },
     {
-      color: "#6FBFAE", // aqua green (slightly richer)
+      color: "#4FA896", // aqua green
       label: "Structured Technology",
       desc: "Planning, tracking, reviews, and continuity across the investing journey.",
       tiltZ: 62,
       tiltY: 74,
-      duration: 28,
+      duration: 36,
     },
     {
-      color: "#A99BCB", // muted purple
+      color: "#8E7CB8", // muted purple
       label: "AI-Driven Insights",
       desc: "Monitoring, consistency, intelligent support, and timely nudges.",
       tiltZ: -58,
       tiltY: 62,
-      duration: 34,
+      duration: 44,
     },
   ];
 
@@ -531,8 +531,8 @@ type RingDef = {
 function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
   return (
     <div
-      className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]"
-      style={{ perspective: "1600px" }}
+      className="relative mx-auto aspect-square w-full max-w-[500px] sm:max-w-[560px]"
+      style={{ perspective: "1800px" }}
     >
       {/* Ambient layered halos — blue, aqua hint, purple hint */}
       <div
@@ -579,46 +579,61 @@ function Atom({ rings, active }: { rings: RingDef[]; active: number | null }) {
         {/* Glowing core — multi-layer for depth */}
         <div
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ transform: "translate(-50%, -50%) translateZ(1px)" }}
+          style={{ transform: "translate(-50%, -50%) translateZ(2px)" }}
         >
-          {/* Outer soft glow ring */}
+          {/* Outer soft blue-white glow */}
           <div
             aria-hidden
-            className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-52 sm:w-52"
+            className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-64 sm:w-64"
             style={{
               background:
-                "radial-gradient(circle, rgba(170,200,235,0.45) 0%, rgba(170,200,235,0.18) 40%, transparent 70%)",
-              filter: "blur(18px)",
+                "radial-gradient(circle, rgba(150,185,230,0.55) 0%, rgba(150,185,230,0.20) 38%, transparent 72%)",
+              filter: "blur(22px)",
             }}
           />
-          {/* Aqua tint */}
+          {/* Inner bright halo */}
           <div
             aria-hidden
-            className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-36 sm:w-36"
+            className="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-40 sm:w-40"
             style={{
               background:
-                "radial-gradient(circle at 65% 70%, rgba(111,191,174,0.35), transparent 65%)",
-              filter: "blur(12px)",
+                "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(200,220,245,0.4) 45%, transparent 75%)",
+              filter: "blur(10px)",
             }}
           />
           {/* Core sphere */}
           <div
-            className="relative h-24 w-24 rounded-full sm:h-28 sm:w-28"
+            className="relative h-28 w-28 rounded-full sm:h-32 sm:w-32"
             style={{
               background:
-                "radial-gradient(circle at 32% 28%, #ffffff 0%, #eef4fc 35%, #c8d8ee 80%, #aac1de 100%)",
-              boxShadow:
-                "0 10px 30px -8px rgba(80,110,160,0.35), 0 0 60px 10px rgba(170,200,235,0.5), inset -8px -10px 22px rgba(120,150,190,0.35), inset 6px 8px 16px rgba(255,255,255,0.95)",
+                "radial-gradient(circle at 32% 26%, #ffffff 0%, #e8f0fb 28%, #b6cce6 70%, #87a3c6 100%)",
+              boxShadow: [
+                "0 18px 40px -10px rgba(60,90,140,0.45)",
+                "0 0 70px 14px rgba(150,185,230,0.55)",
+                "0 0 140px 30px rgba(150,185,230,0.25)",
+                "inset -10px -14px 26px rgba(90,120,165,0.45)",
+                "inset 8px 10px 20px rgba(255,255,255,1)",
+              ].join(", "),
             }}
           >
             {/* Specular highlight */}
             <div
               aria-hidden
-              className="absolute left-[22%] top-[18%] h-4 w-5 rounded-full"
+              className="absolute left-[20%] top-[16%] h-5 w-7 rounded-full"
               style={{
                 background:
-                  "radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
-                filter: "blur(1px)",
+                  "radial-gradient(ellipse, rgba(255,255,255,1), rgba(255,255,255,0) 70%)",
+                filter: "blur(1.5px)",
+              }}
+            />
+            {/* Rim light bottom-right */}
+            <div
+              aria-hidden
+              className="absolute inset-0 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle at 78% 80%, rgba(160,190,225,0.55), transparent 45%)",
+                mixBlendMode: "screen",
               }}
             />
           </div>
@@ -645,13 +660,13 @@ function Ring({
   active: boolean;
   dim: boolean;
 }) {
-  const pathOpacity = active ? 1 : dim ? 0.18 : 0.55;
+  const pathOpacity = active ? 1 : dim ? 0.35 : 0.85;
   const glow = active
-    ? `0 0 26px ${color}aa, 0 0 60px ${color}55, inset 0 0 22px ${color}55`
-    : `0 0 10px ${color}40, inset 0 0 14px ${color}22`;
+    ? `0 0 28px ${color}aa, 0 0 60px ${color}55, inset 0 0 22px ${color}66`
+    : `0 0 14px ${color}55, inset 0 0 18px ${color}33`;
 
   // Slight z-offset per ring for visible depth layering
-  const z = depthIndex * 4;
+  const z = depthIndex * 6;
 
   return (
     <div
@@ -661,18 +676,13 @@ function Ring({
         transformStyle: "preserve-3d",
       }}
     >
-      {/* Orbit path — thin elegant ring with directional glow */}
+      {/* Orbit path — clean continuous ring */}
       <div
         className="h-full w-full rounded-full transition-all duration-700 ease-in-out"
         style={{
-          border: `1.5px solid ${color}`,
+          border: `2px solid ${color}`,
           opacity: pathOpacity,
           boxShadow: glow,
-          backgroundImage: `conic-gradient(from 90deg, ${color}00, ${color}55 18%, ${color}00 35%, ${color}00 65%, ${color}55 82%, ${color}00)`,
-          WebkitMaskImage:
-            "radial-gradient(circle, transparent 49.2%, black 49.6%, black 50%, transparent 50.4%)",
-          maskImage:
-            "radial-gradient(circle, transparent 49.2%, black 49.6%, black 50%, transparent 50.4%)",
         }}
       />
 
@@ -684,23 +694,22 @@ function Ring({
         {/* Trail */}
         <div
           aria-hidden
-          className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background: color,
-            opacity: dim ? 0.1 : 0.35,
-            filter: "blur(6px)",
-            transform: "translate(-50%, -50%) translateX(-10px)",
+            opacity: dim ? 0.15 : 0.45,
+            filter: "blur(8px)",
           }}
         />
         {/* Electron */}
         <div
-          className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-700"
+          className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-700"
           style={{
             background: `radial-gradient(circle at 30% 30%, #ffffff, ${color} 70%)`,
-            opacity: dim ? 0.4 : 1,
+            opacity: dim ? 0.5 : 1,
             boxShadow: active
-              ? `0 0 16px ${color}, 0 0 32px ${color}aa`
-              : `0 0 10px ${color}cc`,
+              ? `0 0 18px ${color}, 0 0 36px ${color}aa`
+              : `0 0 12px ${color}cc`,
           }}
         />
       </div>
