@@ -127,12 +127,7 @@ function Hero() {
     <section className="relative overflow-hidden">
       <HeroAura />
       <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-3 py-1 text-xs font-medium text-foreground/70 backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-          Human Expertise · AI Intelligence · Technology Infrastructure
-        </span>
-
-        <h1 className="mt-7 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
+        <h1 className="max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
           Investing powered by{" "}
           <RotatingWords />
         </h1>
@@ -142,15 +137,15 @@ function Hero() {
           long-term wealth with clarity and confidence.
         </p>
 
-
         <div className="mt-10 flex">
           <a
             href={SIGNUP_URL}
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
           >
-            Get an Investment plan made <ArrowRight size={16} />
+            Get an Investment Plan <ArrowRight size={16} />
           </a>
         </div>
+
 
         <dl className="mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
           {[
@@ -181,7 +176,8 @@ function RotatingWords() {
 
   return (
     <span
-      className="relative inline-block align-baseline italic"
+      className="relative inline-block align-baseline"
+
       style={{ minWidth: `${longest.length}ch` }}
       aria-label={ROTATING_WORDS.map((w) => w.word).join(", ")}
     >
@@ -213,50 +209,48 @@ function HeroAura() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 30%, #DDEFE6 70%, #C1CAE8 100%)",
+            "linear-gradient(180deg, #FFFFFF 0%, #F4F8FB 25%, #DDEFE6 60%, #C1CAE8 100%)",
         }}
       />
       {/* Upward-trending market waves */}
       <svg
-        className="absolute inset-x-0 bottom-0 h-full w-full"
+        className="absolute inset-x-0 bottom-0 h-[78%] w-full"
         viewBox="0 0 1440 600"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <linearGradient id="wave-back" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#DDEFE6" stopOpacity="0.4" />
-            <stop offset="50%" stopColor="#DDEFE6" stopOpacity="1" />
-            <stop offset="100%" stopColor="#C1CAE8" stopOpacity="1" />
+            <stop offset="0%" stopColor="#DDEFE6" />
+            <stop offset="100%" stopColor="#C1CAE8" />
           </linearGradient>
           <linearGradient id="wave-front" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#C1CAE8" stopOpacity="0.5" />
-            <stop offset="60%" stopColor="#C1CAE8" stopOpacity="1" />
-            <stop offset="100%" stopColor="#A8B6DE" stopOpacity="1" />
+            <stop offset="0%" stopColor="#C1CAE8" />
+            <stop offset="100%" stopColor="#8FA1D4" />
           </linearGradient>
           <linearGradient id="wave-line" x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0%" stopColor="#A8B6DE" />
-            <stop offset="100%" stopColor="#6F86C9" />
+            <stop offset="0%" stopColor="#8FA1D4" />
+            <stop offset="100%" stopColor="#5872C2" />
           </linearGradient>
         </defs>
-        {/* back wave — gentle upward sweep */}
+        {/* back wave */}
         <path
-          d="M0,500 C260,470 460,420 720,360 C980,300 1200,210 1440,130 L1440,600 L0,600 Z"
+          d="M0,470 C260,430 460,360 720,290 C980,220 1200,130 1440,70 L1440,600 L0,600 Z"
           fill="url(#wave-back)"
         />
-        {/* front wave — steeper rise */}
+        {/* front wave */}
         <path
-          d="M0,560 C300,540 520,490 780,420 C1040,350 1240,260 1440,190 L1440,600 L0,600 Z"
+          d="M0,550 C300,520 520,460 780,380 C1040,300 1240,200 1440,130 L1440,600 L0,600 Z"
           fill="url(#wave-front)"
+          opacity="0.9"
         />
         {/* trendline */}
         <path
-          d="M0,520 C260,490 460,440 720,380 C980,320 1200,230 1440,150"
+          d="M0,500 C260,470 460,400 720,330 C980,260 1200,170 1440,100"
           fill="none"
           stroke="url(#wave-line)"
-          strokeWidth="3"
+          strokeWidth="3.5"
           strokeLinecap="round"
-          opacity="0.85"
         />
       </svg>
     </div>
