@@ -424,7 +424,7 @@ function ProblemSection() {
             </div>
 
             {/* Needs */}
-            <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-4 sm:p-5">
+            <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-4 sm:p-5">
               <div className="flex items-center justify-between">
                 <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   The clarity
