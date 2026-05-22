@@ -358,99 +358,101 @@ function ProblemSection() {
   return (
     <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Why Choose Us?
-          </span>
-          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
-            Investing is easy.{" "}
-            <span className="text-muted-foreground">Staying invested is hard.</span>
-          </h2>
-          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Today, investors have more tools, platforms, opinions, and past-return data than
-            ever before. But wealth is rarely created by access alone. It is created by
-            staying disciplined when emotions, comparisons, and market noise get in the way.
-          </p>
-        </div>
-
-        {/* Two-column visual */}
         <div
           ref={wrapRef}
           data-active={active ? "true" : "false"}
-          className="problem-stage mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6"
+          className="problem-stage grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14"
         >
-          {/* LEFT — Problems investors face */}
-          <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-5 sm:p-6">
-            <div className="flex items-center justify-between">
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                The noise
-              </span>
-              <span className="inline-flex h-2 w-2 rounded-full bg-[color:var(--pop-lavender)]/60" aria-hidden />
-            </div>
-            <h3 className="mt-1.5 font-display text-lg font-semibold tracking-[-0.01em] text-foreground sm:text-xl">
-              Problems investors face
-            </h3>
-
-            <div className="relative mt-4 h-[280px]">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-[0.4]"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
-                  backgroundSize: "18px 18px",
-                }}
-              />
-              {problems.map((p, i) => (
-                <span
-                  key={p.label}
-                  className="problem-chip absolute inline-flex items-center rounded-full px-2.5 py-1 text-[0.72rem] font-medium text-foreground/80 backdrop-blur"
-                  style={{
-                    top: p.top,
-                    left: p.left,
-                    background: toneBg[p.tone],
-                    border: `1px solid ${toneBorder[p.tone]}`,
-                    boxShadow: "0 8px 22px -16px rgba(80,70,140,0.35)",
-                    ["--chip-rot" as string]: p.rotate,
-                    ["--chip-dx" as string]: p.from === "left" ? "-14px" : "14px",
-                    animationDelay: `${i * chipStep}ms`,
-                  }}
-                >
-                  {p.label}
-                </span>
-              ))}
-            </div>
+          {/* LEFT — Header copy */}
+          <div className="max-w-xl">
+            <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Why Choose Us?
+            </span>
+            <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
+              Investing is easy.{" "}
+              <span className="text-muted-foreground">Staying invested is hard.</span>
+            </h2>
+            <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Today, investors have more tools, platforms, opinions, and past-return data than
+              ever before. But wealth is rarely created by access alone. It is created by
+              staying disciplined when emotions, comparisons, and market noise get in the way.
+            </p>
           </div>
 
-          {/* RIGHT — What investors actually need */}
-          <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-5 sm:p-6">
-            <div className="flex items-center justify-between">
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                The clarity
-              </span>
-              <span className="inline-flex h-2 w-2 rounded-full bg-[color:var(--pop-mint)]/70" aria-hidden />
-            </div>
-            <h3 className="mt-1.5 font-display text-lg font-semibold tracking-[-0.01em] text-foreground sm:text-xl">
-              What investors actually need
-            </h3>
+          {/* RIGHT — Two compact stacked panels */}
+          <div className="grid gap-4">
+            {/* Problems */}
+            <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-4 sm:p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  The noise
+                </span>
+                <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color:var(--pop-lavender)]/60" aria-hidden />
+              </div>
+              <h3 className="mt-1 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
+                Problems investors face
+              </h3>
 
-            <ul className="mt-4 grid gap-1.5">
-              {needs.map((n, i) => (
-                <li
-                  key={n.label}
-                  className="clarity-card flex items-center gap-2.5 rounded-md border border-border/70 bg-white px-3 py-1.5 text-[0.78rem] font-medium text-foreground shadow-[0_4px_12px_-10px_rgba(60,90,120,0.30)]"
-                  style={{ animationDelay: `${rightStart + i * needStep}ms` }}
-                >
+              <div className="relative mt-3 h-[220px]">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 opacity-[0.4]"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
+                    backgroundSize: "16px 16px",
+                  }}
+                />
+                {problems.map((p, i) => (
                   <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ background: n.dot }}
-                    aria-hidden
-                  />
-                  {n.label}
-                </li>
-              ))}
-            </ul>
+                    key={p.label}
+                    className="problem-chip absolute inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium text-foreground/80 backdrop-blur"
+                    style={{
+                      top: p.top,
+                      left: p.left,
+                      background: toneBg[p.tone],
+                      border: `1px solid ${toneBorder[p.tone]}`,
+                      boxShadow: "0 6px 16px -14px rgba(80,70,140,0.35)",
+                      ["--chip-rot" as string]: p.rotate,
+                      ["--chip-dx" as string]: p.from === "left" ? "-14px" : "14px",
+                      animationDelay: `${i * chipStep}ms`,
+                    }}
+                  >
+                    {p.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Needs */}
+            <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-4 sm:p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  The clarity
+                </span>
+                <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color:var(--pop-mint)]/70" aria-hidden />
+              </div>
+              <h3 className="mt-1 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
+                What investors actually need
+              </h3>
+
+              <ul className="mt-3 grid grid-cols-2 gap-1.5">
+                {needs.map((n, i) => (
+                  <li
+                    key={n.label}
+                    className="clarity-card flex items-center gap-2 rounded-md border border-border/70 bg-white px-2.5 py-1.5 text-[0.72rem] font-medium text-foreground shadow-[0_4px_12px_-10px_rgba(60,90,120,0.30)]"
+                    style={{ animationDelay: `${rightStart + i * needStep}ms` }}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ background: n.dot }}
+                      aria-hidden
+                    />
+                    {n.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
