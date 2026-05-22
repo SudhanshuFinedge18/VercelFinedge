@@ -298,15 +298,13 @@ function HeroAura() {
 
 function ProblemSection() {
   const problems = [
-    { label: "Too many products", top: "6%", left: "8%", rotate: "-6deg", tone: "lavender" },
-    { label: "Return chasing", top: "14%", left: "54%", rotate: "5deg", tone: "sky" },
-    { label: "Market noise", top: "30%", left: "22%", rotate: "-3deg", tone: "mint" },
-    { label: "Emotional decisions", top: "40%", left: "58%", rotate: "4deg", tone: "lavender" },
-    { label: "Fear during volatility", top: "54%", left: "10%", rotate: "-5deg", tone: "sky" },
-    { label: "Comparing with others", top: "62%", left: "52%", rotate: "3deg", tone: "mint" },
-    { label: "Past-performance traps", top: "76%", left: "18%", rotate: "-4deg", tone: "lavender" },
-    { label: "Scattered investments", top: "84%", left: "56%", rotate: "6deg", tone: "sky" },
-    { label: "Mis-sold products", top: "92%", left: "26%", rotate: "-2deg", tone: "mint" },
+    { label: "Too many products", top: "8%", left: "6%", rotate: "-6deg", from: "left", tone: "lavender" },
+    { label: "Return chasing", top: "14%", left: "56%", rotate: "5deg", from: "right", tone: "sky" },
+    { label: "Market noise", top: "34%", left: "20%", rotate: "-3deg", from: "left", tone: "mint" },
+    { label: "Emotional decisions", top: "44%", left: "54%", rotate: "4deg", from: "right", tone: "lavender" },
+    { label: "Comparing with others", top: "62%", left: "8%", rotate: "-5deg", from: "left", tone: "sky" },
+    { label: "Past-performance traps", top: "70%", left: "50%", rotate: "3deg", from: "right", tone: "mint" },
+    { label: "Scattered investments", top: "86%", left: "22%", rotate: "-2deg", from: "left", tone: "lavender" },
   ] as const;
 
   const needs = [
@@ -324,14 +322,42 @@ function ProblemSection() {
     mint: "rgba(127,184,172,0.12)",
   };
   const toneBorder: Record<string, string> = {
-    lavender: "rgba(169,155,203,0.35)",
-    sky: "rgba(138,167,214,0.35)",
-    mint: "rgba(127,184,172,0.40)",
+    lavender: "rgba(169,155,203,0.40)",
+    sky: "rgba(138,167,214,0.40)",
+    mint: "rgba(127,184,172,0.45)",
   };
+
+  // Trigger sequenced animation when section scrolls into view.
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setActive(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Chips finish entering ~ (n-1)*180 + 700 = ~1980ms; right starts at 2100ms.
+  const chipStep = 180;
+  const chipDuration = 700;
+  const rightStart = (problems.length - 1) * chipStep + chipDuration + 120;
+  const needStep = 130;
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
         {/* Header */}
         <div className="max-w-3xl">
           <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -341,7 +367,7 @@ function ProblemSection() {
             Investing is easy.{" "}
             <span className="text-muted-foreground">Staying invested is hard.</span>
           </h2>
-          <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             Today, investors have more tools, platforms, opinions, and past-return data than
             ever before. But wealth is rarely created by access alone. It is created by
             staying disciplined when emotions, comparisons, and market noise get in the way.
@@ -349,42 +375,46 @@ function ProblemSection() {
         </div>
 
         {/* Two-column visual */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div
+          ref={wrapRef}
+          data-active={active ? "true" : "false"}
+          className="problem-stage mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6"
+        >
           {/* LEFT — Problems investors face */}
-          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 The noise
               </span>
               <span className="inline-flex h-2 w-2 rounded-full bg-[color:var(--pop-lavender)]/60" aria-hidden />
             </div>
-            <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-foreground sm:text-2xl">
+            <h3 className="mt-1.5 font-display text-lg font-semibold tracking-[-0.01em] text-foreground sm:text-xl">
               Problems investors face
             </h3>
 
-            <div className="relative mt-6 h-[420px]">
-              {/* faint dotted texture */}
+            <div className="relative mt-4 h-[280px]">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 opacity-[0.4]"
                 style={{
                   backgroundImage:
                     "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
-                  backgroundSize: "20px 20px",
+                  backgroundSize: "18px 18px",
                 }}
               />
               {problems.map((p, i) => (
                 <span
                   key={p.label}
-                  className="problem-chip absolute inline-flex items-center rounded-full px-3 py-1.5 text-[0.78rem] font-medium text-foreground/80 backdrop-blur"
+                  className="problem-chip absolute inline-flex items-center rounded-full px-2.5 py-1 text-[0.72rem] font-medium text-foreground/80 backdrop-blur"
                   style={{
                     top: p.top,
                     left: p.left,
-                    transform: `rotate(${p.rotate})`,
                     background: toneBg[p.tone],
                     border: `1px solid ${toneBorder[p.tone]}`,
                     boxShadow: "0 8px 22px -16px rgba(80,70,140,0.35)",
-                    animationDelay: `${i * 180}ms`,
+                    ["--chip-rot" as string]: p.rotate,
+                    ["--chip-dx" as string]: p.from === "left" ? "-14px" : "14px",
+                    animationDelay: `${i * chipStep}ms`,
                   }}
                 >
                   {p.label}
@@ -394,23 +424,23 @@ function ProblemSection() {
           </div>
 
           {/* RIGHT — What investors actually need */}
-          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 The clarity
               </span>
               <span className="inline-flex h-2 w-2 rounded-full bg-[color:var(--pop-mint)]/70" aria-hidden />
             </div>
-            <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-foreground sm:text-2xl">
+            <h3 className="mt-1.5 font-display text-lg font-semibold tracking-[-0.01em] text-foreground sm:text-xl">
               What investors actually need
             </h3>
 
-            <ul className="mt-6 grid gap-2.5">
+            <ul className="mt-4 grid gap-2">
               {needs.map((n, i) => (
                 <li
                   key={n.label}
-                  className="clarity-card flex items-start gap-3 rounded-xl border border-border/70 bg-white px-4 py-3 shadow-[0_6px_18px_-14px_rgba(60,90,120,0.30)]"
-                  style={{ animationDelay: `${1600 + i * 140}ms` }}
+                  className="clarity-card flex items-start gap-2.5 rounded-lg border border-border/70 bg-white px-3 py-2 shadow-[0_6px_18px_-14px_rgba(60,90,120,0.30)]"
+                  style={{ animationDelay: `${rightStart + i * needStep}ms` }}
                 >
                   <span
                     className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
@@ -418,8 +448,8 @@ function ProblemSection() {
                     aria-hidden
                   />
                   <div className="min-w-0">
-                    <div className="text-[0.9rem] font-semibold text-foreground">{n.label}</div>
-                    <div className="text-[0.8rem] leading-snug text-muted-foreground">{n.desc}</div>
+                    <div className="text-[0.82rem] font-semibold leading-tight text-foreground">{n.label}</div>
+                    <div className="text-[0.74rem] leading-snug text-muted-foreground">{n.desc}</div>
                   </div>
                 </li>
               ))}

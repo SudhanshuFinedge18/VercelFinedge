@@ -218,29 +218,41 @@
   [style*="radar-sweep"], [style*="radar-spin"] { animation: none !important; }
 }
 
-/* Problem → Clarity section: chips drift in with a soft wobble; clarity
-   cards slide in cleanly after the noise has built up. */
+/* Problem → Clarity section: chips drift in from the sides with a soft
+   rotation; clarity cards slide in cleanly once the noise has built up.
+   Animations only run after the section becomes visible (data-active=true)
+   so the user actually sees the sequence. */
 @keyframes chip-in {
-  0%   { opacity: 0; transform: translateY(8px) scale(0.92) rotate(var(--chip-rot, 0deg)); }
-  60%  { opacity: 1; }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.problem-chip {
-  opacity: 0;
-  animation: chip-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  0% {
+    opacity: 0;
+    transform: translate(var(--chip-dx, 0px), 10px) scale(0.9) rotate(0deg);
+  }
+  60% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(var(--chip-rot, 0deg));
+  }
 }
 
 @keyframes clarity-in {
-  0%   { opacity: 0; transform: translateY(10px); }
+  0%   { opacity: 0; transform: translateY(8px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
-.clarity-card {
-  opacity: 0;
-  animation: clarity-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+.problem-chip { opacity: 0; transform: translate(var(--chip-dx, 0px), 10px) scale(0.9); }
+.clarity-card { opacity: 0; transform: translateY(8px); }
+
+.problem-stage[data-active="true"] .problem-chip {
+  animation: chip-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.problem-stage[data-active="true"] .clarity-card {
+  animation: clarity-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .problem-chip, .clarity-card { animation: none; opacity: 1; }
+  .problem-chip, .clarity-card {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }
