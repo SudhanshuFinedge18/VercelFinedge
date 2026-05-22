@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -425,53 +425,98 @@ const BIONIC_NODES = [
   {
     color: "#6B8DC9", // soft blue
     label: "Dedicated Investment Managers",
-    desc: "Understanding cash flows, setting expectations, and creating customised portfolios while supporting your journey.",
-    // position on the radar disc (percent from top-left)
-    top: "28%",
-    left: "62%",
+    desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
+    angle: 270, // top
   },
   {
     color: "#4FA896", // aqua green
     label: "Intelligent Tech Stack",
-    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, and transaction visibility.",
-    top: "68%",
-    left: "78%",
+    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
+    angle: 30, // bottom-right
   },
   {
     color: "#8E7CB8", // muted purple
     label: "Enterprise-Wide AI Deployment",
-    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, and timely nudges.",
-    top: "52%",
-    left: "32%",
+    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
+    angle: 150, // bottom-left
   },
 ] as const;
 
+// Phase timings (ms) for the full cycle. Pause on node, then ease to next.
+const PAUSE_MS = 2600;
+const TWEEN_MS = 2200;
+const CYCLE_MS = (PAUSE_MS + TWEEN_MS) * 3;
+
+function easeInOut(t: number) {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
 function OperatingModel() {
+  const [active, setActive] = useState<number>(0); // currently highlighted node (during pause)
+  const [sweepAngle, setSweepAngle] = useState<number>(BIONIC_NODES[0].angle);
   const [hovered, setHovered] = useState<number | null>(null);
+  const startRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const tick = (now: number) => {
+      if (!startRef.current) startRef.current = now;
+      const t = (now - startRef.current) % CYCLE_MS;
+      const phase = PAUSE_MS + TWEEN_MS;
+      const idx = Math.floor(t / phase);
+      const local = t - idx * phase;
+
+      const fromNode = BIONIC_NODES[idx];
+      const toNode = BIONIC_NODES[(idx + 1) % BIONIC_NODES.length];
+
+      if (local < PAUSE_MS) {
+        // pause on fromNode
+        setActive(idx);
+        setSweepAngle(fromNode.angle);
+      } else {
+        // tween from fromNode to toNode along the shortest path
+        const k = easeInOut((local - PAUSE_MS) / TWEEN_MS);
+        let delta = toNode.angle - fromNode.angle;
+        // normalise to nearest direction (always go clockwise around triangle)
+        if (delta < 0) delta += 360;
+        setActive(-1);
+        setSweepAngle(fromNode.angle + delta * k);
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const highlighted = hovered ?? (active >= 0 ? active : null);
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-32">
-        {/* Left — editorial column */}
-        <div className="space-y-12">
-          <header className="space-y-6">
-            <h2 className="text-balance font-display text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-5xl">
-              The Bionic Model That Helps You{" "}
-              <span className="font-light text-muted-foreground">
-                Become a Better Investor
-              </span>
-            </h2>
-            <p className="max-w-xl text-pretty text-base font-light leading-relaxed text-muted-foreground sm:text-lg">
-              FinEdge combines dedicated investment managers, intelligent
-              technology, and enterprise-wide AI deployment to bring better
-              context, stronger structure, and more consistent portfolio
-              guidance.
-            </p>
-          </header>
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+        {/* TOP — expansive editorial header */}
+        <header className="mx-auto max-w-5xl text-center">
+          <h2 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
+            The Bionic Model That Helps You{" "}
+            <span className="font-light text-muted-foreground">
+              Become a Better Investor
+            </span>
+          </h2>
+          <p className="mx-auto mt-8 max-w-3xl text-pretty text-lg font-light leading-relaxed text-muted-foreground">
+            FinEdge combines dedicated investment managers, intelligent
+            technology, and enterprise-wide AI deployment to bring better
+            context, stronger structure, deeper insights, and more consistent
+            portfolio guidance.
+          </p>
+        </header>
 
-          <ul className="space-y-8">
+        {/* BOTTOM — text left, large radar right */}
+        <div className="mt-20 grid grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+          {/* Left — editorial stack */}
+          <ul className="space-y-10">
             {BIONIC_NODES.map((n, i) => {
-              const isActive = hovered === i;
+              const isActive = highlighted === i;
               return (
                 <li
                   key={n.label}
@@ -480,25 +525,30 @@ function OperatingModel() {
                   onFocus={() => setHovered(i)}
                   onBlur={() => setHovered(null)}
                   tabIndex={0}
-                  className="group relative flex gap-6 rounded-lg p-1 outline-none transition-all duration-500"
+                  className="group relative flex gap-6 rounded-xl p-2 outline-none transition-all duration-700"
+                  style={{
+                    opacity: highlighted === null ? 1 : isActive ? 1 : 0.55,
+                  }}
                 >
                   <span
                     aria-hidden
-                    className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-500"
+                    className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-700"
                     style={{
                       background: n.color,
-                      transform: isActive ? "scale(1.4)" : "scale(1)",
-                      boxShadow: isActive ? `0 0 12px ${n.color}` : "none",
+                      transform: isActive ? "scale(1.5)" : "scale(1)",
+                      boxShadow: isActive ? `0 0 16px ${n.color}` : "none",
                     }}
                   />
                   <div className="space-y-2">
                     <h3
-                      className="font-display text-lg font-medium tracking-[-0.01em] sm:text-xl"
-                      style={{ color: n.color }}
+                      className="font-display text-xl font-medium tracking-[-0.01em] transition-colors duration-700 sm:text-2xl"
+                      style={{
+                        color: isActive ? n.color : "var(--foreground)",
+                      }}
                     >
                       {n.label}
                     </h3>
-                    <p className="text-base font-light leading-snug text-muted-foreground">
+                    <p className="max-w-md text-base font-light leading-relaxed text-muted-foreground">
                       {n.desc}
                     </p>
                   </div>
@@ -506,95 +556,255 @@ function OperatingModel() {
               );
             })}
           </ul>
+
+          {/* Right — large embedded radar */}
+          <Radar sweepAngle={sweepAngle} highlighted={highlighted} />
         </div>
 
-        {/* Right — refined minimalist radar */}
-        <RadarVisual hovered={hovered} />
+        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+          So you can plan with clarity, invest with discipline, and work towards
+          meaningful goals — from a comfortable retirement to your child's
+          future and long-term wealth creation.
+        </p>
       </div>
-
-      <p className="mx-auto max-w-3xl px-5 pb-24 text-pretty text-center text-base leading-relaxed text-muted-foreground sm:px-8 sm:text-lg lg:pb-32">
-        So you can plan with clarity, invest with discipline, and work towards
-        meaningful goals — from a comfortable retirement to your child's future
-        and long-term wealth creation.
-      </p>
     </section>
   );
 }
 
-function RadarVisual({ hovered }: { hovered: number | null }) {
+function Radar({
+  sweepAngle,
+  highlighted,
+}: {
+  sweepAngle: number;
+  highlighted: number | null;
+}) {
+  const activeColor =
+    highlighted !== null ? BIONIC_NODES[highlighted].color : "#6B8DC9";
+
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[520px] items-center justify-center">
-      {/* Soft ambient wash so the radar dissolves into the page */}
+    <div className="relative mx-auto aspect-square w-full max-w-[640px]">
+      {/* Ambient wash — dissolves the radar into the page, no hard edge */}
       <div
         aria-hidden
-        className="absolute inset-[-15%] rounded-full"
+        className="absolute inset-[-18%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.18), transparent 65%)",
+            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.22), transparent 65%)",
+          filter: "blur(50px)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-[-10%] rounded-full mix-blend-multiply"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 75%, rgba(79,168,150,0.18), transparent 55%), radial-gradient(circle at 75% 28%, rgba(142,124,184,0.18), transparent 55%)",
           filter: "blur(40px)",
         }}
       />
 
-      {/* Concentric rings */}
-      <div className="absolute inset-0 rounded-full border border-border/60" />
-      <div className="absolute inset-[18%] rounded-full border border-border/50" />
-      <div className="absolute inset-[36%] rounded-full border border-border/40" />
-      <div className="absolute inset-[54%] rounded-full border border-border/30" />
-
-      {/* Slow continuous sweep */}
+      {/* Glass disc */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-full"
+        className="absolute inset-[4%] rounded-full"
         style={{
-          animation: "radar-spin 14s linear infinite",
           background:
-            "conic-gradient(from 0deg, rgba(107,141,201,0.18), rgba(107,141,201,0.04) 18%, transparent 32%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(circle, #000 99%, transparent 100%)",
-          maskImage: "radial-gradient(circle, #000 99%, transparent 100%)",
+            "radial-gradient(circle at 32% 26%, rgba(255,255,255,0.98), rgba(247,250,255,0.88) 55%, rgba(232,240,250,0.7) 100%)",
+          boxShadow: [
+            "inset 0 2px 4px rgba(255,255,255,0.95)",
+            "inset 0 -20px 60px rgba(140,170,210,0.16)",
+            "0 30px 80px -30px rgba(70,100,150,0.35)",
+            "0 0 0 1px rgba(140,170,210,0.16)",
+          ].join(", "),
         }}
       />
 
-      {/* Floating nodes */}
-      {BIONIC_NODES.map((n, i) => {
-        const isActive = hovered === i;
-        return (
-          <div
-            key={n.label}
-            className="absolute -translate-x-1/2 -translate-y-1/2"
-            style={{ top: n.top, left: n.left }}
-          >
-            <div className="relative">
-              <div
-                aria-hidden
-                className="absolute inset-0 rounded-full transition-all duration-500"
-                style={{
-                  background: n.color,
-                  filter: "blur(6px)",
-                  opacity: isActive ? 0.7 : 0.35,
-                  transform: isActive ? "scale(1.8)" : "scale(1)",
-                }}
-              />
-              <div
-                className="relative h-3 w-3 rounded-full border-2 border-background shadow-sm transition-transform duration-500"
-                style={{
-                  background: n.color,
-                  transform: isActive ? "scale(1.3)" : "scale(1)",
-                }}
-              />
-            </div>
-          </div>
-        );
-      })}
+      {/* Inner specular highlight */}
+      <div
+        aria-hidden
+        className="absolute left-[12%] top-[10%] h-[24%] w-[34%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%)",
+          filter: "blur(8px)",
+        }}
+      />
 
-      {/* Central hub */}
-      <div className="relative z-10 rounded-full border border-border/50 bg-background px-6 py-4 shadow-[0_20px_60px_-20px_rgba(70,100,150,0.35)]">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          FinEdge
-        </div>
-      </div>
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden
+      >
+        <defs>
+          <radialGradient id="bionicCoreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="40%" stopColor={activeColor} stopOpacity="0.45" />
+            <stop offset="100%" stopColor={activeColor} stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="bionicRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.55" />
+          </linearGradient>
+          <linearGradient id="bionicRingSoft" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.28" />
+            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.28" />
+          </linearGradient>
+          {/* Soft sweep cone — fades from leading edge to transparent */}
+          <linearGradient
+            id="bionicSweep"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="0"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0%" stopColor={activeColor} stopOpacity="0" />
+            <stop offset="70%" stopColor={activeColor} stopOpacity="0.08" />
+            <stop offset="100%" stopColor={activeColor} stopOpacity="0.28" />
+          </linearGradient>
+        </defs>
+
+        {/* Central soft glow under the core */}
+        <circle
+          cx="100"
+          cy="100"
+          r="46"
+          fill="url(#bionicCoreGlow)"
+          style={{ transition: "all 1s ease" }}
+        />
+
+        {/* Concentric thin rings */}
+        {[88, 70, 52, 34].map((r, idx) => (
+          <circle
+            key={r}
+            cx="100"
+            cy="100"
+            r={r}
+            fill="none"
+            stroke={
+              idx % 2 === 0 ? "url(#bionicRing)" : "url(#bionicRingSoft)"
+            }
+            strokeWidth={idx === 0 ? 0.7 : 0.5}
+          />
+        ))}
+
+        {/* Subtle crosshairs */}
+        <line
+          x1="100"
+          y1="14"
+          x2="100"
+          y2="186"
+          stroke="rgba(110,135,175,0.15)"
+          strokeWidth="0.35"
+          strokeDasharray="1.5 3"
+        />
+        <line
+          x1="14"
+          y1="100"
+          x2="186"
+          y2="100"
+          stroke="rgba(110,135,175,0.15)"
+          strokeWidth="0.35"
+          strokeDasharray="1.5 3"
+        />
+
+        {/* Sweep — soft cone rotating around the center */}
+        <g
+          style={{
+            transform: `rotate(${sweepAngle + 90}deg)`,
+            transformOrigin: "100px 100px",
+            transition: "transform 0.05s linear",
+          }}
+        >
+          {/* Wide soft cone */}
+          <path
+            d="M100,100 L100,12 A88,88 0 0 1 162.2,37.8 Z"
+            fill="url(#bionicSweep)"
+            opacity="0.9"
+            style={{ transition: "fill 1.2s ease" }}
+          />
+          {/* Crisp leading edge */}
+          <line
+            x1="100"
+            y1="100"
+            x2="162.2"
+            y2="37.8"
+            stroke={activeColor}
+            strokeOpacity="0.45"
+            strokeWidth="0.6"
+            style={{ transition: "stroke 1.2s ease" }}
+          />
+        </g>
+
+        {/* Core */}
+        <circle cx="100" cy="100" r="9" fill="#ffffff" opacity="0.7" />
+        <circle
+          cx="100"
+          cy="100"
+          r="6"
+          fill="#ffffff"
+          stroke="rgba(120,145,185,0.4)"
+          strokeWidth="0.5"
+        />
+        <circle
+          cx="100"
+          cy="100"
+          r="2.6"
+          fill={activeColor}
+          style={{
+            transition: "fill 1s ease",
+            filter: `drop-shadow(0 0 4px ${activeColor})`,
+          }}
+        />
+
+        {/* Three nodes on the outer ring */}
+        {BIONIC_NODES.map((n, i) => {
+          const rad = (n.angle * Math.PI) / 180;
+          const cx = 100 + Math.cos(rad) * 88;
+          const cy = 100 + Math.sin(rad) * 88;
+          const isActive = highlighted === i;
+          return (
+            <g key={n.label}>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isActive ? 13 : 6}
+                fill={n.color}
+                opacity={isActive ? 0.22 : 0.08}
+                style={{ transition: "all 0.9s ease" }}
+              />
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isActive ? 6.5 : 4}
+                fill={n.color}
+                opacity={isActive ? 0.4 : 0.18}
+                style={{ transition: "all 0.9s ease" }}
+              />
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isActive ? 3.8 : 2.8}
+                fill="#ffffff"
+                stroke={n.color}
+                strokeWidth={isActive ? 1.4 : 1}
+                style={{
+                  transition: "all 0.9s ease",
+                  filter: isActive
+                    ? `drop-shadow(0 0 6px ${n.color})`
+                    : `drop-shadow(0 0 2px ${n.color}66)`,
+                }}
+              />
+            </g>
+          );
+        })}
+      </svg>
     </div>
   );
 }
+
 
 
 
