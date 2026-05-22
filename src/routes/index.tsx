@@ -305,6 +305,9 @@ function ProblemSection() {
     { label: "Comparing with others", top: "62%", left: "8%", rotate: "-5deg", from: "left", tone: "sky" },
     { label: "Past-performance traps", top: "70%", left: "50%", rotate: "3deg", from: "right", tone: "mint" },
     { label: "Scattered investments", top: "86%", left: "22%", rotate: "-2deg", from: "left", tone: "lavender" },
+    { label: "Mis-sold products", top: "26%", left: "52%", rotate: "-4deg", from: "right", tone: "lavender" },
+    { label: "Ad hoc decisions", top: "54%", left: "14%", rotate: "2deg", from: "left", tone: "sky" },
+    { label: "Information overload", top: "76%", left: "48%", rotate: "-3deg", from: "right", tone: "mint" },
   ] as const;
 
   const needs = [
