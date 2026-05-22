@@ -381,7 +381,7 @@ function ProblemSection() {
           {/* RIGHT — Two compact stacked panels */}
           <div className="grid gap-4">
             {/* Problems */}
-            <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-4 sm:p-5">
+            <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-4 sm:p-5">
               <div className="flex items-center justify-between">
                 <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   The noise
@@ -392,7 +392,7 @@ function ProblemSection() {
                 Problems investors face
               </h3>
 
-              <div className="relative mt-3 h-[220px]">
+              <div className="relative mt-3 flex-1 min-h-[200px]">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 opacity-[0.4]"
@@ -424,7 +424,7 @@ function ProblemSection() {
             </div>
 
             {/* Needs */}
-            <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-4 sm:p-5">
+            <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-4 sm:p-5">
               <div className="flex items-center justify-between">
                 <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   The clarity
