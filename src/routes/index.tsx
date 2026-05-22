@@ -297,121 +297,133 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  const noise = [
-    { label: "Products", top: "8%", left: "6%", rotate: "-7deg" },
-    { label: "Returns", top: "20%", left: "54%", rotate: "4deg" },
-    { label: "Tips", top: "38%", left: "20%", rotate: "-3deg" },
-    { label: "Comparisons", top: "52%", left: "48%", rotate: "5deg" },
-    { label: "Market Noise", top: "72%", left: "10%", rotate: "-4deg" },
-    { label: "Opinions", top: "84%", left: "52%", rotate: "3deg" },
+  const problems = [
+    { label: "Too many products", top: "6%", left: "8%", rotate: "-6deg", tone: "lavender" },
+    { label: "Return chasing", top: "14%", left: "54%", rotate: "5deg", tone: "sky" },
+    { label: "Market noise", top: "30%", left: "22%", rotate: "-3deg", tone: "mint" },
+    { label: "Emotional decisions", top: "40%", left: "58%", rotate: "4deg", tone: "lavender" },
+    { label: "Fear during volatility", top: "54%", left: "10%", rotate: "-5deg", tone: "sky" },
+    { label: "Comparing with others", top: "62%", left: "52%", rotate: "3deg", tone: "mint" },
+    { label: "Past-performance traps", top: "76%", left: "18%", rotate: "-4deg", tone: "lavender" },
+    { label: "Scattered investments", top: "84%", left: "56%", rotate: "6deg", tone: "sky" },
+    { label: "Mis-sold products", top: "92%", left: "26%", rotate: "-2deg", tone: "mint" },
+  ] as const;
+
+  const needs = [
+    { label: "Goal clarity", desc: "Investments tied to real life outcomes.", dot: "#7FB8AC" },
+    { label: "Behavioural guidance", desc: "A steady hand through market cycles.", dot: "#8AA7D6" },
+    { label: "Disciplined investing", desc: "Process over impulse, every time.", dot: "#A99BCB" },
+    { label: "Portfolio structure", desc: "A coherent plan, not scattered bets.", dot: "#7FB8AC" },
+    { label: "Periodic reviews", desc: "Course-corrections aligned to your goals.", dot: "#8AA7D6" },
+    { label: "Long-term alignment", desc: "Compounding protected from short-term noise.", dot: "#A99BCB" },
   ];
 
-  const clarity = ["Clarity", "Structure", "Discipline", "Guidance"];
+  const toneBg: Record<string, string> = {
+    lavender: "rgba(169,155,203,0.10)",
+    sky: "rgba(138,167,214,0.10)",
+    mint: "rgba(127,184,172,0.12)",
+  };
+  const toneBorder: Record<string, string> = {
+    lavender: "rgba(169,155,203,0.35)",
+    sky: "rgba(138,167,214,0.35)",
+    mint: "rgba(127,184,172,0.40)",
+  };
 
   return (
     <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
-          {/* LEFT — copy */}
-          <div className="max-w-xl">
-            <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Why Choose Us?
-            </span>
-            <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
-              Investing is easy.{" "}
-              <span className="text-muted-foreground">Staying invested is hard.</span>
-            </h2>
-            <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Today, investors have more products, platforms, opinions, and data than
-              ever before. But wealth is rarely created by access alone. It is created
-              by staying aligned to a plan through market cycles, emotions, comparisons,
-              and uncertainty.
-            </p>
-          </div>
+        {/* Header */}
+        <div className="max-w-3xl">
+          <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Why Choose Us?
+          </span>
+          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
+            Investing is easy.{" "}
+            <span className="text-muted-foreground">Staying invested is hard.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Today, investors have more tools, platforms, opinions, and past-return data than
+            ever before. But wealth is rarely created by access alone. It is created by
+            staying disciplined when emotions, comparisons, and market noise get in the way.
+          </p>
+        </div>
 
-          {/* RIGHT — compact noise → clarity visual */}
-          <div className="relative">
-            <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 sm:gap-4">
-              {/* noise */}
-              <div className="relative h-[360px] overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_30%,#F4F1FA_0%,#FAFBFC_70%)]">
-                <span className="absolute left-4 top-3 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  Noise
-                </span>
-                {noise.map((n) => (
-                  <span
-                    key={n.label}
-                    className="absolute inline-flex items-center rounded-full border border-border/70 bg-white/85 px-2.5 py-1 text-[0.7rem] text-foreground/75 shadow-[0_6px_18px_-14px_rgba(80,70,140,0.3)] backdrop-blur"
-                    style={{ top: n.top, left: n.left, transform: `rotate(${n.rotate})` }}
-                  >
-                    {n.label}
-                  </span>
-                ))}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 opacity-[0.45]"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
-                    backgroundSize: "18px 18px",
-                  }}
-                />
-              </div>
+        {/* Two-column visual */}
+        <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
+          {/* LEFT — Problems investors face */}
+          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-6 sm:p-8">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                The noise
+              </span>
+              <span className="inline-flex h-2 w-2 rounded-full bg-[color:var(--pop-lavender)]/60" aria-hidden />
+            </div>
+            <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-foreground sm:text-2xl">
+              Problems investors face
+            </h3>
 
-              {/* arrow */}
-              <div className="flex flex-col items-center justify-center px-1">
-                <div
-                  className="h-px w-6"
+            <div className="relative mt-6 h-[420px]">
+              {/* faint dotted texture */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 opacity-[0.4]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
+                  backgroundSize: "20px 20px",
+                }}
+              />
+              {problems.map((p, i) => (
+                <span
+                  key={p.label}
+                  className="problem-chip absolute inline-flex items-center rounded-full px-3 py-1.5 text-[0.78rem] font-medium text-foreground/80 backdrop-blur"
                   style={{
-                    background:
-                      "linear-gradient(90deg, rgba(180,170,210,0), rgba(140,200,190,0.7))",
-                  }}
-                />
-                <div
-                  className="my-2 flex h-8 w-8 items-center justify-center rounded-full text-foreground/80"
-                  style={{
-                    background: "linear-gradient(135deg, #E6EEF8 0%, #DDF1EA 100%)",
+                    top: p.top,
+                    left: p.left,
+                    transform: `rotate(${p.rotate})`,
+                    background: toneBg[p.tone],
+                    border: `1px solid ${toneBorder[p.tone]}`,
+                    boxShadow: "0 8px 22px -16px rgba(80,70,140,0.35)",
+                    animationDelay: `${i * 180}ms`,
                   }}
                 >
-                  <ArrowRight size={14} />
-                </div>
-                <div
-                  className="h-px w-6"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, rgba(180,170,210,0), rgba(140,200,190,0.7))",
-                  }}
-                />
-              </div>
-
-              {/* clarity */}
-              <div className="relative h-[360px] overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)]">
-                <span className="absolute left-4 top-3 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  Clarity
+                  {p.label}
                 </span>
-                <ul className="absolute inset-x-4 bottom-4 top-10 flex flex-col justify-center gap-2.5">
-                  {clarity.map((c, i) => (
-                    <li
-                      key={c}
-                      className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-white px-3 py-2 text-[0.8rem] font-medium text-foreground shadow-[0_4px_12px_-10px_rgba(60,90,120,0.25)]"
-                    >
-                      <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{
-                          background:
-                            i % 3 === 0
-                              ? "#7FB8AC"
-                              : i % 3 === 1
-                                ? "#8AA7D6"
-                                : "#A99BCB",
-                        }}
-                        aria-hidden
-                      />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              ))}
             </div>
+          </div>
+
+          {/* RIGHT — What investors actually need */}
+          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-6 sm:p-8">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                The clarity
+              </span>
+              <span className="inline-flex h-2 w-2 rounded-full bg-[color:var(--pop-mint)]/70" aria-hidden />
+            </div>
+            <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-foreground sm:text-2xl">
+              What investors actually need
+            </h3>
+
+            <ul className="mt-6 grid gap-2.5">
+              {needs.map((n, i) => (
+                <li
+                  key={n.label}
+                  className="clarity-card flex items-start gap-3 rounded-xl border border-border/70 bg-white px-4 py-3 shadow-[0_6px_18px_-14px_rgba(60,90,120,0.30)]"
+                  style={{ animationDelay: `${1600 + i * 140}ms` }}
+                >
+                  <span
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ background: n.dot }}
+                    aria-hidden
+                  />
+                  <div className="min-w-0">
+                    <div className="text-[0.9rem] font-semibold text-foreground">{n.label}</div>
+                    <div className="text-[0.8rem] leading-snug text-muted-foreground">{n.desc}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
