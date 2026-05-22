@@ -336,11 +336,7 @@ function ProblemSection() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
-            setActive(true);
-            io.disconnect();
-            break;
-          }
+          setActive(e.isIntersecting);
         }
       },
       { threshold: 0.25 },
