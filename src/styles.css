@@ -217,3 +217,30 @@
 @media (prefers-reduced-motion: reduce) {
   [style*="radar-sweep"], [style*="radar-spin"] { animation: none !important; }
 }
+
+/* Problem → Clarity section: chips drift in with a soft wobble; clarity
+   cards slide in cleanly after the noise has built up. */
+@keyframes chip-in {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.92) rotate(var(--chip-rot, 0deg)); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.problem-chip {
+  opacity: 0;
+  animation: chip-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes clarity-in {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.clarity-card {
+  opacity: 0;
+  animation: clarity-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-chip, .clarity-card { animation: none; opacity: 1; }
+}
