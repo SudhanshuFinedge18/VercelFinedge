@@ -435,22 +435,19 @@ function ProblemSection() {
               What investors actually need
             </h3>
 
-            <ul className="mt-4 grid gap-2">
+            <ul className="mt-4 grid gap-1.5">
               {needs.map((n, i) => (
                 <li
                   key={n.label}
-                  className="clarity-card flex items-start gap-2.5 rounded-lg border border-border/70 bg-white px-3 py-2 shadow-[0_6px_18px_-14px_rgba(60,90,120,0.30)]"
+                  className="clarity-card flex items-center gap-2.5 rounded-md border border-border/70 bg-white px-3 py-1.5 text-[0.78rem] font-medium text-foreground shadow-[0_4px_12px_-10px_rgba(60,90,120,0.30)]"
                   style={{ animationDelay: `${rightStart + i * needStep}ms` }}
                 >
                   <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ background: n.dot }}
                     aria-hidden
                   />
-                  <div className="min-w-0">
-                    <div className="text-[0.82rem] font-semibold leading-tight text-foreground">{n.label}</div>
-                    <div className="text-[0.74rem] leading-snug text-muted-foreground">{n.desc}</div>
-                  </div>
+                  {n.label}
                 </li>
               ))}
             </ul>
