@@ -421,396 +421,181 @@ function ProblemSection() {
 
 /* ---------------- 3. Bionic Model ---------------- */
 
-const RADAR_NODES = [
+const BIONIC_NODES = [
   {
     color: "#6B8DC9", // soft blue
     label: "Dedicated Investment Managers",
-    desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
-    angle: 270, // top
+    desc: "Understanding cash flows, setting expectations, and creating customised portfolios while supporting your journey.",
+    // position on the radar disc (percent from top-left)
+    top: "28%",
+    left: "62%",
   },
   {
     color: "#4FA896", // aqua green
     label: "Intelligent Tech Stack",
-    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
-    angle: 30, // bottom-right
+    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, and transaction visibility.",
+    top: "68%",
+    left: "78%",
   },
   {
     color: "#8E7CB8", // muted purple
     label: "Enterprise-Wide AI Deployment",
-    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
-    angle: 150, // bottom-left
+    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, and timely nudges.",
+    top: "52%",
+    left: "32%",
   },
 ] as const;
 
-const SWEEP_PERIOD_MS = 18000; // one full revolution with pauses at each node
-
 function OperatingModel() {
   const [hovered, setHovered] = useState<number | null>(null);
-  const [swept, setSwept] = useState<number>(0);
-
-  useEffect(() => {
-    const step = SWEEP_PERIOD_MS / RADAR_NODES.length;
-    const id = setInterval(() => {
-      setSwept((s) => (s + 1) % RADAR_NODES.length);
-    }, step);
-    return () => clearInterval(id);
-  }, []);
-
-  const active = hovered ?? swept;
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
-            The Bionic Model That Helps You{" "}
-            <span className="text-muted-foreground">Become a Better Investor.</span>
-          </h2>
-          <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            FinEdge combines dedicated investment managers, intelligent
-            technology, and enterprise-wide AI deployment to bring better
-            context, stronger structure, deeper insights, and more consistent
-            portfolio guidance.
-          </p>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-32">
+        {/* Left — editorial column */}
+        <div className="space-y-12">
+          <header className="space-y-6">
+            <h2 className="text-balance font-display text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-5xl">
+              The Bionic Model That Helps You{" "}
+              <span className="font-light text-muted-foreground">
+                Become a Better Investor
+              </span>
+            </h2>
+            <p className="max-w-xl text-pretty text-base font-light leading-relaxed text-muted-foreground sm:text-lg">
+              FinEdge combines dedicated investment managers, intelligent
+              technology, and enterprise-wide AI deployment to bring better
+              context, stronger structure, and more consistent portfolio
+              guidance.
+            </p>
+          </header>
+
+          <ul className="space-y-8">
+            {BIONIC_NODES.map((n, i) => {
+              const isActive = hovered === i;
+              return (
+                <li
+                  key={n.label}
+                  onMouseEnter={() => setHovered(i)}
+                  onMouseLeave={() => setHovered(null)}
+                  onFocus={() => setHovered(i)}
+                  onBlur={() => setHovered(null)}
+                  tabIndex={0}
+                  className="group relative flex gap-6 rounded-lg p-1 outline-none transition-all duration-500"
+                >
+                  <span
+                    aria-hidden
+                    className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-500"
+                    style={{
+                      background: n.color,
+                      transform: isActive ? "scale(1.4)" : "scale(1)",
+                      boxShadow: isActive ? `0 0 12px ${n.color}` : "none",
+                    }}
+                  />
+                  <div className="space-y-2">
+                    <h3
+                      className="font-display text-lg font-medium tracking-[-0.01em] sm:text-xl"
+                      style={{ color: n.color }}
+                    >
+                      {n.label}
+                    </h3>
+                    <p className="text-base font-light leading-snug text-muted-foreground">
+                      {n.desc}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        <BionicRadarLayout active={active} setHovered={setHovered} />
-
-        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
-          So you can plan with clarity, invest with discipline, and work towards
-          meaningful goals — from a comfortable retirement to your child's
-          future and long-term wealth creation.
-        </p>
+        {/* Right — refined minimalist radar */}
+        <RadarVisual hovered={hovered} />
       </div>
+
+      <p className="mx-auto max-w-3xl px-5 pb-24 text-pretty text-center text-base leading-relaxed text-muted-foreground sm:px-8 sm:text-lg lg:pb-32">
+        So you can plan with clarity, invest with discipline, and work towards
+        meaningful goals — from a comfortable retirement to your child's future
+        and long-term wealth creation.
+      </p>
     </section>
   );
 }
 
-function BionicRadarLayout({
-  active,
-  setHovered,
-}: {
-  active: number;
-  setHovered: (i: number | null) => void;
-}) {
+function RadarVisual({ hovered }: { hovered: number | null }) {
   return (
-    <div className="relative mx-auto mt-20 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
-      {/* Top — Dedicated Investment Managers */}
-      <div className="order-2 lg:order-1 lg:col-span-3 lg:flex lg:justify-center">
-        <RadarBlock node={RADAR_NODES[0]} index={0} active={active} setHovered={setHovered} align="center" />
-      </div>
-
-      {/* Bottom-left — Enterprise-Wide AI */}
-      <div className="order-4 lg:order-3 lg:col-start-1 lg:row-start-2 lg:flex lg:justify-end">
-        <RadarBlock node={RADAR_NODES[2]} index={2} active={active} setHovered={setHovered} align="right" />
-      </div>
-
-      {/* Radar — center */}
-      <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-2">
-        <Radar active={active} />
-      </div>
-
-      {/* Bottom-right — Intelligent Tech Stack */}
-      <div className="order-3 lg:order-4 lg:col-start-3 lg:row-start-2 lg:flex lg:justify-start">
-        <RadarBlock node={RADAR_NODES[1]} index={1} active={active} setHovered={setHovered} align="left" />
-      </div>
-    </div>
-  );
-}
-
-function Radar({ active }: { active: number }) {
-  const node = RADAR_NODES[active];
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[560px] sm:max-w-[720px] lg:max-w-[820px]">
-      {/* Outer ambient halo — large bleed for premium presence */}
+    <div className="relative mx-auto flex aspect-square w-full max-w-[520px] items-center justify-center">
+      {/* Soft ambient wash so the radar dissolves into the page */}
       <div
         aria-hidden
-        className="absolute inset-[-18%] rounded-full"
+        className="absolute inset-[-15%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(150,185,230,0.42), rgba(150,185,230,0.10) 45%, transparent 72%)",
-          filter: "blur(60px)",
-        }}
-      />
-      {/* Tri-color soft wash — aqua + purple bleeds */}
-      <div
-        aria-hidden
-        className="absolute inset-[-12%] rounded-full mix-blend-multiply"
-        style={{
-          background:
-            "radial-gradient(circle at 28% 72%, rgba(79,168,150,0.28), transparent 55%), radial-gradient(circle at 75% 28%, rgba(142,124,184,0.26), transparent 55%), radial-gradient(circle at 50% 50%, rgba(107,141,201,0.18), transparent 60%)",
-          filter: "blur(44px)",
+            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.18), transparent 65%)",
+          filter: "blur(40px)",
         }}
       />
 
-      {/* Outer thin chrome ring — adds intentional framing */}
+      {/* Concentric rings */}
+      <div className="absolute inset-0 rounded-full border border-border/60" />
+      <div className="absolute inset-[18%] rounded-full border border-border/50" />
+      <div className="absolute inset-[36%] rounded-full border border-border/40" />
+      <div className="absolute inset-[54%] rounded-full border border-border/30" />
+
+      {/* Slow continuous sweep */}
       <div
         aria-hidden
-        className="absolute inset-[2%] rounded-full"
+        className="pointer-events-none absolute inset-0 rounded-full"
         style={{
+          animation: "radar-spin 14s linear infinite",
           background:
-            "conic-gradient(from 220deg, rgba(107,141,201,0.35), rgba(79,168,150,0.35), rgba(142,124,184,0.35), rgba(107,141,201,0.35))",
-          padding: "1px",
-          WebkitMask:
-            "radial-gradient(circle, transparent calc(50% - 1.5px), black calc(50% - 0.5px), black 50%, transparent calc(50% + 0.5px))",
-          mask: "radial-gradient(circle, transparent calc(50% - 1.5px), black calc(50% - 0.5px), black 50%, transparent calc(50% + 0.5px))",
+            "conic-gradient(from 0deg, rgba(107,141,201,0.18), rgba(107,141,201,0.04) 18%, transparent 32%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(circle, #000 99%, transparent 100%)",
+          maskImage: "radial-gradient(circle, #000 99%, transparent 100%)",
         }}
       />
 
-      {/* Glass disc — primary radar face */}
-      <div
-        aria-hidden
-        className="absolute inset-[5%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 32% 26%, rgba(255,255,255,0.98), rgba(245,250,255,0.85) 50%, rgba(228,238,250,0.7) 100%)",
-          boxShadow: [
-            "inset 0 2px 4px rgba(255,255,255,0.95)",
-            "inset 0 -20px 60px rgba(140,170,210,0.18)",
-            "0 30px 80px -28px rgba(70,100,150,0.4)",
-            "0 0 0 1px rgba(140,170,210,0.18)",
-          ].join(", "),
-          backdropFilter: "blur(8px)",
-        }}
-      />
-
-      {/* Inner specular highlight */}
-      <div
-        aria-hidden
-        className="absolute left-[12%] top-[10%] h-[26%] w-[36%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(ellipse, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%)",
-          filter: "blur(8px)",
-        }}
-      />
-
-      {/* Rings + sweep + nodes */}
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute inset-0 h-full w-full"
-        aria-hidden
-      >
-        <defs>
-          <radialGradient id="radarSweep" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={node.color} stopOpacity="0" />
-            <stop offset="50%" stopColor={node.color} stopOpacity="0" />
-            <stop offset="80%" stopColor={node.color} stopOpacity="0.32" />
-            <stop offset="100%" stopColor={node.color} stopOpacity="0.7" />
-          </radialGradient>
-          <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.7" />
-            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.7" />
-          </linearGradient>
-          <linearGradient id="ringStrokeSoft" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.4" />
-            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.4" />
-          </linearGradient>
-          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="40%" stopColor={node.color} stopOpacity="0.55" />
-            <stop offset="100%" stopColor={node.color} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Central soft glow */}
-        <circle cx="100" cy="100" r="46" fill="url(#coreGlow)" style={{ transition: "all 1s ease" }} />
-
-        {/* Concentric rings — layered weights for depth */}
-        {[88, 72, 56, 40, 24].map((r, idx) => (
-          <circle
-            key={r}
-            cx="100"
-            cy="100"
-            r={r}
-            fill="none"
-            stroke={idx % 2 === 0 ? "url(#ringStroke)" : "url(#ringStrokeSoft)"}
-            strokeWidth={idx === 0 ? 0.9 : 0.6}
-          />
-        ))}
-        {/* Tick marks on outermost ring — adds precision/instrument feel */}
-        {Array.from({ length: 36 }).map((_, i) => {
-          const a = (i * 10 * Math.PI) / 180;
-          const x1 = 100 + Math.cos(a) * 88;
-          const y1 = 100 + Math.sin(a) * 88;
-          const x2 = 100 + Math.cos(a) * (i % 3 === 0 ? 84 : 86);
-          const y2 = 100 + Math.sin(a) * (i % 3 === 0 ? 84 : 86);
-          return (
-            <line
-              key={i}
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              stroke="rgba(110,135,175,0.45)"
-              strokeWidth="0.4"
-            />
-          );
-        })}
-        {/* Crosshairs */}
-        <line x1="100" y1="12" x2="100" y2="188" stroke="rgba(110,135,175,0.22)" strokeWidth="0.4" strokeDasharray="1.5 2.5" />
-        <line x1="12" y1="100" x2="188" y2="100" stroke="rgba(110,135,175,0.22)" strokeWidth="0.4" strokeDasharray="1.5 2.5" />
-
-        {/* Rotating sweep group — pauses at each node */}
-        <g
-          style={{
-            transformOrigin: "100px 100px",
-            transformBox: "fill-box" as React.CSSProperties["transformBox"],
-            animation: `radar-sweep ${SWEEP_PERIOD_MS}ms ease-in-out infinite`,
-          }}
-        >
-          {/* Sweep wedge — wide soft cone with trailing fade */}
-          <path
-            d="M100,100 L100,12 A88,88 0 0 1 162.2,37.8 Z"
-            fill="url(#radarSweep)"
-            opacity="0.95"
-            style={{ transition: "fill 1.2s ease" }}
-          />
-          {/* Leading edge — crisp line */}
-          <line
-            x1="100"
-            y1="100"
-            x2="162.2"
-            y2="37.8"
-            stroke={node.color}
-            strokeOpacity="0.65"
-            strokeWidth="0.9"
-            style={{ transition: "stroke 1.2s ease" }}
-          />
-        </g>
-
-        {/* Center core — layered: outer halo, white disc, colored pulse */}
-        <circle cx="100" cy="100" r="9" fill="#ffffff" opacity="0.6" />
-        <circle cx="100" cy="100" r="6" fill="#ffffff" stroke="rgba(120,145,185,0.45)" strokeWidth="0.6" />
-        <circle
-          cx="100"
-          cy="100"
-          r="2.6"
-          fill={node.color}
-          style={{ transition: "fill 1s ease", filter: `drop-shadow(0 0 4px ${node.color})` }}
-        />
-
-        {/* Three nodes on outer ring */}
-        {RADAR_NODES.map((n, i) => {
-          const rad = (n.angle * Math.PI) / 180;
-          const cx = 100 + Math.cos(rad) * 88;
-          const cy = 100 + Math.sin(rad) * 88;
-          const isActive = i === active;
-          return (
-            <g key={i}>
-              {/* Outer pulse halo */}
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActive ? 14 : 7}
-                fill={n.color}
-                opacity={isActive ? 0.22 : 0.08}
-                style={{ transition: "all 1s ease" }}
-              />
-              {/* Inner halo */}
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActive ? 7 : 4.5}
-                fill={n.color}
-                opacity={isActive ? 0.35 : 0.18}
-                style={{ transition: "all 1s ease" }}
-              />
-              {/* Node dot */}
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActive ? 4.2 : 3}
-                fill="#ffffff"
-                stroke={n.color}
-                strokeWidth={isActive ? 1.6 : 1.1}
+      {/* Floating nodes */}
+      {BIONIC_NODES.map((n, i) => {
+        const isActive = hovered === i;
+        return (
+          <div
+            key={n.label}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{ top: n.top, left: n.left }}
+          >
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute inset-0 rounded-full transition-all duration-500"
                 style={{
-                  transition: "all 1s ease",
-                  filter: isActive ? `drop-shadow(0 0 6px ${n.color})` : `drop-shadow(0 0 2px ${n.color}88)`,
+                  background: n.color,
+                  filter: "blur(6px)",
+                  opacity: isActive ? 0.7 : 0.35,
+                  transform: isActive ? "scale(1.8)" : "scale(1)",
                 }}
               />
-            </g>
-          );
-        })}
-      </svg>
-    </div>
-  );
-}
+              <div
+                className="relative h-3 w-3 rounded-full border-2 border-background shadow-sm transition-transform duration-500"
+                style={{
+                  background: n.color,
+                  transform: isActive ? "scale(1.3)" : "scale(1)",
+                }}
+              />
+            </div>
+          </div>
+        );
+      })}
 
-function RadarBlock({
-  node,
-  index,
-  active,
-  setHovered,
-  align,
-}: {
-  node: (typeof RADAR_NODES)[number];
-  index: number;
-  active: number;
-  setHovered: (i: number | null) => void;
-  align: "left" | "right" | "center";
-}) {
-  const isActive = active === index;
-  const textAlign =
-    align === "center"
-      ? "text-center items-center"
-      : align === "right"
-        ? "text-right items-end"
-        : "text-left items-start";
-
-  return (
-    <div
-      onMouseEnter={() => setHovered(index)}
-      onMouseLeave={() => setHovered(null)}
-      onFocus={() => setHovered(index)}
-      onBlur={() => setHovered(null)}
-      tabIndex={0}
-      className={`group flex max-w-[300px] flex-col gap-2 rounded-2xl p-4 outline-none transition-all duration-700 ${textAlign}`}
-      style={{
-        background: isActive
-          ? `linear-gradient(180deg, ${node.color}10, transparent)`
-          : "transparent",
-        boxShadow: isActive ? `0 0 0 1px ${node.color}22` : "none",
-      }}
-    >
-      <div className={`flex items-center gap-2 ${align === "right" ? "flex-row-reverse" : ""}`}>
-        <span
-          className="h-1.5 w-1.5 rounded-full transition-all duration-700"
-          style={{
-            background: node.color,
-            boxShadow: isActive ? `0 0 10px ${node.color}` : "none",
-            transform: isActive ? "scale(1.5)" : "scale(1)",
-          }}
-        />
-        <span
-          className="h-px w-10 transition-all duration-700"
-          style={{
-            background: `linear-gradient(${align === "right" ? "270deg" : "90deg"}, ${node.color}, transparent)`,
-            opacity: isActive ? 1 : 0.35,
-          }}
-        />
+      {/* Central hub */}
+      <div className="relative z-10 rounded-full border border-border/50 bg-background px-6 py-4 shadow-[0_20px_60px_-20px_rgba(70,100,150,0.35)]">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          FinEdge
+        </div>
       </div>
-      <h3
-        className="font-display text-base font-semibold tracking-[-0.01em] transition-colors duration-700 sm:text-lg"
-        style={{ color: isActive ? node.color : "var(--foreground)" }}
-      >
-        {node.label}
-      </h3>
-      <p
-        className="text-sm leading-relaxed transition-colors duration-700"
-        style={{
-          color: isActive
-            ? "var(--foreground)"
-            : "var(--muted-foreground)",
-        }}
-      >
-        {node.desc}
-      </p>
     </div>
   );
 }
+
 
 
 /* ---------------- 4. Outcome pillars ---------------- */
