@@ -308,12 +308,12 @@ function ProblemSection() {
   ] as const;
 
   const needs = [
-    { label: "Goal clarity", desc: "Investments tied to real life outcomes.", dot: "#7FB8AC" },
-    { label: "Behavioural guidance", desc: "A steady hand through market cycles.", dot: "#8AA7D6" },
-    { label: "Disciplined investing", desc: "Process over impulse, every time.", dot: "#A99BCB" },
-    { label: "Portfolio structure", desc: "A coherent plan, not scattered bets.", dot: "#7FB8AC" },
-    { label: "Periodic reviews", desc: "Course-corrections aligned to your goals.", dot: "#8AA7D6" },
-    { label: "Long-term alignment", desc: "Compounding protected from short-term noise.", dot: "#A99BCB" },
+    { label: "Goal clarity", dot: "#7FB8AC" },
+    { label: "Behavioural guidance", dot: "#8AA7D6" },
+    { label: "Disciplined investing", dot: "#A99BCB" },
+    { label: "Portfolio structure", dot: "#7FB8AC" },
+    { label: "Periodic reviews", dot: "#8AA7D6" },
+    { label: "Long-term alignment", dot: "#A99BCB" },
   ];
 
   const toneBg: Record<string, string> = {
