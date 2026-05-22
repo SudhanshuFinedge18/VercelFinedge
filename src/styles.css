@@ -209,6 +209,11 @@
   100% { transform: rotate(360deg); }   /* pause on node 0 */
 }
 
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [style*="radar-sweep"] { animation: none !important; }
+  [style*="radar-sweep"], [style*="radar-spin"] { animation: none !important; }
 }
