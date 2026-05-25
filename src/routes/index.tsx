@@ -463,261 +463,151 @@ function ProblemSection() {
 
 const BIONIC_NODES = [
   {
-    color: "#6B8DC9",
+    color: "#6B8DC9", // soft blue
     label: "Dedicated Investment Managers",
     desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
-    angle: 270,
+    angle: 270, // top
   },
   {
-    color: "#4FA896",
+    color: "#4FA896", // aqua green
     label: "Intelligent Tech Stack",
     desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
-    angle: 30,
+    angle: 30, // bottom-right
   },
   {
-    color: "#8E7CB8",
+    color: "#8E7CB8", // muted purple
     label: "Enterprise-Wide AI Deployment",
     desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
-    angle: 150,
+    angle: 150, // bottom-left
   },
 ] as const;
 
-const BIONIC_LAYERS = [
-  {
-    title: "Dedicated Investment Managers",
-    accent: "#6B8DC9",
-    soft: "rgba(107,141,201,0.10)",
-    border: "rgba(107,141,201,0.28)",
-    points: [
-      "Understanding cash flows",
-      "Goal prioritisation",
-      "Behavioural guidance",
-      "Portfolio reviews",
-      "Personal conversations",
-    ],
-  },
-  {
-    title: "Intelligent Tech Stack",
-    accent: "#4FA896",
-    soft: "rgba(79,168,150,0.10)",
-    border: "rgba(79,168,150,0.28)",
-    points: [
-      "DiA platform",
-      "Goal-based planning",
-      "Collaborative investing",
-      "Personalised tracking",
-      "Transaction visibility",
-    ],
-  },
-  {
-    title: "Enterprise-Wide AI Deployment",
-    accent: "#8E7CB8",
-    soft: "rgba(142,124,184,0.10)",
-    border: "rgba(142,124,184,0.28)",
-    points: [
-      "Deeper research",
-      "Data-pattern detection",
-      "Portfolio monitoring",
-      "Intelligent nudges",
-      "Guardrails and consistency",
-    ],
-  },
-] as const;
+// Phase timings (ms) for the full cycle. Pause on node, then ease to next.
+const PAUSE_MS = 2600;
+const TWEEN_MS = 2200;
+const CYCLE_MS = (PAUSE_MS + TWEEN_MS) * 3;
 
 function easeInOut(t: number) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
 
 function OperatingModel() {
+  const [active, setActive] = useState<number>(0); // currently highlighted node (during pause)
+  const [sweepAngle, setSweepAngle] = useState<number>(BIONIC_NODES[0].angle);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const startRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const tick = (now: number) => {
+      if (!startRef.current) startRef.current = now;
+      const t = (now - startRef.current) % CYCLE_MS;
+      const phase = PAUSE_MS + TWEEN_MS;
+      const idx = Math.floor(t / phase);
+      const local = t - idx * phase;
+
+      const fromNode = BIONIC_NODES[idx];
+      const toNode = BIONIC_NODES[(idx + 1) % BIONIC_NODES.length];
+
+      if (local < PAUSE_MS) {
+        // pause on fromNode
+        setActive(idx);
+        setSweepAngle(fromNode.angle);
+      } else {
+        // tween from fromNode to toNode along the shortest path
+        const k = easeInOut((local - PAUSE_MS) / TWEEN_MS);
+        let delta = toNode.angle - fromNode.angle;
+        // normalise to nearest direction (always go clockwise around triangle)
+        if (delta < 0) delta += 360;
+        setActive(-1);
+        setSweepAngle(fromNode.angle + delta * k);
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const highlighted = hovered ?? (active >= 0 ? active : null);
+
   return (
     <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
-          {/* LEFT — editorial */}
-          <div>
-            <span className="inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-              <span className="h-px w-6 bg-muted-foreground/40" aria-hidden />
-              The FinEdge Bionic Model
+        {/* TOP — expansive editorial header */}
+        <header className="mx-auto max-w-5xl text-center">
+          <h2 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
+            The Bionic Model That Helps You{" "}
+            <span className="font-light text-muted-foreground">
+              Become a Better Investor
             </span>
-            <h2 className="mt-5 text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.4rem]">
-              The Bionic Model That Helps You{" "}
-              <span className="font-light text-muted-foreground">
-                Become a Better Investor
-              </span>
-            </h2>
-            <p className="mt-7 max-w-xl text-pretty text-base font-light leading-relaxed text-muted-foreground sm:text-lg">
-              FinEdge combines dedicated investment managers, intelligent
-              technology, and enterprise-wide AI deployment to bring better
-              context, stronger structure, deeper insights, and more consistent
-              portfolio guidance.
-            </p>
+          </h2>
+          <p className="mx-auto mt-8 max-w-3xl text-pretty text-lg font-light leading-relaxed text-muted-foreground">
+            FinEdge combines dedicated investment managers, intelligent
+            technology, and enterprise-wide AI deployment to bring better
+            context, stronger structure, deeper insights, and more consistent
+            portfolio guidance.
+          </p>
+        </header>
 
-            <div className="mt-8 flex flex-wrap gap-2">
-              {BIONIC_LAYERS.map((l) => (
-                <span
-                  key={l.title}
-                  className="inline-flex items-center gap-2 rounded-full border bg-white/60 px-3 py-1 text-[0.72rem] font-medium text-foreground/75 backdrop-blur"
-                  style={{ borderColor: l.border }}
+        {/* BOTTOM — text left, large radar right */}
+        <div className="mt-20 grid grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+          {/* Left — editorial stack */}
+          <ul className="space-y-10">
+            {BIONIC_NODES.map((n, i) => {
+              const isActive = highlighted === i;
+              return (
+                <li
+                  key={n.label}
+                  onMouseEnter={() => setHovered(i)}
+                  onMouseLeave={() => setHovered(null)}
+                  onFocus={() => setHovered(i)}
+                  onBlur={() => setHovered(null)}
+                  tabIndex={0}
+                  className="group relative flex gap-6 rounded-xl p-2 outline-none transition-all duration-700"
+                  style={{
+                    opacity: highlighted === null ? 1 : isActive ? 1 : 0.55,
+                  }}
                 >
                   <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ background: l.accent }}
                     aria-hidden
+                    className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-700"
+                    style={{
+                      background: n.color,
+                      transform: isActive ? "scale(1.5)" : "scale(1)",
+                      boxShadow: isActive ? `0 0 16px ${n.color}` : "none",
+                    }}
                   />
-                  {l.title}
-                </span>
-              ))}
-            </div>
-          </div>
+                  <div className="space-y-2">
+                    <h3
+                      className="font-display text-xl font-medium tracking-[-0.01em] transition-colors duration-700 sm:text-2xl"
+                      style={{
+                        color: isActive ? n.color : "var(--foreground)",
+                      }}
+                    >
+                      {n.label}
+                    </h3>
+                    <p className="max-w-md text-base font-light leading-relaxed text-muted-foreground">
+                      {n.desc}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
 
-          {/* RIGHT — layered ecosystem visual */}
-          <BionicEcosystem />
+          {/* Right — large embedded radar */}
+          <Radar sweepAngle={sweepAngle} highlighted={highlighted} />
         </div>
+
+        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+          So you can plan with clarity, invest with discipline, and work towards
+          meaningful goals — from a comfortable retirement to your child's
+          future and long-term wealth creation.
+        </p>
       </div>
     </section>
-  );
-}
-
-function BionicEcosystem() {
-  const positions = [
-    { top: "2%",  left: "2%",  width: "62%", z: 10, delay: "0.05s" },
-    { top: "28%", left: "16%", width: "66%", z: 20, delay: "0.20s" },
-    { top: "56%", left: "30%", width: "66%", z: 30, delay: "0.35s" },
-  ];
-  const nodes = [
-    { top: "8%",  left: "62%", size: 8,  color: "#6B8DC9", dx: "5px",  dy: "-7px", delay: "0s" },
-    { top: "18%", left: "92%", size: 6,  color: "#4FA896", dx: "-6px", dy: "6px",  delay: "1.2s" },
-    { top: "48%", left: "96%", size: 10, color: "#8E7CB8", dx: "-4px", dy: "-5px", delay: "2.4s" },
-    { top: "78%", left: "88%", size: 7,  color: "#6B8DC9", dx: "4px",  dy: "-6px", delay: "0.6s" },
-    { top: "90%", left: "55%", size: 5,  color: "#4FA896", dx: "-5px", dy: "5px",  delay: "1.8s" },
-    { top: "4%",  left: "30%", size: 6,  color: "#8E7CB8", dx: "6px",  dy: "4px",  delay: "3s" },
-  ];
-
-  return (
-    <div className="relative mx-auto aspect-[5/4.6] w-full max-w-[640px]">
-      {/* Soft pastel atmosphere */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[3rem]"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 70% 65%, rgba(142,124,184,0.16), transparent 70%), radial-gradient(50% 50% at 25% 30%, rgba(107,141,201,0.14), transparent 70%), radial-gradient(45% 45% at 55% 80%, rgba(79,168,150,0.12), transparent 70%)",
-        }}
-      />
-
-      {/* Dotted glowing core orb */}
-      <div
-        aria-hidden
-        className="eco-orb absolute right-[6%] top-[34%] h-[42%] w-[42%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9) 0%, rgba(232,228,244,0.7) 35%, rgba(180,168,214,0.55) 65%, rgba(120,108,168,0.35) 100%)",
-          boxShadow:
-            "0 30px 80px -30px rgba(110,90,170,0.35), inset 0 0 40px rgba(255,255,255,0.5)",
-        }}
-      >
-        <div
-          className="absolute inset-[18%] rounded-full opacity-70"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(80,70,140,0.55) 1px, transparent 1.4px)",
-            backgroundSize: "9px 9px",
-            maskImage:
-              "radial-gradient(circle at 50% 50%, black 55%, transparent 85%)",
-            WebkitMaskImage:
-              "radial-gradient(circle at 50% 50%, black 55%, transparent 85%)",
-          }}
-        />
-      </div>
-
-      {/* Connector flow lines */}
-      <svg
-        aria-hidden
-        viewBox="0 0 600 560"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
-        fill="none"
-      >
-        <path d="M 90 130 C 200 90, 330 110, 470 180" className="eco-flow" stroke="rgba(107,141,201,0.45)" strokeWidth="1" />
-        <path d="M 120 280 C 240 260, 360 290, 500 330" className="eco-flow" stroke="rgba(79,168,150,0.45)" strokeWidth="1" style={{ animationDelay: "1.5s" }} />
-        <path d="M 150 440 C 260 420, 380 430, 510 410" className="eco-flow" stroke="rgba(142,124,184,0.45)" strokeWidth="1" style={{ animationDelay: "3s" }} />
-      </svg>
-
-      {/* Floating micro nodes */}
-      {nodes.map((n, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="eco-node absolute rounded-full"
-          style={{
-            top: n.top,
-            left: n.left,
-            width: n.size,
-            height: n.size,
-            background: n.color,
-            opacity: 0.55,
-            boxShadow: `0 0 12px ${n.color}66`,
-            ["--drift-x" as string]: n.dx,
-            ["--drift-y" as string]: n.dy,
-            animationDelay: n.delay,
-          }}
-        />
-      ))}
-
-      {/* Three overlapping glass panels */}
-      {BIONIC_LAYERS.map((layer, i) => {
-        const p = positions[i];
-        return (
-          <div
-            key={layer.title}
-            className="eco-panel absolute rounded-2xl border p-4 backdrop-blur-xl sm:p-5"
-            style={{
-              top: p.top,
-              left: p.left,
-              width: p.width,
-              zIndex: p.z,
-              background: `linear-gradient(155deg, rgba(255,255,255,0.92) 0%, ${layer.soft} 100%)`,
-              borderColor: layer.border,
-              boxShadow:
-                "0 20px 50px -28px rgba(60,70,110,0.28), 0 2px 6px -2px rgba(60,70,110,0.06)",
-              animationDelay: p.delay,
-            }}
-          >
-            <div className="flex items-center gap-2">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ background: layer.accent, boxShadow: `0 0 10px ${layer.accent}` }}
-                aria-hidden
-              />
-              <span
-                className="text-[0.6rem] font-semibold uppercase tracking-[0.18em]"
-                style={{ color: layer.accent }}
-              >
-                Layer 0{i + 1}
-              </span>
-            </div>
-            <h3 className="mt-1 font-display text-[0.95rem] font-semibold tracking-[-0.01em] text-foreground sm:text-base">
-              {layer.title}
-            </h3>
-            <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
-              {layer.points.map((pt) => (
-                <li
-                  key={pt}
-                  className="flex items-center gap-1.5 text-[0.7rem] font-medium text-foreground/70"
-                >
-                  <span
-                    className="h-1 w-1 shrink-0 rounded-full"
-                    style={{ background: layer.accent }}
-                    aria-hidden
-                  />
-                  {pt}
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}
-    </div>
   );
 }
 

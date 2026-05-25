@@ -249,37 +249,10 @@
   animation: clarity-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Bionic ecosystem visual: ambient drifting nodes, slow pulsing orb,
-   gentle dashed connector flow. All motion is subtle. */
-@keyframes eco-drift {
-  0%   { transform: translate(0, 0); }
-  50%  { transform: translate(var(--drift-x, 6px), var(--drift-y, -8px)); }
-  100% { transform: translate(0, 0); }
-}
-@keyframes eco-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50%      { opacity: 0.85; transform: scale(1.04); }
-}
-@keyframes eco-flow {
-  0%   { stroke-dashoffset: 32; }
-  100% { stroke-dashoffset: 0; }
-}
-@keyframes eco-rise {
-  0%   { opacity: 0; transform: translateY(14px) scale(0.985); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.eco-node    { animation: eco-drift 9s ease-in-out infinite; }
-.eco-orb     { animation: eco-pulse 7s ease-in-out infinite; }
-.eco-flow    { stroke-dasharray: 4 6; animation: eco-flow 6s linear infinite; }
-.eco-panel   { animation: eco-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
 @media (prefers-reduced-motion: reduce) {
-  .problem-chip, .clarity-card,
-  .eco-node, .eco-orb, .eco-flow, .eco-panel {
+  .problem-chip, .clarity-card {
     animation: none !important;
     opacity: 1;
     transform: none;
   }
 }
-
