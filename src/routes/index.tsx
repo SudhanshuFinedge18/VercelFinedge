@@ -895,14 +895,22 @@ function StageStep({
   translateZ,
   color,
   glow,
-  label,
+  tone,
+  labels,
+  thickness,
+  rotate,
+  bright = false,
   ringIndex,
 }: {
   size: number;
   translateZ: number;
   color: string;
   glow: string;
-  label: string;
+  tone: string;
+  labels: string[];
+  thickness: number;
+  rotate: boolean;
+  bright?: boolean;
   ringIndex: number;
 }) {
   return (
@@ -916,53 +924,84 @@ function StageStep({
         transform: `translateZ(${translateZ}px)`,
       }}
     >
-      {/* Filled disc base */}
+      {/* Filled disc — darker tone for layered depth */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: `radial-gradient(circle at 50% 50%, rgba(15,40,80,0.45) 0%, rgba(8,22,52,0.85) 70%, rgba(4,14,36,0.95) 100%)`,
-          boxShadow: `inset 0 0 60px ${glow}, inset 0 0 0 1px ${color}`,
+          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(6,18,42,0.92) 75%, rgba(3,10,28,0.95) 100%)`,
+          boxShadow: `inset 0 0 ${bright ? 90 : 50}px ${glow}, inset 0 0 0 1px ${color}`,
         }}
       />
       {/* Outer crisp ring */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          border: `1px solid ${color}`,
-          boxShadow: `0 0 18px ${glow}, inset 0 0 12px ${glow}`,
+          border: `${thickness}px solid ${color}`,
+          boxShadow: `0 0 ${bright ? 28 : 14}px ${glow}, inset 0 0 ${bright ? 22 : 10}px ${glow}`,
         }}
       />
-      {/* Inner step rim highlight */}
+      {/* Inner rim highlight */}
       <div
-        className="absolute inset-[4%] rounded-full"
+        className="absolute inset-[3%] rounded-full"
         style={{
-          border: `1px solid rgba(180,220,255,0.18)`,
+          border: `1px solid rgba(200,230,255,${bright ? 0.32 : 0.14})`,
         }}
       />
-      {/* Rotating sweep accent */}
-      <div
-        className={ringIndex % 2 === 0 ? "absolute inset-0 bionic-orb-rot" : "absolute inset-0 bionic-orb-rot-rev"}
-        style={{ animationDuration: `${28 + ringIndex * 6}s` }}
-      >
+      {/* Rotating ecosystem sweep — only outermost ring */}
+      {rotate && (
         <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background: `conic-gradient(from 0deg, transparent 0%, ${glow} 14%, transparent 36%, transparent 100%)`,
-            mask: "radial-gradient(circle, transparent 70%, #000 72%, #000 100%)",
-            WebkitMask:
-              "radial-gradient(circle, transparent 70%, #000 72%, #000 100%)",
-          }}
-        />
-      </div>
-      {/* Step band label — rendered along the inner edge (front-facing) */}
-      <StageLabel size={size} label={label} />
+          className="absolute inset-0 bionic-orb-rot"
+          style={{ animationDuration: `${60 + ringIndex * 4}s` }}
+        >
+          <div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: `conic-gradient(from 0deg, transparent 0%, ${glow} 12%, transparent 32%, transparent 100%)`,
+              mask: "radial-gradient(circle, transparent 72%, #000 74%, #000 100%)",
+              WebkitMask:
+                "radial-gradient(circle, transparent 72%, #000 74%, #000 100%)",
+            }}
+          />
+        </div>
+      )}
+      {/* Distributed labels around the ring */}
+      {labels.map((label, i) => {
+        const total = labels.length;
+        // Front-facing arc: place across the lower hemisphere, evenly
+        const startDeg = 200;
+        const endDeg = 340;
+        const offsetDeg = startDeg + ((endDeg - startDeg) / total) * (i + 0.5);
+        return (
+          <StageLabel key={label} size={size} label={label} centerDeg={offsetDeg} />
+        );
+      })}
     </div>
   );
 }
 
-/* SVG curved label that sits across the front-facing edge of a step disc */
-function StageLabel({ size, label }: { size: number; label: string }) {
-  const id = `arc-${label.replace(/\s+/g, "-")}-${Math.round(size)}`;
+/* SVG curved label centered on a given polar angle around the ring */
+function StageLabel({
+  size,
+  label,
+  centerDeg,
+}: {
+  size: number;
+  label: string;
+  centerDeg: number;
+}) {
+  const id = `arc-${label.replace(/\s+/g, "-")}-${Math.round(size)}-${Math.round(centerDeg)}`;
+  // Arc spans ±20° from centerDeg, drawn on a 100x100 viewBox at radius 38
+  const arcSpan = 22;
+  const r = 38;
+  const cx = 50;
+  const cy = 50;
+  const a1 = ((centerDeg - arcSpan) * Math.PI) / 180;
+  const a2 = ((centerDeg + arcSpan) * Math.PI) / 180;
+  const x1 = cx + r * Math.cos(a1);
+  const y1 = cy + r * Math.sin(a1);
+  const x2 = cx + r * Math.cos(a2);
+  const y2 = cy + r * Math.sin(a2);
+  const sweep = 1; // counter-clockwise so text reads upright on lower arc
   return (
     <svg
       className="absolute inset-0 h-full w-full"
@@ -970,14 +1009,13 @@ function StageLabel({ size, label }: { size: number; label: string }) {
       style={{ overflow: "visible" }}
     >
       <defs>
-        {/* Front-facing arc: left to right across the lower half */}
-        <path id={id} d="M 12,52 A 38,38 0 0 0 88,52" fill="none" />
+        <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
       <text
-        fill="rgba(200,225,255,0.85)"
+        fill="rgba(210,232,255,0.9)"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "3.2px",
+          fontSize: "2.6px",
           letterSpacing: "0.5px",
           textTransform: "uppercase",
           fontWeight: 500,
@@ -991,30 +1029,43 @@ function StageLabel({ size, label }: { size: number; label: string }) {
   );
 }
 
-/* Small glowing node sphere positioned around the outer step */
-function StageNode({ label, x, y }: { label: string; x: number; y: number }) {
+/* Glowing node sphere with external label — sits on the outer ring */
+function StageNode({
+  label,
+  x,
+  y,
+  delay = 0,
+}: {
+  label: string;
+  x: number;
+  y: number;
+  delay?: number;
+}) {
   return (
     <div
       className="absolute"
       style={{
         left: x,
         top: y,
-        transform: "translate(-50%, -50%) translateZ(6px) rotateX(-64deg)",
+        transform: "translate(-50%, -50%) translateZ(8px) rotateX(-64deg)",
       }}
     >
-      <div
-        className="flex h-[52px] w-[52px] items-center justify-center rounded-full text-center"
-        style={{
-          background:
-            "radial-gradient(circle at 35% 30%, #6fd4e8 0%, #2a8fb8 55%, #0d3a5a 100%)",
-          boxShadow:
-            "inset 0 2px 4px rgba(255,255,255,0.55), inset 0 -8px 12px rgba(0,20,40,0.65), 0 0 18px rgba(100,200,230,0.55)",
-          border: "1px solid rgba(180,230,250,0.55)",
-        }}
-      >
+      <div className="flex flex-col items-center">
+        <div
+          className="h-[34px] w-[34px] rounded-full bionic-node-pulse"
+          style={{
+            background:
+              "radial-gradient(circle at 35% 28%, #d8f4ff 0%, #7cc6e8 38%, #2779a8 75%, #0d3a5a 100%)",
+            border: "1px solid rgba(200,235,255,0.7)",
+            animationDelay: `${delay}s`,
+          }}
+        />
         <span
-          className="px-1 text-[8.5px] font-medium leading-[1.05] text-white"
-          style={{ textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+          className="mt-1.5 text-[10px] font-medium leading-none text-white/85"
+          style={{
+            textShadow: "0 1px 4px rgba(0,10,30,0.85)",
+            letterSpacing: "0.02em",
+          }}
         >
           {label}
         </span>
