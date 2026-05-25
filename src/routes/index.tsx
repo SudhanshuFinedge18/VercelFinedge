@@ -1032,8 +1032,8 @@ function StageLabel({
         fill="#0e1530"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "5.4px",
-          letterSpacing: "0.5px",
+          fontSize: "3.6px",
+          letterSpacing: "0.3px",
           textTransform: "uppercase",
           fontWeight: 700,
           paintOrder: "stroke",
