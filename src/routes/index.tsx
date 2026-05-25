@@ -860,9 +860,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Spread evenly across the front-bottom arc (sin > 0 in CSS = below center)
-          const startDeg = 20;
-          const endDeg = 160;
+          // Left → right across the front-bottom arc (160° = left, 20° = right)
+          const startDeg = 160;
+          const endDeg = 20;
           const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
           const rad = (deg * Math.PI) / 180;
           // Outer ring becomes an ellipse with horiz radius ≈ W/2 and vert radius
