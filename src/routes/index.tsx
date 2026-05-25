@@ -878,7 +878,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          const t = total === 1 ? 0.5 : i / (total - 1);
+          const t = i / Math.max(1, total - 1);
           const x = W * (0.08 + t * 0.84);
           const y = H * 0.78;
           return (
