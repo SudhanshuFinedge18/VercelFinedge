@@ -980,17 +980,8 @@ function StageStep({
           />
         </div>
       )}
-      {/* Distributed labels around the ring */}
-      {labels.map((label, i) => {
-        const total = labels.length;
-        // Left → right across the front-bottom arc (150° = left, 30° = right)
-        const startDeg = 150;
-        const endDeg = 30;
-        const offsetDeg = startDeg + ((endDeg - startDeg) / total) * (i + 0.5);
-        return (
-          <StageLabel key={label} size={size} label={label} centerDeg={offsetDeg} />
-        );
-      })}
+      {/* Ring labels are rendered as a flat overlay outside the tilted stack */}
+
     </div>
   );
 }
