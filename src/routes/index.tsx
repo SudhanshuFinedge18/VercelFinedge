@@ -714,7 +714,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 1.35,
           height: W * 1.35,
           background:
-            "radial-gradient(circle, rgba(120,180,235,0.22) 0%, rgba(120,180,235,0.10) 40%, transparent 70%)",
+            "radial-gradient(circle, rgba(190,170,225,0.20) 0%, rgba(140,210,200,0.10) 45%, transparent 70%)",
           filter: "blur(36px)",
         }}
       />
