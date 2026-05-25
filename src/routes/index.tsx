@@ -653,9 +653,9 @@ function BionicCenterpiece() {
  * disc sits at the center, topped by a glowing intelligence orb.
  */
 function BionicStage({ compact = false }: { compact?: boolean }) {
-  const scale = compact ? 0.7 : 1;
-  const W = 580 * scale;
-  const H = 400 * scale;
+  const scale = compact ? 0.6 : 1;
+  const W = 760 * scale;
+  const H = 360 * scale;
 
   // 4-layer hierarchy (outer → inner)
   // Layer 3 — Ecosystem ring (subtle, rotating sweep, faintest border)
