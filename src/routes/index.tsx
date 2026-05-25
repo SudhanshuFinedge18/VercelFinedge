@@ -547,47 +547,45 @@ function BionicCenterpiece() {
         >
           <defs>
             <linearGradient id="bionicConnTop" x1="0.5" y1="1" x2="0.5" y2="0">
-              <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#6B8DC9" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#3F6CB5" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#3F6CB5" stopOpacity="0.04" />
             </linearGradient>
             <linearGradient id="bionicConnLeft" x1="1" y1="0.5" x2="0" y2="0.5">
-              <stop offset="0%" stopColor="#4FA896" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#4FA896" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#2E8C77" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#2E8C77" stopOpacity="0.04" />
             </linearGradient>
             <linearGradient id="bionicConnRight" x1="0" y1="0.5" x2="1" y2="0.5">
-              <stop offset="0%" stopColor="#8E7CB8" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#6D58A8" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#6D58A8" stopOpacity="0.04" />
             </linearGradient>
           </defs>
 
-          {/* Top panel ← core */}
           <path
             d="M 560 320 Q 560 220 560 150"
             stroke="url(#bionicConnTop)"
-            strokeWidth="1.2"
+            strokeWidth="0.75"
             fill="none"
             className="bionic-line-pulse"
             style={{ animationDelay: "0s" }}
           />
-          {/* Left panel ← platform-left */}
           <path
             d="M 410 470 Q 320 400 220 330"
             stroke="url(#bionicConnLeft)"
-            strokeWidth="1.2"
+            strokeWidth="0.75"
             fill="none"
             className="bionic-line-pulse"
             style={{ animationDelay: "1.2s" }}
           />
-          {/* Right panel ← platform-right */}
           <path
             d="M 710 470 Q 800 400 900 330"
             stroke="url(#bionicConnRight)"
-            strokeWidth="1.2"
+            strokeWidth="0.75"
             fill="none"
             className="bionic-line-pulse"
             style={{ animationDelay: "2.4s" }}
           />
         </svg>
+
 
         {/* Ambient ground wash beneath the platform */}
         <div
