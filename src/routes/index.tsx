@@ -956,7 +956,7 @@ function StageStep({
       <div
         className="absolute inset-[3%] rounded-full"
         style={{
-          border: `1px solid rgba(200,230,255,${bright ? 0.32 : 0.14})`,
+          border: `1px solid rgba(120,110,160,${bright ? 0.22 : 0.10})`,
         }}
       />
       {/* Rotating ecosystem sweep — only outermost ring */}
