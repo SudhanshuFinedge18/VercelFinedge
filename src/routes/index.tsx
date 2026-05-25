@@ -860,17 +860,19 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Spread evenly across lower arc, angles 200° → 340° (centered at 270°/bottom)
-          const startDeg = 200;
-          const endDeg = 340;
+          // Spread evenly across the front-bottom arc (sin > 0 in CSS = below center)
+          const startDeg = 20;
+          const endDeg = 160;
           const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
           const rad = (deg * Math.PI) / 180;
-          // Outer ring becomes an ellipse with horiz radius ≈ W/2 and vert radius ≈ W/2 * cos(70°) ≈ W*0.171.
-          // Ring center sits at vertical 50% of stage. Add slight padding so labels read.
+          // Outer ring becomes an ellipse with horiz radius ≈ W/2 and vert radius
+          // ≈ W/2 * cos(70°) ≈ W*0.171 after the rotateX(70°) tilt.
           const cx = W * 0.5;
-          const cy = H * 0.52;
-          const rx = W * 0.49;
-          const ry = W * 0.18;
+          const cy = H * 0.55;
+          const rx = W * 0.48;
+          const ry = W * 0.20;
+          const x = cx + rx * Math.cos(rad);
+          const y = cy + ry * Math.sin(rad);
           const x = cx + rx * Math.cos(rad);
           const y = cy + ry * Math.sin(rad);
           return (
