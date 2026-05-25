@@ -461,81 +461,42 @@ function ProblemSection() {
 
 /* ---------------- 3. Bionic Model ---------------- */
 
-const BIONIC_NODES = [
+const BIONIC_LAYERS = [
   {
     color: "#6B8DC9", // soft blue
+    soft: "rgba(107,141,201,0.14)",
     label: "Dedicated Investment Managers",
     desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
-    angle: 270, // top
   },
   {
     color: "#4FA896", // aqua green
+    soft: "rgba(79,168,150,0.14)",
     label: "Intelligent Tech Stack",
     desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
-    angle: 30, // bottom-right
   },
   {
     color: "#8E7CB8", // muted purple
+    soft: "rgba(142,124,184,0.16)",
     label: "Enterprise-Wide AI Deployment",
     desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
-    angle: 150, // bottom-left
   },
 ] as const;
 
-// Phase timings (ms) for the full cycle. Pause on node, then ease to next.
-const PAUSE_MS = 2600;
-const TWEEN_MS = 2200;
-const CYCLE_MS = (PAUSE_MS + TWEEN_MS) * 3;
-
-function easeInOut(t: number) {
-  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-}
-
 function OperatingModel() {
-  const [active, setActive] = useState<number>(0); // currently highlighted node (during pause)
-  const [sweepAngle, setSweepAngle] = useState<number>(BIONIC_NODES[0].angle);
-  const [hovered, setHovered] = useState<number | null>(null);
-  const startRef = useRef<number>(0);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const tick = (now: number) => {
-      if (!startRef.current) startRef.current = now;
-      const t = (now - startRef.current) % CYCLE_MS;
-      const phase = PAUSE_MS + TWEEN_MS;
-      const idx = Math.floor(t / phase);
-      const local = t - idx * phase;
-
-      const fromNode = BIONIC_NODES[idx];
-      const toNode = BIONIC_NODES[(idx + 1) % BIONIC_NODES.length];
-
-      if (local < PAUSE_MS) {
-        // pause on fromNode
-        setActive(idx);
-        setSweepAngle(fromNode.angle);
-      } else {
-        // tween from fromNode to toNode along the shortest path
-        const k = easeInOut((local - PAUSE_MS) / TWEEN_MS);
-        let delta = toNode.angle - fromNode.angle;
-        // normalise to nearest direction (always go clockwise around triangle)
-        if (delta < 0) delta += 360;
-        setActive(-1);
-        setSweepAngle(fromNode.angle + delta * k);
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  const highlighted = hovered ?? (active >= 0 ? active : null);
-
   return (
-    <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        {/* TOP — expansive editorial header */}
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Page-level soft wash so the centerpiece dissolves into the background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 mx-auto h-[680px] max-w-5xl -translate-y-1/2 rounded-full opacity-70"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(140,170,210,0.18), transparent 70%), radial-gradient(closest-side at 30% 70%, rgba(79,168,150,0.14), transparent 65%), radial-gradient(closest-side at 75% 30%, rgba(142,124,184,0.14), transparent 65%)",
+          filter: "blur(40px)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-5xl text-center">
           <h2 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
             The Bionic Model That Helps You{" "}
@@ -544,64 +505,15 @@ function OperatingModel() {
             </span>
           </h2>
           <p className="mx-auto mt-8 max-w-3xl text-pretty text-lg font-light leading-relaxed text-muted-foreground">
-            FinEdge combines dedicated investment managers, intelligent
-            technology, and enterprise-wide AI deployment to bring better
-            context, stronger structure, deeper insights, and more consistent
-            portfolio guidance.
+            A central intelligent investing core, supported by three connected
+            layers — dedicated managers, intelligent technology, and
+            enterprise-wide AI.
           </p>
         </header>
 
-        {/* BOTTOM — text left, large radar right */}
-        <div className="mt-20 grid grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
-          {/* Left — editorial stack */}
-          <ul className="space-y-10">
-            {BIONIC_NODES.map((n, i) => {
-              const isActive = highlighted === i;
-              return (
-                <li
-                  key={n.label}
-                  onMouseEnter={() => setHovered(i)}
-                  onMouseLeave={() => setHovered(null)}
-                  onFocus={() => setHovered(i)}
-                  onBlur={() => setHovered(null)}
-                  tabIndex={0}
-                  className="group relative flex gap-6 rounded-xl p-2 outline-none transition-all duration-700"
-                  style={{
-                    opacity: highlighted === null ? 1 : isActive ? 1 : 0.55,
-                  }}
-                >
-                  <span
-                    aria-hidden
-                    className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-700"
-                    style={{
-                      background: n.color,
-                      transform: isActive ? "scale(1.5)" : "scale(1)",
-                      boxShadow: isActive ? `0 0 16px ${n.color}` : "none",
-                    }}
-                  />
-                  <div className="space-y-2">
-                    <h3
-                      className="font-display text-xl font-medium tracking-[-0.01em] transition-colors duration-700 sm:text-2xl"
-                      style={{
-                        color: isActive ? n.color : "var(--foreground)",
-                      }}
-                    >
-                      {n.label}
-                    </h3>
-                    <p className="max-w-md text-base font-light leading-relaxed text-muted-foreground">
-                      {n.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        <BionicCenterpiece />
 
-          {/* Right — large embedded radar */}
-          <Radar sweepAngle={sweepAngle} highlighted={highlighted} />
-        </div>
-
-        <p className="mx-auto mt-24 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
           So you can plan with clarity, invest with discipline, and work towards
           meaningful goals — from a comfortable retirement to your child's
           future and long-term wealth creation.
@@ -611,239 +523,280 @@ function OperatingModel() {
   );
 }
 
-function Radar({
-  sweepAngle,
-  highlighted,
-}: {
-  sweepAngle: number;
-  highlighted: number | null;
-}) {
-  const activeColor =
-    highlighted !== null ? BIONIC_NODES[highlighted].color : "#6B8DC9";
-
+/**
+ * The centerpiece: a glowing orb with concentric platform rings at the center,
+ * three floating panels around it on desktop, connected by thin softly-pulsing
+ * SVG lines. On mobile the panels stack vertically below a smaller orb.
+ */
+function BionicCenterpiece() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[640px]">
-      {/* Ambient wash — dissolves the radar into the page, no hard edge */}
+    <div className="relative mt-16 lg:mt-24">
+      {/* DESKTOP — orb + connector svg + absolutely positioned panels */}
+      <div className="relative mx-auto hidden h-[640px] w-full max-w-[1120px] lg:block">
+        {/* Connector lines (behind panels, above orb glow) */}
+        <svg
+          aria-hidden
+          viewBox="0 0 1120 640"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="bionicConnA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#6B8DC9" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="bionicConnB" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4FA896" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#4FA896" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="bionicConnC" x1="0.5" y1="1" x2="0.5" y2="0">
+              <stop offset="0%" stopColor="#8E7CB8" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.05" />
+            </linearGradient>
+          </defs>
+
+          {/* Panel A (top-left) → core */}
+          <path
+            d="M 250 170 Q 400 260 560 320"
+            stroke="url(#bionicConnA)"
+            strokeWidth="1.2"
+            fill="none"
+            className="bionic-line-pulse"
+            style={{ animationDelay: "0s" }}
+          />
+          {/* Panel B (top-right) → core */}
+          <path
+            d="M 870 170 Q 720 260 560 320"
+            stroke="url(#bionicConnB)"
+            strokeWidth="1.2"
+            fill="none"
+            className="bionic-line-pulse"
+            style={{ animationDelay: "1.2s" }}
+          />
+          {/* Panel C (bottom-center) → core */}
+          <path
+            d="M 560 540 Q 560 440 560 340"
+            stroke="url(#bionicConnC)"
+            strokeWidth="1.2"
+            fill="none"
+            className="bionic-line-pulse"
+            style={{ animationDelay: "2.4s" }}
+          />
+        </svg>
+
+        {/* Central orb stack */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+          <BionicOrb size={320} />
+        </div>
+
+        {/* Three floating panels */}
+        <div
+          className="absolute left-0 top-[60px] w-[300px] bionic-panel-float"
+          style={{ animationDelay: "0s" }}
+        >
+          <BionicPanel layer={BIONIC_LAYERS[0]} align="left" />
+        </div>
+        <div
+          className="absolute right-0 top-[60px] w-[300px] bionic-panel-float"
+          style={{ animationDelay: "2.3s" }}
+        >
+          <BionicPanel layer={BIONIC_LAYERS[1]} align="right" />
+        </div>
+        <div
+          className="absolute bottom-[20px] left-1/2 w-[340px] -translate-x-1/2 bionic-panel-float"
+          style={{ animationDelay: "4.6s" }}
+        >
+          <BionicPanel layer={BIONIC_LAYERS[2]} align="center" />
+        </div>
+      </div>
+
+      {/* MOBILE / TABLET — orb above, panels stacked */}
+      <div className="lg:hidden">
+        <div className="mx-auto flex justify-center">
+          <BionicOrb size={260} />
+        </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {BIONIC_LAYERS.map((layer) => (
+            <BionicPanel key={layer.label} layer={layer} align="left" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BionicOrb({ size }: { size: number }) {
+  return (
+    <div
+      className="relative"
+      style={{ width: size, height: size }}
+      aria-hidden
+    >
+      {/* Outer ambient halo */}
       <div
-        aria-hidden
-        className="absolute inset-[-18%] rounded-full"
+        className="absolute inset-[-22%] rounded-full bionic-orb-breathe"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.22), transparent 65%)",
-          filter: "blur(50px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-[-10%] rounded-full mix-blend-multiply"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 75%, rgba(79,168,150,0.18), transparent 55%), radial-gradient(circle at 75% 28%, rgba(142,124,184,0.18), transparent 55%)",
-          filter: "blur(40px)",
+            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.30), transparent 65%), radial-gradient(circle at 30% 70%, rgba(79,168,150,0.22), transparent 60%), radial-gradient(circle at 70% 30%, rgba(142,124,184,0.22), transparent 60%)",
+          filter: "blur(28px)",
         }}
       />
 
-      {/* Glass disc */}
+      {/* Outer platform ring — slow rotation */}
+      <div className="absolute inset-0 bionic-orb-rot-rev">
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "conic-gradient(from 0deg, rgba(107,141,201,0.0), rgba(107,141,201,0.55) 25%, rgba(79,168,150,0.0) 45%, rgba(142,124,184,0.55) 70%, rgba(107,141,201,0.0) 100%)",
+            mask: "radial-gradient(circle, transparent 47%, #000 48%, #000 50%, transparent 51%)",
+            WebkitMask:
+              "radial-gradient(circle, transparent 47%, #000 48%, #000 50%, transparent 51%)",
+            opacity: 0.85,
+          }}
+        />
+      </div>
+
+      {/* Mid platform ring — opposite rotation */}
+      <div className="absolute inset-[8%] bionic-orb-rot">
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "conic-gradient(from 90deg, rgba(79,168,150,0.0), rgba(79,168,150,0.5) 30%, rgba(107,141,201,0.0) 55%, rgba(142,124,184,0.45) 80%, rgba(79,168,150,0.0) 100%)",
+            mask: "radial-gradient(circle, transparent 45%, #000 46%, #000 49%, transparent 50%)",
+            WebkitMask:
+              "radial-gradient(circle, transparent 45%, #000 46%, #000 49%, transparent 50%)",
+            opacity: 0.75,
+          }}
+        />
+      </div>
+
+      {/* Static thin guide rings */}
       <div
-        aria-hidden
         className="absolute inset-[4%] rounded-full"
         style={{
+          border: "1px solid rgba(120,150,190,0.18)",
+        }}
+      />
+      <div
+        className="absolute inset-[14%] rounded-full bionic-ring-drift"
+        style={{
+          border: "1px dashed rgba(120,150,190,0.16)",
+          animationDelay: "0s",
+        }}
+      />
+      <div
+        className="absolute inset-[24%] rounded-full bionic-ring-drift"
+        style={{
+          border: "1px solid rgba(140,170,210,0.12)",
+          animationDelay: "3s",
+        }}
+      />
+
+      {/* Core glass orb */}
+      <div
+        className="absolute inset-[32%] rounded-full bionic-orb-breathe"
+        style={{
           background:
-            "radial-gradient(circle at 32% 26%, rgba(255,255,255,0.98), rgba(247,250,255,0.88) 55%, rgba(232,240,250,0.7) 100%)",
+            "radial-gradient(circle at 32% 28%, #ffffff 0%, rgba(235,242,252,0.95) 35%, rgba(200,222,238,0.85) 65%, rgba(190,200,225,0.7) 100%)",
           boxShadow: [
-            "inset 0 2px 4px rgba(255,255,255,0.95)",
-            "inset 0 -20px 60px rgba(140,170,210,0.16)",
-            "0 30px 80px -30px rgba(70,100,150,0.35)",
-            "0 0 0 1px rgba(140,170,210,0.16)",
+            "inset 0 3px 6px rgba(255,255,255,0.95)",
+            "inset 0 -18px 40px rgba(120,150,200,0.30)",
+            "0 0 60px rgba(120,160,210,0.45)",
+            "0 0 100px rgba(142,124,184,0.30)",
+            "0 25px 50px -20px rgba(70,100,150,0.40)",
           ].join(", "),
         }}
       />
 
-      {/* Inner specular highlight */}
+      {/* Core color wash — soft blue → aqua → purple, slowly rotating */}
       <div
-        aria-hidden
-        className="absolute left-[12%] top-[10%] h-[24%] w-[34%] rounded-full"
+        className="absolute inset-[34%] rounded-full bionic-orb-rot"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%)",
-          filter: "blur(8px)",
+            "conic-gradient(from 0deg, rgba(107,141,201,0.35), rgba(79,168,150,0.30), rgba(142,124,184,0.35), rgba(107,141,201,0.35))",
+          mixBlendMode: "screen",
+          opacity: 0.55,
+          filter: "blur(6px)",
         }}
       />
 
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute inset-0 h-full w-full"
-        aria-hidden
-      >
-        <defs>
-          <radialGradient id="bionicCoreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="40%" stopColor={activeColor} stopOpacity="0.45" />
-            <stop offset="100%" stopColor={activeColor} stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="bionicRing" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.55" />
-            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.55" />
-          </linearGradient>
-          <linearGradient id="bionicRingSoft" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.28" />
-            <stop offset="50%" stopColor="#4FA896" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.28" />
-          </linearGradient>
-          {/* Soft sweep cone — fades from leading edge to transparent */}
-          <linearGradient
-            id="bionicSweep"
-            x1="0"
-            y1="0"
-            x2="1"
-            y2="0"
-            gradientUnits="objectBoundingBox"
-          >
-            <stop offset="0%" stopColor={activeColor} stopOpacity="0" />
-            <stop offset="70%" stopColor={activeColor} stopOpacity="0.08" />
-            <stop offset="100%" stopColor={activeColor} stopOpacity="0.28" />
-          </linearGradient>
-        </defs>
+      {/* Specular highlight */}
+      <div
+        className="absolute left-[36%] top-[34%] h-[12%] w-[16%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse, rgba(255,255,255,0.9), rgba(255,255,255,0) 70%)",
+          filter: "blur(4px)",
+        }}
+      />
 
-        {/* Central soft glow under the core */}
-        <circle
-          cx="100"
-          cy="100"
-          r="46"
-          fill="url(#bionicCoreGlow)"
-          style={{ transition: "all 1s ease" }}
-        />
-
-        {/* Concentric thin rings */}
-        {[88, 70, 52, 34].map((r, idx) => (
-          <circle
-            key={r}
-            cx="100"
-            cy="100"
-            r={r}
-            fill="none"
-            stroke={
-              idx % 2 === 0 ? "url(#bionicRing)" : "url(#bionicRingSoft)"
-            }
-            strokeWidth={idx === 0 ? 0.7 : 0.5}
-          />
-        ))}
-
-        {/* Subtle crosshairs */}
-        <line
-          x1="100"
-          y1="14"
-          x2="100"
-          y2="186"
-          stroke="rgba(110,135,175,0.15)"
-          strokeWidth="0.35"
-          strokeDasharray="1.5 3"
-        />
-        <line
-          x1="14"
-          y1="100"
-          x2="186"
-          y2="100"
-          stroke="rgba(110,135,175,0.15)"
-          strokeWidth="0.35"
-          strokeDasharray="1.5 3"
-        />
-
-        {/* Sweep — soft cone rotating around the center */}
-        <g
-          style={{
-            transform: `rotate(${sweepAngle + 90}deg)`,
-            transformOrigin: "100px 100px",
-            transition: "transform 0.05s linear",
-          }}
-        >
-          {/* Wide soft cone */}
-          <path
-            d="M100,100 L100,12 A88,88 0 0 1 162.2,37.8 Z"
-            fill="url(#bionicSweep)"
-            opacity="0.9"
-            style={{ transition: "fill 1.2s ease" }}
-          />
-          {/* Crisp leading edge */}
-          <line
-            x1="100"
-            y1="100"
-            x2="162.2"
-            y2="37.8"
-            stroke={activeColor}
-            strokeOpacity="0.45"
-            strokeWidth="0.6"
-            style={{ transition: "stroke 1.2s ease" }}
-          />
-        </g>
-
-        {/* Core */}
-        <circle cx="100" cy="100" r="9" fill="#ffffff" opacity="0.7" />
-        <circle
-          cx="100"
-          cy="100"
-          r="6"
-          fill="#ffffff"
-          stroke="rgba(120,145,185,0.4)"
-          strokeWidth="0.5"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="2.6"
-          fill={activeColor}
-          style={{
-            transition: "fill 1s ease",
-            filter: `drop-shadow(0 0 4px ${activeColor})`,
-          }}
-        />
-
-        {/* Three nodes on the outer ring */}
-        {BIONIC_NODES.map((n, i) => {
-          const rad = (n.angle * Math.PI) / 180;
-          const cx = 100 + Math.cos(rad) * 88;
-          const cy = 100 + Math.sin(rad) * 88;
-          const isActive = highlighted === i;
-          return (
-            <g key={n.label}>
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActive ? 13 : 6}
-                fill={n.color}
-                opacity={isActive ? 0.22 : 0.08}
-                style={{ transition: "all 0.9s ease" }}
-              />
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActive ? 6.5 : 4}
-                fill={n.color}
-                opacity={isActive ? 0.4 : 0.18}
-                style={{ transition: "all 0.9s ease" }}
-              />
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActive ? 3.8 : 2.8}
-                fill="#ffffff"
-                stroke={n.color}
-                strokeWidth={isActive ? 1.4 : 1}
-                style={{
-                  transition: "all 0.9s ease",
-                  filter: isActive
-                    ? `drop-shadow(0 0 6px ${n.color})`
-                    : `drop-shadow(0 0 2px ${n.color}66)`,
-                }}
-              />
-            </g>
-          );
-        })}
-      </svg>
+      {/* Innermost tiny dot */}
+      <div
+        className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background: "#ffffff",
+          boxShadow: "0 0 12px rgba(120,160,210,0.8)",
+        }}
+      />
     </div>
   );
 }
+
+function BionicPanel({
+  layer,
+  align,
+}: {
+  layer: (typeof BIONIC_LAYERS)[number];
+  align: "left" | "right" | "center";
+}) {
+  return (
+    <article
+      className="relative rounded-2xl border border-border/70 bg-white/85 p-5 backdrop-blur-md sm:p-6"
+      style={{
+        boxShadow: [
+          "0 1px 0 rgba(255,255,255,0.9) inset",
+          "0 20px 50px -25px rgba(60,90,140,0.30)",
+          "0 8px 24px -16px rgba(60,90,140,0.20)",
+        ].join(", "),
+      }}
+    >
+      {/* Soft tint corner */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-70"
+        style={{
+          background: `radial-gradient(circle at ${align === "right" ? "85% 0%" : align === "left" ? "15% 0%" : "50% 0%"}, ${layer.soft}, transparent 60%)`,
+        }}
+      />
+
+      <div className="relative flex items-center gap-2">
+        <span
+          className="h-2 w-2 rounded-full"
+          style={{
+            background: layer.color,
+            boxShadow: `0 0 10px ${layer.color}`,
+          }}
+          aria-hidden
+        />
+        <span className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          Layer
+        </span>
+      </div>
+
+      <h3
+        className="relative mt-2 font-display text-base font-semibold leading-tight tracking-[-0.01em] sm:text-lg"
+        style={{ color: "var(--foreground)" }}
+      >
+        {layer.label}
+      </h3>
+      <p className="relative mt-2 text-[0.82rem] font-light leading-relaxed text-muted-foreground sm:text-sm">
+        {layer.desc}
+      </p>
+    </article>
+  );
+}
+
 
 
 

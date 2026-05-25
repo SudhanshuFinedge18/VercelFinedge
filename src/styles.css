@@ -256,3 +256,43 @@
     transform: none;
   }
 }
+
+/* Bionic centerpiece — slow orb rotation, ring drift, line pulse, panel float */
+@keyframes bionic-orb-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes bionic-orb-spin-rev {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes bionic-ring-drift {
+  0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.85; }
+  50%      { transform: rotate(8deg) scale(1.015); opacity: 1; }
+}
+@keyframes bionic-orb-breathe {
+  0%, 100% { transform: scale(1); filter: blur(0.5px) brightness(1); }
+  50%      { transform: scale(1.04); filter: blur(0.5px) brightness(1.06); }
+}
+@keyframes bionic-line-pulse {
+  0%, 100% { stroke-opacity: 0.25; }
+  50%      { stroke-opacity: 0.7; }
+}
+@keyframes bionic-panel-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.bionic-orb-rot     { animation: bionic-orb-spin 38s linear infinite; transform-origin: center; }
+.bionic-orb-rot-rev { animation: bionic-orb-spin-rev 48s linear infinite; transform-origin: center; }
+.bionic-ring-drift  { animation: bionic-ring-drift 14s ease-in-out infinite; transform-origin: center; }
+.bionic-orb-breathe { animation: bionic-orb-breathe 9s ease-in-out infinite; transform-origin: center; }
+.bionic-line-pulse  { animation: bionic-line-pulse 4.5s ease-in-out infinite; }
+.bionic-panel-float { animation: bionic-panel-float 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bionic-orb-rot, .bionic-orb-rot-rev, .bionic-ring-drift,
+  .bionic-orb-breathe, .bionic-line-pulse, .bionic-panel-float {
+    animation: none !important;
+  }
+}
