@@ -1183,15 +1183,14 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="relative overflow-hidden rounded-[16px] border border-white/10 px-5 py-4 backdrop-blur-md sm:px-5 sm:py-5"
+      className="relative overflow-hidden rounded-[14px] border border-white/[0.06] px-5 py-4 backdrop-blur-md"
       style={{
         background:
-          "linear-gradient(180deg, rgba(20,50,95,0.78) 0%, rgba(10,30,65,0.85) 100%)",
+          "linear-gradient(180deg, rgba(18,42,82,0.55) 0%, rgba(8,24,55,0.62) 100%)",
         boxShadow: [
-          "0 1px 0 rgba(255,255,255,0.08) inset",
-          "0 0 0 1px rgba(120,180,230,0.10) inset",
-          "0 24px 48px -22px rgba(0,10,30,0.65)",
-          `0 0 40px -10px ${layer.color}55`,
+          "0 1px 0 rgba(255,255,255,0.05) inset",
+          "0 18px 38px -24px rgba(0,8,24,0.6)",
+          `0 0 28px -14px ${layer.color}40`,
         ].join(", "),
       }}
     >
@@ -1199,33 +1198,33 @@ function BionicPanel({
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}33, transparent 65%)`,
+          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}1f, transparent 65%)`,
         }}
       />
 
       <div className="relative flex items-center gap-2">
         <span
-          className="h-1.5 w-1.5 rounded-full"
-          style={{ background: layer.color, boxShadow: `0 0 10px ${layer.color}` }}
+          className="h-1 w-1 rounded-full"
+          style={{ background: layer.color, boxShadow: `0 0 8px ${layer.color}` }}
           aria-hidden
         />
         <span
-          className="text-[0.62rem] font-medium uppercase tracking-[0.22em]"
-          style={{ color: "#cfe4ff" }}
+          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-white/60"
         >
           {layer.tag}
         </span>
       </div>
 
-      <h3 className="relative mt-2.5 font-display text-[1.02rem] font-medium leading-[1.2] tracking-[-0.012em] text-white sm:text-[1.08rem]">
+      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-white/95">
         {layer.label}
       </h3>
-      <p className="relative mt-2 text-[0.8rem] font-light leading-[1.55] text-white/70 sm:text-[0.82rem]">
+      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-white/55">
         {layer.desc}
       </p>
     </article>
   );
 }
+
 
 
 
