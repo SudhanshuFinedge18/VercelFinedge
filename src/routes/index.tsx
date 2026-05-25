@@ -587,11 +587,11 @@ function BionicCenterpiece() {
   return (
     <div className="relative mt-12 lg:mt-16">
       {/* DESKTOP / TABLET */}
-      <div className="relative mx-auto hidden h-[560px] w-full max-w-[1180px] md:block">
+      <div className="relative mx-auto hidden h-[520px] w-full max-w-[1040px] md:block">
         {/* Single soft connector — top panel to orb */}
         <svg
           aria-hidden
-          viewBox="0 0 1180 560"
+          viewBox="0 0 1040 520"
           className="pointer-events-none absolute inset-0 z-20 h-full w-full"
         >
           <defs>
@@ -607,8 +607,8 @@ function BionicCenterpiece() {
               </feMerge>
             </filter>
           </defs>
-          <path d="M 590 260 Q 590 180 590 110" stroke="url(#bConnT)" strokeWidth="1.2" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
-          <path d="M 590 260 Q 590 180 590 110" stroke="#EEE4FF" strokeOpacity="0.85" strokeWidth="1.4" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
+          <path d="M 520 230 Q 520 170 520 120" stroke="url(#bConnT)" strokeWidth="1.2" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
+          <path d="M 520 230 Q 520 170 520 120" stroke="#EEE4FF" strokeOpacity="0.85" strokeWidth="1.4" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
         </svg>
 
 
@@ -618,18 +618,19 @@ function BionicCenterpiece() {
         </div>
 
         {/* Top center panel — Intelligence */}
-        <div className="absolute left-1/2 top-0 z-30 w-[320px] -translate-x-1/2 bionic-panel-float">
+        <div className="absolute left-1/2 top-4 z-30 w-[320px] -translate-x-1/2 bionic-panel-float">
           <BionicPanel layer={BIONIC_LAYERS[2]} align="center" />
         </div>
         {/* Left panel — Human */}
-        <div className="absolute left-2 top-[130px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "2.1s" }}>
+        <div className="absolute left-[60px] top-[150px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "2.1s" }}>
           <BionicPanel layer={BIONIC_LAYERS[0]} align="left" />
         </div>
         {/* Right panel — Technology */}
-        <div className="absolute right-2 top-[130px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "4.2s" }}>
+        <div className="absolute right-[60px] top-[150px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "4.2s" }}>
           <BionicPanel layer={BIONIC_LAYERS[1]} align="right" />
         </div>
       </div>
+
 
       {/* MOBILE only */}
       <div className="md:hidden">
