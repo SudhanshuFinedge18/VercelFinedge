@@ -983,9 +983,9 @@ function StageStep({
       {/* Distributed labels around the ring */}
       {labels.map((label, i) => {
         const total = labels.length;
-        // Front-facing arc: place across the lower hemisphere, evenly
-        const startDeg = 200;
-        const endDeg = 340;
+        // Front-facing arc after rotateX tilt = SVG lower hemisphere (sin > 0)
+        const startDeg = 30;
+        const endDeg = 150;
         const offsetDeg = startDeg + ((endDeg - startDeg) / total) * (i + 0.5);
         return (
           <StageLabel key={label} size={size} label={label} centerDeg={offsetDeg} />
