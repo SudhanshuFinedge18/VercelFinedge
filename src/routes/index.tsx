@@ -550,31 +550,34 @@ function OperatingModel() {
 
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <header className="mx-auto max-w-5xl text-center">
-          <h2 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-white sm:text-5xl lg:text-6xl">
-            The Bionic Model That Helps You{" "}
+        <header className="mx-auto max-w-4xl text-center">
+          <span className="inline-block text-[0.7rem] font-medium uppercase tracking-[0.28em] text-white/55">
+            The Bionic Model
+          </span>
+          <h2 className="mt-5 text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
+            One integrated ecosystem.{" "}
             <span className="font-light text-white/55">
-              Become a Better Investor
+              Human expertise, intelligent technology, and AI — working as one.
             </span>
           </h2>
-          <p className="mx-auto mt-8 max-w-3xl text-pretty text-lg font-light leading-relaxed text-white/65">
+          <p className="mx-auto mt-7 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/60 sm:text-[1.05rem]">
             A central intelligent investing core, supported by three connected
-            layers — dedicated managers, intelligent technology, and
-            enterprise-wide AI.
+            layers that quietly compound into better decisions over time.
           </p>
         </header>
 
         <BionicCenterpiece />
 
-        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-white/70 sm:text-lg">
-          So you can plan with clarity, invest with discipline, and work towards
-          meaningful goals — from a comfortable retirement to your child's
-          future and long-term wealth creation.
+        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-white/65 sm:text-[1.05rem]">
+          So investors can plan with clarity, stay disciplined through market
+          cycles, and work towards meaningful goals — from retirement to
+          children's education and long-term wealth creation.
         </p>
       </div>
     </section>
   );
 }
+
 
 /**
  * Tiered amphitheater platform with three stepped ring bands, small node
