@@ -507,18 +507,47 @@ function OperatingModel() {
       className="relative overflow-hidden border-y border-[#0b1a33]"
       style={{
         background:
-          "radial-gradient(ellipse 100% 70% at 50% 55%, #0d2347 0%, #081a36 40%, #04102a 75%, #020a1f 100%)",
+          "radial-gradient(ellipse 110% 75% at 50% 60%, #102a52 0%, #0a1f42 35%, #061734 65%, #030c22 100%)",
       }}
     >
-      {/* Star/grid floor wash */}
+      {/* Atmospheric depth — huge soft blurred orbs behind the platform */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        className="pointer-events-none absolute left-1/2 top-[55%] -z-0 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
         style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 30%, rgba(120,170,230,0.18), transparent 40%), radial-gradient(circle at 80% 20%, rgba(140,110,220,0.14), transparent 45%), radial-gradient(circle at 50% 90%, rgba(80,200,200,0.18), transparent 55%)",
+          background:
+            "radial-gradient(closest-side, rgba(120,180,235,0.28), rgba(120,180,235,0.06) 55%, transparent 75%)",
+          filter: "blur(40px)",
         }}
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-60"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(120,230,210,0.22), transparent 70%)",
+          filter: "blur(60px)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-60"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(180,150,235,0.22), transparent 70%)",
+          filter: "blur(60px)",
+        }}
+      />
+      {/* Subtle grain */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E\")",
+        }}
+      />
+
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-5xl text-center">
