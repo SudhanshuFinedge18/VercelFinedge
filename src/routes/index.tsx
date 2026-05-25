@@ -584,17 +584,15 @@ function OperatingModel() {
  * floating glass panels (top-center, left, right) connected to the platform
  * edge via thin curved lines.
  */
-function BionicCenterpiece() {
-  // Path definitions reused for both the static line and the traveling pulse
+  // Only the top connector remains — side cards feel connected through the
+  // ecosystem visual, not pointer lines.
   const PATH_T = "M 590 320 Q 590 230 590 150";
-  const PATH_L = "M 470 360 Q 380 310 270 250";
-  const PATH_R = "M 710 360 Q 800 310 910 250";
 
   return (
     <div className="relative mt-12 lg:mt-16">
       {/* DESKTOP */}
       <div className="relative mx-auto hidden h-[640px] w-full max-w-[1180px] lg:block">
-        {/* Curved connector lines with soft glow + traveling light pulses */}
+        {/* Single soft connector — top panel to orb */}
         <svg
           aria-hidden
           viewBox="0 0 1180 640"
@@ -602,16 +600,8 @@ function BionicCenterpiece() {
         >
           <defs>
             <linearGradient id="bConnT" x1="0.5" y1="1" x2="0.5" y2="0">
-              <stop offset="0%" stopColor="#9FD6FF" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#9FD6FF" stopOpacity="0.06" />
-            </linearGradient>
-            <linearGradient id="bConnL" x1="1" y1="0.4" x2="0" y2="0.6">
-              <stop offset="0%" stopColor="#8BEBD6" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#8BEBD6" stopOpacity="0.06" />
-            </linearGradient>
-            <linearGradient id="bConnR" x1="0" y1="0.4" x2="1" y2="0.6">
-              <stop offset="0%" stopColor="#CBB6FF" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#CBB6FF" stopOpacity="0.06" />
+              <stop offset="0%" stopColor="#CBB6FF" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#CBB6FF" stopOpacity="0.04" />
             </linearGradient>
             <filter id="bConnGlow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="1.6" result="b" />
@@ -621,17 +611,10 @@ function BionicCenterpiece() {
               </feMerge>
             </filter>
           </defs>
-
-          {/* Base lines (slightly brighter, glowing) */}
-          <path d={PATH_T} stroke="url(#bConnT)" strokeWidth="1.4" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
-          <path d={PATH_L} stroke="url(#bConnL)" strokeWidth="1.4" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" style={{ animationDelay: "1.1s" }} />
-          <path d={PATH_R} stroke="url(#bConnR)" strokeWidth="1.4" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" style={{ animationDelay: "2.2s" }} />
-
-          {/* Traveling light pulses (short dashes moving inward toward the orb) */}
-          <path d={PATH_T} stroke="#E4F2FF" strokeOpacity="0.9" strokeWidth="1.6" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
-          <path d={PATH_L} stroke="#DDFBF1" strokeOpacity="0.9" strokeWidth="1.6" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" style={{ animationDelay: "1.6s" }} />
-          <path d={PATH_R} stroke="#EEE4FF" strokeOpacity="0.9" strokeWidth="1.6" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" style={{ animationDelay: "3.2s" }} />
+          <path d={PATH_T} stroke="url(#bConnT)" strokeWidth="1.2" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
+          <path d={PATH_T} stroke="#EEE4FF" strokeOpacity="0.85" strokeWidth="1.4" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
         </svg>
+
 
         {/* Stage — anchored in the lower-middle so full base is visible */}
         <div className="absolute left-1/2 bottom-6 z-10 -translate-x-1/2">
