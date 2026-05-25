@@ -830,9 +830,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 0.30,
           height: H * 0.10,
           background:
-            "radial-gradient(ellipse at center, rgba(180,225,255,0.85), rgba(180,225,255,0.20) 45%, transparent 75%)",
+            "radial-gradient(ellipse at center, rgba(190,175,220,0.55), rgba(190,175,220,0.15) 45%, transparent 75%)",
           filter: "blur(6px)",
-          mixBlendMode: "screen",
+          mixBlendMode: "multiply",
         }}
       />
       {/* Soft contact shadow under orb (depth) */}
@@ -843,7 +843,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 0.22,
           height: H * 0.04,
           background:
-            "radial-gradient(ellipse, rgba(0,0,0,0.55), rgba(0,0,0,0) 70%)",
+            "radial-gradient(ellipse, rgba(60,50,100,0.30), rgba(0,0,0,0) 70%)",
           filter: "blur(6px)",
         }}
       />
