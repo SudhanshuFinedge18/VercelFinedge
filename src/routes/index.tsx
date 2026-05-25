@@ -1024,13 +1024,17 @@ function StageLabel({
         <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
       <text
-        fill="rgba(40,50,90,0.92)"
+        fill="#0e1530"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "4.4px",
-          letterSpacing: "1px",
+          fontSize: "5.4px",
+          letterSpacing: "0.5px",
           textTransform: "uppercase",
-          fontWeight: 600,
+          fontWeight: 700,
+          paintOrder: "stroke",
+          stroke: "rgba(255,255,255,0.85)",
+          strokeWidth: "0.6px",
+          strokeLinejoin: "round",
         }}
       >
         <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
