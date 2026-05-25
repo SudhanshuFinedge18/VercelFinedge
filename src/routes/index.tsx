@@ -768,33 +768,41 @@ function PlatformRing({
 }) {
   return (
     <div
-      className="absolute left-1/2 top-1/2 rounded-full"
+      className="absolute left-1/2 top-1/2 rounded-full bionic-ring-drift"
       style={{
         width: size,
         height: size,
         marginLeft: -size / 2,
         marginTop: -size / 2,
         transform: `translateZ(${translateZ}px)`,
+        animationDuration: `${spin / 4}s`,
       }}
     >
-      {/* solid soft fill ring band */}
+      {/* Soft ring band with controlled gradient */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: `radial-gradient(circle, transparent 62%, ${color} 64%, ${color} 76%, transparent 78%)`,
+          background: `radial-gradient(circle, transparent 60%, ${color} 64%, ${color} 74%, transparent 78%)`,
         }}
       />
-      {/* crisp inner border */}
+      {/* Inner shadow rim (depth) */}
       <div
-        className="absolute inset-[24%] rounded-full"
-        style={{ border: `1px solid ${borderColor}` }}
+        className="absolute inset-[22%] rounded-full"
+        style={{
+          boxShadow: `inset 0 0 18px ${color}, inset 0 1px 0 rgba(255,255,255,0.6)`,
+          border: `1px solid ${borderColor}`,
+        }}
       />
-      {/* outer faint border */}
+      {/* Crisp outer hairline */}
       <div
         className="absolute inset-[10%] rounded-full"
-        style={{ border: `1px solid ${borderColor}`, opacity: 0.5 }}
+        style={{
+          border: `1px solid ${borderColor}`,
+          boxShadow: `0 1px 0 rgba(255,255,255,0.7) inset`,
+          opacity: 0.85,
+        }}
       />
-      {/* rotating highlight arc */}
+      {/* Rotating highlight arc */}
       <div
         className={reverse ? "absolute inset-0 bionic-orb-rot-rev" : "absolute inset-0 bionic-orb-rot"}
         style={{ animationDuration: `${spin}s` }}
@@ -802,10 +810,10 @@ function PlatformRing({
         <div
           className="absolute inset-0 rounded-full"
           style={{
-            background: `conic-gradient(from 0deg, transparent 0%, ${borderColor} 18%, transparent 38%, transparent 100%)`,
-            mask: "radial-gradient(circle, transparent 68%, #000 70%, #000 73%, transparent 75%)",
+            background: `conic-gradient(from 0deg, transparent 0%, ${borderColor} 16%, transparent 36%, transparent 100%)`,
+            mask: "radial-gradient(circle, transparent 66%, #000 68%, #000 74%, transparent 76%)",
             WebkitMask:
-              "radial-gradient(circle, transparent 68%, #000 70%, #000 73%, transparent 75%)",
+              "radial-gradient(circle, transparent 66%, #000 68%, #000 74%, transparent 76%)",
           }}
         />
       </div>
