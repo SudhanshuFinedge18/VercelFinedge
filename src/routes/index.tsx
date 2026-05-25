@@ -1183,16 +1183,16 @@ function CoreOrb() {
           style={{
             fontFamily: "var(--font-display)",
             color: "rgba(28,40,68,0.92)",
-            fontSize: "11px",
+            fontSize: "9px",
             fontWeight: 600,
-            letterSpacing: "0.18em",
+            letterSpacing: "0.14em",
             textTransform: "uppercase",
             lineHeight: 1.25,
             textShadow: "0 1px 2px rgba(255,255,255,0.7)",
-            padding: "0 12%",
+            padding: "0 10%",
           }}
         >
-          <div style={{ fontSize: "9px", opacity: 0.7, fontWeight: 500, letterSpacing: "0.24em" }}>The</div>
+          <div style={{ fontSize: "7.5px", opacity: 0.7, fontWeight: 500, letterSpacing: "0.22em" }}>The</div>
           <div>Bionic</div>
           <div>Advantage</div>
         </div>
