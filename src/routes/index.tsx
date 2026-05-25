@@ -768,14 +768,13 @@ function PlatformRing({
 }) {
   return (
     <div
-      className="absolute left-1/2 top-1/2 rounded-full bionic-ring-drift"
+      className="absolute left-1/2 top-1/2 rounded-full"
       style={{
         width: size,
         height: size,
         marginLeft: -size / 2,
         marginTop: -size / 2,
         transform: `translateZ(${translateZ}px)`,
-        animationDuration: `${spin / 4}s`,
       }}
     >
       {/* Soft ring band with controlled gradient */}
