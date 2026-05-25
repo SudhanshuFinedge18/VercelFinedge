@@ -550,31 +550,34 @@ function OperatingModel() {
 
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <header className="mx-auto max-w-5xl text-center">
-          <h2 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-white sm:text-5xl lg:text-6xl">
-            The Bionic Model That Helps You{" "}
+        <header className="mx-auto max-w-4xl text-center">
+          <span className="inline-block text-[0.7rem] font-medium uppercase tracking-[0.28em] text-white/55">
+            The Bionic Model
+          </span>
+          <h2 className="mt-5 text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
+            One integrated ecosystem.{" "}
             <span className="font-light text-white/55">
-              Become a Better Investor
+              Human expertise, intelligent technology, and AI — working as one.
             </span>
           </h2>
-          <p className="mx-auto mt-8 max-w-3xl text-pretty text-lg font-light leading-relaxed text-white/65">
+          <p className="mx-auto mt-7 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/60 sm:text-[1.05rem]">
             A central intelligent investing core, supported by three connected
-            layers — dedicated managers, intelligent technology, and
-            enterprise-wide AI.
+            layers that quietly compound into better decisions over time.
           </p>
         </header>
 
         <BionicCenterpiece />
 
-        <p className="mx-auto mt-20 max-w-3xl text-pretty text-center text-base leading-relaxed text-white/70 sm:text-lg">
-          So you can plan with clarity, invest with discipline, and work towards
-          meaningful goals — from a comfortable retirement to your child's
-          future and long-term wealth creation.
+        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-white/65 sm:text-[1.05rem]">
+          So investors can plan with clarity, stay disciplined through market
+          cycles, and work towards meaningful goals — from retirement to
+          children's education and long-term wealth creation.
         </p>
       </div>
     </section>
   );
 }
+
 
 /**
  * Tiered amphitheater platform with three stepped ring bands, small node
@@ -697,7 +700,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       color: "rgba(140,200,235,0.65)",
       glow: "rgba(140,200,235,0.45)",
       tone: "rgba(14,38,80,0.7)",
-      labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
+      labels: [] as string[],
       thickness: 1.4,
       rotate: false,
     },
@@ -874,12 +877,12 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <CoreOrb />
       </div>
 
-      {/* Flat node overlay — readable bubbles + labels on lower rim */}
+      {/* Flat node overlay — subtle premium pinpoints on lower rim */}
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
           const t = i / Math.max(1, total - 1);
-          const x = W * (0.08 + t * 0.84);
+          const x = W * (0.1 + t * 0.8);
           const y = H * 0.78;
           return (
             <div
@@ -888,18 +891,23 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[32px] w-[32px] rounded-full bionic-node-pulse"
+                className="h-[8px] w-[8px] rounded-full"
                 style={{
                   background:
-                    "radial-gradient(circle at 35% 28%, #d8f4ff 0%, #7cc6e8 38%, #2779a8 75%, #0d3a5a 100%)",
-                  border: "1px solid rgba(200,235,255,0.7)",
+                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #cfe6f6 45%, #6fa6c8 100%)",
                   boxShadow:
-                    "0 0 12px rgba(120,200,235,0.55), inset 0 1px 2px rgba(255,255,255,0.6), inset 0 -4px 6px rgba(0,20,40,0.6)",
-                  animationDelay: `${i * 0.4}s`,
+                    "0 0 10px rgba(160,210,240,0.55), 0 0 22px rgba(160,210,240,0.25)",
+                }}
+              />
+              <div
+                className="mt-1 h-[10px] w-px"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, rgba(180,215,240,0.45), rgba(180,215,240,0))",
                 }}
               />
               <span
-                className="mt-2 whitespace-nowrap text-[11px] font-medium tracking-[0.02em] text-white/85"
+                className="mt-1 whitespace-nowrap text-[10px] font-light tracking-[0.12em] text-white/60"
                 style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
               >
                 {label}
@@ -908,9 +916,27 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
       </div>
+
+      {/* Horizontal band labels — replace curved labels for readability */}
+      <div className="pointer-events-none absolute inset-x-0" style={{ top: H * 0.62 }}>
+        <div className="relative mx-auto" style={{ width: W * 0.78 }}>
+          <div className="flex items-center justify-between">
+            {BIONIC_BANDS.map((band) => (
+              <span
+                key={band}
+                className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/45"
+                style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
+              >
+                {band}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
+
 
 /* One tiered step of the amphitheater */
 function StageStep({
@@ -1180,15 +1206,14 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="relative overflow-hidden rounded-[16px] border border-white/10 px-5 py-4 backdrop-blur-md sm:px-5 sm:py-5"
+      className="relative overflow-hidden rounded-[14px] border border-white/[0.06] px-5 py-4 backdrop-blur-md"
       style={{
         background:
-          "linear-gradient(180deg, rgba(20,50,95,0.78) 0%, rgba(10,30,65,0.85) 100%)",
+          "linear-gradient(180deg, rgba(18,42,82,0.55) 0%, rgba(8,24,55,0.62) 100%)",
         boxShadow: [
-          "0 1px 0 rgba(255,255,255,0.08) inset",
-          "0 0 0 1px rgba(120,180,230,0.10) inset",
-          "0 24px 48px -22px rgba(0,10,30,0.65)",
-          `0 0 40px -10px ${layer.color}55`,
+          "0 1px 0 rgba(255,255,255,0.05) inset",
+          "0 18px 38px -24px rgba(0,8,24,0.6)",
+          `0 0 28px -14px ${layer.color}40`,
         ].join(", "),
       }}
     >
@@ -1196,33 +1221,33 @@ function BionicPanel({
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}33, transparent 65%)`,
+          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}1f, transparent 65%)`,
         }}
       />
 
       <div className="relative flex items-center gap-2">
         <span
-          className="h-1.5 w-1.5 rounded-full"
-          style={{ background: layer.color, boxShadow: `0 0 10px ${layer.color}` }}
+          className="h-1 w-1 rounded-full"
+          style={{ background: layer.color, boxShadow: `0 0 8px ${layer.color}` }}
           aria-hidden
         />
         <span
-          className="text-[0.62rem] font-medium uppercase tracking-[0.22em]"
-          style={{ color: "#cfe4ff" }}
+          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-white/60"
         >
           {layer.tag}
         </span>
       </div>
 
-      <h3 className="relative mt-2.5 font-display text-[1.02rem] font-medium leading-[1.2] tracking-[-0.012em] text-white sm:text-[1.08rem]">
+      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-white/95">
         {layer.label}
       </h3>
-      <p className="relative mt-2 text-[0.8rem] font-light leading-[1.55] text-white/70 sm:text-[0.82rem]">
+      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-white/55">
         {layer.desc}
       </p>
     </article>
   );
 }
+
 
 
 
