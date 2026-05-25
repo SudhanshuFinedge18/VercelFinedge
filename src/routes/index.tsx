@@ -873,6 +873,41 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       >
         <CoreOrb />
       </div>
+
+      {/* Flat node overlay — readable bubbles + labels on lower rim */}
+      <div className="pointer-events-none absolute inset-0">
+        {BIONIC_NODES.map((label, i) => {
+          const total = BIONIC_NODES.length;
+          const t = total === 1 ? 0.5 : i / (total - 1);
+          const x = W * (0.08 + t * 0.84);
+          const y = H * 0.78;
+          return (
+            <div
+              key={label}
+              className="absolute flex flex-col items-center"
+              style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
+            >
+              <div
+                className="h-[32px] w-[32px] rounded-full bionic-node-pulse"
+                style={{
+                  background:
+                    "radial-gradient(circle at 35% 28%, #d8f4ff 0%, #7cc6e8 38%, #2779a8 75%, #0d3a5a 100%)",
+                  border: "1px solid rgba(200,235,255,0.7)",
+                  boxShadow:
+                    "0 0 12px rgba(120,200,235,0.55), inset 0 1px 2px rgba(255,255,255,0.6), inset 0 -4px 6px rgba(0,20,40,0.6)",
+                  animationDelay: `${i * 0.4}s`,
+                }}
+              />
+              <span
+                className="mt-2 whitespace-nowrap text-[11px] font-medium tracking-[0.02em] text-white/85"
+                style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
+              >
+                {label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
