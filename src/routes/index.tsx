@@ -680,17 +680,17 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
 
-        {/* Node bubbles around the outermost step */}
+        {/* Node bubbles along the LOWER arc of the platform */}
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Distribute across the front-facing arc (200° → -20°)
-          const startDeg = 200;
-          const endDeg = -20;
+          // Lower arc only: 20° → 160° (positive sin = below center)
+          const startDeg = 20;
+          const endDeg = 160;
           const t = i / (total - 1);
           const deg = startDeg + (endDeg - startDeg) * t;
           const rad = (deg * Math.PI) / 180;
-          const rx = W * 0.54;
-          const ry = W * 0.54;
+          const rx = W * 0.56;
+          const ry = W * 0.56;
           const x = W / 2 + Math.cos(rad) * rx;
           const y = H * 0.5 + Math.sin(rad) * ry * 0.42;
           return <StageNode key={label} label={label} x={x} y={y} />;
