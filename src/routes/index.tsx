@@ -463,20 +463,23 @@ function ProblemSection() {
 
 const BIONIC_LAYERS = [
   {
-    color: "#6B8DC9", // soft blue
-    soft: "rgba(107,141,201,0.14)",
+    color: "#3F6CB5", // richer soft blue
+    soft: "rgba(63,108,181,0.12)",
+    tag: "Human",
     label: "Dedicated Investment Managers",
     desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
   },
   {
-    color: "#4FA896", // aqua green
-    soft: "rgba(79,168,150,0.14)",
+    color: "#2E8C77", // richer aqua green
+    soft: "rgba(46,140,119,0.12)",
+    tag: "Technology",
     label: "Intelligent Tech Stack",
     desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
   },
   {
-    color: "#8E7CB8", // muted purple
-    soft: "rgba(142,124,184,0.16)",
+    color: "#6D58A8", // richer muted purple
+    soft: "rgba(109,88,168,0.14)",
+    tag: "Intelligence",
     label: "Enterprise-Wide AI Deployment",
     desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
   },
