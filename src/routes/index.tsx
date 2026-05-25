@@ -1077,68 +1077,71 @@ function StageNode({
 function CoreOrb() {
   return (
     <div className="relative h-full w-full">
-      {/* Wide diffused aura */}
+      {/* Wide diffused aura — atmospheric, less saturated */}
       <div
-        className="absolute inset-[-38%] rounded-full bionic-orb-breathe"
+        className="absolute inset-[-44%] rounded-full bionic-orb-breathe"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(110,210,235,0.55), transparent 60%), radial-gradient(circle at 28% 72%, rgba(120,200,240,0.40), transparent 60%), radial-gradient(circle at 72% 28%, rgba(180,150,240,0.40), transparent 60%)",
-          filter: "blur(26px)",
+            "radial-gradient(circle at 50% 50%, rgba(180,210,240,0.45), transparent 62%), radial-gradient(circle at 25% 75%, rgba(150,190,235,0.32), transparent 60%), radial-gradient(circle at 75% 25%, rgba(190,170,230,0.36), transparent 60%)",
+          filter: "blur(28px)",
         }}
       />
-      {/* Main glass sphere */}
+      {/* Main glass sphere — white center, soft blue body, lavender shadow side */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 32% 28%, #d6f3ff 0%, #7cc6e8 35%, #2a78b0 75%, #0d3a66 100%)",
+            "radial-gradient(circle at 34% 28%, #ffffff 0%, #eaf4ff 18%, #b4d4ee 45%, #6b9cc8 75%, #3a5a8a 100%)",
           boxShadow: [
-            "inset 0 5px 10px rgba(255,255,255,0.85)",
-            "inset 0 -22px 44px rgba(8,28,60,0.70)",
-            "inset 0 0 0 1px rgba(180,230,255,0.55)",
-            "0 0 70px rgba(110,200,235,0.70)",
-            "0 0 130px rgba(140,180,240,0.45)",
-            "0 36px 60px -18px rgba(0,10,30,0.7)",
+            "inset 0 6px 12px rgba(255,255,255,0.95)",
+            "inset 0 -22px 44px rgba(80,90,140,0.55)",
+            "inset -14px -8px 30px rgba(150,130,200,0.30)",
+            "inset 0 0 0 1px rgba(220,235,255,0.6)",
+            "0 0 60px rgba(170,200,235,0.55)",
+            "0 0 110px rgba(180,160,225,0.30)",
+            "0 28px 50px -16px rgba(0,10,30,0.65)",
           ].join(", "),
         }}
       />
-      {/* Inner color wash */}
+      {/* Subtle inner color drift */}
       <div
-        className="absolute inset-[8%] rounded-full bionic-orb-rot"
+        className="absolute inset-[10%] rounded-full bionic-orb-rot"
         style={{
           background:
-            "conic-gradient(from 0deg, rgba(110,210,235,0.55), rgba(180,150,240,0.50), rgba(110,230,220,0.55), rgba(110,210,235,0.55))",
+            "conic-gradient(from 0deg, rgba(180,210,240,0.40), rgba(190,170,235,0.38), rgba(160,220,220,0.36), rgba(180,210,240,0.40))",
           mixBlendMode: "screen",
-          opacity: 0.75,
-          filter: "blur(10px)",
-          animationDuration: "30s",
+          opacity: 0.55,
+          filter: "blur(12px)",
+          animationDuration: "42s",
         }}
       />
       {/* Specular highlight */}
       <div
-        className="absolute left-[22%] top-[18%] h-[22%] w-[28%] rounded-full"
+        className="absolute left-[24%] top-[18%] h-[22%] w-[28%] rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
+            "radial-gradient(ellipse, rgba(255,255,255,0.98), rgba(255,255,255,0) 70%)",
           filter: "blur(2px)",
         }}
       />
-      {/* Subtle bottom rim light */}
+      {/* Lavender edge rim (right side) */}
       <div
         className="pointer-events-none absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 100%, rgba(140,220,255,0.55), rgba(140,220,255,0) 40%)",
+            "radial-gradient(ellipse at 92% 55%, rgba(190,170,235,0.55), rgba(190,170,235,0) 35%)",
           mixBlendMode: "screen",
-          opacity: 0.6,
+          opacity: 0.7,
         }}
       />
-      {/* Core point */}
+      {/* Bottom rim light reflecting off pedestal */}
       <div
-        className="absolute left-1/2 top-1/2 h-[4px] w-[4px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute inset-0 rounded-full"
         style={{
-          background: "#ffffff",
-          boxShadow: "0 0 20px rgba(180,230,255,1)",
+          background:
+            "radial-gradient(ellipse at 50% 100%, rgba(180,225,255,0.55), rgba(180,225,255,0) 38%)",
+          mixBlendMode: "screen",
+          opacity: 0.55,
         }}
       />
     </div>
