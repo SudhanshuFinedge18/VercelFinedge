@@ -552,19 +552,17 @@ function OperatingModel() {
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-4xl text-center">
           <span className="inline-block text-[0.7rem] font-medium uppercase tracking-[0.28em] text-white/55">
-            The Bionic Model
+            Operating Model
           </span>
           <h2 className="mt-5 text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
-            One integrated ecosystem.{" "}
-            <span className="font-light text-white/55">
-              Human expertise, intelligent technology, and AI — working as one.
-            </span>
+            The Bionic Model
           </h2>
-          <p className="mx-auto mt-7 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/60 sm:text-[1.05rem]">
-            A central intelligent investing core, supported by three connected
-            layers that quietly compound into better decisions over time.
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/65 sm:text-[1.08rem]">
+            One integrated ecosystem. Human expertise, intelligent technology,
+            and AI — working as one.
           </p>
         </header>
+
 
         <BionicCenterpiece />
 
