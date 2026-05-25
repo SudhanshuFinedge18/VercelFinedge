@@ -856,21 +856,58 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <CoreOrb />
       </div>
 
-      {/* Flat node overlay — 5 glowing spheres along the lower elliptical arc */}
+      {/* Flat ring labels overlay — sits on the front of each concentric ring */}
+      <div className="pointer-events-none absolute inset-0">
+        {[
+          { label: "Artificial Intelligence", ringR: 1.0 },
+          { label: "Technology", ringR: 0.78 },
+          { label: "Human Expertise", ringR: 0.56 },
+        ].map(({ label, ringR }) => {
+          const cx = W * 0.5;
+          const cy = H * 0.55;
+          // After rotateX(70°): vertical radius ≈ horizontal radius * cos(70°) ≈ 0.342
+          // Empirically matched to node ellipse (ry = W*0.20 when r=1.0)
+          const ry = W * 0.20 * ringR;
+          // Place label just inside the front edge of the ring
+          const y = cy + ry - 10;
+          return (
+            <span
+              key={label}
+              className="absolute whitespace-nowrap"
+              style={{
+                left: cx,
+                top: y,
+                transform: "translate(-50%, -50%)",
+                fontFamily: "var(--font-display)",
+                fontSize: "11px",
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#0e1530",
+                textShadow:
+                  "0 1px 0 rgba(255,255,255,0.9), 0 0 6px rgba(255,255,255,0.85)",
+              }}
+            >
+              {label}
+            </span>
+          );
+        })}
+      </div>
+
+      {/* Flat node overlay — 5 glowing spheres OUTSIDE the outer ring along the lower arc */}
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Left → right across the front-bottom arc (160° = left, 20° = right)
-          const startDeg = 160;
-          const endDeg = 20;
+          // Left → right across the front-bottom arc, wider span sits outside platform
+          const startDeg = 145;
+          const endDeg = 35;
           const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
           const rad = (deg * Math.PI) / 180;
-          // Outer ring becomes an ellipse with horiz radius ≈ W/2 and vert radius
-          // ≈ W/2 * cos(70°) ≈ W*0.171 after the rotateX(70°) tilt.
           const cx = W * 0.5;
           const cy = H * 0.55;
-          const rx = W * 0.48;
-          const ry = W * 0.20;
+          // Beyond the outer ring (outer ring ellipse: rx=W*0.5, ry=W*0.20 after tilt)
+          const rx = W * 0.62;
+          const ry = W * 0.28;
           const x = cx + rx * Math.cos(rad);
           const y = cy + ry * Math.sin(rad);
           return (
@@ -899,6 +936,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
       </div>
+
     </div>
   );
 }
@@ -980,17 +1018,8 @@ function StageStep({
           />
         </div>
       )}
-      {/* Distributed labels around the ring */}
-      {labels.map((label, i) => {
-        const total = labels.length;
-        // Left → right across the front-bottom arc (150° = left, 30° = right)
-        const startDeg = 150;
-        const endDeg = 30;
-        const offsetDeg = startDeg + ((endDeg - startDeg) / total) * (i + 0.5);
-        return (
-          <StageLabel key={label} size={size} label={label} centerDeg={offsetDeg} />
-        );
-      })}
+      {/* Ring labels are rendered as a flat overlay outside the tilted stack */}
+
     </div>
   );
 }
