@@ -1019,8 +1019,9 @@ function StageLabel({
     <svg
       className="absolute inset-0 h-full w-full"
       viewBox="0 0 100 100"
-      style={{ overflow: "visible" }}
+      overflow="visible"
     >
+
       <defs>
         <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
