@@ -670,9 +670,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "ecosystem",
       r: 1.0,
-      color: "rgba(110,160,220,0.45)",
-      glow: "rgba(110,170,225,0.30)",
-      tone: "rgba(10,28,60,0.55)",
+      color: "rgba(180,160,215,0.50)",
+      glow: "rgba(180,160,215,0.32)",
+      tone: "rgba(22,28,56,0.55)",
       labels: [] as string[],
       thickness: 1,
       rotate: true,
@@ -680,9 +680,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "operational",
       r: 0.78,
-      color: "rgba(140,200,235,0.65)",
-      glow: "rgba(140,200,235,0.45)",
-      tone: "rgba(14,38,80,0.7)",
+      color: "rgba(150,210,200,0.65)",
+      glow: "rgba(150,210,200,0.42)",
+      tone: "rgba(20,42,72,0.7)",
       labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
 
       thickness: 1.4,
@@ -691,9 +691,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "core",
       r: 0.56,
-      color: "rgba(180,225,250,0.85)",
-      glow: "rgba(170,215,245,0.65)",
-      tone: "rgba(20,55,105,0.85)",
+      color: "rgba(220,232,245,0.88)",
+      glow: "rgba(200,220,240,0.60)",
+      tone: "rgba(26,52,95,0.85)",
       labels: [],
       thickness: 2,
       rotate: false,
@@ -852,10 +852,10 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="absolute left-1/2"
         style={{
-          top: H * 0.20,
-          width: W * 0.21,
-          height: W * 0.21,
-          marginLeft: -(W * 0.21) / 2,
+          top: H * 0.18,
+          width: W * 0.24,
+          height: W * 0.24,
+          marginLeft: -(W * 0.24) / 2,
         }}
       >
         <CoreOrb />
@@ -1025,11 +1025,11 @@ function StageLabel({
         <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
       <text
-        fill="rgba(225,240,255,0.95)"
+        fill="rgba(235,245,255,0.98)"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "3.4px",
-          letterSpacing: "0.6px",
+          fontSize: "4.2px",
+          letterSpacing: "0.9px",
           textTransform: "uppercase",
           fontWeight: 500,
         }}
@@ -1090,38 +1090,39 @@ function StageNode({
 function CoreOrb() {
   return (
     <div className="relative h-full w-full">
-      {/* Wide diffused aura — atmospheric, less saturated */}
+      {/* Wide diffused aura — white/aqua/lavender blend */}
       <div
         className="absolute inset-[-44%] rounded-full bionic-orb-breathe"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(180,210,240,0.45), transparent 62%), radial-gradient(circle at 25% 75%, rgba(150,190,235,0.32), transparent 60%), radial-gradient(circle at 75% 25%, rgba(190,170,230,0.36), transparent 60%)",
-          filter: "blur(28px)",
+            "radial-gradient(circle at 50% 50%, rgba(245,250,255,0.50), transparent 62%), radial-gradient(circle at 25% 75%, rgba(140,220,205,0.30), transparent 60%), radial-gradient(circle at 75% 30%, rgba(190,170,225,0.34), transparent 60%)",
+          filter: "blur(30px)",
         }}
       />
-      {/* Main glass sphere — white center, soft blue body, lavender shadow side */}
+      {/* Main glass sphere — soft white center, faint blue body, lavender shadow side */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 34% 28%, #ffffff 0%, #eaf4ff 18%, #b4d4ee 45%, #6b9cc8 75%, #3a5a8a 100%)",
+            "radial-gradient(circle at 34% 28%, #ffffff 0%, #f4f8fb 22%, #d8e3ee 50%, #97a8c2 78%, #4a5a7a 100%)",
           boxShadow: [
             "inset 0 6px 12px rgba(255,255,255,0.95)",
-            "inset 0 -22px 44px rgba(80,90,140,0.55)",
-            "inset -14px -8px 30px rgba(150,130,200,0.30)",
-            "inset 0 0 0 1px rgba(220,235,255,0.6)",
-            "0 0 60px rgba(170,200,235,0.55)",
-            "0 0 110px rgba(180,160,225,0.30)",
-            "0 28px 50px -16px rgba(0,10,30,0.65)",
+            "inset 0 -22px 44px rgba(90,90,130,0.45)",
+            "inset -14px -8px 30px rgba(170,150,210,0.28)",
+            "inset 14px 8px 30px rgba(150,210,200,0.22)",
+            "inset 0 0 0 1px rgba(235,240,250,0.7)",
+            "0 0 70px rgba(220,230,240,0.55)",
+            "0 0 120px rgba(180,160,220,0.22)",
+            "0 28px 50px -16px rgba(0,10,30,0.55)",
           ].join(", "),
         }}
       />
-      {/* Subtle inner color drift */}
+      {/* Subtle inner color drift — aqua + lavender + white */}
       <div
         className="absolute inset-[10%] rounded-full bionic-orb-rot"
         style={{
           background:
-            "conic-gradient(from 0deg, rgba(180,210,240,0.40), rgba(190,170,235,0.38), rgba(160,220,220,0.36), rgba(180,210,240,0.40))",
+            "conic-gradient(from 0deg, rgba(240,245,250,0.45), rgba(190,170,225,0.40), rgba(150,215,205,0.38), rgba(240,245,250,0.45))",
           mixBlendMode: "screen",
           opacity: 0.55,
           filter: "blur(12px)",
@@ -1142,9 +1143,19 @@ function CoreOrb() {
         className="pointer-events-none absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse at 92% 55%, rgba(190,170,235,0.55), rgba(190,170,235,0) 35%)",
+            "radial-gradient(ellipse at 92% 55%, rgba(190,170,225,0.50), rgba(190,170,225,0) 35%)",
           mixBlendMode: "screen",
           opacity: 0.7,
+        }}
+      />
+      {/* Aqua edge rim (left side) */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse at 8% 60%, rgba(150,215,205,0.45), rgba(150,215,205,0) 35%)",
+          mixBlendMode: "screen",
+          opacity: 0.65,
         }}
       />
       {/* Bottom rim light reflecting off pedestal */}
@@ -1152,11 +1163,32 @@ function CoreOrb() {
         className="pointer-events-none absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 100%, rgba(180,225,255,0.55), rgba(180,225,255,0) 38%)",
+            "radial-gradient(ellipse at 50% 100%, rgba(225,235,245,0.55), rgba(225,235,245,0) 38%)",
           mixBlendMode: "screen",
           opacity: 0.55,
         }}
       />
+      {/* Centered label — "The Bionic Advantage" */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div
+          className="text-center"
+          style={{
+            fontFamily: "var(--font-display)",
+            color: "rgba(28,40,68,0.92)",
+            fontSize: "11px",
+            fontWeight: 600,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            lineHeight: 1.25,
+            textShadow: "0 1px 2px rgba(255,255,255,0.7)",
+            padding: "0 12%",
+          }}
+        >
+          <div style={{ fontSize: "9px", opacity: 0.7, fontWeight: 500, letterSpacing: "0.24em" }}>The</div>
+          <div>Bionic</div>
+          <div>Advantage</div>
+        </div>
+      </div>
     </div>
   );
 }
