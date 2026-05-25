@@ -1042,7 +1042,7 @@ function StageLabel({
           strokeLinejoin: "round",
         }}
       >
-        <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
+        <textPath href={`#${id}`} startOffset="50%" textAnchor="middle" textLength="20" lengthAdjust="spacingAndGlyphs">
           {label}
         </textPath>
       </text>
