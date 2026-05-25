@@ -524,58 +524,61 @@ function OperatingModel() {
 }
 
 /**
- * The centerpiece: a glowing orb with concentric platform rings at the center,
- * three floating panels around it on desktop, connected by thin softly-pulsing
- * SVG lines. On mobile the panels stack vertically below a smaller orb.
+ * 3D platform ecosystem visual:
+ *   - Tilted concentric ring discs forming a layered platform (CSS perspective).
+ *   - A raised pedestal disc on top of the platform.
+ *   - A glowing intelligence core orb floating above the pedestal.
+ *   - Three premium panels (top, left, right) connected to the platform edge
+ *     by thin softly-pulsing SVG connector lines.
  */
 function BionicCenterpiece() {
   return (
     <div className="relative mt-16 lg:mt-24">
-      {/* DESKTOP — orb + connector svg + absolutely positioned panels */}
-      <div className="relative mx-auto hidden h-[640px] w-full max-w-[1120px] lg:block">
-        {/* Connector lines (behind panels, above orb glow) */}
+      {/* DESKTOP */}
+      <div className="relative mx-auto hidden h-[720px] w-full max-w-[1120px] lg:block">
+        {/* Connector lines — anchored to the platform edge, reaching each panel */}
         <svg
           aria-hidden
-          viewBox="0 0 1120 640"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1120 720"
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full"
         >
           <defs>
-            <linearGradient id="bionicConnA" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="bionicConnTop" x1="0.5" y1="1" x2="0.5" y2="0">
               <stop offset="0%" stopColor="#6B8DC9" stopOpacity="0.55" />
               <stop offset="100%" stopColor="#6B8DC9" stopOpacity="0.05" />
             </linearGradient>
-            <linearGradient id="bionicConnB" x1="1" y1="0" x2="0" y2="1">
+            <linearGradient id="bionicConnLeft" x1="1" y1="0.5" x2="0" y2="0.5">
               <stop offset="0%" stopColor="#4FA896" stopOpacity="0.55" />
               <stop offset="100%" stopColor="#4FA896" stopOpacity="0.05" />
             </linearGradient>
-            <linearGradient id="bionicConnC" x1="0.5" y1="1" x2="0.5" y2="0">
+            <linearGradient id="bionicConnRight" x1="0" y1="0.5" x2="1" y2="0.5">
               <stop offset="0%" stopColor="#8E7CB8" stopOpacity="0.55" />
               <stop offset="100%" stopColor="#8E7CB8" stopOpacity="0.05" />
             </linearGradient>
           </defs>
 
-          {/* Panel A (top-left) → core */}
+          {/* Top panel ← core */}
           <path
-            d="M 250 170 Q 400 260 560 320"
-            stroke="url(#bionicConnA)"
+            d="M 560 320 Q 560 220 560 150"
+            stroke="url(#bionicConnTop)"
             strokeWidth="1.2"
             fill="none"
             className="bionic-line-pulse"
             style={{ animationDelay: "0s" }}
           />
-          {/* Panel B (top-right) → core */}
+          {/* Left panel ← platform-left */}
           <path
-            d="M 870 170 Q 720 260 560 320"
-            stroke="url(#bionicConnB)"
+            d="M 410 470 Q 320 400 220 330"
+            stroke="url(#bionicConnLeft)"
             strokeWidth="1.2"
             fill="none"
             className="bionic-line-pulse"
             style={{ animationDelay: "1.2s" }}
           />
-          {/* Panel C (bottom-center) → core */}
+          {/* Right panel ← platform-right */}
           <path
-            d="M 560 540 Q 560 440 560 340"
-            stroke="url(#bionicConnC)"
+            d="M 710 470 Q 800 400 900 330"
+            stroke="url(#bionicConnRight)"
             strokeWidth="1.2"
             fill="none"
             className="bionic-line-pulse"
@@ -583,36 +586,38 @@ function BionicCenterpiece() {
           />
         </svg>
 
-        {/* Central orb stack */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <BionicOrb size={320} />
+        {/* Ambient ground wash beneath the platform */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[560px] z-0 h-[260px] w-[900px] -translate-x-1/2 rounded-[50%]"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(120,160,210,0.22), transparent 65%)",
+            filter: "blur(28px)",
+          }}
+        />
+
+        {/* 3D Platform (tilted ring discs + pedestal + orb) */}
+        <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+          <BionicPlatform />
         </div>
 
-        {/* Three floating panels */}
-        <div
-          className="absolute left-0 top-[60px] w-[300px] bionic-panel-float"
-          style={{ animationDelay: "0s" }}
-        >
-          <BionicPanel layer={BIONIC_LAYERS[0]} align="left" />
+        {/* Panels */}
+        <div className="absolute left-1/2 top-0 z-30 w-[360px] -translate-x-1/2 bionic-panel-float" style={{ animationDelay: "0s" }}>
+          <BionicPanel layer={BIONIC_LAYERS[0]} align="center" />
         </div>
-        <div
-          className="absolute right-0 top-[60px] w-[300px] bionic-panel-float"
-          style={{ animationDelay: "2.3s" }}
-        >
-          <BionicPanel layer={BIONIC_LAYERS[1]} align="right" />
+        <div className="absolute left-0 top-[220px] z-30 w-[300px] bionic-panel-float" style={{ animationDelay: "2.3s" }}>
+          <BionicPanel layer={BIONIC_LAYERS[1]} align="left" />
         </div>
-        <div
-          className="absolute bottom-[20px] left-1/2 w-[340px] -translate-x-1/2 bionic-panel-float"
-          style={{ animationDelay: "4.6s" }}
-        >
-          <BionicPanel layer={BIONIC_LAYERS[2]} align="center" />
+        <div className="absolute right-0 top-[220px] z-30 w-[300px] bionic-panel-float" style={{ animationDelay: "4.6s" }}>
+          <BionicPanel layer={BIONIC_LAYERS[2]} align="right" />
         </div>
       </div>
 
-      {/* MOBILE / TABLET — orb above, panels stacked */}
+      {/* MOBILE / TABLET */}
       <div className="lg:hidden">
         <div className="mx-auto flex justify-center">
-          <BionicOrb size={260} />
+          <BionicPlatform compact />
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {BIONIC_LAYERS.map((layer) => (
@@ -624,119 +629,226 @@ function BionicCenterpiece() {
   );
 }
 
-function BionicOrb({ size }: { size: number }) {
+/**
+ * The tilted 3D platform itself: stacked ellipse ring discs, a raised pedestal,
+ * and a glowing core orb floating above. Uses CSS perspective so rings render
+ * as proper ellipses with depth (not flat circles).
+ */
+function BionicPlatform({ compact = false }: { compact?: boolean }) {
+  const scale = compact ? 0.7 : 1;
+  const W = 640 * scale;
+  const H = 520 * scale;
+
   return (
     <div
       className="relative"
-      style={{ width: size, height: size }}
+      style={{ width: W, height: H, perspective: 1400 }}
       aria-hidden
     >
-      {/* Outer ambient halo */}
+      {/* Tilted platform stack */}
       <div
-        className="absolute inset-[-22%] rounded-full bionic-orb-breathe"
+        className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.30), transparent 65%), radial-gradient(circle at 30% 70%, rgba(79,168,150,0.22), transparent 60%), radial-gradient(circle at 70% 30%, rgba(142,124,184,0.22), transparent 60%)",
-          filter: "blur(28px)",
+          transform: "rotateX(62deg)",
+          transformStyle: "preserve-3d",
+          transformOrigin: "50% 70%",
         }}
-      />
-
-      {/* Outer platform ring — slow rotation */}
-      <div className="absolute inset-0 bionic-orb-rot-rev">
+      >
+        {/* Outermost ring disc */}
+        <PlatformRing
+          size={W}
+          translateZ={0}
+          color="rgba(107,141,201,0.22)"
+          borderColor="rgba(107,141,201,0.35)"
+          spin={62}
+          reverse
+        />
+        {/* Mid ring disc */}
+        <PlatformRing
+          size={W * 0.78}
+          translateZ={14}
+          color="rgba(79,168,150,0.22)"
+          borderColor="rgba(79,168,150,0.40)"
+          spin={48}
+        />
+        {/* Inner ring disc */}
+        <PlatformRing
+          size={W * 0.58}
+          translateZ={28}
+          color="rgba(142,124,184,0.22)"
+          borderColor="rgba(142,124,184,0.40)"
+          spin={36}
+          reverse
+        />
+        {/* Raised pedestal */}
         <div
-          className="absolute inset-0 rounded-full"
+          className="absolute left-1/2 top-1/2 rounded-full"
           style={{
+            width: W * 0.36,
+            height: W * 0.36,
+            marginLeft: -(W * 0.36) / 2,
+            marginTop: -(W * 0.36) / 2,
+            transform: "translateZ(50px)",
             background:
-              "conic-gradient(from 0deg, rgba(107,141,201,0.0), rgba(107,141,201,0.55) 25%, rgba(79,168,150,0.0) 45%, rgba(142,124,184,0.55) 70%, rgba(107,141,201,0.0) 100%)",
-            mask: "radial-gradient(circle, transparent 47%, #000 48%, #000 50%, transparent 51%)",
-            WebkitMask:
-              "radial-gradient(circle, transparent 47%, #000 48%, #000 50%, transparent 51%)",
-            opacity: 0.85,
+              "radial-gradient(circle at 50% 40%, rgba(255,255,255,0.95), rgba(225,235,248,0.85) 55%, rgba(190,210,235,0.75) 100%)",
+            boxShadow: [
+              "inset 0 2px 4px rgba(255,255,255,0.9)",
+              "inset 0 -10px 24px rgba(120,150,200,0.25)",
+              "0 30px 50px -20px rgba(70,100,150,0.45)",
+            ].join(", "),
+            border: "1px solid rgba(120,150,190,0.30)",
+          }}
+        />
+        {/* Pedestal top rim glow */}
+        <div
+          className="absolute left-1/2 top-1/2 rounded-full"
+          style={{
+            width: W * 0.30,
+            height: W * 0.30,
+            marginLeft: -(W * 0.30) / 2,
+            marginTop: -(W * 0.30) / 2,
+            transform: "translateZ(58px)",
+            background:
+              "conic-gradient(from 0deg, rgba(107,141,201,0.35), rgba(79,168,150,0.30), rgba(142,124,184,0.35), rgba(107,141,201,0.35))",
+            opacity: 0.65,
+            filter: "blur(6px)",
+            mixBlendMode: "screen",
           }}
         />
       </div>
 
-      {/* Mid platform ring — opposite rotation */}
-      <div className="absolute inset-[8%] bionic-orb-rot">
+      {/* Core orb — sits ABOVE the tilted platform (not tilted itself) */}
+      <div
+        className="absolute left-1/2"
+        style={{
+          top: H * 0.32,
+          width: W * 0.30,
+          height: W * 0.30,
+          marginLeft: -(W * 0.30) / 2,
+        }}
+      >
+        <CoreOrb />
+      </div>
+    </div>
+  );
+}
+
+function PlatformRing({
+  size,
+  translateZ,
+  color,
+  borderColor,
+  spin,
+  reverse = false,
+}: {
+  size: number;
+  translateZ: number;
+  color: string;
+  borderColor: string;
+  spin: number;
+  reverse?: boolean;
+}) {
+  return (
+    <div
+      className="absolute left-1/2 top-1/2 rounded-full"
+      style={{
+        width: size,
+        height: size,
+        marginLeft: -size / 2,
+        marginTop: -size / 2,
+        transform: `translateZ(${translateZ}px)`,
+      }}
+    >
+      {/* solid soft fill ring band */}
+      <div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background: `radial-gradient(circle, transparent 62%, ${color} 64%, ${color} 76%, transparent 78%)`,
+        }}
+      />
+      {/* crisp inner border */}
+      <div
+        className="absolute inset-[24%] rounded-full"
+        style={{ border: `1px solid ${borderColor}` }}
+      />
+      {/* outer faint border */}
+      <div
+        className="absolute inset-[10%] rounded-full"
+        style={{ border: `1px solid ${borderColor}`, opacity: 0.5 }}
+      />
+      {/* rotating highlight arc */}
+      <div
+        className={reverse ? "absolute inset-0 bionic-orb-rot-rev" : "absolute inset-0 bionic-orb-rot"}
+        style={{ animationDuration: `${spin}s` }}
+      >
         <div
           className="absolute inset-0 rounded-full"
           style={{
-            background:
-              "conic-gradient(from 90deg, rgba(79,168,150,0.0), rgba(79,168,150,0.5) 30%, rgba(107,141,201,0.0) 55%, rgba(142,124,184,0.45) 80%, rgba(79,168,150,0.0) 100%)",
-            mask: "radial-gradient(circle, transparent 45%, #000 46%, #000 49%, transparent 50%)",
+            background: `conic-gradient(from 0deg, transparent 0%, ${borderColor} 18%, transparent 38%, transparent 100%)`,
+            mask: "radial-gradient(circle, transparent 68%, #000 70%, #000 73%, transparent 75%)",
             WebkitMask:
-              "radial-gradient(circle, transparent 45%, #000 46%, #000 49%, transparent 50%)",
-            opacity: 0.75,
+              "radial-gradient(circle, transparent 68%, #000 70%, #000 73%, transparent 75%)",
           }}
         />
       </div>
+    </div>
+  );
+}
 
-      {/* Static thin guide rings */}
+function CoreOrb() {
+  return (
+    <div className="relative h-full w-full">
+      {/* Ambient halo */}
       <div
-        className="absolute inset-[4%] rounded-full"
-        style={{
-          border: "1px solid rgba(120,150,190,0.18)",
-        }}
-      />
-      <div
-        className="absolute inset-[14%] rounded-full bionic-ring-drift"
-        style={{
-          border: "1px dashed rgba(120,150,190,0.16)",
-          animationDelay: "0s",
-        }}
-      />
-      <div
-        className="absolute inset-[24%] rounded-full bionic-ring-drift"
-        style={{
-          border: "1px solid rgba(140,170,210,0.12)",
-          animationDelay: "3s",
-        }}
-      />
-
-      {/* Core glass orb */}
-      <div
-        className="absolute inset-[32%] rounded-full bionic-orb-breathe"
+        className="absolute inset-[-30%] rounded-full bionic-orb-breathe"
         style={{
           background:
-            "radial-gradient(circle at 32% 28%, #ffffff 0%, rgba(235,242,252,0.95) 35%, rgba(200,222,238,0.85) 65%, rgba(190,200,225,0.7) 100%)",
+            "radial-gradient(circle at 50% 50%, rgba(140,170,210,0.35), transparent 65%), radial-gradient(circle at 30% 70%, rgba(79,168,150,0.25), transparent 60%), radial-gradient(circle at 70% 30%, rgba(142,124,184,0.25), transparent 60%)",
+          filter: "blur(24px)",
+        }}
+      />
+      {/* Glass sphere */}
+      <div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 32% 28%, #ffffff 0%, rgba(235,242,252,0.95) 35%, rgba(200,222,238,0.85) 65%, rgba(190,200,225,0.75) 100%)",
           boxShadow: [
             "inset 0 3px 6px rgba(255,255,255,0.95)",
             "inset 0 -18px 40px rgba(120,150,200,0.30)",
-            "0 0 60px rgba(120,160,210,0.45)",
+            "0 0 60px rgba(120,160,210,0.50)",
             "0 0 100px rgba(142,124,184,0.30)",
-            "0 25px 50px -20px rgba(70,100,150,0.40)",
+            "0 30px 60px -20px rgba(70,100,150,0.45)",
           ].join(", "),
         }}
       />
-
-      {/* Core color wash — soft blue → aqua → purple, slowly rotating */}
+      {/* Slowly rotating chromatic wash */}
       <div
-        className="absolute inset-[34%] rounded-full bionic-orb-rot"
+        className="absolute inset-[6%] rounded-full bionic-orb-rot"
         style={{
           background:
-            "conic-gradient(from 0deg, rgba(107,141,201,0.35), rgba(79,168,150,0.30), rgba(142,124,184,0.35), rgba(107,141,201,0.35))",
+            "conic-gradient(from 0deg, rgba(107,141,201,0.40), rgba(79,168,150,0.32), rgba(142,124,184,0.40), rgba(107,141,201,0.40))",
           mixBlendMode: "screen",
-          opacity: 0.55,
-          filter: "blur(6px)",
+          opacity: 0.6,
+          filter: "blur(8px)",
+          animationDuration: "32s",
         }}
       />
-
       {/* Specular highlight */}
       <div
-        className="absolute left-[36%] top-[34%] h-[12%] w-[16%] rounded-full"
+        className="absolute left-[28%] top-[24%] h-[16%] w-[22%] rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(255,255,255,0.9), rgba(255,255,255,0) 70%)",
-          filter: "blur(4px)",
+            "radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
+          filter: "blur(3px)",
         }}
       />
-
-      {/* Innermost tiny dot */}
+      {/* Center pinpoint */}
       <div
-        className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background: "#ffffff",
-          boxShadow: "0 0 12px rgba(120,160,210,0.8)",
+          boxShadow: "0 0 14px rgba(120,160,210,0.85)",
         }}
       />
     </div>
@@ -761,7 +873,6 @@ function BionicPanel({
         ].join(", "),
       }}
     >
-      {/* Soft tint corner */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-70"
@@ -773,10 +884,7 @@ function BionicPanel({
       <div className="relative flex items-center gap-2">
         <span
           className="h-2 w-2 rounded-full"
-          style={{
-            background: layer.color,
-            boxShadow: `0 0 10px ${layer.color}`,
-          }}
+          style={{ background: layer.color, boxShadow: `0 0 10px ${layer.color}` }}
           aria-hidden
         />
         <span className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
