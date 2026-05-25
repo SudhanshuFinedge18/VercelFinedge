@@ -670,9 +670,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "ecosystem",
       r: 1.0,
-      color: "rgba(110,160,220,0.45)",
-      glow: "rgba(110,170,225,0.30)",
-      tone: "rgba(10,28,60,0.55)",
+      color: "rgba(180,160,215,0.50)",
+      glow: "rgba(180,160,215,0.32)",
+      tone: "rgba(22,28,56,0.55)",
       labels: [] as string[],
       thickness: 1,
       rotate: true,
@@ -680,9 +680,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "operational",
       r: 0.78,
-      color: "rgba(140,200,235,0.65)",
-      glow: "rgba(140,200,235,0.45)",
-      tone: "rgba(14,38,80,0.7)",
+      color: "rgba(150,210,200,0.65)",
+      glow: "rgba(150,210,200,0.42)",
+      tone: "rgba(20,42,72,0.7)",
       labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
 
       thickness: 1.4,
@@ -691,9 +691,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "core",
       r: 0.56,
-      color: "rgba(180,225,250,0.85)",
-      glow: "rgba(170,215,245,0.65)",
-      tone: "rgba(20,55,105,0.85)",
+      color: "rgba(220,232,245,0.88)",
+      glow: "rgba(200,220,240,0.60)",
+      tone: "rgba(26,52,95,0.85)",
       labels: [],
       thickness: 2,
       rotate: false,
