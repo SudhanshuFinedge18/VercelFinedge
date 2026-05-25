@@ -852,10 +852,10 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="absolute left-1/2"
         style={{
-          top: H * 0.20,
-          width: W * 0.21,
-          height: W * 0.21,
-          marginLeft: -(W * 0.21) / 2,
+          top: H * 0.18,
+          width: W * 0.24,
+          height: W * 0.24,
+          marginLeft: -(W * 0.24) / 2,
         }}
       >
         <CoreOrb />
