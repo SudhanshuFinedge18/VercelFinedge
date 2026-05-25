@@ -821,12 +821,12 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.39,
-          width: W * 0.30,
-          height: H * 0.10,
+          top: H * 0.42,
+          width: W * 0.20,
+          height: H * 0.08,
           background:
             "radial-gradient(ellipse at center, rgba(190,175,220,0.55), rgba(190,175,220,0.15) 45%, transparent 75%)",
-          filter: "blur(6px)",
+          filter: "blur(5px)",
           mixBlendMode: "multiply",
         }}
       />
@@ -834,35 +834,45 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.44,
-          width: W * 0.22,
-          height: H * 0.04,
+          top: H * 0.46,
+          width: W * 0.14,
+          height: H * 0.03,
           background:
             "radial-gradient(ellipse, rgba(60,50,100,0.30), rgba(0,0,0,0) 70%)",
-          filter: "blur(6px)",
+          filter: "blur(5px)",
         }}
       />
 
-      {/* Core orb — sits ON the pedestal (lower position, anchored) */}
+      {/* Core orb — small, premium, sits ON the pedestal */}
       <div
         className="absolute left-1/2"
         style={{
           top: H * 0.18,
-          width: W * 0.24,
-          height: W * 0.24,
-          marginLeft: -(W * 0.24) / 2,
+          width: W * 0.15,
+          height: W * 0.15,
+          marginLeft: -(W * 0.15) / 2,
         }}
       >
         <CoreOrb />
       </div>
 
-      {/* Flat node overlay — subtle premium pinpoints on lower rim */}
+      {/* Flat node overlay — 5 glowing spheres along the lower elliptical arc */}
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          const t = i / Math.max(1, total - 1);
-          const x = W * (0.1 + t * 0.8);
-          const y = H * 0.78;
+          // Spread evenly across lower arc, angles 200° → 340° (centered at 270°/bottom)
+          const startDeg = 200;
+          const endDeg = 340;
+          const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
+          const rad = (deg * Math.PI) / 180;
+          // Outer ring becomes an ellipse with horiz radius ≈ W/2 and vert radius ≈ W/2 * cos(70°) ≈ W*0.171.
+          // Ring center sits at vertical 50% of stage. Add slight padding so labels read.
+          const cx = W * 0.5;
+          const cy = H * 0.52;
+          const rx = W * 0.49;
+          const ry = W * 0.18;
+          const x = cx + rx * Math.cos(rad);
+          const y = cy + ry * Math.sin(rad);
           return (
             <div
               key={label}
@@ -870,13 +880,13 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[26px] w-[26px] rounded-full bionic-node-pulse"
+                className="h-[22px] w-[22px] rounded-full bionic-node-pulse"
                 style={{
                   background:
                     "radial-gradient(circle at 35% 28%, #ffffff 0%, #efeaf7 35%, #c8b8df 72%, #8e7bb5 100%)",
                   border: "1px solid rgba(190,175,220,0.7)",
                   boxShadow:
-                    "0 4px 10px rgba(120,100,160,0.20), inset 0 1px 2px rgba(255,255,255,0.85), inset 0 -4px 7px rgba(110,90,150,0.30)",
+                    "0 4px 10px rgba(120,100,160,0.22), inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -4px 7px rgba(110,90,150,0.30)",
                   animationDelay: `${i * 0.4}s`,
                 }}
               />
