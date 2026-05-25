@@ -699,7 +699,8 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       color: "rgba(140,200,235,0.65)",
       glow: "rgba(140,200,235,0.45)",
       tone: "rgba(14,38,80,0.7)",
-      labels: [] as string[],
+      labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
+
       thickness: 1.4,
       rotate: false,
     },
