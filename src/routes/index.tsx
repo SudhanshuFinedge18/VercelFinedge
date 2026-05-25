@@ -771,11 +771,11 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             marginTop: -W / 2,
             transform: "translateZ(2px)",
             background:
-              "conic-gradient(from 0deg, transparent 0%, rgba(180,220,250,0.18) 10%, transparent 24%, transparent 100%)",
+              "conic-gradient(from 0deg, transparent 0%, rgba(180,160,215,0.20) 10%, transparent 24%, transparent 100%)",
             mask: "radial-gradient(circle, transparent 30%, #000 40%, #000 96%, transparent 100%)",
             WebkitMask:
               "radial-gradient(circle, transparent 30%, #000 40%, #000 96%, transparent 100%)",
-            mixBlendMode: "screen",
+            mixBlendMode: "multiply",
           }}
         />
 
