@@ -584,9 +584,11 @@ function OperatingModel() {
  * floating glass panels (top-center, left, right) connected to the platform
  * edge via thin curved lines.
  */
+function BionicCenterpiece() {
   // Only the top connector remains — side cards feel connected through the
   // ecosystem visual, not pointer lines.
   const PATH_T = "M 590 320 Q 590 230 590 150";
+
 
   return (
     <div className="relative mt-12 lg:mt-16">
