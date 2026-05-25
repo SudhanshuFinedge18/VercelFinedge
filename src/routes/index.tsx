@@ -792,14 +792,14 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             marginTop: -(W * 0.30) / 2,
             transform: "translateZ(56px)",
             background:
-              "radial-gradient(circle at 50% 38%, #3a7fbe 0%, #21528a 55%, #102e58 100%)",
+              "radial-gradient(circle at 50% 38%, #ffffff 0%, #efeaf6 55%, #d9d0e6 100%)",
             boxShadow: [
-              "inset 0 2px 6px rgba(200,230,255,0.6)",
-              "inset 0 -16px 28px rgba(5,15,40,0.85)",
-              "0 0 50px rgba(120,190,235,0.5)",
-              "0 28px 44px -16px rgba(0,0,0,0.7)",
+              "inset 0 2px 6px rgba(255,255,255,0.95)",
+              "inset 0 -12px 22px rgba(140,120,180,0.30)",
+              "0 0 40px rgba(180,160,215,0.30)",
+              "0 22px 36px -16px rgba(70,60,110,0.35)",
             ].join(", "),
-            border: "1px solid rgba(160,210,245,0.5)",
+            border: "1px solid rgba(190,175,220,0.55)",
           }}
         />
         {/* Pedestal top rim (where orb sits) */}
@@ -812,11 +812,11 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             marginTop: -(W * 0.26) / 2,
             transform: "translateZ(68px)",
             background:
-              "radial-gradient(circle at 50% 50%, rgba(220,240,255,0.95) 0%, rgba(170,210,245,0.85) 40%, rgba(90,150,205,0.7) 100%)",
+              "radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f0fa 45%, #ddd2ec 100%)",
             boxShadow: [
-              "inset 0 0 0 1px rgba(255,255,255,0.55)",
-              "inset 0 -8px 18px rgba(20,50,90,0.55)",
-              "0 0 40px rgba(160,220,255,0.55)",
+              "inset 0 0 0 1px rgba(255,255,255,0.85)",
+              "inset 0 -8px 16px rgba(140,120,180,0.25)",
+              "0 0 28px rgba(190,175,220,0.40)",
             ].join(", "),
           }}
         />
