@@ -275,12 +275,26 @@
   50%      { transform: scale(1.04); filter: blur(0.5px) brightness(1.06); }
 }
 @keyframes bionic-line-pulse {
-  0%, 100% { stroke-opacity: 0.25; }
-  50%      { stroke-opacity: 0.7; }
+  0%, 100% { stroke-opacity: 0.35; }
+  50%      { stroke-opacity: 0.9; }
+}
+@keyframes bionic-line-travel {
+  from { stroke-dashoffset: 240; }
+  to   { stroke-dashoffset: 0; }
 }
 @keyframes bionic-panel-float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
+}
+@keyframes bionic-node-pulse {
+  0%, 100% { box-shadow: inset 0 2px 4px rgba(255,255,255,0.6), inset 0 -8px 12px rgba(0,20,40,0.6), 0 0 14px rgba(124,198,232,0.55), 0 0 28px rgba(124,198,232,0.25); }
+  50%      { box-shadow: inset 0 2px 4px rgba(255,255,255,0.7), inset 0 -8px 12px rgba(0,20,40,0.6), 0 0 22px rgba(124,198,232,0.85), 0 0 44px rgba(124,198,232,0.45); }
+}
+@keyframes bionic-sweep {
+  0%   { transform: rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.55; }
+  90%  { opacity: 0.55; }
+  100% { transform: rotate(360deg); opacity: 0; }
 }
 
 .bionic-orb-rot     { animation: bionic-orb-spin 38s linear infinite; transform-origin: center; }
@@ -288,11 +302,15 @@
 .bionic-ring-drift  { animation: bionic-ring-drift 14s ease-in-out infinite; transform-origin: center; }
 .bionic-orb-breathe { animation: bionic-orb-breathe 9s ease-in-out infinite; transform-origin: center; }
 .bionic-line-pulse  { animation: bionic-line-pulse 4.5s ease-in-out infinite; }
+.bionic-line-travel { stroke-dasharray: 6 234; animation: bionic-line-travel 5s linear infinite; }
 .bionic-panel-float { animation: bionic-panel-float 7s ease-in-out infinite; }
+.bionic-node-pulse  { animation: bionic-node-pulse 4.5s ease-in-out infinite; }
+.bionic-sweep       { animation: bionic-sweep 22s linear infinite; transform-origin: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .bionic-orb-rot, .bionic-orb-rot-rev, .bionic-ring-drift,
-  .bionic-orb-breathe, .bionic-line-pulse, .bionic-panel-float {
+  .bionic-orb-breathe, .bionic-line-pulse, .bionic-line-travel,
+  .bionic-panel-float, .bionic-node-pulse, .bionic-sweep {
     animation: none !important;
   }
 }
