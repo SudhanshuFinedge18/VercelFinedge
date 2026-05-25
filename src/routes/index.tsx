@@ -653,7 +653,7 @@ function BionicCenterpiece() {
  * disc sits at the center, topped by a glowing intelligence orb.
  */
 function BionicStage({ compact = false }: { compact?: boolean }) {
-  const scale = compact ? 0.6 : 1;
+  const scale = compact ? 0.5 : 0.83;
   const W = 760 * scale;
   const H = 360 * scale;
 
