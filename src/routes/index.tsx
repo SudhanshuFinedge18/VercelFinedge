@@ -877,12 +877,12 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <CoreOrb />
       </div>
 
-      {/* Flat node overlay — readable bubbles + labels on lower rim */}
+      {/* Flat node overlay — subtle premium pinpoints on lower rim */}
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
           const t = i / Math.max(1, total - 1);
-          const x = W * (0.08 + t * 0.84);
+          const x = W * (0.1 + t * 0.8);
           const y = H * 0.78;
           return (
             <div
@@ -891,18 +891,23 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[32px] w-[32px] rounded-full bionic-node-pulse"
+                className="h-[8px] w-[8px] rounded-full"
                 style={{
                   background:
-                    "radial-gradient(circle at 35% 28%, #d8f4ff 0%, #7cc6e8 38%, #2779a8 75%, #0d3a5a 100%)",
-                  border: "1px solid rgba(200,235,255,0.7)",
+                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #cfe6f6 45%, #6fa6c8 100%)",
                   boxShadow:
-                    "0 0 12px rgba(120,200,235,0.55), inset 0 1px 2px rgba(255,255,255,0.6), inset 0 -4px 6px rgba(0,20,40,0.6)",
-                  animationDelay: `${i * 0.4}s`,
+                    "0 0 10px rgba(160,210,240,0.55), 0 0 22px rgba(160,210,240,0.25)",
+                }}
+              />
+              <div
+                className="mt-1 h-[10px] w-px"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, rgba(180,215,240,0.45), rgba(180,215,240,0))",
                 }}
               />
               <span
-                className="mt-2 whitespace-nowrap text-[11px] font-medium tracking-[0.02em] text-white/85"
+                className="mt-1 whitespace-nowrap text-[10px] font-light tracking-[0.12em] text-white/60"
                 style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
               >
                 {label}
@@ -911,9 +916,27 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
       </div>
+
+      {/* Horizontal band labels — replace curved labels for readability */}
+      <div className="pointer-events-none absolute inset-x-0" style={{ top: H * 0.62 }}>
+        <div className="relative mx-auto" style={{ width: W * 0.78 }}>
+          <div className="flex items-center justify-between">
+            {BIONIC_BANDS.map((band) => (
+              <span
+                key={band}
+                className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/45"
+                style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
+              >
+                {band}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
+
 
 /* One tiered step of the amphitheater */
 function StageStep({
