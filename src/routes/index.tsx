@@ -731,7 +731,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="absolute inset-0"
         style={{
-          transform: "rotateX(64deg)",
+          transform: "rotateX(70deg)",
           transformStyle: "preserve-3d",
           transformOrigin: "50% 60%",
         }}
