@@ -485,20 +485,20 @@ const BIONIC_LAYERS = [
   },
 ] as const;
 
-/* Ring band labels — outer-to-inner */
+/* Three labels distributed around the operational ring (Layer 2) */
 const BIONIC_BANDS = [
-  "Human Expertise",
-  "Intelligent Tech Stack",
-  "AI Support",
+  "Trust & Guidance",
+  "Process & Discipline",
+  "Goal-Based Investing",
 ] as const;
 
-/* Small node bubbles along the lower arc of the platform */
+/* Lower-arc node bubbles */
 const BIONIC_NODES = [
   "People",
+  "Personalisation",
   "Purpose",
-  "Personalization",
   "Process",
-  "Product",
+  "Products",
 ] as const;
 
 function OperatingModel() {
