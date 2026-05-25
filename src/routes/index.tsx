@@ -1007,7 +1007,7 @@ function StageLabel({
 }) {
   const id = `arc-${label.replace(/\s+/g, "-")}-${Math.round(size)}-${Math.round(centerDeg)}`;
   // Arc spans ±20° from centerDeg, drawn on a 100x100 viewBox at radius 38
-  const arcSpan = 22;
+  const arcSpan = 16;
   const r = 38;
   const cx = 50;
   const cy = 50;
