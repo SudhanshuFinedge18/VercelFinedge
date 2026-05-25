@@ -1201,14 +1201,14 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="relative overflow-hidden rounded-[14px] border border-white/[0.06] px-5 py-4 backdrop-blur-md"
+      className="relative overflow-hidden rounded-[14px] border border-[#1a2347]/10 px-5 py-4 backdrop-blur-md"
       style={{
         background:
-          "linear-gradient(180deg, rgba(18,42,82,0.55) 0%, rgba(8,24,55,0.62) 100%)",
+          "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)",
         boxShadow: [
-          "0 1px 0 rgba(255,255,255,0.05) inset",
-          "0 18px 38px -24px rgba(0,8,24,0.6)",
-          `0 0 28px -14px ${layer.color}40`,
+          "0 1px 0 rgba(255,255,255,0.7) inset",
+          "0 18px 38px -24px rgba(70,60,110,0.20)",
+          `0 0 24px -14px ${layer.color}55`,
         ].join(", "),
       }}
     >
@@ -1216,7 +1216,7 @@ function BionicPanel({
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}1f, transparent 65%)`,
+          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}22, transparent 65%)`,
         }}
       />
 
@@ -1227,16 +1227,16 @@ function BionicPanel({
           aria-hidden
         />
         <span
-          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-white/60"
+          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55"
         >
           {layer.tag}
         </span>
       </div>
 
-      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-white/95">
+      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347]">
         {layer.label}
       </h3>
-      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-white/55">
+      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65">
         {layer.desc}
       </p>
     </article>
