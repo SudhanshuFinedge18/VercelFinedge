@@ -781,18 +781,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <div
           className="absolute left-1/2 top-1/2 rounded-full"
           style={{
-            width: W * 0.30,
-            height: W * 0.30,
-            marginLeft: -(W * 0.30) / 2,
-            marginTop: -(W * 0.30) / 2,
-            transform: "translateZ(56px)",
+            width: W * 0.20,
+            height: W * 0.20,
+            marginLeft: -(W * 0.20) / 2,
+            marginTop: -(W * 0.20) / 2,
+            transform: "translateZ(40px)",
             background:
               "radial-gradient(circle at 50% 38%, #ffffff 0%, #efeaf6 55%, #d9d0e6 100%)",
             boxShadow: [
               "inset 0 2px 6px rgba(255,255,255,0.95)",
-              "inset 0 -12px 22px rgba(140,120,180,0.30)",
-              "0 0 40px rgba(180,160,215,0.30)",
-              "0 22px 36px -16px rgba(70,60,110,0.35)",
+              "inset 0 -10px 18px rgba(140,120,180,0.30)",
+              "0 0 30px rgba(180,160,215,0.30)",
+              "0 18px 28px -12px rgba(70,60,110,0.35)",
             ].join(", "),
             border: "1px solid rgba(190,175,220,0.55)",
           }}
@@ -801,17 +801,17 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <div
           className="absolute left-1/2 top-1/2 rounded-full"
           style={{
-            width: W * 0.26,
-            height: W * 0.26,
-            marginLeft: -(W * 0.26) / 2,
-            marginTop: -(W * 0.26) / 2,
-            transform: "translateZ(68px)",
+            width: W * 0.17,
+            height: W * 0.17,
+            marginLeft: -(W * 0.17) / 2,
+            marginTop: -(W * 0.17) / 2,
+            transform: "translateZ(50px)",
             background:
               "radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f0fa 45%, #ddd2ec 100%)",
             boxShadow: [
               "inset 0 0 0 1px rgba(255,255,255,0.85)",
-              "inset 0 -8px 16px rgba(140,120,180,0.25)",
-              "0 0 28px rgba(190,175,220,0.40)",
+              "inset 0 -6px 12px rgba(140,120,180,0.25)",
+              "0 0 22px rgba(190,175,220,0.40)",
             ].join(", "),
           }}
         />
