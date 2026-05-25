@@ -653,7 +653,7 @@ function BionicCenterpiece() {
  * disc sits at the center, topped by a glowing intelligence orb.
  */
 function BionicStage({ compact = false }: { compact?: boolean }) {
-  const scale = compact ? 0.6 : 1;
+  const scale = compact ? 0.5 : 0.83;
   const W = 760 * scale;
   const H = 360 * scale;
 
@@ -665,32 +665,31 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "ecosystem",
       r: 1.0,
-      color: "rgba(170,150,210,0.55)",
-      glow: "rgba(180,160,215,0.20)",
-      tone: "rgba(245,242,252,0.55)",
+      color: "rgba(170,150,210,0.42)",
+      glow: "rgba(180,160,215,0.12)",
+      tone: "rgba(245,242,252,0.45)",
       labels: [] as string[],
       thickness: 1,
       rotate: true,
     },
     {
       key: "operational",
-      r: 0.78,
-      color: "rgba(120,190,180,0.65)",
-      glow: "rgba(150,210,200,0.28)",
-      tone: "rgba(240,247,245,0.7)",
-      labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
-
-      thickness: 1.4,
+      r: 0.74,
+      color: "rgba(120,190,180,0.50)",
+      glow: "rgba(150,210,200,0.18)",
+      tone: "rgba(240,247,245,0.60)",
+      labels: [],
+      thickness: 1.2,
       rotate: false,
     },
     {
       key: "core",
-      r: 0.56,
-      color: "rgba(150,165,200,0.75)",
-      glow: "rgba(190,200,225,0.35)",
-      tone: "rgba(235,240,250,0.85)",
+      r: 0.50,
+      color: "rgba(150,165,200,0.60)",
+      glow: "rgba(190,200,225,0.22)",
+      tone: "rgba(235,240,250,0.78)",
       labels: [],
-      thickness: 1.6,
+      thickness: 1.3,
       rotate: false,
       bright: true,
     },
@@ -856,58 +855,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <CoreOrb />
       </div>
 
-      {/* Flat ring labels overlay — sits on the front of each concentric ring */}
-      <div className="pointer-events-none absolute inset-0">
-        {[
-          { label: "Artificial Intelligence", ringR: 1.0 },
-          { label: "Technology", ringR: 0.78 },
-          { label: "Human Expertise", ringR: 0.56 },
-        ].map(({ label, ringR }) => {
-          const cx = W * 0.5;
-          const cy = H * 0.55;
-          // After rotateX(70°): vertical radius ≈ horizontal radius * cos(70°) ≈ 0.342
-          // Empirically matched to node ellipse (ry = W*0.20 when r=1.0)
-          const ry = W * 0.20 * ringR;
-          // Place label just inside the front edge of the ring
-          const y = cy + ry - 10;
-          return (
-            <span
-              key={label}
-              className="absolute whitespace-nowrap"
-              style={{
-                left: cx,
-                top: y,
-                transform: "translate(-50%, -50%)",
-                fontFamily: "var(--font-display)",
-                fontSize: "11px",
-                fontWeight: 600,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#0e1530",
-                textShadow:
-                  "0 1px 0 rgba(255,255,255,0.9), 0 0 6px rgba(255,255,255,0.85)",
-              }}
-            >
-              {label}
-            </span>
-          );
-        })}
-      </div>
-
-      {/* Flat node overlay — 5 glowing spheres OUTSIDE the outer ring along the lower arc */}
+      {/* Flat node overlay — 5 small markers OUTSIDE the outer ring along the lower arc */}
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Left → right across the front-bottom arc, wider span sits outside platform
           const startDeg = 145;
           const endDeg = 35;
           const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
           const rad = (deg * Math.PI) / 180;
           const cx = W * 0.5;
           const cy = H * 0.55;
-          // Beyond the outer ring (outer ring ellipse: rx=W*0.5, ry=W*0.20 after tilt)
-          const rx = W * 0.62;
-          const ry = W * 0.28;
+          const rx = W * 0.60;
+          const ry = W * 0.26;
           const x = cx + rx * Math.cos(rad);
           const y = cy + ry * Math.sin(rad);
           return (
@@ -917,18 +876,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[22px] w-[22px] rounded-full bionic-node-pulse"
+                className="h-[14px] w-[14px] rounded-full bionic-node-pulse"
                 style={{
                   background:
-                    "radial-gradient(circle at 35% 28%, #ffffff 0%, #efeaf7 35%, #c8b8df 72%, #8e7bb5 100%)",
-                  border: "1px solid rgba(190,175,220,0.7)",
+                    "radial-gradient(circle at 35% 28%, #ffffff 0%, #f1ecf7 40%, #cfc0e2 78%, #a795c5 100%)",
+                  border: "1px solid rgba(190,175,220,0.45)",
                   boxShadow:
-                    "0 4px 10px rgba(120,100,160,0.22), inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -4px 7px rgba(110,90,150,0.30)",
+                    "0 2px 5px rgba(120,100,160,0.14), inset 0 1px 1.5px rgba(255,255,255,0.85)",
                   animationDelay: `${i * 0.4}s`,
                 }}
               />
               <span
-                className="mt-2 whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#1a2347]/80"
+                className="mt-1.5 whitespace-nowrap text-[10px] font-medium tracking-[0.06em] text-[#1a2347]/75"
               >
                 {label}
               </span>
@@ -936,6 +895,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
       </div>
+
 
     </div>
   );
