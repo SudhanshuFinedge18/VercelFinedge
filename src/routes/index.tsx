@@ -505,44 +505,44 @@ const BIONIC_NODES = [
 function OperatingModel() {
   return (
     <section
-      className="relative overflow-hidden border-y border-[#0b1a33]"
+      className="relative overflow-hidden border-y border-[#e8e6f0]"
       style={{
         background:
-          "radial-gradient(ellipse 110% 75% at 50% 60%, #102a52 0%, #0a1f42 35%, #061734 65%, #030c22 100%)",
+          "radial-gradient(ellipse 110% 75% at 50% 60%, #ffffff 0%, #f7f5fb 45%, #f1edf7 75%, #ece7f3 100%)",
       }}
     >
-      {/* Atmospheric depth — huge soft blurred orbs behind the platform */}
+      {/* Atmospheric depth — soft purple + aqua accents on white */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[55%] -z-0 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(120,180,235,0.28), rgba(120,180,235,0.06) 55%, transparent 75%)",
+            "radial-gradient(closest-side, rgba(190,170,225,0.22), rgba(190,170,225,0.05) 55%, transparent 75%)",
           filter: "blur(40px)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-60"
+        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(120,230,210,0.22), transparent 70%)",
+            "radial-gradient(closest-side, rgba(140,210,200,0.22), transparent 70%)",
           filter: "blur(60px)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-60"
+        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(180,150,235,0.22), transparent 70%)",
+            "radial-gradient(closest-side, rgba(185,165,220,0.24), transparent 70%)",
           filter: "blur(60px)",
         }}
       />
       {/* Subtle grain */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E\")",
@@ -552,10 +552,10 @@ function OperatingModel() {
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-4xl text-center">
-          <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.4rem]">
             The Bionic Model
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/65 sm:text-[1.08rem]">
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.08rem]">
             FinEdge combines dedicated investment managers, intelligent
             technology, and enterprise-wide AI deployment to bring better
             context, stronger structure, deeper insights, and more consistent
@@ -566,7 +566,7 @@ function OperatingModel() {
 
         <BionicCenterpiece />
 
-        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-white/65 sm:text-[1.05rem]">
+        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-[#1a2347]/70 sm:text-[1.05rem]">
           So investors can plan with clarity, stay disciplined through market
           cycles, and work towards meaningful goals — from retirement to
           children's education and long-term wealth creation.
@@ -670,9 +670,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "ecosystem",
       r: 1.0,
-      color: "rgba(180,160,215,0.50)",
-      glow: "rgba(180,160,215,0.32)",
-      tone: "rgba(22,28,56,0.55)",
+      color: "rgba(170,150,210,0.55)",
+      glow: "rgba(180,160,215,0.20)",
+      tone: "rgba(245,242,252,0.55)",
       labels: [] as string[],
       thickness: 1,
       rotate: true,
@@ -680,9 +680,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "operational",
       r: 0.78,
-      color: "rgba(150,210,200,0.65)",
-      glow: "rgba(150,210,200,0.42)",
-      tone: "rgba(20,42,72,0.7)",
+      color: "rgba(120,190,180,0.65)",
+      glow: "rgba(150,210,200,0.28)",
+      tone: "rgba(240,247,245,0.7)",
       labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
 
       thickness: 1.4,
@@ -691,11 +691,11 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
     {
       key: "core",
       r: 0.56,
-      color: "rgba(220,232,245,0.88)",
-      glow: "rgba(200,220,240,0.60)",
-      tone: "rgba(26,52,95,0.85)",
+      color: "rgba(150,165,200,0.75)",
+      glow: "rgba(190,200,225,0.35)",
+      tone: "rgba(235,240,250,0.85)",
       labels: [],
-      thickness: 2,
+      thickness: 1.6,
       rotate: false,
       bright: true,
     },
@@ -714,7 +714,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 1.35,
           height: W * 1.35,
           background:
-            "radial-gradient(circle, rgba(120,180,235,0.22) 0%, rgba(120,180,235,0.10) 40%, transparent 70%)",
+            "radial-gradient(circle, rgba(190,170,225,0.20) 0%, rgba(140,210,200,0.10) 45%, transparent 70%)",
           filter: "blur(36px)",
         }}
       />
@@ -727,7 +727,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 1.0,
           height: H * 0.45,
           background:
-            "radial-gradient(ellipse at center, rgba(140,200,240,0.42), rgba(140,200,240,0.10) 45%, transparent 75%)",
+            "radial-gradient(ellipse at center, rgba(140,210,200,0.32), rgba(180,160,215,0.10) 45%, transparent 75%)",
           filter: "blur(24px)",
         }}
       />
@@ -771,11 +771,11 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             marginTop: -W / 2,
             transform: "translateZ(2px)",
             background:
-              "conic-gradient(from 0deg, transparent 0%, rgba(180,220,250,0.18) 10%, transparent 24%, transparent 100%)",
+              "conic-gradient(from 0deg, transparent 0%, rgba(180,160,215,0.20) 10%, transparent 24%, transparent 100%)",
             mask: "radial-gradient(circle, transparent 30%, #000 40%, #000 96%, transparent 100%)",
             WebkitMask:
               "radial-gradient(circle, transparent 30%, #000 40%, #000 96%, transparent 100%)",
-            mixBlendMode: "screen",
+            mixBlendMode: "multiply",
           }}
         />
 
@@ -792,14 +792,14 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             marginTop: -(W * 0.30) / 2,
             transform: "translateZ(56px)",
             background:
-              "radial-gradient(circle at 50% 38%, #3a7fbe 0%, #21528a 55%, #102e58 100%)",
+              "radial-gradient(circle at 50% 38%, #ffffff 0%, #efeaf6 55%, #d9d0e6 100%)",
             boxShadow: [
-              "inset 0 2px 6px rgba(200,230,255,0.6)",
-              "inset 0 -16px 28px rgba(5,15,40,0.85)",
-              "0 0 50px rgba(120,190,235,0.5)",
-              "0 28px 44px -16px rgba(0,0,0,0.7)",
+              "inset 0 2px 6px rgba(255,255,255,0.95)",
+              "inset 0 -12px 22px rgba(140,120,180,0.30)",
+              "0 0 40px rgba(180,160,215,0.30)",
+              "0 22px 36px -16px rgba(70,60,110,0.35)",
             ].join(", "),
-            border: "1px solid rgba(160,210,245,0.5)",
+            border: "1px solid rgba(190,175,220,0.55)",
           }}
         />
         {/* Pedestal top rim (where orb sits) */}
@@ -812,11 +812,11 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             marginTop: -(W * 0.26) / 2,
             transform: "translateZ(68px)",
             background:
-              "radial-gradient(circle at 50% 50%, rgba(220,240,255,0.95) 0%, rgba(170,210,245,0.85) 40%, rgba(90,150,205,0.7) 100%)",
+              "radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f0fa 45%, #ddd2ec 100%)",
             boxShadow: [
-              "inset 0 0 0 1px rgba(255,255,255,0.55)",
-              "inset 0 -8px 18px rgba(20,50,90,0.55)",
-              "0 0 40px rgba(160,220,255,0.55)",
+              "inset 0 0 0 1px rgba(255,255,255,0.85)",
+              "inset 0 -8px 16px rgba(140,120,180,0.25)",
+              "0 0 28px rgba(190,175,220,0.40)",
             ].join(", "),
           }}
         />
@@ -830,9 +830,9 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 0.30,
           height: H * 0.10,
           background:
-            "radial-gradient(ellipse at center, rgba(180,225,255,0.85), rgba(180,225,255,0.20) 45%, transparent 75%)",
+            "radial-gradient(ellipse at center, rgba(190,175,220,0.55), rgba(190,175,220,0.15) 45%, transparent 75%)",
           filter: "blur(6px)",
-          mixBlendMode: "screen",
+          mixBlendMode: "multiply",
         }}
       />
       {/* Soft contact shadow under orb (depth) */}
@@ -843,7 +843,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           width: W * 0.22,
           height: H * 0.04,
           background:
-            "radial-gradient(ellipse, rgba(0,0,0,0.55), rgba(0,0,0,0) 70%)",
+            "radial-gradient(ellipse, rgba(60,50,100,0.30), rgba(0,0,0,0) 70%)",
           filter: "blur(6px)",
         }}
       />
@@ -875,19 +875,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[28px] w-[28px] rounded-full bionic-node-pulse"
+                className="h-[26px] w-[26px] rounded-full bionic-node-pulse"
                 style={{
                   background:
-                    "radial-gradient(circle at 35% 28%, #eaf6ff 0%, #aed8ef 32%, #4f8fb8 70%, #1b3e62 100%)",
-                  border: "1px solid rgba(200,230,250,0.55)",
+                    "radial-gradient(circle at 35% 28%, #ffffff 0%, #efeaf7 35%, #c8b8df 72%, #8e7bb5 100%)",
+                  border: "1px solid rgba(190,175,220,0.7)",
                   boxShadow:
-                    "0 0 10px rgba(140,200,235,0.45), inset 0 1px 2px rgba(255,255,255,0.55), inset 0 -5px 8px rgba(0,20,40,0.55)",
+                    "0 4px 10px rgba(120,100,160,0.20), inset 0 1px 2px rgba(255,255,255,0.85), inset 0 -4px 7px rgba(110,90,150,0.30)",
                   animationDelay: `${i * 0.4}s`,
                 }}
               />
               <span
-                className="mt-2 whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-white/75"
-                style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
+                className="mt-2 whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#1a2347]/80"
               >
                 {label}
               </span>
@@ -936,12 +935,12 @@ function StageStep({
         transform: `translateZ(${translateZ}px)`,
       }}
     >
-      {/* Filled disc — darker tone for layered depth */}
+      {/* Filled disc — light translucent for white bg */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(6,18,42,0.92) 75%, rgba(3,10,28,0.95) 100%)`,
-          boxShadow: `inset 0 0 ${bright ? 90 : 50}px ${glow}, inset 0 0 0 1px ${color}`,
+          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(248,245,252,0.55) 75%, rgba(240,236,248,0.35) 100%)`,
+          boxShadow: `inset 0 0 ${bright ? 60 : 30}px ${glow}, inset 0 0 0 1px ${color}`,
         }}
       />
       {/* Outer crisp ring */}
@@ -956,7 +955,7 @@ function StageStep({
       <div
         className="absolute inset-[3%] rounded-full"
         style={{
-          border: `1px solid rgba(200,230,255,${bright ? 0.32 : 0.14})`,
+          border: `1px solid rgba(120,110,160,${bright ? 0.22 : 0.10})`,
         }}
       />
       {/* Rotating ecosystem sweep — only outermost ring */}
@@ -1025,13 +1024,13 @@ function StageLabel({
         <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
       <text
-        fill="rgba(235,245,255,0.98)"
+        fill="rgba(40,50,90,0.92)"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "4.2px",
-          letterSpacing: "0.9px",
+          fontSize: "4.4px",
+          letterSpacing: "1px",
           textTransform: "uppercase",
-          fontWeight: 500,
+          fontWeight: 600,
         }}
       >
         <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
@@ -1202,14 +1201,14 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="relative overflow-hidden rounded-[14px] border border-white/[0.06] px-5 py-4 backdrop-blur-md"
+      className="relative overflow-hidden rounded-[14px] border border-[#1a2347]/10 px-5 py-4 backdrop-blur-md"
       style={{
         background:
-          "linear-gradient(180deg, rgba(18,42,82,0.55) 0%, rgba(8,24,55,0.62) 100%)",
+          "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)",
         boxShadow: [
-          "0 1px 0 rgba(255,255,255,0.05) inset",
-          "0 18px 38px -24px rgba(0,8,24,0.6)",
-          `0 0 28px -14px ${layer.color}40`,
+          "0 1px 0 rgba(255,255,255,0.7) inset",
+          "0 18px 38px -24px rgba(70,60,110,0.20)",
+          `0 0 24px -14px ${layer.color}55`,
         ].join(", "),
       }}
     >
@@ -1217,7 +1216,7 @@ function BionicPanel({
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}1f, transparent 65%)`,
+          background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}22, transparent 65%)`,
         }}
       />
 
@@ -1228,16 +1227,16 @@ function BionicPanel({
           aria-hidden
         />
         <span
-          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-white/60"
+          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55"
         >
           {layer.tag}
         </span>
       </div>
 
-      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-white/95">
+      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347]">
         {layer.label}
       </h3>
-      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-white/55">
+      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65">
         {layer.desc}
       </p>
     </article>
