@@ -731,7 +731,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="absolute inset-0"
         style={{
-          transform: "rotateX(64deg)",
+          transform: "rotateX(70deg)",
           transformStyle: "preserve-3d",
           transformOrigin: "50% 60%",
         }}
@@ -781,18 +781,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <div
           className="absolute left-1/2 top-1/2 rounded-full"
           style={{
-            width: W * 0.30,
-            height: W * 0.30,
-            marginLeft: -(W * 0.30) / 2,
-            marginTop: -(W * 0.30) / 2,
-            transform: "translateZ(56px)",
+            width: W * 0.20,
+            height: W * 0.20,
+            marginLeft: -(W * 0.20) / 2,
+            marginTop: -(W * 0.20) / 2,
+            transform: "translateZ(40px)",
             background:
               "radial-gradient(circle at 50% 38%, #ffffff 0%, #efeaf6 55%, #d9d0e6 100%)",
             boxShadow: [
               "inset 0 2px 6px rgba(255,255,255,0.95)",
-              "inset 0 -12px 22px rgba(140,120,180,0.30)",
-              "0 0 40px rgba(180,160,215,0.30)",
-              "0 22px 36px -16px rgba(70,60,110,0.35)",
+              "inset 0 -10px 18px rgba(140,120,180,0.30)",
+              "0 0 30px rgba(180,160,215,0.30)",
+              "0 18px 28px -12px rgba(70,60,110,0.35)",
             ].join(", "),
             border: "1px solid rgba(190,175,220,0.55)",
           }}
@@ -801,17 +801,17 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         <div
           className="absolute left-1/2 top-1/2 rounded-full"
           style={{
-            width: W * 0.26,
-            height: W * 0.26,
-            marginLeft: -(W * 0.26) / 2,
-            marginTop: -(W * 0.26) / 2,
-            transform: "translateZ(68px)",
+            width: W * 0.17,
+            height: W * 0.17,
+            marginLeft: -(W * 0.17) / 2,
+            marginTop: -(W * 0.17) / 2,
+            transform: "translateZ(50px)",
             background:
               "radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f0fa 45%, #ddd2ec 100%)",
             boxShadow: [
               "inset 0 0 0 1px rgba(255,255,255,0.85)",
-              "inset 0 -8px 16px rgba(140,120,180,0.25)",
-              "0 0 28px rgba(190,175,220,0.40)",
+              "inset 0 -6px 12px rgba(140,120,180,0.25)",
+              "0 0 22px rgba(190,175,220,0.40)",
             ].join(", "),
           }}
         />
@@ -821,12 +821,12 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.39,
-          width: W * 0.30,
-          height: H * 0.10,
+          top: H * 0.42,
+          width: W * 0.20,
+          height: H * 0.08,
           background:
             "radial-gradient(ellipse at center, rgba(190,175,220,0.55), rgba(190,175,220,0.15) 45%, transparent 75%)",
-          filter: "blur(6px)",
+          filter: "blur(5px)",
           mixBlendMode: "multiply",
         }}
       />
@@ -834,35 +834,45 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.44,
-          width: W * 0.22,
-          height: H * 0.04,
+          top: H * 0.46,
+          width: W * 0.14,
+          height: H * 0.03,
           background:
             "radial-gradient(ellipse, rgba(60,50,100,0.30), rgba(0,0,0,0) 70%)",
-          filter: "blur(6px)",
+          filter: "blur(5px)",
         }}
       />
 
-      {/* Core orb — sits ON the pedestal (lower position, anchored) */}
+      {/* Core orb — small, premium, sits ON the pedestal */}
       <div
         className="absolute left-1/2"
         style={{
           top: H * 0.18,
-          width: W * 0.24,
-          height: W * 0.24,
-          marginLeft: -(W * 0.24) / 2,
+          width: W * 0.15,
+          height: W * 0.15,
+          marginLeft: -(W * 0.15) / 2,
         }}
       >
         <CoreOrb />
       </div>
 
-      {/* Flat node overlay — subtle premium pinpoints on lower rim */}
+      {/* Flat node overlay — 5 glowing spheres along the lower elliptical arc */}
       <div className="pointer-events-none absolute inset-0">
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          const t = i / Math.max(1, total - 1);
-          const x = W * (0.1 + t * 0.8);
-          const y = H * 0.78;
+          // Left → right across the front-bottom arc (160° = left, 20° = right)
+          const startDeg = 160;
+          const endDeg = 20;
+          const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
+          const rad = (deg * Math.PI) / 180;
+          // Outer ring becomes an ellipse with horiz radius ≈ W/2 and vert radius
+          // ≈ W/2 * cos(70°) ≈ W*0.171 after the rotateX(70°) tilt.
+          const cx = W * 0.5;
+          const cy = H * 0.55;
+          const rx = W * 0.48;
+          const ry = W * 0.20;
+          const x = cx + rx * Math.cos(rad);
+          const y = cy + ry * Math.sin(rad);
           return (
             <div
               key={label}
@@ -870,13 +880,13 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[26px] w-[26px] rounded-full bionic-node-pulse"
+                className="h-[22px] w-[22px] rounded-full bionic-node-pulse"
                 style={{
                   background:
                     "radial-gradient(circle at 35% 28%, #ffffff 0%, #efeaf7 35%, #c8b8df 72%, #8e7bb5 100%)",
                   border: "1px solid rgba(190,175,220,0.7)",
                   boxShadow:
-                    "0 4px 10px rgba(120,100,160,0.20), inset 0 1px 2px rgba(255,255,255,0.85), inset 0 -4px 7px rgba(110,90,150,0.30)",
+                    "0 4px 10px rgba(120,100,160,0.22), inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -4px 7px rgba(110,90,150,0.30)",
                   animationDelay: `${i * 0.4}s`,
                 }}
               />
@@ -973,9 +983,9 @@ function StageStep({
       {/* Distributed labels around the ring */}
       {labels.map((label, i) => {
         const total = labels.length;
-        // Front-facing arc: place across the lower hemisphere, evenly
-        const startDeg = 200;
-        const endDeg = 340;
+        // Left → right across the front-bottom arc (150° = left, 30° = right)
+        const startDeg = 150;
+        const endDeg = 30;
         const offsetDeg = startDeg + ((endDeg - startDeg) / total) * (i + 0.5);
         return (
           <StageLabel key={label} size={size} label={label} centerDeg={offsetDeg} />
@@ -997,7 +1007,7 @@ function StageLabel({
 }) {
   const id = `arc-${label.replace(/\s+/g, "-")}-${Math.round(size)}-${Math.round(centerDeg)}`;
   // Arc spans ±20° from centerDeg, drawn on a 100x100 viewBox at radius 38
-  const arcSpan = 22;
+  const arcSpan = 16;
   const r = 38;
   const cx = 50;
   const cy = 50;
@@ -1007,7 +1017,7 @@ function StageLabel({
   const y1 = cy + r * Math.sin(a1);
   const x2 = cx + r * Math.cos(a2);
   const y2 = cy + r * Math.sin(a2);
-  const sweep = 1; // counter-clockwise so text reads upright on lower arc
+  const sweep = 0; // text reads upright across the front-bottom arc
   return (
     <svg
       className="absolute inset-0 h-full w-full"
@@ -1016,14 +1026,14 @@ function StageLabel({
     >
 
       <defs>
-        <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
+        <path id={id} d={`M ${x2},${y2} A ${r},${r} 0 0 1 ${x1},${y1}`} fill="none" />
       </defs>
       <text
         fill="#0e1530"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "5.4px",
-          letterSpacing: "0.5px",
+          fontSize: "3.6px",
+          letterSpacing: "0.3px",
           textTransform: "uppercase",
           fontWeight: 700,
           paintOrder: "stroke",
@@ -1032,7 +1042,7 @@ function StageLabel({
           strokeLinejoin: "round",
         }}
       >
-        <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
+        <textPath href={`#${id}`} startOffset="50%" textAnchor="middle" textLength="20" lengthAdjust="spacingAndGlyphs">
           {label}
         </textPath>
       </text>
@@ -1173,16 +1183,16 @@ function CoreOrb() {
           style={{
             fontFamily: "var(--font-display)",
             color: "rgba(28,40,68,0.92)",
-            fontSize: "11px",
+            fontSize: "9px",
             fontWeight: 600,
-            letterSpacing: "0.18em",
+            letterSpacing: "0.14em",
             textTransform: "uppercase",
             lineHeight: 1.25,
             textShadow: "0 1px 2px rgba(255,255,255,0.7)",
-            padding: "0 12%",
+            padding: "0 10%",
           }}
         >
-          <div style={{ fontSize: "9px", opacity: 0.7, fontWeight: 500, letterSpacing: "0.24em" }}>The</div>
+          <div style={{ fontSize: "7.5px", opacity: 0.7, fontWeight: 500, letterSpacing: "0.22em" }}>The</div>
           <div>Bionic</div>
           <div>Advantage</div>
         </div>
