@@ -659,25 +659,25 @@ function BionicPlatform({ compact = false }: { compact?: boolean }) {
         <PlatformRing
           size={W}
           translateZ={0}
-          color="rgba(107,141,201,0.22)"
-          borderColor="rgba(107,141,201,0.35)"
+          color="rgba(63,108,181,0.28)"
+          borderColor="rgba(63,108,181,0.55)"
           spin={62}
           reverse
         />
         {/* Mid ring disc */}
         <PlatformRing
           size={W * 0.78}
-          translateZ={14}
-          color="rgba(79,168,150,0.22)"
-          borderColor="rgba(79,168,150,0.40)"
+          translateZ={16}
+          color="rgba(46,140,119,0.28)"
+          borderColor="rgba(46,140,119,0.60)"
           spin={48}
         />
         {/* Inner ring disc */}
         <PlatformRing
           size={W * 0.58}
-          translateZ={28}
-          color="rgba(142,124,184,0.22)"
-          borderColor="rgba(142,124,184,0.40)"
+          translateZ={32}
+          color="rgba(109,88,168,0.28)"
+          borderColor="rgba(109,88,168,0.60)"
           spin={36}
           reverse
         />
@@ -689,15 +689,17 @@ function BionicPlatform({ compact = false }: { compact?: boolean }) {
             height: W * 0.36,
             marginLeft: -(W * 0.36) / 2,
             marginTop: -(W * 0.36) / 2,
-            transform: "translateZ(50px)",
+            transform: "translateZ(58px)",
             background:
-              "radial-gradient(circle at 50% 40%, rgba(255,255,255,0.95), rgba(225,235,248,0.85) 55%, rgba(190,210,235,0.75) 100%)",
+              "radial-gradient(circle at 50% 38%, #ffffff 0%, rgba(232,240,251,0.96) 45%, rgba(196,216,238,0.88) 80%, rgba(172,192,222,0.80) 100%)",
             boxShadow: [
-              "inset 0 2px 4px rgba(255,255,255,0.9)",
-              "inset 0 -10px 24px rgba(120,150,200,0.25)",
-              "0 30px 50px -20px rgba(70,100,150,0.45)",
+              "inset 0 2px 5px rgba(255,255,255,0.95)",
+              "inset 0 -14px 30px rgba(90,125,180,0.32)",
+              "inset 0 0 0 1px rgba(255,255,255,0.7)",
+              "0 36px 60px -22px rgba(50,80,135,0.55)",
+              "0 14px 28px -16px rgba(50,80,135,0.35)",
             ].join(", "),
-            border: "1px solid rgba(120,150,190,0.30)",
+            border: "1px solid rgba(90,125,180,0.40)",
           }}
         />
         {/* Pedestal top rim glow */}
@@ -708,14 +710,15 @@ function BionicPlatform({ compact = false }: { compact?: boolean }) {
             height: W * 0.30,
             marginLeft: -(W * 0.30) / 2,
             marginTop: -(W * 0.30) / 2,
-            transform: "translateZ(58px)",
+            transform: "translateZ(66px)",
             background:
-              "conic-gradient(from 0deg, rgba(107,141,201,0.35), rgba(79,168,150,0.30), rgba(142,124,184,0.35), rgba(107,141,201,0.35))",
-            opacity: 0.65,
-            filter: "blur(6px)",
+              "conic-gradient(from 0deg, rgba(63,108,181,0.45), rgba(46,140,119,0.40), rgba(109,88,168,0.45), rgba(63,108,181,0.45))",
+            opacity: 0.7,
+            filter: "blur(7px)",
             mixBlendMode: "screen",
           }}
         />
+
       </div>
 
       {/* Core orb — sits ABOVE the tilted platform (not tilted itself) */}
