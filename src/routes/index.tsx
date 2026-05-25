@@ -1017,7 +1017,7 @@ function StageLabel({
   const y1 = cy + r * Math.sin(a1);
   const x2 = cx + r * Math.cos(a2);
   const y2 = cy + r * Math.sin(a2);
-  const sweep = 1; // counter-clockwise so text reads upright on lower arc
+  const sweep = 0; // text reads upright across the front-bottom arc
   return (
     <svg
       className="absolute inset-0 h-full w-full"
