@@ -487,10 +487,11 @@ const BIONIC_LAYERS = [
 
 /* Three labels distributed around the operational ring (Layer 2) */
 const BIONIC_BANDS = [
-  "Trust & Guidance",
-  "Process & Discipline",
-  "Goal-Based Investing",
+  "Human Expertise",
+  "Technology",
+  "Artificial Intelligence",
 ] as const;
+
 
 /* Lower-arc node bubbles */
 const BIONIC_NODES = [
@@ -552,19 +553,17 @@ function OperatingModel() {
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-4xl text-center">
           <span className="inline-block text-[0.7rem] font-medium uppercase tracking-[0.28em] text-white/55">
-            The Bionic Model
+            Operating Model
           </span>
           <h2 className="mt-5 text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
-            One integrated ecosystem.{" "}
-            <span className="font-light text-white/55">
-              Human expertise, intelligent technology, and AI — working as one.
-            </span>
+            The Bionic Model
           </h2>
-          <p className="mx-auto mt-7 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/60 sm:text-[1.05rem]">
-            A central intelligent investing core, supported by three connected
-            layers that quietly compound into better decisions over time.
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/65 sm:text-[1.08rem]">
+            One integrated ecosystem. Human expertise, intelligent technology,
+            and AI — working as one.
           </p>
         </header>
+
 
         <BionicCenterpiece />
 
@@ -586,16 +585,16 @@ function OperatingModel() {
  * edge via thin curved lines.
  */
 function BionicCenterpiece() {
-  // Path definitions reused for both the static line and the traveling pulse
+  // Only the top connector remains — side cards feel connected through the
+  // ecosystem visual, not pointer lines.
   const PATH_T = "M 590 320 Q 590 230 590 150";
-  const PATH_L = "M 470 360 Q 380 310 270 250";
-  const PATH_R = "M 710 360 Q 800 310 910 250";
+
 
   return (
     <div className="relative mt-12 lg:mt-16">
       {/* DESKTOP */}
       <div className="relative mx-auto hidden h-[640px] w-full max-w-[1180px] lg:block">
-        {/* Curved connector lines with soft glow + traveling light pulses */}
+        {/* Single soft connector — top panel to orb */}
         <svg
           aria-hidden
           viewBox="0 0 1180 640"
@@ -603,16 +602,8 @@ function BionicCenterpiece() {
         >
           <defs>
             <linearGradient id="bConnT" x1="0.5" y1="1" x2="0.5" y2="0">
-              <stop offset="0%" stopColor="#9FD6FF" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#9FD6FF" stopOpacity="0.06" />
-            </linearGradient>
-            <linearGradient id="bConnL" x1="1" y1="0.4" x2="0" y2="0.6">
-              <stop offset="0%" stopColor="#8BEBD6" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#8BEBD6" stopOpacity="0.06" />
-            </linearGradient>
-            <linearGradient id="bConnR" x1="0" y1="0.4" x2="1" y2="0.6">
-              <stop offset="0%" stopColor="#CBB6FF" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#CBB6FF" stopOpacity="0.06" />
+              <stop offset="0%" stopColor="#CBB6FF" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#CBB6FF" stopOpacity="0.04" />
             </linearGradient>
             <filter id="bConnGlow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="1.6" result="b" />
@@ -622,17 +613,10 @@ function BionicCenterpiece() {
               </feMerge>
             </filter>
           </defs>
-
-          {/* Base lines (slightly brighter, glowing) */}
-          <path d={PATH_T} stroke="url(#bConnT)" strokeWidth="1.4" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
-          <path d={PATH_L} stroke="url(#bConnL)" strokeWidth="1.4" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" style={{ animationDelay: "1.1s" }} />
-          <path d={PATH_R} stroke="url(#bConnR)" strokeWidth="1.4" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" style={{ animationDelay: "2.2s" }} />
-
-          {/* Traveling light pulses (short dashes moving inward toward the orb) */}
-          <path d={PATH_T} stroke="#E4F2FF" strokeOpacity="0.9" strokeWidth="1.6" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
-          <path d={PATH_L} stroke="#DDFBF1" strokeOpacity="0.9" strokeWidth="1.6" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" style={{ animationDelay: "1.6s" }} />
-          <path d={PATH_R} stroke="#EEE4FF" strokeOpacity="0.9" strokeWidth="1.6" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" style={{ animationDelay: "3.2s" }} />
+          <path d={PATH_T} stroke="url(#bConnT)" strokeWidth="1.2" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
+          <path d={PATH_T} stroke="#EEE4FF" strokeOpacity="0.85" strokeWidth="1.4" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
         </svg>
+
 
         {/* Stage — anchored in the lower-middle so full base is visible */}
         <div className="absolute left-1/2 bottom-6 z-10 -translate-x-1/2">
@@ -700,7 +684,8 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       color: "rgba(140,200,235,0.65)",
       glow: "rgba(140,200,235,0.45)",
       tone: "rgba(14,38,80,0.7)",
-      labels: [] as string[],
+      labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
+
       thickness: 1.4,
       rotate: false,
     },
@@ -891,23 +876,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[8px] w-[8px] rounded-full"
+                className="h-[28px] w-[28px] rounded-full bionic-node-pulse"
                 style={{
                   background:
-                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #cfe6f6 45%, #6fa6c8 100%)",
+                    "radial-gradient(circle at 35% 28%, #eaf6ff 0%, #aed8ef 32%, #4f8fb8 70%, #1b3e62 100%)",
+                  border: "1px solid rgba(200,230,250,0.55)",
                   boxShadow:
-                    "0 0 10px rgba(160,210,240,0.55), 0 0 22px rgba(160,210,240,0.25)",
-                }}
-              />
-              <div
-                className="mt-1 h-[10px] w-px"
-                style={{
-                  background:
-                    "linear-gradient(to bottom, rgba(180,215,240,0.45), rgba(180,215,240,0))",
+                    "0 0 10px rgba(140,200,235,0.45), inset 0 1px 2px rgba(255,255,255,0.55), inset 0 -5px 8px rgba(0,20,40,0.55)",
+                  animationDelay: `${i * 0.4}s`,
                 }}
               />
               <span
-                className="mt-1 whitespace-nowrap text-[10px] font-light tracking-[0.12em] text-white/60"
+                className="mt-2 whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-white/75"
                 style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
               >
                 {label}
@@ -916,26 +896,10 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
       </div>
-
-      {/* Horizontal band labels — replace curved labels for readability */}
-      <div className="pointer-events-none absolute inset-x-0" style={{ top: H * 0.62 }}>
-        <div className="relative mx-auto" style={{ width: W * 0.78 }}>
-          <div className="flex items-center justify-between">
-            {BIONIC_BANDS.map((band) => (
-              <span
-                key={band}
-                className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/45"
-                style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
-              >
-                {band}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
+
 
 
 /* One tiered step of the amphitheater */
@@ -1055,8 +1019,9 @@ function StageLabel({
     <svg
       className="absolute inset-0 h-full w-full"
       viewBox="0 0 100 100"
-      style={{ overflow: "visible" }}
+      overflow="visible"
     >
+
       <defs>
         <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
