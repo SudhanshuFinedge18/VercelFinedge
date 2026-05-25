@@ -875,19 +875,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[28px] w-[28px] rounded-full bionic-node-pulse"
+                className="h-[26px] w-[26px] rounded-full bionic-node-pulse"
                 style={{
                   background:
-                    "radial-gradient(circle at 35% 28%, #eaf6ff 0%, #aed8ef 32%, #4f8fb8 70%, #1b3e62 100%)",
-                  border: "1px solid rgba(200,230,250,0.55)",
+                    "radial-gradient(circle at 35% 28%, #ffffff 0%, #efeaf7 35%, #c8b8df 72%, #8e7bb5 100%)",
+                  border: "1px solid rgba(190,175,220,0.7)",
                   boxShadow:
-                    "0 0 10px rgba(140,200,235,0.45), inset 0 1px 2px rgba(255,255,255,0.55), inset 0 -5px 8px rgba(0,20,40,0.55)",
+                    "0 4px 10px rgba(120,100,160,0.20), inset 0 1px 2px rgba(255,255,255,0.85), inset 0 -4px 7px rgba(110,90,150,0.30)",
                   animationDelay: `${i * 0.4}s`,
                 }}
               />
               <span
-                className="mt-2 whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-white/75"
-                style={{ textShadow: "0 1px 4px rgba(0,10,30,0.9)" }}
+                className="mt-2 whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#1a2347]/80"
               >
                 {label}
               </span>
