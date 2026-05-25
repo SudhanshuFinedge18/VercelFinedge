@@ -1025,11 +1025,11 @@ function StageLabel({
         <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
       </defs>
       <text
-        fill="rgba(225,240,255,0.95)"
+        fill="rgba(235,245,255,0.98)"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "3.4px",
-          letterSpacing: "0.6px",
+          fontSize: "4.2px",
+          letterSpacing: "0.9px",
           textTransform: "uppercase",
           fontWeight: 500,
         }}
