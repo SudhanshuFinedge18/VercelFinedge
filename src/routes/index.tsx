@@ -873,8 +873,6 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           const ry = W * 0.20;
           const x = cx + rx * Math.cos(rad);
           const y = cy + ry * Math.sin(rad);
-          const x = cx + rx * Math.cos(rad);
-          const y = cy + ry * Math.sin(rad);
           return (
             <div
               key={label}
