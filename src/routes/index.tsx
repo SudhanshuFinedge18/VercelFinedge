@@ -721,11 +721,25 @@ function BionicPlatform({ compact = false }: { compact?: boolean }) {
 
       </div>
 
+      {/* Hovering shadow ellipse beneath the orb (gives the orb lift) */}
+      <div
+        aria-hidden
+        className="absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+        style={{
+          top: H * 0.62,
+          width: W * 0.34,
+          height: W * 0.07,
+          background:
+            "radial-gradient(ellipse, rgba(50,80,135,0.42), rgba(50,80,135,0) 70%)",
+          filter: "blur(8px)",
+        }}
+      />
+
       {/* Core orb — sits ABOVE the tilted platform (not tilted itself) */}
       <div
         className="absolute left-1/2"
         style={{
-          top: H * 0.32,
+          top: H * 0.30,
           width: W * 0.30,
           height: W * 0.30,
           marginLeft: -(W * 0.30) / 2,
