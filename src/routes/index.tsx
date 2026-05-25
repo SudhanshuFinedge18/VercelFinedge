@@ -673,32 +673,75 @@ function BionicCenterpiece() {
  */
 function BionicStage({ compact = false }: { compact?: boolean }) {
   const scale = compact ? 0.7 : 1;
-  const W = 560 * scale;
-  const H = 380 * scale;
+  const W = 580 * scale;
+  const H = 400 * scale;
 
-  // Stepped ring radii (outer-to-inner)
+  // 4-layer hierarchy (outer → inner)
+  // Layer 3 — Ecosystem ring (subtle, rotating sweep, faintest border)
+  // Layer 2 — Operational ring (medium, carries 3 labels)
+  // Layer 1 — Core platform (innermost, brightest, thicker rim directly under orb)
   const steps = [
-    { r: 1.0, color: "#1a4170", glow: "rgba(120,170,230,0.40)", label: BIONIC_BANDS[0] },
-    { r: 0.78, color: "#1e4d80", glow: "rgba(120,200,220,0.42)", label: BIONIC_BANDS[1] },
-    { r: 0.56, color: "#235a90", glow: "rgba(140,180,235,0.42)", label: BIONIC_BANDS[2] },
+    {
+      key: "ecosystem",
+      r: 1.0,
+      color: "rgba(110,160,220,0.45)",
+      glow: "rgba(110,170,225,0.30)",
+      tone: "rgba(10,28,60,0.55)",
+      labels: [] as string[],
+      thickness: 1,
+      rotate: true,
+    },
+    {
+      key: "operational",
+      r: 0.78,
+      color: "rgba(140,200,235,0.65)",
+      glow: "rgba(140,200,235,0.45)",
+      tone: "rgba(14,38,80,0.7)",
+      labels: [BIONIC_BANDS[0], BIONIC_BANDS[1], BIONIC_BANDS[2]],
+      thickness: 1.4,
+      rotate: false,
+    },
+    {
+      key: "core",
+      r: 0.56,
+      color: "rgba(180,225,250,0.85)",
+      glow: "rgba(170,215,245,0.65)",
+      tone: "rgba(20,55,105,0.85)",
+      labels: [],
+      thickness: 2,
+      rotate: false,
+      bright: true,
+    },
   ];
 
   return (
     <div
       className="relative"
-      style={{ width: W, height: H, perspective: 1500 }}
+      style={{ width: W, height: H, perspective: 1600 }}
       aria-hidden
     >
-      {/* Ambient ground glow */}
+      {/* Layer 4 — Ambient outer aura (very soft, no border) */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          width: W * 1.35,
+          height: W * 1.35,
+          background:
+            "radial-gradient(circle, rgba(120,180,235,0.22) 0%, rgba(120,180,235,0.10) 40%, transparent 70%)",
+          filter: "blur(36px)",
+        }}
+      />
+
+      {/* Ground contact glow — sits beneath platform, ties orb light to floor */}
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.55,
-          width: W * 1.15,
-          height: H * 0.55,
+          top: H * 0.58,
+          width: W * 1.0,
+          height: H * 0.45,
           background:
-            "radial-gradient(ellipse at center, rgba(90,180,220,0.30), rgba(90,180,220,0.10) 45%, transparent 70%)",
-          filter: "blur(28px)",
+            "radial-gradient(ellipse at center, rgba(140,200,240,0.42), rgba(140,200,240,0.10) 45%, transparent 75%)",
+          filter: "blur(24px)",
         }}
       />
 
@@ -713,57 +756,58 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       >
         {steps.map((s, i) => {
           const size = W * s.r;
-          const z = i * 22; // each step raises
+          const z = i * 24;
           return (
             <StageStep
-              key={i}
+              key={s.key}
               size={size}
               translateZ={z}
               color={s.color}
               glow={s.glow}
-              label={s.label}
+              tone={s.tone}
+              labels={s.labels}
+              thickness={s.thickness}
+              rotate={s.rotate}
+              bright={s.bright}
               ringIndex={i}
             />
           );
         })}
 
-        {/* Node bubbles along the LOWER arc of the platform */}
+        {/* Slow ambient light sweep across the platform (Layer 3 motion) */}
+        <div
+          className="absolute left-1/2 top-1/2 rounded-full bionic-sweep"
+          style={{
+            width: W,
+            height: W,
+            marginLeft: -W / 2,
+            marginTop: -W / 2,
+            transform: "translateZ(2px)",
+            background:
+              "conic-gradient(from 0deg, transparent 0%, rgba(180,220,250,0.18) 10%, transparent 24%, transparent 100%)",
+            mask: "radial-gradient(circle, transparent 30%, #000 40%, #000 96%, transparent 100%)",
+            WebkitMask:
+              "radial-gradient(circle, transparent 30%, #000 40%, #000 96%, transparent 100%)",
+            mixBlendMode: "screen",
+          }}
+        />
+
+        {/* Node bubbles along the LOWER arc — sit on the outer ring */}
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Lower arc only: 20° → 160° (positive sin = below center)
-          const startDeg = 20;
-          const endDeg = 160;
+          const startDeg = 22;
+          const endDeg = 158;
           const t = i / (total - 1);
           const deg = startDeg + (endDeg - startDeg) * t;
           const rad = (deg * Math.PI) / 180;
-          const rx = W * 0.56;
-          const ry = W * 0.56;
+          const rx = W * 0.5;
+          const ry = W * 0.5;
           const x = W / 2 + Math.cos(rad) * rx;
           const y = H * 0.5 + Math.sin(rad) * ry * 0.42;
-          return <StageNode key={label} label={label} x={x} y={y} />;
+          return <StageNode key={label} label={label} x={x} y={y} delay={i * 0.4} />;
         })}
 
-        {/* Raised central pedestal */}
-        <div
-          className="absolute left-1/2 top-1/2 rounded-full"
-          style={{
-            width: W * 0.34,
-            height: W * 0.34,
-            marginLeft: -(W * 0.34) / 2,
-            marginTop: -(W * 0.34) / 2,
-            transform: "translateZ(70px)",
-            background:
-              "radial-gradient(circle at 50% 40%, #2a6aa8 0%, #1e4d82 55%, #0f2c54 100%)",
-            boxShadow: [
-              "inset 0 2px 6px rgba(180,220,255,0.55)",
-              "inset 0 -18px 32px rgba(5,15,40,0.85)",
-              "0 0 60px rgba(90,170,220,0.45)",
-              "0 30px 50px -18px rgba(0,0,0,0.7)",
-            ].join(", "),
-            border: "1px solid rgba(140,200,240,0.45)",
-          }}
-        />
-        {/* Pedestal rim glow */}
+        {/* Pedestal base (sits ON the core ring) */}
         <div
           className="absolute left-1/2 top-1/2 rounded-full"
           style={{
@@ -771,34 +815,69 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
             height: W * 0.30,
             marginLeft: -(W * 0.30) / 2,
             marginTop: -(W * 0.30) / 2,
-            transform: "translateZ(80px)",
+            transform: "translateZ(56px)",
             background:
-              "conic-gradient(from 0deg, rgba(120,200,240,0.55), rgba(180,150,240,0.45), rgba(110,230,220,0.55), rgba(120,200,240,0.55))",
-            opacity: 0.7,
-            filter: "blur(8px)",
-            mixBlendMode: "screen",
+              "radial-gradient(circle at 50% 38%, #3a7fbe 0%, #21528a 55%, #102e58 100%)",
+            boxShadow: [
+              "inset 0 2px 6px rgba(200,230,255,0.6)",
+              "inset 0 -16px 28px rgba(5,15,40,0.85)",
+              "0 0 50px rgba(120,190,235,0.5)",
+              "0 28px 44px -16px rgba(0,0,0,0.7)",
+            ].join(", "),
+            border: "1px solid rgba(160,210,245,0.5)",
+          }}
+        />
+        {/* Pedestal top rim (where orb sits) */}
+        <div
+          className="absolute left-1/2 top-1/2 rounded-full"
+          style={{
+            width: W * 0.26,
+            height: W * 0.26,
+            marginLeft: -(W * 0.26) / 2,
+            marginTop: -(W * 0.26) / 2,
+            transform: "translateZ(68px)",
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(220,240,255,0.95) 0%, rgba(170,210,245,0.85) 40%, rgba(90,150,205,0.7) 100%)",
+            boxShadow: [
+              "inset 0 0 0 1px rgba(255,255,255,0.55)",
+              "inset 0 -8px 18px rgba(20,50,90,0.55)",
+              "0 0 40px rgba(160,220,255,0.55)",
+            ].join(", "),
           }}
         />
       </div>
 
-      {/* Hovering shadow ellipse under the orb */}
+      {/* Contact glow between orb base and pedestal — anchors the orb */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.58,
-          width: W * 0.36,
-          height: W * 0.06,
+          top: H * 0.39,
+          width: W * 0.30,
+          height: H * 0.10,
+          background:
+            "radial-gradient(ellipse at center, rgba(180,225,255,0.85), rgba(180,225,255,0.20) 45%, transparent 75%)",
+          filter: "blur(6px)",
+          mixBlendMode: "screen",
+        }}
+      />
+      {/* Soft contact shadow under orb (depth) */}
+      <div
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+        style={{
+          top: H * 0.44,
+          width: W * 0.22,
+          height: H * 0.04,
           background:
             "radial-gradient(ellipse, rgba(0,0,0,0.55), rgba(0,0,0,0) 70%)",
-          filter: "blur(8px)",
+          filter: "blur(6px)",
         }}
       />
 
-      {/* Core orb — floats above pedestal, not tilted */}
+      {/* Core orb — sits ON the pedestal (lower position, anchored) */}
       <div
         className="absolute left-1/2"
         style={{
-          top: H * 0.12,
+          top: H * 0.20,
           width: W * 0.21,
           height: W * 0.21,
           marginLeft: -(W * 0.21) / 2,
