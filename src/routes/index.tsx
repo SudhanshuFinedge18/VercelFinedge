@@ -505,44 +505,44 @@ const BIONIC_NODES = [
 function OperatingModel() {
   return (
     <section
-      className="relative overflow-hidden border-y border-[#0b1a33]"
+      className="relative overflow-hidden border-y border-[#e8e6f0]"
       style={{
         background:
-          "radial-gradient(ellipse 110% 75% at 50% 60%, #102a52 0%, #0a1f42 35%, #061734 65%, #030c22 100%)",
+          "radial-gradient(ellipse 110% 75% at 50% 60%, #ffffff 0%, #f7f5fb 45%, #f1edf7 75%, #ece7f3 100%)",
       }}
     >
-      {/* Atmospheric depth — huge soft blurred orbs behind the platform */}
+      {/* Atmospheric depth — soft purple + aqua accents on white */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[55%] -z-0 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(120,180,235,0.28), rgba(120,180,235,0.06) 55%, transparent 75%)",
+            "radial-gradient(closest-side, rgba(190,170,225,0.22), rgba(190,170,225,0.05) 55%, transparent 75%)",
           filter: "blur(40px)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-60"
+        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(120,230,210,0.22), transparent 70%)",
+            "radial-gradient(closest-side, rgba(140,210,200,0.22), transparent 70%)",
           filter: "blur(60px)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-60"
+        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(180,150,235,0.22), transparent 70%)",
+            "radial-gradient(closest-side, rgba(185,165,220,0.24), transparent 70%)",
           filter: "blur(60px)",
         }}
       />
       {/* Subtle grain */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E\")",
@@ -552,10 +552,10 @@ function OperatingModel() {
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-4xl text-center">
-          <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.4rem]">
             The Bionic Model
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/65 sm:text-[1.08rem]">
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.08rem]">
             FinEdge combines dedicated investment managers, intelligent
             technology, and enterprise-wide AI deployment to bring better
             context, stronger structure, deeper insights, and more consistent
@@ -566,7 +566,7 @@ function OperatingModel() {
 
         <BionicCenterpiece />
 
-        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-white/65 sm:text-[1.05rem]">
+        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-[#1a2347]/70 sm:text-[1.05rem]">
           So investors can plan with clarity, stay disciplined through market
           cycles, and work towards meaningful goals — from retirement to
           children's education and long-term wealth creation.
