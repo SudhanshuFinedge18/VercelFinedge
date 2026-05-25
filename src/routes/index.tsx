@@ -485,22 +485,20 @@ const BIONIC_LAYERS = [
   },
 ] as const;
 
-/* Ring band labels — read from outer edge inward */
+/* Ring band labels — outer-to-inner */
 const BIONIC_BANDS = [
-  "Client Outcomes",
-  "Process & Discipline",
-  "Trust & Guidance",
+  "Human Expertise",
+  "Intelligent Tech Stack",
+  "AI Support",
 ] as const;
 
-/* Service node bubbles around the outer ring */
+/* Small node bubbles along the lower arc of the platform */
 const BIONIC_NODES = [
-  "Goal Planning",
-  "Portfolio Design",
-  "Behavioural Coaching",
-  "Risk Guardrails",
-  "Tax Efficiency",
-  "Review Cadence",
-  "DiA Co-browsing",
+  "People",
+  "Purpose",
+  "Personalization",
+  "Process",
+  "Product",
 ] as const;
 
 function OperatingModel() {
@@ -557,49 +555,50 @@ function OperatingModel() {
  */
 function BionicCenterpiece() {
   return (
-    <div className="relative mt-16 lg:mt-20">
+    <div className="relative mt-12 lg:mt-16">
       {/* DESKTOP */}
-      <div className="relative mx-auto hidden h-[760px] w-full max-w-[1180px] lg:block">
+      <div className="relative mx-auto hidden h-[640px] w-full max-w-[1180px] lg:block">
         {/* Curved connector lines from each panel toward the platform/orb */}
         <svg
           aria-hidden
-          viewBox="0 0 1180 760"
+          viewBox="0 0 1180 640"
           className="pointer-events-none absolute inset-0 z-20 h-full w-full"
         >
           <defs>
             <linearGradient id="bConnT" x1="0.5" y1="1" x2="0.5" y2="0">
-              <stop offset="0%" stopColor="#7CC6FF" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#7CC6FF" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#7CC6FF" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#7CC6FF" stopOpacity="0.04" />
             </linearGradient>
             <linearGradient id="bConnL" x1="1" y1="0.4" x2="0" y2="0.6">
-              <stop offset="0%" stopColor="#6FE3D1" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#6FE3D1" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#6FE3D1" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#6FE3D1" stopOpacity="0.04" />
             </linearGradient>
             <linearGradient id="bConnR" x1="0" y1="0.4" x2="1" y2="0.6">
-              <stop offset="0%" stopColor="#B49CFF" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#B49CFF" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#B49CFF" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#B49CFF" stopOpacity="0.04" />
             </linearGradient>
           </defs>
-          <path d="M 590 360 Q 590 250 590 170" stroke="url(#bConnT)" strokeWidth="1" fill="none" className="bionic-line-pulse" />
-          <path d="M 470 430 Q 360 350 230 290" stroke="url(#bConnL)" strokeWidth="1" fill="none" className="bionic-line-pulse" style={{ animationDelay: "1.1s" }} />
-          <path d="M 710 430 Q 820 350 950 290" stroke="url(#bConnR)" strokeWidth="1" fill="none" className="bionic-line-pulse" style={{ animationDelay: "2.2s" }} />
+          {/* Lines reach toward the central orb area (around y≈360) */}
+          <path d="M 590 320 Q 590 230 590 160" stroke="url(#bConnT)" strokeWidth="1" fill="none" className="bionic-line-pulse" />
+          <path d="M 470 360 Q 380 310 270 260" stroke="url(#bConnL)" strokeWidth="1" fill="none" className="bionic-line-pulse" style={{ animationDelay: "1.1s" }} />
+          <path d="M 710 360 Q 800 310 910 260" stroke="url(#bConnR)" strokeWidth="1" fill="none" className="bionic-line-pulse" style={{ animationDelay: "2.2s" }} />
         </svg>
 
-        {/* Stage — tiered platform centered */}
-        <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-[46%]">
+        {/* Stage — anchored in the lower-middle so full base is visible */}
+        <div className="absolute left-1/2 bottom-8 z-10 -translate-x-1/2">
           <BionicStage />
         </div>
 
         {/* Top center panel — Intelligence */}
-        <div className="absolute left-1/2 top-0 z-30 w-[380px] -translate-x-1/2 bionic-panel-float">
+        <div className="absolute left-1/2 top-0 z-30 w-[340px] -translate-x-1/2 bionic-panel-float">
           <BionicPanel layer={BIONIC_LAYERS[2]} align="center" />
         </div>
         {/* Left panel — Human */}
-        <div className="absolute left-0 top-[150px] z-30 w-[300px] bionic-panel-float" style={{ animationDelay: "2.1s" }}>
+        <div className="absolute left-2 top-[180px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "2.1s" }}>
           <BionicPanel layer={BIONIC_LAYERS[0]} align="left" />
         </div>
         {/* Right panel — Technology */}
-        <div className="absolute right-0 top-[150px] z-30 w-[300px] bionic-panel-float" style={{ animationDelay: "4.2s" }}>
+        <div className="absolute right-2 top-[180px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "4.2s" }}>
           <BionicPanel layer={BIONIC_LAYERS[1]} align="right" />
         </div>
       </div>
@@ -626,9 +625,9 @@ function BionicCenterpiece() {
  * disc sits at the center, topped by a glowing intelligence orb.
  */
 function BionicStage({ compact = false }: { compact?: boolean }) {
-  const scale = compact ? 0.62 : 1;
-  const W = 760 * scale;
-  const H = 560 * scale;
+  const scale = compact ? 0.7 : 1;
+  const W = 560 * scale;
+  const H = 380 * scale;
 
   // Stepped ring radii (outer-to-inner)
   const steps = [
@@ -681,17 +680,17 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           );
         })}
 
-        {/* Node bubbles around the outermost step */}
+        {/* Node bubbles along the LOWER arc of the platform */}
         {BIONIC_NODES.map((label, i) => {
           const total = BIONIC_NODES.length;
-          // Distribute across the front-facing arc (200° → -20°)
-          const startDeg = 200;
-          const endDeg = -20;
+          // Lower arc only: 20° → 160° (positive sin = below center)
+          const startDeg = 20;
+          const endDeg = 160;
           const t = i / (total - 1);
           const deg = startDeg + (endDeg - startDeg) * t;
           const rad = (deg * Math.PI) / 180;
-          const rx = W * 0.54;
-          const ry = W * 0.54;
+          const rx = W * 0.56;
+          const ry = W * 0.56;
           const x = W / 2 + Math.cos(rad) * rx;
           const y = H * 0.5 + Math.sin(rad) * ry * 0.42;
           return <StageNode key={label} label={label} x={x} y={y} />;
@@ -752,10 +751,10 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="absolute left-1/2"
         style={{
-          top: H * 0.18,
-          width: W * 0.30,
-          height: W * 0.30,
-          marginLeft: -(W * 0.30) / 2,
+          top: H * 0.12,
+          width: W * 0.21,
+          height: W * 0.21,
+          marginLeft: -(W * 0.21) / 2,
         }}
       >
         <CoreOrb />
