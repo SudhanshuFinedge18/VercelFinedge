@@ -487,10 +487,11 @@ const BIONIC_LAYERS = [
 
 /* Three labels distributed around the operational ring (Layer 2) */
 const BIONIC_BANDS = [
-  "Trust & Guidance",
-  "Process & Discipline",
-  "Goal-Based Investing",
+  "Human Expertise",
+  "Technology",
+  "Artificial Intelligence",
 ] as const;
+
 
 /* Lower-arc node bubbles */
 const BIONIC_NODES = [
