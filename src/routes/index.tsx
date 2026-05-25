@@ -1026,7 +1026,7 @@ function StageLabel({
     >
 
       <defs>
-        <path id={id} d={`M ${x1},${y1} A ${r},${r} 0 0 ${sweep} ${x2},${y2}`} fill="none" />
+        <path id={id} d={`M ${x2},${y2} A ${r},${r} 0 0 1 ${x1},${y1}`} fill="none" />
       </defs>
       <text
         fill="#0e1530"
