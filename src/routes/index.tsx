@@ -936,12 +936,12 @@ function StageStep({
         transform: `translateZ(${translateZ}px)`,
       }}
     >
-      {/* Filled disc — darker tone for layered depth */}
+      {/* Filled disc — light translucent for white bg */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(6,18,42,0.92) 75%, rgba(3,10,28,0.95) 100%)`,
-          boxShadow: `inset 0 0 ${bright ? 90 : 50}px ${glow}, inset 0 0 0 1px ${color}`,
+          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(248,245,252,0.55) 75%, rgba(240,236,248,0.35) 100%)`,
+          boxShadow: `inset 0 0 ${bright ? 60 : 30}px ${glow}, inset 0 0 0 1px ${color}`,
         }}
       />
       {/* Outer crisp ring */}
