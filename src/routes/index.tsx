@@ -792,20 +792,8 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           }}
         />
 
-        {/* Node bubbles along the LOWER arc — sit on the outer ring */}
-        {BIONIC_NODES.map((label, i) => {
-          const total = BIONIC_NODES.length;
-          const startDeg = 22;
-          const endDeg = 158;
-          const t = i / (total - 1);
-          const deg = startDeg + (endDeg - startDeg) * t;
-          const rad = (deg * Math.PI) / 180;
-          const rx = W * 0.5;
-          const ry = W * 0.5;
-          const x = W / 2 + Math.cos(rad) * rx;
-          const y = H * 0.5 + Math.sin(rad) * ry * 0.42;
-          return <StageNode key={label} label={label} x={x} y={y} delay={i * 0.4} />;
-        })}
+        {/* (Nodes rendered in a flat overlay below — see after tilted stack) */}
+
 
         {/* Pedestal base (sits ON the core ring) */}
         <div
