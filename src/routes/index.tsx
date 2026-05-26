@@ -1381,25 +1381,22 @@ const OUTCOME_ACCENTS: Record<OutcomeAccent, { from: string; to: string; ink: st
 function OutcomePillars() {
   const pillars = [
     {
-      tag: "Clarity",
-      title: "Plans built around your life, not the market's mood.",
-      desc: "Every rupee is mapped to a defined goal with a defined horizon — retirement, children's education, a home, freedom. The plan is the anchor; products follow.",
+      title: "No Sales Targets",
+      desc: "Our Investment Managers are not driven by sales targets, allowing decisions to remain focused on what is right for the investor.",
       accent: "indigo" as const,
-      Visual: OutcomeVisualOrbit,
+      Visual: OutcomeVisualConcentric,
     },
     {
-      tag: "Discipline",
-      title: "Behavior protected through every market cycle.",
-      desc: "Advisor judgment and AI-led nudges work together to keep you invested when it's hardest — so compounding actually gets the decades it needs.",
+      title: "No Product Pushing",
+      desc: "Products come after the plan. We first understand goals, timelines, cash flows, and investor behaviour before aligning an investment approach.",
       accent: "green" as const,
-      Visual: OutcomeVisualPulse,
+      Visual: OutcomeVisualMesh,
     },
     {
-      tag: "Compounding",
-      title: "Quiet, long-term wealth — engineered, not chased.",
-      desc: "A process-led system that compounds across decades instead of quarters, with personalization tuned to your goals, not to a model portfolio.",
+      title: "Ongoing Guidance Through Market Cycles",
+      desc: "FinEdge is not a one-time transaction platform. We continuously review, guide, and support investors through changing markets, emotions, and life priorities.",
       accent: "blue" as const,
-      Visual: OutcomeVisualCurve,
+      Visual: OutcomeVisualHorizon,
     },
   ];
 
@@ -1414,13 +1411,13 @@ function OutcomePillars() {
             Built around investor outcomes,<br className="hidden sm:block" /> not product targets.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            FinEdge is engineered around three outcomes investors actually care about — clarity of plan, discipline through cycles, and quiet long-term compounding. Every advisor conversation, every AI signal, every DiA session ladders up to one of them.
+            Client centricity is in our DNA. Our investing process is designed to keep every decision aligned with an investor's goals, risk comfort, life stage, and long-term interests — not product targets or short-term transactions.
           </p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {pillars.map((p) => (
-            <OutcomeCard key={p.tag} {...p} />
+            <OutcomeCard key={p.title} {...p} />
           ))}
         </div>
       </div>
@@ -1429,13 +1426,11 @@ function OutcomePillars() {
 }
 
 function OutcomeCard({
-  tag,
   title,
   desc,
   accent,
   Visual,
 }: {
-  tag: string;
   title: string;
   desc: string;
   accent: OutcomeAccent;
@@ -1452,12 +1447,19 @@ function OutcomeCard({
         className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-700 group-hover:opacity-100"
         style={{ background: `radial-gradient(120% 70% at 50% 0%, ${a.from} 0%, ${a.to} 60%)` }}
       />
-      <div className="relative h-44 overflow-hidden rounded-2xl border border-border/60 bg-[#fafafb]">
+      {/* Visual blends into the card — no inner box */}
+      <div className="relative -mx-7 -mt-7 h-48 overflow-hidden">
         <Visual accent={accent} />
+        {/* soft bottom fade to merge into the card body */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+          style={{ background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 100%)" }}
+        />
       </div>
-      <div className="relative mt-7 flex flex-1 flex-col">
-        <span className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${a.tag}`}>{tag}</span>
-        <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-[22px]">
+
+      <div className="relative mt-6 flex flex-1 flex-col">
+        <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-[22px]">
           {title}
         </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{desc}</p>
@@ -1466,125 +1468,181 @@ function OutcomeCard({
   );
 }
 
-function OutcomeVisualOrbit({ accent }: { accent: OutcomeAccent }) {
+/* --- Premium abstract visuals: fine linework, soft gradients, subtle motion --- */
+
+function OutcomeVisualConcentric({ accent }: { accent: OutcomeAccent }) {
   const a = OUTCOME_ACCENTS[accent];
   return (
     <div className="absolute inset-0">
       <div
         className="absolute inset-0"
-        style={{ background: `radial-gradient(60% 60% at 50% 55%, ${a.from} 0%, transparent 70%)` }}
+        style={{
+          background: `radial-gradient(70% 80% at 60% 40%, ${a.from} 0%, transparent 70%)`,
+        }}
       />
-      <svg viewBox="0 0 400 180" className="absolute inset-0 h-full w-full">
+      <svg viewBox="0 0 400 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <radialGradient id={`orbCore-${accent}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={a.ink} stopOpacity="0.9" />
-            <stop offset="60%" stopColor={a.ink} stopOpacity="0.35" />
+          <radialGradient id={`con-core-${accent}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={a.ink} stopOpacity="0.55" />
+            <stop offset="60%" stopColor={a.ink} stopOpacity="0.12" />
             <stop offset="100%" stopColor={a.ink} stopOpacity="0" />
           </radialGradient>
+          <linearGradient id={`con-stroke-${accent}`} x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stopColor={a.ink} stopOpacity="0.5" />
+            <stop offset="100%" stopColor={a.ink} stopOpacity="0.05" />
+          </linearGradient>
         </defs>
-        {[1, 1.4, 1.8].map((s, i) => (
-          <ellipse
-            key={i}
-            cx="200"
-            cy="95"
-            rx={62 * s}
-            ry={24 * s}
-            fill="none"
-            stroke={a.ink}
-            strokeOpacity={0.22 - i * 0.05}
-            strokeWidth="1"
-          />
-        ))}
-        <circle cx="200" cy="95" r="26" fill={`url(#orbCore-${accent})`} />
-        <circle cx="200" cy="95" r="6" fill={a.ink} opacity="0.85" />
-        <g style={{ transformOrigin: "200px 95px", animation: "outcome-spin 14s linear infinite" }}>
-          <circle cx="262" cy="95" r="3" fill={a.ink} opacity="0.75" />
+        <g
+          style={{
+            transformOrigin: "200px 100px",
+            animation: "outcome-drift 60s linear infinite",
+          }}
+        >
+          {Array.from({ length: 14 }).map((_, i) => {
+            const r = 18 + i * 11;
+            return (
+              <circle
+                key={i}
+                cx="200"
+                cy="100"
+                r={r}
+                fill="none"
+                stroke={`url(#con-stroke-${accent})`}
+                strokeOpacity={0.85 - i * 0.05}
+                strokeWidth={i === 0 ? 1.1 : 0.6}
+              />
+            );
+          })}
         </g>
-        <g style={{ transformOrigin: "200px 95px", animation: "outcome-spin-rev 22s linear infinite" }}>
-          <circle cx="112" cy="95" r="2.4" fill={a.ink} opacity="0.6" />
-        </g>
+        <circle cx="200" cy="100" r="60" fill={`url(#con-core-${accent})`} />
+        {/* fine reticle lines */}
+        <line x1="0" x2="400" y1="100" y2="100" stroke={a.ink} strokeOpacity="0.07" />
+        <line x1="200" x2="200" y1="0" y2="200" stroke={a.ink} strokeOpacity="0.07" />
       </svg>
       <style>{`
-        @keyframes outcome-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-        @keyframes outcome-spin-rev { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+        @keyframes outcome-drift { from { transform: rotate(0); } to { transform: rotate(360deg); } }
       `}</style>
     </div>
   );
 }
 
-function OutcomeVisualPulse({ accent }: { accent: OutcomeAccent }) {
+function OutcomeVisualMesh({ accent }: { accent: OutcomeAccent }) {
   const a = OUTCOME_ACCENTS[accent];
-  const path = "M0,95 L70,95 L88,68 L106,124 L124,78 L142,95 L210,95 L228,55 L246,138 L264,82 L282,95 L400,95";
+  // Concentric arcs converging from edges to a single anchor — "plan before product"
   return (
     <div className="absolute inset-0">
       <div
         className="absolute inset-0"
-        style={{ background: `radial-gradient(80% 70% at 50% 60%, ${a.from} 0%, transparent 70%)` }}
+        style={{
+          background: `radial-gradient(80% 90% at 50% 60%, ${a.from} 0%, transparent 72%)`,
+        }}
       />
-      <svg viewBox="0 0 400 180" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+      <svg viewBox="0 0 400 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id={`pulseGrad-${accent}`} x1="0" x2="1" y1="0" y2="0">
+          <linearGradient id={`mesh-line-${accent}`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0%" stopColor={a.ink} stopOpacity="0" />
-            <stop offset="50%" stopColor={a.ink} stopOpacity="0.95" />
+            <stop offset="55%" stopColor={a.ink} stopOpacity="0.55" />
             <stop offset="100%" stopColor={a.ink} stopOpacity="0" />
           </linearGradient>
+          <radialGradient id={`mesh-core-${accent}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={a.ink} stopOpacity="0.7" />
+            <stop offset="100%" stopColor={a.ink} stopOpacity="0" />
+          </radialGradient>
         </defs>
-        <line x1="0" x2="400" y1="95" y2="95" stroke={a.ink} strokeOpacity="0.12" />
-        <path d={path} fill="none" stroke={`url(#pulseGrad-${accent})`} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        <circle r="4" fill={a.ink}>
-          <animateMotion dur="6s" repeatCount="indefinite" path={path} />
-        </circle>
-        {[80, 200, 320].map((x) => (
-          <g key={x}>
-            <circle cx={x} cy="95" r="3" fill={a.ink} opacity="0.6" />
-            <circle cx={x} cy="95" r="6" fill="none" stroke={a.ink} strokeOpacity="0.3">
-              <animate attributeName="r" from="6" to="20" dur="3s" repeatCount="indefinite" />
-              <animate attributeName="opacity" from="0.45" to="0" dur="3s" repeatCount="indefinite" />
-            </circle>
-          </g>
-        ))}
+        {/* Soft horizon */}
+        <line x1="0" x2="400" y1="120" y2="120" stroke={a.ink} strokeOpacity="0.08" />
+        {/* Fine converging arcs */}
+        <g
+          style={{
+            transformOrigin: "200px 120px",
+            animation: "outcome-breathe 14s ease-in-out infinite",
+          }}
+        >
+          {Array.from({ length: 9 }).map((_, i) => {
+            const rx = 60 + i * 30;
+            const ry = 18 + i * 8;
+            return (
+              <ellipse
+                key={i}
+                cx="200"
+                cy="120"
+                rx={rx}
+                ry={ry}
+                fill="none"
+                stroke={`url(#mesh-line-${accent})`}
+                strokeOpacity={0.9 - i * 0.07}
+                strokeWidth="0.7"
+              />
+            );
+          })}
+        </g>
+        {/* Anchor glow */}
+        <circle cx="200" cy="120" r="40" fill={`url(#mesh-core-${accent})`} />
+        <circle cx="200" cy="120" r="3.2" fill={a.ink} opacity="0.9" />
       </svg>
+      <style>{`
+        @keyframes outcome-breathe {
+          0%, 100% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.04); opacity: 0.92; }
+        }
+      `}</style>
     </div>
   );
 }
 
-function OutcomeVisualCurve({ accent }: { accent: OutcomeAccent }) {
+function OutcomeVisualHorizon({ accent }: { accent: OutcomeAccent }) {
   const a = OUTCOME_ACCENTS[accent];
-  const curve = "M0,170 C 80,168 140,160 200,135 C 260,108 320,60 400,18";
+  // Layered, drifting horizon lines — long-term guidance
   return (
     <div className="absolute inset-0">
-      <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${a.from} 0%, transparent 80%)` }} />
-      <svg viewBox="0 0 400 180" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(180deg, ${a.from} 0%, transparent 70%)`,
+        }}
+      />
+      <svg viewBox="0 0 400 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
         <defs>
-          <linearGradient id={`curveFill-${accent}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor={a.ink} stopOpacity="0.28" />
+          <linearGradient id={`horizon-${accent}`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor={a.ink} stopOpacity="0" />
+            <stop offset="50%" stopColor={a.ink} stopOpacity="0.6" />
             <stop offset="100%" stopColor={a.ink} stopOpacity="0" />
           </linearGradient>
-          <linearGradient id={`curveStroke-${accent}`} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor={a.ink} stopOpacity="0.25" />
-            <stop offset="100%" stopColor={a.ink} stopOpacity="1" />
-          </linearGradient>
         </defs>
-        {[36, 72, 108, 144].map((y) => (
-          <line key={y} x1="0" x2="400" y1={y} y2={y} stroke={a.ink} strokeOpacity="0.06" />
+        {/* Stacked, slowly drifting wave lines */}
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const baseY = 60 + i * 22;
+          const amp = 10 + i * 2;
+          return (
+            <path
+              key={i}
+              d={`M-50,${baseY} C 60,${baseY - amp} 140,${baseY + amp} 220,${baseY - amp} S 380,${baseY + amp} 470,${baseY}`}
+              fill="none"
+              stroke={`url(#horizon-${accent})`}
+              strokeOpacity={0.9 - i * 0.1}
+              strokeWidth="0.8"
+              style={{
+                transformOrigin: "200px 100px",
+                animation: `outcome-flow-${i % 2} ${24 + i * 6}s ease-in-out infinite`,
+              }}
+            />
+          );
+        })}
+        {/* Subtle vertical time markers */}
+        {[80, 160, 240, 320].map((x) => (
+          <line key={x} x1={x} x2={x} y1="20" y2="180" stroke={a.ink} strokeOpacity="0.05" />
         ))}
-        <path d={`${curve} L400,180 L0,180 Z`} fill={`url(#curveFill-${accent})`} />
-        <path d={curve} fill="none" stroke={`url(#curveStroke-${accent})`} strokeWidth="2" strokeLinecap="round" />
-        <path
-          d="M0,172 C 90,172 150,168 210,152 C 270,135 330,100 400,68"
-          fill="none"
-          stroke={a.ink}
-          strokeOpacity="0.28"
-          strokeWidth="1"
-          strokeDasharray="3 5"
-        />
-        <circle r="4" fill={a.ink}>
-          <animateMotion dur="9s" repeatCount="indefinite" path={curve} />
-        </circle>
-        <circle r="2.5" fill={a.ink} opacity="0.7">
-          <animateMotion dur="9s" begin="3s" repeatCount="indefinite" path={curve} />
-        </circle>
       </svg>
+      <style>{`
+        @keyframes outcome-flow-0 {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(-12px); }
+        }
+        @keyframes outcome-flow-1 {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(12px); }
+        }
+      `}</style>
     </div>
   );
 }
