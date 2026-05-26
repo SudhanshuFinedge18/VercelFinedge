@@ -907,23 +907,43 @@ function StageStep({
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(248,245,252,0.55) 75%, rgba(240,236,248,0.35) 100%)`,
-          boxShadow: `inset 0 0 ${bright ? 60 : 30}px ${glow}, inset 0 0 0 1px ${color}`,
+          background: `radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.85) 0%, ${tone} 40%, rgba(248,245,252,0.55) 78%, rgba(235,230,245,0.30) 100%)`,
+          boxShadow: [
+            `inset 0 0 ${bright ? 70 : 36}px ${glow}`,
+            `inset 0 0 0 1px ${color}`,
+            `inset 0 6px 14px rgba(255,255,255,0.55)`,
+            `inset 0 -10px 22px rgba(120,100,160,0.18)`,
+          ].join(", "),
         }}
       />
-      {/* Outer crisp ring */}
+      {/* Outer crisp ring with subtle thickness */}
       <div
-        className="absolute inset-0 rounded-full"
+        className="absolute inset-0 rounded-full bionic-ring-drift"
         style={{
-          border: `${thickness}px solid ${color}`,
-          boxShadow: `0 0 ${bright ? 28 : 14}px ${glow}, inset 0 0 ${bright ? 22 : 10}px ${glow}`,
+          border: `${thickness + 0.4}px solid ${color}`,
+          boxShadow: [
+            `0 0 ${bright ? 30 : 16}px ${glow}`,
+            `inset 0 0 ${bright ? 26 : 12}px ${glow}`,
+            `inset 0 2px 0 rgba(255,255,255,0.55)`,
+            `inset 0 -2px 0 rgba(80,70,120,0.10)`,
+          ].join(", "),
+          animationDelay: `${ringIndex * 1.8}s`,
         }}
       />
       {/* Inner rim highlight */}
       <div
         className="absolute inset-[3%] rounded-full"
         style={{
-          border: `1px solid rgba(120,110,160,${bright ? 0.22 : 0.10})`,
+          border: `1px solid rgba(255,255,255,${bright ? 0.45 : 0.30})`,
+          boxShadow: `inset 0 0 12px rgba(255,255,255,0.25)`,
+        }}
+      />
+      {/* Faint overlap glow on inner edge */}
+      <div
+        className="absolute inset-[6%] rounded-full pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at 50% 100%, ${glow}, transparent 55%)`,
+          opacity: 0.7,
         }}
       />
       {/* Rotating ecosystem sweep — only outermost ring */}
@@ -943,6 +963,7 @@ function StageStep({
           />
         </div>
       )}
+
       {/* Ring labels are rendered as a flat overlay outside the tilted stack */}
 
     </div>
