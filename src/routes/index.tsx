@@ -1256,19 +1256,21 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="group relative overflow-hidden rounded-[14px] border border-[#1a2347]/10 px-5 py-4 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
+      className="group relative overflow-hidden rounded-[14px] border border-white/40 px-5 py-4 backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
       style={
         {
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)",
+            "linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(248,245,252,0.58) 100%)",
           boxShadow: [
-            "0 1px 0 rgba(255,255,255,0.7) inset",
-            "0 18px 38px -24px rgba(70,60,110,0.20)",
-            `0 0 24px -14px ${layer.color}55`,
+            "0 1px 0 rgba(255,255,255,0.85) inset",
+            "0 0 0 1px rgba(255,255,255,0.35) inset",
+            "0 22px 44px -28px rgba(70,60,110,0.22)",
+            `0 0 28px -16px ${layer.color}55`,
           ].join(", "),
           ["--accent" as never]: layer.color,
         } as React.CSSProperties
       }
+
       onMouseEnter={(e) => {
         e.currentTarget.style.background = `linear-gradient(145deg, ${layer.color} 0%, ${shadeColor(layer.color, -28)} 100%)`;
         e.currentTarget.style.boxShadow = [
