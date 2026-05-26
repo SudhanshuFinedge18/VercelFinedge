@@ -866,8 +866,8 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
           const rad = (deg * Math.PI) / 180;
           const cx = W * 0.5;
           const cy = H * 0.55;
-          const rx = W * 0.55;
-          const ry = W * 0.22;
+          const rx = W * 0.62;
+          const ry = W * 0.30;
           const x = cx + rx * Math.cos(rad);
           const y = cy + ry * Math.sin(rad);
           return (
@@ -877,13 +877,13 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
               <div
-                className="h-[20px] w-[20px] rounded-full bionic-node-pulse"
+                className="h-[26px] w-[26px] rounded-full bionic-node-pulse"
                 style={{
                   background:
                     "radial-gradient(circle at 32% 26%, #ffffff 0%, #eee6f7 38%, #b8a3d6 76%, #7d63ab 100%)",
                   border: "1px solid rgba(180,160,215,0.65)",
                   boxShadow:
-                    "0 6px 14px rgba(110,85,160,0.28), 0 0 14px rgba(180,160,215,0.45), inset 0 1.5px 2px rgba(255,255,255,0.95), inset 0 -3px 5px rgba(95,75,140,0.35)",
+                    "0 7px 18px rgba(110,85,160,0.30), 0 0 18px rgba(180,160,215,0.50), inset 0 2px 3px rgba(255,255,255,0.95), inset 0 -4px 6px rgba(95,75,140,0.38)",
                   animationDelay: `${i * 0.4}s`,
                 }}
               />
