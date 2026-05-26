@@ -505,49 +505,18 @@ const BIONIC_NODES = [
 function OperatingModel() {
   return (
     <section
-      className="relative overflow-hidden border-y border-[#e8e6f0]"
-      style={{
-        background:
-          "radial-gradient(ellipse 110% 75% at 50% 60%, #ffffff 0%, #f7f5fb 45%, #f1edf7 75%, #ece7f3 100%)",
-      }}
+      className="relative overflow-hidden border-y border-[#e8e6f0] bg-[#fbfaf7]"
     >
-      {/* Atmospheric depth — soft purple + aqua accents on white */}
+      {/* Subtle grain only — color comes from the diagram itself */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[55%] -z-0 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(190,170,225,0.22), rgba(190,170,225,0.05) 55%, transparent 75%)",
-          filter: "blur(40px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-70"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(140,210,200,0.22), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-70"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(185,165,220,0.24), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      {/* Subtle grain */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E\")",
         }}
       />
+
 
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
