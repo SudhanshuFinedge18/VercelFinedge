@@ -505,7 +505,7 @@ const BIONIC_NODES = [
 function OperatingModel() {
   return (
     <section
-      className="relative overflow-hidden border-y border-[#e8e6f0] bg-[#fbfaf7]"
+      className="relative overflow-hidden border-y border-[#e8e6f0] bg-white"
     >
       {/* Subtle grain only — color comes from the diagram itself */}
       <div
