@@ -566,11 +566,6 @@ function OperatingModel() {
 
         <BionicCenterpiece />
 
-        <p className="mx-auto mt-16 max-w-3xl text-pretty text-center text-[0.98rem] font-light leading-[1.7] text-[#1a2347]/70 sm:text-[1.05rem]">
-          So investors can plan with clarity, stay disciplined through market
-          cycles, and work towards meaningful goals — from retirement to
-          children's education and long-term wealth creation.
-        </p>
       </div>
     </section>
   );
