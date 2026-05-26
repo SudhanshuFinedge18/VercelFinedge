@@ -781,6 +781,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         />
       </div>
 
+      {/* Illuminated pedestal halo — soft ring of light under the orb */}
+      <div
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%] bionic-orb-breathe"
+        style={{
+          top: H * 0.43,
+          width: W * 0.34,
+          height: H * 0.12,
+          background:
+            "radial-gradient(ellipse at center, rgba(200,180,235,0.55), rgba(150,210,200,0.22) 50%, transparent 78%)",
+          filter: "blur(10px)",
+        }}
+      />
       {/* Contact glow between orb base and pedestal — anchors the orb */}
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
@@ -798,14 +810,15 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.46,
-          width: W * 0.14,
-          height: H * 0.03,
+          top: H * 0.47,
+          width: W * 0.16,
+          height: H * 0.035,
           background:
-            "radial-gradient(ellipse, rgba(60,50,100,0.30), rgba(0,0,0,0) 70%)",
-          filter: "blur(5px)",
+            "radial-gradient(ellipse, rgba(40,30,80,0.42), rgba(0,0,0,0) 70%)",
+          filter: "blur(6px)",
         }}
       />
+
 
       {/* Core orb — small, premium, sits ON the pedestal */}
       <div
