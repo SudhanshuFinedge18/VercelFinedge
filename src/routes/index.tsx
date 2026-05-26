@@ -505,49 +505,18 @@ const BIONIC_NODES = [
 function OperatingModel() {
   return (
     <section
-      className="relative overflow-hidden border-y border-[#e8e6f0]"
-      style={{
-        background:
-          "radial-gradient(ellipse 110% 75% at 50% 60%, #ffffff 0%, #f7f5fb 45%, #f1edf7 75%, #ece7f3 100%)",
-      }}
+      className="relative overflow-hidden border-y border-[#e8e6f0] bg-[#fbfaf7]"
     >
-      {/* Atmospheric depth — soft purple + aqua accents on white */}
+      {/* Subtle grain only — color comes from the diagram itself */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[55%] -z-0 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(190,170,225,0.22), rgba(190,170,225,0.05) 55%, transparent 75%)",
-          filter: "blur(40px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-[18%] top-[35%] -z-0 h-[480px] w-[480px] rounded-full opacity-70"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(140,210,200,0.22), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[14%] top-[28%] -z-0 h-[440px] w-[440px] rounded-full opacity-70"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(185,165,220,0.24), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      {/* Subtle grain */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E\")",
         }}
       />
+
 
 
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
@@ -1195,47 +1164,95 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="relative overflow-hidden rounded-[14px] border border-[#1a2347]/10 px-5 py-4 backdrop-blur-md"
-      style={{
-        background:
-          "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)",
-        boxShadow: [
+      className="group relative overflow-hidden rounded-[14px] border border-[#1a2347]/10 px-5 py-4 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
+      style={
+        {
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)",
+          boxShadow: [
+            "0 1px 0 rgba(255,255,255,0.7) inset",
+            "0 18px 38px -24px rgba(70,60,110,0.20)",
+            `0 0 24px -14px ${layer.color}55`,
+          ].join(", "),
+          ["--accent" as never]: layer.color,
+        } as React.CSSProperties
+      }
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = `linear-gradient(145deg, ${layer.color} 0%, ${shadeColor(layer.color, -28)} 100%)`;
+        e.currentTarget.style.boxShadow = [
+          "0 1px 0 rgba(255,255,255,0.15) inset",
+          `0 26px 60px -22px ${layer.color}88`,
+          `0 0 42px -12px ${layer.color}AA`,
+        ].join(", ");
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background =
+          "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)";
+        e.currentTarget.style.boxShadow = [
           "0 1px 0 rgba(255,255,255,0.7) inset",
           "0 18px 38px -24px rgba(70,60,110,0.20)",
           `0 0 24px -14px ${layer.color}55`,
-        ].join(", "),
+        ].join(", ");
       }}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-0"
         style={{
           background: `radial-gradient(circle at ${align === "right" ? "92% 0%" : align === "left" ? "8% 0%" : "50% 0%"}, ${layer.color}22, transparent 65%)`,
+        }}
+      />
+      {/* Hover sheen */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 0%, rgba(255,255,255,0.22), transparent 70%)",
         }}
       />
 
       <div className="relative flex items-center gap-2">
         <span
-          className="h-1 w-1 rounded-full"
+          className="h-1 w-1 rounded-full transition-all duration-500 group-hover:bg-white"
           style={{ background: layer.color, boxShadow: `0 0 8px ${layer.color}` }}
           aria-hidden
         />
         <span
-          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55"
+          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55 transition-colors duration-500 group-hover:text-white/85"
         >
           {layer.tag}
         </span>
       </div>
 
-      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347]">
+      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347] transition-colors duration-500 group-hover:text-white">
         {layer.label}
       </h3>
-      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65">
+      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65 transition-colors duration-500 group-hover:text-white/85">
         {layer.desc}
       </p>
     </article>
   );
 }
+
+/** Darken or lighten a hex color by percent (-100..100). */
+function shadeColor(hex: string, percent: number) {
+  const h = hex.replace("#", "");
+  const num = parseInt(h, 16);
+  let r = (num >> 16) & 0xff;
+  let g = (num >> 8) & 0xff;
+  let b = num & 0xff;
+  const t = percent < 0 ? 0 : 255;
+  const p = Math.abs(percent) / 100;
+  r = Math.round((t - r) * p) + r * (percent < 0 ? 1 - p : 1);
+  g = Math.round((t - g) * p) + g * (percent < 0 ? 1 - p : 1);
+  b = Math.round((t - b) * p) + b * (percent < 0 ? 1 - p : 1);
+  r = Math.max(0, Math.min(255, Math.round(r)));
+  g = Math.max(0, Math.min(255, Math.round(g)));
+  b = Math.max(0, Math.min(255, Math.round(b)));
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
 
 
 
