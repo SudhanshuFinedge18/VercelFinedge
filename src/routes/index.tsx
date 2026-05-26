@@ -781,6 +781,18 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
         />
       </div>
 
+      {/* Illuminated pedestal halo — soft ring of light under the orb */}
+      <div
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%] bionic-orb-breathe"
+        style={{
+          top: H * 0.43,
+          width: W * 0.34,
+          height: H * 0.12,
+          background:
+            "radial-gradient(ellipse at center, rgba(200,180,235,0.55), rgba(150,210,200,0.22) 50%, transparent 78%)",
+          filter: "blur(10px)",
+        }}
+      />
       {/* Contact glow between orb base and pedestal — anchors the orb */}
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
@@ -798,14 +810,15 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%]"
         style={{
-          top: H * 0.46,
-          width: W * 0.14,
-          height: H * 0.03,
+          top: H * 0.47,
+          width: W * 0.16,
+          height: H * 0.035,
           background:
-            "radial-gradient(ellipse, rgba(60,50,100,0.30), rgba(0,0,0,0) 70%)",
-          filter: "blur(5px)",
+            "radial-gradient(ellipse, rgba(40,30,80,0.42), rgba(0,0,0,0) 70%)",
+          filter: "blur(6px)",
         }}
       />
+
 
       {/* Core orb — small, premium, sits ON the pedestal */}
       <div
@@ -840,17 +853,46 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               className="absolute flex flex-col items-center"
               style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
             >
-              <div
-                className="h-[26px] w-[26px] rounded-full bionic-node-pulse"
-                style={{
-                  background:
-                    "radial-gradient(circle at 32% 26%, #ffffff 0%, #eee6f7 38%, #b8a3d6 76%, #7d63ab 100%)",
-                  border: "1px solid rgba(180,160,215,0.65)",
-                  boxShadow:
-                    "0 7px 18px rgba(110,85,160,0.30), 0 0 18px rgba(180,160,215,0.50), inset 0 2px 3px rgba(255,255,255,0.95), inset 0 -4px 6px rgba(95,75,140,0.38)",
-                  animationDelay: `${i * 0.4}s`,
-                }}
-              />
+              <div className="relative">
+                {/* soft contact shadow underneath */}
+                <div
+                  aria-hidden
+                  className="absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+                  style={{
+                    top: 24,
+                    width: 22,
+                    height: 5,
+                    background:
+                      "radial-gradient(ellipse, rgba(70,55,110,0.35), rgba(70,55,110,0) 70%)",
+                    filter: "blur(3px)",
+                  }}
+                />
+                <div
+                  className="h-[30px] w-[30px] rounded-full bionic-node-pulse"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 24%, #ffffff 0%, #f3ebff 26%, #cdb8ea 58%, #8c6fc1 88%, #5b4490 100%)",
+                    border: "1px solid rgba(210,195,235,0.75)",
+                    boxShadow:
+                      "0 8px 20px rgba(95,70,150,0.32), 0 0 22px rgba(180,160,215,0.45), inset 0 2.5px 3.5px rgba(255,255,255,0.95), inset 0 -5px 8px rgba(80,60,130,0.42)",
+                    animationDelay: `${i * 0.4}s`,
+                  }}
+                />
+                {/* tiny specular */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute rounded-full"
+                  style={{
+                    top: 4,
+                    left: 7,
+                    width: 8,
+                    height: 5,
+                    background:
+                      "radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
+                    filter: "blur(0.6px)",
+                  }}
+                />
+              </div>
               <span
                 className="mt-2 whitespace-nowrap text-[10px] font-semibold tracking-[0.06em] text-[#1a2347]/85"
               >
@@ -858,6 +900,7 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
               </span>
             </div>
           );
+
         })}
       </div>
 
@@ -907,23 +950,43 @@ function StageStep({
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${tone} 0%, rgba(248,245,252,0.55) 75%, rgba(240,236,248,0.35) 100%)`,
-          boxShadow: `inset 0 0 ${bright ? 60 : 30}px ${glow}, inset 0 0 0 1px ${color}`,
+          background: `radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.85) 0%, ${tone} 40%, rgba(248,245,252,0.55) 78%, rgba(235,230,245,0.30) 100%)`,
+          boxShadow: [
+            `inset 0 0 ${bright ? 70 : 36}px ${glow}`,
+            `inset 0 0 0 1px ${color}`,
+            `inset 0 6px 14px rgba(255,255,255,0.55)`,
+            `inset 0 -10px 22px rgba(120,100,160,0.18)`,
+          ].join(", "),
         }}
       />
-      {/* Outer crisp ring */}
+      {/* Outer crisp ring with subtle thickness */}
       <div
-        className="absolute inset-0 rounded-full"
+        className="absolute inset-0 rounded-full bionic-ring-drift"
         style={{
-          border: `${thickness}px solid ${color}`,
-          boxShadow: `0 0 ${bright ? 28 : 14}px ${glow}, inset 0 0 ${bright ? 22 : 10}px ${glow}`,
+          border: `${thickness + 0.4}px solid ${color}`,
+          boxShadow: [
+            `0 0 ${bright ? 30 : 16}px ${glow}`,
+            `inset 0 0 ${bright ? 26 : 12}px ${glow}`,
+            `inset 0 2px 0 rgba(255,255,255,0.55)`,
+            `inset 0 -2px 0 rgba(80,70,120,0.10)`,
+          ].join(", "),
+          animationDelay: `${ringIndex * 1.8}s`,
         }}
       />
       {/* Inner rim highlight */}
       <div
         className="absolute inset-[3%] rounded-full"
         style={{
-          border: `1px solid rgba(120,110,160,${bright ? 0.22 : 0.10})`,
+          border: `1px solid rgba(255,255,255,${bright ? 0.45 : 0.30})`,
+          boxShadow: `inset 0 0 12px rgba(255,255,255,0.25)`,
+        }}
+      />
+      {/* Faint overlap glow on inner edge */}
+      <div
+        className="absolute inset-[6%] rounded-full pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at 50% 100%, ${glow}, transparent 55%)`,
+          opacity: 0.7,
         }}
       />
       {/* Rotating ecosystem sweep — only outermost ring */}
@@ -943,6 +1006,7 @@ function StageStep({
           />
         </div>
       )}
+
       {/* Ring labels are rendered as a flat overlay outside the tilted stack */}
 
     </div>
@@ -1061,21 +1125,21 @@ function CoreOrb() {
           filter: "blur(30px)",
         }}
       />
-      {/* Main glass sphere — soft white center, faint blue body, lavender shadow side */}
+      {/* Main glass sphere — stronger highlight, deeper bottom shadow */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 34% 28%, #ffffff 0%, #f4f8fb 22%, #d8e3ee 50%, #97a8c2 78%, #4a5a7a 100%)",
+            "radial-gradient(circle at 34% 26%, #ffffff 0%, #f6fafd 18%, #dbe6f0 48%, #8c9eba 78%, #3a4868 100%)",
           boxShadow: [
-            "inset 0 6px 12px rgba(255,255,255,0.95)",
-            "inset 0 -22px 44px rgba(90,90,130,0.45)",
-            "inset -14px -8px 30px rgba(170,150,210,0.28)",
-            "inset 14px 8px 30px rgba(150,210,200,0.22)",
-            "inset 0 0 0 1px rgba(235,240,250,0.7)",
-            "0 0 70px rgba(220,230,240,0.55)",
-            "0 0 120px rgba(180,160,220,0.22)",
-            "0 28px 50px -16px rgba(0,10,30,0.55)",
+            "inset 0 8px 16px rgba(255,255,255,0.98)",
+            "inset 0 -28px 50px rgba(60,55,95,0.55)",
+            "inset -16px -10px 34px rgba(170,150,210,0.32)",
+            "inset 16px 10px 34px rgba(150,210,200,0.24)",
+            "inset 0 0 0 1px rgba(245,248,253,0.85)",
+            "0 0 80px rgba(220,230,245,0.60)",
+            "0 0 130px rgba(180,160,220,0.26)",
+            "0 36px 60px -18px rgba(0,8,28,0.62)",
           ].join(", "),
         }}
       />
@@ -1091,13 +1155,40 @@ function CoreOrb() {
           animationDuration: "42s",
         }}
       />
-      {/* Specular highlight */}
+      {/* Gliding light reflection — slow sweep across the surface */}
       <div
-        className="absolute left-[24%] top-[18%] h-[22%] w-[28%] rounded-full"
+        className="pointer-events-none absolute inset-0 rounded-full overflow-hidden bionic-orb-rot-rev"
+        style={{ animationDuration: "28s" }}
+      >
+        <div
+          className="absolute"
+          style={{
+            top: "12%",
+            left: "20%",
+            width: "55%",
+            height: "30%",
+            background:
+              "linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%)",
+            filter: "blur(6px)",
+            transform: "rotate(-18deg)",
+          }}
+        />
+      </div>
+      {/* Primary specular highlight (bigger, brighter) */}
+      <div
+        className="absolute left-[22%] top-[16%] h-[26%] w-[34%] rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(255,255,255,0.98), rgba(255,255,255,0) 70%)",
+            "radial-gradient(ellipse, rgba(255,255,255,1), rgba(255,255,255,0) 70%)",
           filter: "blur(2px)",
+        }}
+      />
+      {/* Tiny secondary glint */}
+      <div
+        className="absolute left-[48%] top-[22%] h-[6%] w-[8%] rounded-full"
+        style={{
+          background: "rgba(255,255,255,0.95)",
+          filter: "blur(0.8px)",
         }}
       />
       {/* Lavender edge rim (right side) */}
@@ -1120,6 +1211,7 @@ function CoreOrb() {
           opacity: 0.65,
         }}
       />
+
       {/* Bottom rim light reflecting off pedestal */}
       <div
         className="pointer-events-none absolute inset-0 rounded-full"
@@ -1164,19 +1256,21 @@ function BionicPanel({
 }) {
   return (
     <article
-      className="group relative overflow-hidden rounded-[14px] border border-[#1a2347]/10 px-5 py-4 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
+      className="group relative overflow-hidden rounded-[14px] border border-white/40 px-5 py-4 backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-transparent"
       style={
         {
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(248,245,252,0.80) 100%)",
+            "linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(248,245,252,0.58) 100%)",
           boxShadow: [
-            "0 1px 0 rgba(255,255,255,0.7) inset",
-            "0 18px 38px -24px rgba(70,60,110,0.20)",
-            `0 0 24px -14px ${layer.color}55`,
+            "0 1px 0 rgba(255,255,255,0.85) inset",
+            "0 0 0 1px rgba(255,255,255,0.35) inset",
+            "0 22px 44px -28px rgba(70,60,110,0.22)",
+            `0 0 28px -16px ${layer.color}55`,
           ].join(", "),
           ["--accent" as never]: layer.color,
         } as React.CSSProperties
       }
+
       onMouseEnter={(e) => {
         e.currentTarget.style.background = `linear-gradient(145deg, ${layer.color} 0%, ${shadeColor(layer.color, -28)} 100%)`;
         e.currentTarget.style.boxShadow = [
