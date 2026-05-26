@@ -1219,16 +1219,16 @@ function BionicPanel({
           aria-hidden
         />
         <span
-          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55 transition-colors duration-500 group-hover:text-white/85"
+          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55 group-hover:text-white/85"
         >
           {layer.tag}
         </span>
       </div>
 
-      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347] transition-colors duration-500 group-hover:text-white">
+      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347] group-hover:text-white">
         {layer.label}
       </h3>
-      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65 transition-colors duration-500 group-hover:text-white/85">
+      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65 group-hover:text-white/85">
         {layer.desc}
       </p>
     </article>
