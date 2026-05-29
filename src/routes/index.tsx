@@ -1966,10 +1966,10 @@ const FIVE_PS = [
 ];
 
 function FivePsFramework() {
-  const [active, setActive] = React.useState(0);
-  const panelRefs = React.useRef<Array<HTMLDivElement | null>>([]);
+  const [active, setActive] = useState(0);
+  const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const observers: IntersectionObserver[] = [];
     panelRefs.current.forEach((el, i) => {
       if (!el) return;
