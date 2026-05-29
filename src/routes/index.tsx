@@ -463,25 +463,43 @@ function ProblemSection() {
 
 const BIONIC_LAYERS = [
   {
-    color: "#3F6CB5", // richer soft blue
+    color: "#3F6CB5",
     soft: "rgba(63,108,181,0.12)",
-    tag: "Human",
-    label: "Dedicated Investment Managers",
-    desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
+    number: "01",
+    tag: "Dedicated Investment Managers",
+    label: "Human Expertise",
+    bullets: [
+      "Personalised guidance",
+      "Goal understanding",
+      "Behavioural insight",
+      "Collaborative decision-making",
+    ],
   },
   {
-    color: "#2E8C77", // richer aqua green
+    color: "#2E8C77",
     soft: "rgba(46,140,119,0.12)",
-    tag: "Technology",
-    label: "Intelligent Tech Stack",
-    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
+    number: "02",
+    tag: "DiA Platform + Advisor Central",
+    label: "Structured Technology",
+    bullets: [
+      "Goal planning",
+      "Portfolio reviews",
+      "Process discipline",
+      "Visibility & continuity",
+    ],
   },
   {
-    color: "#6D58A8", // richer muted purple
+    color: "#6D58A8",
     soft: "rgba(109,88,168,0.14)",
-    tag: "Intelligence",
-    label: "Enterprise-Wide AI Deployment",
-    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
+    number: "03",
+    tag: "Enterprise-Wide AI Deployment",
+    label: "Intelligence Layer",
+    bullets: [
+      "AI-assisted review quality",
+      "Pattern detection",
+      "Contextual nudges",
+      "Prioritised engagement",
+    ],
   },
 ] as const;
 
@@ -1306,25 +1324,44 @@ function BionicPanel({
         }}
       />
 
-      <div className="relative flex items-center gap-2">
+      <div className="relative flex items-baseline gap-2">
+        <span
+          className="font-display text-[0.85rem] font-medium tabular-nums text-[#1a2347]/45 group-hover:text-white/70"
+        >
+          {layer.number}
+        </span>
         <span
           className="h-1 w-1 rounded-full transition-all duration-500 group-hover:bg-white"
           style={{ background: layer.color, boxShadow: `0 0 8px ${layer.color}` }}
           aria-hidden
         />
-        <span
-          className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-[#1a2347]/55 group-hover:text-white/85"
-        >
-          {layer.tag}
-        </span>
       </div>
 
-      <h3 className="relative mt-2 font-display text-[0.98rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#1a2347] group-hover:text-white">
+      <h3 className="relative mt-2 font-display text-[1.05rem] font-medium leading-[1.2] tracking-[-0.01em] text-[#1a2347] group-hover:text-white">
         {layer.label}
       </h3>
-      <p className="relative mt-1.5 text-[0.78rem] font-light leading-[1.55] text-[#1a2347]/65 group-hover:text-white/85">
-        {layer.desc}
+      <p className="relative mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-[#1a2347]/55 group-hover:text-white/80">
+        {layer.tag}
       </p>
+      <ul className="relative mt-3 space-y-1.5">
+        {layer.bullets.map((b) => (
+          <li
+            key={b}
+            className="flex items-start gap-2 text-[0.8rem] font-light leading-[1.45] text-[#1a2347]/75 group-hover:text-white/90"
+          >
+            <svg
+              aria-hidden
+              viewBox="0 0 16 16"
+              className="mt-[3px] h-[13px] w-[13px] flex-none"
+              style={{ color: layer.color }}
+            >
+              <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.55" className="group-hover:opacity-90" />
+              <path d="M5 8.2 L7.2 10.3 L11 6.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }
