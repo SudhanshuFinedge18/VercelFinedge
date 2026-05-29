@@ -1960,183 +1960,135 @@ function SectionLead({
   );
 }
 
-/* ---------------- 5Ps Investing Framework ---------------- */
+/* ---------------- 5P Investing Framework ---------------- */
 
 const FIVE_PS = [
   {
     n: "01",
     title: "People",
-    body:
-      "Our investment managers are guided by what is right for the investor, not sales targets or product incentives.",
-    color: "#6FBFAE",
-    // node y in 0–100 viewBox
-    y: 56,
+    body: "Expert-led guidance from dedicated Investment Managers.",
+    Icon: Users,
   },
   {
     n: "02",
     title: "Personalisation",
-    body:
-      "Every plan is shaped around the investor's life stage, goals, risk comfort, and financial reality.",
-    color: "#6B8DC9",
-    y: 40,
+    body: "Portfolios aligned to your life, goals, and financial reality.",
+    Icon: UserCog,
   },
   {
     n: "03",
     title: "Purpose",
-    body:
-      "Investing begins with goals like retirement, children's future, wealth creation, and long-term financial security, helping investors stay aligned even during market volatility.",
-    color: "#4FA896",
-    y: 60,
+    body: "Goal-based investing brings clarity, commitment, and better decisions.",
+    Icon: Target,
   },
   {
     n: "04",
     title: "Process",
-    body:
-      "Ongoing guidance, nudges, portfolio reviews, and tracking help investors stay disciplined through changing market conditions.",
-    color: "#8E7CB8",
-    y: 42,
+    body: "A disciplined review and decision framework reduces noise and impulsive action.",
+    Icon: ClipboardCheck,
   },
   {
     n: "05",
-    title: "Products",
-    body:
-      "Products are an outcome of the process, selected based on what best fits the investor, never the starting point.",
-    color: "#D69A7A",
-    y: 54,
+    title: "Platform",
+    body: "Technology that enables visibility, collaboration, continuity, and intelligent support.",
+    Icon: MonitorSmartphone,
   },
 ];
 
 function FivePsFramework() {
-  // Smooth curved path through the 5 node points (x: 10,30,50,70,90)
-  const pts = FIVE_PS.map((p, i) => ({ x: 10 + i * 20, y: p.y }));
-  const curvePath = (() => {
-    let d = `M ${pts[0].x},${pts[0].y}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i];
-      const p1 = pts[i + 1];
-      const cx1 = p0.x + (p1.x - p0.x) / 2;
-      const cx2 = p0.x + (p1.x - p0.x) / 2;
-      d += ` C ${cx1},${p0.y} ${cx2},${p1.y} ${p1.x},${p1.y}`;
-    }
-    return d;
-  })();
-
   return (
     <section className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="flex items-center justify-center gap-4">
-            <span aria-hidden className="h-px w-12 bg-border sm:w-16" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-              Our Investing Philosophy
-            </span>
-            <span aria-hidden className="h-px w-12 bg-border sm:w-16" />
-          </div>
-          <h2 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3rem]">
-            The 5Ps Investing Framework
+          <h2 className="text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+            The 5P Investing Framework
           </h2>
           <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-            Five core principles that shape every FinEdge investing journey —
-            from the people guiding you to the products selected around your goals.
+            The thinking behind our bionic model and the discipline behind better investing outcomes.
           </p>
         </div>
 
-        {/* Curved journey line + numbered nodes (desktop only) */}
-        <div className="relative mt-12 hidden h-28 lg:block" aria-hidden>
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full overflow-visible"
-          >
-            <defs>
-              <linearGradient id="fivePsCurve" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#6FBFAE" />
-                <stop offset="25%" stopColor="#6B8DC9" />
-                <stop offset="50%" stopColor="#4FA896" />
-                <stop offset="75%" stopColor="#8E7CB8" />
-                <stop offset="100%" stopColor="#D69A7A" />
-              </linearGradient>
-            </defs>
-            <path
-              d={curvePath}
-              fill="none"
-              stroke="url(#fivePsCurve)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              opacity="0.85"
-            />
-          </svg>
+        {/* Desktop: cards with arrow connectors */}
+        <div className="mt-14 hidden lg:flex lg:items-stretch lg:justify-between">
           {FIVE_PS.map((p, i) => (
-            <div
-              key={p.n}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${10 + i * 20}%`, top: `${p.y}%` }}
-            >
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 bg-background text-[13px] font-medium tracking-wide text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
-                style={{ borderColor: p.color }}
-              >
-                {p.n}
-              </div>
-            </div>
+            <Fragment key={p.n}>
+              <FivePCard p={p} />
+              {i < FIVE_PS.length - 1 && (
+                <div className="flex flex-1 items-center px-2" aria-hidden>
+                  <span className="h-px flex-1 bg-border" />
+                  <span className="mx-1 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-[#4FA896] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                  </span>
+                  <span className="h-px flex-1 bg-border" />
+                </div>
+              )}
+            </Fragment>
           ))}
         </div>
 
-        {/* Cards row */}
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-5 lg:gap-4">
+        {/* Mobile / tablet stacked cards */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
           {FIVE_PS.map((p) => (
-            <article
-              key={p.n}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 p-5 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03]"
-              style={{
-                ['--accent' as string]: p.color,
-              }}
-            >
-              {/* Soft radial gradient tint on hover */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
-                style={{
-                  background: `radial-gradient(120% 90% at 0% 0%, ${p.color}33 0%, ${p.color}14 35%, rgba(255,255,255,0) 75%), linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9))`,
-                }}
-              />
-              {/* Soft outer glow */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl opacity-0 blur-2xl transition-opacity duration-500 ease-out group-hover:opacity-25"
-                style={{ backgroundColor: p.color }}
-              />
-
-              <div className="relative">
-                {/* Mobile number badge */}
-                <div
-                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 transition-colors duration-500 lg:hidden"
-                  style={{ borderColor: p.color }}
-                >
-                  {p.n}
-                </div>
-
-                <h3 className="font-display text-[1.35rem] font-semibold tracking-tight text-foreground transition-colors duration-500">
-                  {p.title}
-                </h3>
-
-                <span
-                  aria-hidden
-                  className="mt-2.5 block h-px w-10 transition-all duration-500 group-hover:w-16 group-hover:opacity-90"
-                  style={{ backgroundColor: p.color }}
-                />
-
-                <p className="mt-3 text-[13.5px] leading-[1.55] text-muted-foreground transition-colors duration-500 group-hover:text-foreground/80">
-                  {p.body}
-                </p>
-              </div>
-            </article>
+            <FivePCard key={p.n} p={p} />
           ))}
+        </div>
+
+        {/* Footer gradient line + tagline */}
+        <div className="mt-16 flex flex-col items-center">
+          <div className="flex w-full max-w-4xl items-center gap-3">
+            <span
+              className="h-px flex-1"
+              style={{
+                background:
+                  "linear-gradient(to right, transparent, #6FBFAE 50%, #4FA896)",
+              }}
+            />
+            <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#4FA896]">
+              <path
+                d="M12 2 L13.6 10.4 L22 12 L13.6 13.6 L12 22 L10.4 13.6 L2 12 L10.4 10.4 Z"
+                fill="currentColor"
+                opacity="0.9"
+              />
+            </svg>
+            <span
+              className="h-px flex-1"
+              style={{
+                background:
+                  "linear-gradient(to right, #4FA896, #6B8DC9 50%, transparent)",
+              }}
+            />
+          </div>
+          <p className="mt-6 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground">
+            Together, these five pillars help transform investing from scattered activity into a structured wealth-creation journey.
+          </p>
         </div>
       </div>
     </section>
   );
 }
+
+function FivePCard({
+  p,
+}: {
+  p: { n: string; title: string; body: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
+}) {
+  const Icon = p.Icon;
+  return (
+    <article className="group relative flex w-full flex-col items-center rounded-2xl border border-border bg-white p-6 text-center transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-25px_rgba(20,20,50,0.18)] lg:w-[180px] lg:flex-none xl:w-[200px]">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F2F6FB] text-[#4FA896]">
+        <Icon className="h-7 w-7" strokeWidth={1.6} />
+      </div>
+      <div className="mt-5 text-[15px] font-medium text-[#4FA896]">{p.n}</div>
+      <h3 className="mt-1 font-display text-[20px] font-semibold tracking-tight text-foreground">
+        {p.title}
+      </h3>
+      <span aria-hidden className="mt-3 block h-px w-6 bg-border" />
+      <p className="mt-4 text-[13.5px] leading-[1.6] text-muted-foreground">
+        {p.body}
+      </p>
+    </article>
+  );
+}
+
 
