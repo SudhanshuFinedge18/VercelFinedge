@@ -1966,19 +1966,28 @@ const FIVE_PS = [
 ];
 
 function FivePsFramework() {
-  // Smooth curved path through the 5 node points (x: 10,30,50,70,90)
-  const pts = FIVE_PS.map((p, i) => ({ x: 10 + i * 20, y: p.y }));
-  const curvePath = (() => {
-    let d = `M ${pts[0].x},${pts[0].y}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i];
-      const p1 = pts[i + 1];
-      const cx1 = p0.x + (p1.x - p0.x) / 2;
-      const cx2 = p0.x + (p1.x - p0.x) / 2;
-      d += ` C ${cx1},${p0.y} ${cx2},${p1.y} ${p1.x},${p1.y}`;
-    }
-    return d;
-  })();
+  const [active, setActive] = useState(0);
+  const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    panelRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActive(i);
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+      );
+      io.observe(el);
+      observers.push(io);
+    });
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  const scrollTo = (i: number) => {
+    panelRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   return (
     <section className="border-b border-border bg-background">
@@ -2001,98 +2010,122 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Curved journey line + numbered nodes (desktop only) */}
-        <div className="relative mt-12 hidden h-28 lg:block" aria-hidden>
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full overflow-visible"
-          >
-            <defs>
-              <linearGradient id="fivePsCurve" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#6FBFAE" />
-                <stop offset="25%" stopColor="#6B8DC9" />
-                <stop offset="50%" stopColor="#4FA896" />
-                <stop offset="75%" stopColor="#8E7CB8" />
-                <stop offset="100%" stopColor="#D69A7A" />
-              </linearGradient>
-            </defs>
-            <path
-              d={curvePath}
-              fill="none"
-              stroke="url(#fivePsCurve)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              opacity="0.85"
-            />
-          </svg>
-          {FIVE_PS.map((p, i) => (
-            <div
-              key={p.n}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${10 + i * 20}%`, top: `${p.y}%` }}
-            >
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 bg-background text-[13px] font-medium tracking-wide text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
-                style={{ borderColor: p.color }}
-              >
-                {p.n}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Cards row */}
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-5 lg:gap-4">
-          {FIVE_PS.map((p) => (
-            <article
-              key={p.n}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 p-5 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:scale-[1.03]"
-              style={{
-                ['--accent' as string]: p.color,
-              }}
-            >
-              {/* Soft radial gradient tint on hover */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
-                style={{
-                  background: `radial-gradient(120% 90% at 0% 0%, ${p.color}33 0%, ${p.color}14 35%, rgba(255,255,255,0) 75%), linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9))`,
-                }}
-              />
-              {/* Soft outer glow */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl opacity-0 blur-2xl transition-opacity duration-500 ease-out group-hover:opacity-25"
-                style={{ backgroundColor: p.color }}
-              />
-
-              <div className="relative">
-                {/* Mobile number badge */}
-                <div
-                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-medium text-foreground/70 transition-colors duration-500 lg:hidden"
-                  style={{ borderColor: p.color }}
-                >
-                  {p.n}
-                </div>
-
-                <h3 className="font-display text-[1.35rem] font-semibold tracking-tight text-foreground transition-colors duration-500">
-                  {p.title}
-                </h3>
-
+        {/* Scroll storytelling: sticky stepper + scrolling panels */}
+        <div className="mt-14 lg:mt-20 lg:grid lg:grid-cols-12 lg:gap-12">
+          {/* Sticky stepper rail (desktop) */}
+          <aside className="hidden lg:col-span-4 lg:block">
+            <div className="sticky top-28">
+              <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                The Five Pillars
+              </p>
+              <ol className="relative space-y-1">
                 <span
                   aria-hidden
-                  className="mt-2.5 block h-px w-10 transition-all duration-500 group-hover:w-16 group-hover:opacity-90"
-                  style={{ backgroundColor: p.color }}
+                  className="absolute left-[15px] top-2 bottom-2 w-px bg-border"
                 />
+                {FIVE_PS.map((p, i) => {
+                  const isActive = active === i;
+                  return (
+                    <li key={p.n}>
+                      <button
+                        type="button"
+                        onClick={() => scrollTo(i)}
+                        className="group relative flex w-full items-center gap-4 rounded-lg py-2.5 pr-3 text-left transition-colors"
+                      >
+                        <span
+                          className="relative z-10 flex h-8 w-8 flex-none items-center justify-center rounded-full border bg-background text-[11px] font-medium transition-all duration-500"
+                          style={{
+                            borderColor: isActive ? p.color : "hsl(var(--border))",
+                            color: isActive ? p.color : "hsl(var(--muted-foreground))",
+                            boxShadow: isActive
+                              ? `0 0 0 4px ${p.color}1f`
+                              : "none",
+                          }}
+                        >
+                          {p.n}
+                        </span>
+                        <span
+                          className="font-display text-[1.05rem] font-medium tracking-tight transition-colors duration-500"
+                          style={{
+                            color: isActive
+                              ? "hsl(var(--foreground))"
+                              : "hsl(var(--muted-foreground))",
+                          }}
+                        >
+                          {p.title}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className="mt-8 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
+                Scroll to explore each pillar, or click to jump.
+              </p>
+            </div>
+          </aside>
 
-                <p className="mt-3 text-[13.5px] leading-[1.55] text-muted-foreground transition-colors duration-500 group-hover:text-foreground/80">
-                  {p.body}
-                </p>
+          {/* Scrolling panels */}
+          <div className="lg:col-span-8 space-y-10 lg:space-y-24">
+            {FIVE_PS.map((p, i) => (
+              <div
+                key={p.n}
+                ref={(el) => {
+                  panelRefs.current[i] = el;
+                }}
+                className="relative"
+              >
+                <article
+                  className="relative overflow-hidden rounded-3xl border border-border bg-surface/40 p-8 sm:p-10 lg:p-12"
+                  style={{ ['--accent' as string]: p.color }}
+                >
+                  {/* Accent radial wash */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background: `radial-gradient(130% 80% at 0% 0%, ${p.color}22 0%, ${p.color}10 30%, rgba(255,255,255,0) 70%)`,
+                    }}
+                  />
+                  {/* Soft outer glow */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] opacity-25 blur-3xl"
+                    style={{ backgroundColor: p.color }}
+                  />
+
+                  <div className="relative">
+                    <div className="flex items-center gap-4">
+                      <span
+                        className="text-[11px] font-semibold uppercase tracking-[0.22em]"
+                        style={{ color: p.color }}
+                      >
+                        Pillar {p.n}
+                      </span>
+                      <span aria-hidden className="h-px w-10" style={{ backgroundColor: p.color }} />
+                    </div>
+
+                    <h3 className="mt-4 font-display text-[2.25rem] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-[2.75rem]">
+                      {p.title}
+                    </h3>
+
+                    <p className="mt-5 max-w-2xl text-pretty text-[16px] leading-[1.65] text-muted-foreground sm:text-[17px]">
+                      {p.body}
+                    </p>
+
+                    {/* Oversized faint numeral */}
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -bottom-10 -right-4 select-none font-display text-[10rem] font-semibold leading-none tracking-tighter opacity-[0.06] sm:text-[13rem]"
+                      style={{ color: p.color }}
+                    >
+                      {p.n}
+                    </span>
+                  </div>
+                </article>
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
