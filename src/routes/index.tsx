@@ -463,25 +463,43 @@ function ProblemSection() {
 
 const BIONIC_LAYERS = [
   {
-    color: "#3F6CB5", // richer soft blue
+    color: "#3F6CB5",
     soft: "rgba(63,108,181,0.12)",
-    tag: "Human",
-    label: "Dedicated Investment Managers",
-    desc: "Understanding cash flows, setting expectations, prioritising goals, creating customised portfolios, reviewing progress, and supporting the journey.",
+    number: "01",
+    tag: "Dedicated Investment Managers",
+    label: "Human Expertise",
+    bullets: [
+      "Personalised guidance",
+      "Goal understanding",
+      "Behavioural insight",
+      "Collaborative decision-making",
+    ],
   },
   {
-    color: "#2E8C77", // richer aqua green
+    color: "#2E8C77",
     soft: "rgba(46,140,119,0.12)",
-    tag: "Technology",
-    label: "Intelligent Tech Stack",
-    desc: "Powered by DiA to enable collaborative decision-making, goal-based planning, process-driven investing, personalised tracking, and transaction visibility.",
+    number: "02",
+    tag: "DiA Platform + Advisor Central",
+    label: "Structured Technology",
+    bullets: [
+      "Goal planning",
+      "Portfolio reviews",
+      "Process discipline",
+      "Visibility & continuity",
+    ],
   },
   {
-    color: "#6D58A8", // richer muted purple
+    color: "#6D58A8",
     soft: "rgba(109,88,168,0.14)",
-    tag: "Intelligence",
-    label: "Enterprise-Wide AI Deployment",
-    desc: "Supports deeper research, data-pattern detection, product-fit frameworks, portfolio monitoring, guardrails, and timely nudges.",
+    number: "03",
+    tag: "Enterprise-Wide AI Deployment",
+    label: "Intelligence Layer",
+    bullets: [
+      "AI-assisted review quality",
+      "Pattern detection",
+      "Contextual nudges",
+      "Prioritised engagement",
+    ],
   },
 ] as const;
 
