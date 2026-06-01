@@ -2104,12 +2104,24 @@ function FivePsFramework() {
 
 function FivePCard({
   p,
+  index = 0,
+  inView = true,
 }: {
   p: { n: string; title: string; body: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
+  index?: number;
+  inView?: boolean;
 }) {
   const Icon = p.Icon;
   return (
-    <article className="group relative flex w-full flex-col items-center rounded-2xl border border-border bg-white p-6 text-center transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-25px_rgba(20,20,50,0.18)] lg:w-[180px] lg:flex-none xl:w-[200px]">
+    <article
+      className="group relative flex w-full flex-col items-center rounded-2xl border border-border bg-white p-6 text-center transition-all duration-700 ease-out hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-25px_rgba(20,20,50,0.18)] lg:w-[180px] lg:flex-none xl:w-[200px]"
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "translateX(0)" : "translateX(-32px)",
+        transitionDelay: `${index * 120}ms`,
+        transitionProperty: "opacity, transform, box-shadow",
+      }}
+    >
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F2F6FB] text-[#4FA896]">
         <Icon className="h-7 w-7" strokeWidth={1.6} />
       </div>
@@ -2124,5 +2136,6 @@ function FivePCard({
     </article>
   );
 }
+
 
 
