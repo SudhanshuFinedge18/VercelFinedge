@@ -1996,8 +1996,34 @@ const FIVE_PS = [
 ];
 
 function FivePsFramework() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            obs.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section className="border-b border-border bg-background">
+    <section ref={sectionRef} className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
@@ -2013,9 +2039,16 @@ function FivePsFramework() {
         <div className="mt-14 hidden lg:flex lg:items-stretch lg:justify-between">
           {FIVE_PS.map((p, i) => (
             <Fragment key={p.n}>
-              <FivePCard p={p} />
+              <FivePCard p={p} index={i} inView={inView} />
               {i < FIVE_PS.length - 1 && (
-                <div className="flex flex-1 items-center px-2" aria-hidden>
+                <div
+                  className="flex flex-1 items-center px-2 transition-opacity duration-700 ease-out"
+                  style={{
+                    opacity: inView ? 1 : 0,
+                    transitionDelay: `${i * 120 + 200}ms`,
+                  }}
+                  aria-hidden
+                >
                   <span className="h-px flex-1 bg-border" />
                   <span className="mx-1 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-[#4FA896] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -2029,10 +2062,11 @@ function FivePsFramework() {
 
         {/* Mobile / tablet stacked cards */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
-          {FIVE_PS.map((p) => (
-            <FivePCard key={p.n} p={p} />
+          {FIVE_PS.map((p, i) => (
+            <FivePCard key={p.n} p={p} index={i} inView={inView} />
           ))}
         </div>
+
 
         {/* Footer gradient line + tagline */}
         <div className="mt-16 flex flex-col items-center">
