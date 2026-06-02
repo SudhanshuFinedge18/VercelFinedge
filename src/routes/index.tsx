@@ -1052,7 +1052,7 @@ function OperatingModel() {
                 const cy = 560 + Math.sin(rad) * 380;
                 return (
                   <g key={deg}>
-                    <circle cx={cx} cy={cy} r="22" fill={color} fillOpacity="0.0" stroke={color} strokeOpacity="0.45" className={cls} style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: "fill-box" } as React.CSSProperties} />
+                    <circle cx={cx} cy={cy} r="22" fill={color} fillOpacity="0.0" stroke={color} strokeOpacity="0.45" className={cls} style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: "fill-box" as const }} />
                     <circle cx={cx} cy={cy} r="4.5" fill={color} fillOpacity="0.8" />
                     <circle cx={cx} cy={cy} r="9" fill="none" stroke={color} strokeOpacity="0.3" />
                   </g>
