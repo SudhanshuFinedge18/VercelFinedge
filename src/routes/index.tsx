@@ -963,145 +963,127 @@ function OperatingModel() {
 
         {/* Radar + cards */}
         <div className="relative mt-14">
-          {/* Semicircular radar — desktop, prominent */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-
-            {/* Soft color wash anchored at the radar origin */}
+          {/* Semicircular radar backdrop — desktop */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-0 hidden lg:block">
+            {/* Soft color wash */}
             <div
-              className="absolute left-1/2 bottom-[-10%] h-[110%] w-[95%] -translate-x-1/2 rounded-full blur-3xl"
+              className="absolute left-1/2 bottom-0 h-[120%] w-[120%] -translate-x-1/2 rounded-full blur-3xl opacity-70"
               style={{
                 background:
-                  "radial-gradient(ellipse 55% 60% at 50% 100%, rgba(43,182,166,0.22), transparent 65%), radial-gradient(ellipse 65% 55% at 28% 95%, rgba(46,140,90,0.16), transparent 65%), radial-gradient(ellipse 65% 55% at 72% 95%, rgba(63,143,203,0.16), transparent 65%), radial-gradient(ellipse 45% 45% at 50% 80%, rgba(109,88,168,0.14), transparent 65%)",
+                  "radial-gradient(ellipse 60% 50% at 50% 100%, rgba(46,140,90,0.12), transparent 60%), radial-gradient(ellipse 70% 55% at 30% 95%, rgba(63,143,203,0.10), transparent 60%), radial-gradient(ellipse 70% 55% at 70% 95%, rgba(109,88,168,0.10), transparent 60%), radial-gradient(ellipse 50% 45% at 50% 95%, rgba(43,182,166,0.10), transparent 60%)",
               }}
             />
             <svg
-              viewBox="0 0 1000 620"
+              viewBox="0 0 1000 560"
               preserveAspectRatio="xMidYMax meet"
               className="absolute inset-x-0 bottom-0 h-full w-full"
             >
               <defs>
                 <linearGradient id="bmArcG" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.85" />
-                  <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0.85" />
-                </linearGradient>
-                <linearGradient id="bmArcSoft" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.45" />
-                  <stop offset="50%" stopColor="#3F8FCB" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0.45" />
+                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.35" />
+                  <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0.35" />
                 </linearGradient>
                 <linearGradient id="bmSweepGrad" x1="0" y1="1" x2="0" y2="0">
                   <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.0" />
-                  <stop offset="55%" stopColor="#2BB6A6" stopOpacity="0.45" />
+                  <stop offset="40%" stopColor="#2BB6A6" stopOpacity="0.18" />
                   <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.0" />
                 </linearGradient>
-                <linearGradient id="bmSweepEdge" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.0" />
-                  <stop offset="60%" stopColor="#2BB6A6" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.0" />
-                </linearGradient>
-                <radialGradient id="bmCenterGlow" cx="50%" cy="100%" r="55%">
-                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.55" />
-                  <stop offset="55%" stopColor="#6D58A8" stopOpacity="0.16" />
+                <radialGradient id="bmCenterGlow" cx="50%" cy="100%" r="50%">
+                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.35" />
+                  <stop offset="60%" stopColor="#6D58A8" stopOpacity="0.10" />
                   <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
-              {/* Center glow at radar origin */}
-              <circle cx="500" cy="620" r="280" fill="url(#bmCenterGlow)" />
+              {/* Center glow */}
+              <circle cx="500" cy="560" r="220" fill="url(#bmCenterGlow)" />
 
-              {/* Concentric semicircular arcs — strong + visible */}
-              {[
-                { r: 180, sw: 1.6, op: 0.95, dash: "0" },
-                { r: 280, sw: 1.4, op: 0.85, dash: "0" },
-                { r: 380, sw: 1.3, op: 0.75, dash: "0" },
-                { r: 480, sw: 1.2, op: 0.6,  dash: "4 6" },
-                { r: 580, sw: 1.1, op: 0.45, dash: "4 8" },
-              ].map(({ r, sw, op, dash }, i) => (
+              {/* Concentric arcs (semicircle opening upward) */}
+              {[140, 220, 300, 380, 460].map((r, i) => (
                 <path
                   key={r}
-                  d={`M ${500 - r} 620 A ${r} ${r} 0 0 1 ${500 + r} 620`}
+                  d={`M ${500 - r} 560 A ${r} ${r} 0 0 1 ${500 + r} 560`}
                   fill="none"
-                  stroke={i < 3 ? "url(#bmArcG)" : "url(#bmArcSoft)"}
-                  strokeWidth={sw}
-                  strokeDasharray={dash}
-                  opacity={op}
-                  strokeLinecap="round"
+                  stroke="url(#bmArcG)"
+                  strokeWidth={i === 0 ? 1.4 : 1}
+                  strokeDasharray={i % 2 === 0 ? "0" : "3 5"}
+                  opacity={0.7 - i * 0.08}
                 />
               ))}
 
               {/* Radial guides to the three capabilities */}
               {[-62, 0, 62].map((deg) => {
                 const rad = (deg - 90) * (Math.PI / 180);
-                const x2 = 500 + Math.cos(rad) * 580;
-                const y2 = 620 + Math.sin(rad) * 580;
+                const x2 = 500 + Math.cos(rad) * 460;
+                const y2 = 560 + Math.sin(rad) * 460;
                 return (
                   <line
                     key={deg}
                     x1="500"
-                    y1="620"
+                    y1="560"
                     x2={x2}
                     y2={y2}
                     stroke="#1a2347"
-                    strokeOpacity="0.12"
+                    strokeOpacity="0.07"
                     strokeWidth="1"
-                    strokeDasharray="2 7"
+                    strokeDasharray="2 6"
                   />
                 );
               })}
 
-              {/* Sweep beam — visible wedge with bright leading edge */}
-              <g className="bm-sweep" style={{ transformOrigin: "500px 620px" }}>
+              {/* Sweep beam — rotates around the radar origin */}
+              <g className="bm-sweep" style={{ transformOrigin: "500px 560px" }}>
                 <path
-                  d="M 500 620 L 500 40 A 580 580 0 0 1 620 52 Z"
+                  d="M 500 560 L 500 100 A 460 460 0 0 1 580 110 Z"
                   fill="url(#bmSweepGrad)"
                 />
-                <line x1="500" y1="620" x2="500" y2="40" stroke="url(#bmSweepEdge)" strokeWidth="2" />
+                <line x1="500" y1="560" x2="500" y2="100" stroke="#2BB6A6" strokeOpacity="0.5" strokeWidth="1.2" />
               </g>
 
-              {/* Capability nodes + outward pulses (on radius 480 = outer arc behind cards) */}
+              {/* Capability nodes + outward pulses */}
               {[
                 { deg: -62, color: "#2E8C5A", cls: "bm-pulse-human" },
                 { deg: 0,   color: "#6D58A8", cls: "bm-pulse-tech" },
                 { deg: 62,  color: "#3F8FCB", cls: "bm-pulse-intel" },
               ].map(({ deg, color, cls }) => {
                 const rad = (deg - 90) * (Math.PI / 180);
-                const cx = 500 + Math.cos(rad) * 480;
-                const cy = 620 + Math.sin(rad) * 480;
+                const cx = 500 + Math.cos(rad) * 380;
+                const cy = 560 + Math.sin(rad) * 380;
                 return (
                   <g key={deg}>
-                    <circle cx={cx} cy={cy} r="28" fill="none" stroke={color} strokeOpacity="0.55" strokeWidth="1.2" className={cls} style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: "fill-box" as const }} />
-                    <circle cx={cx} cy={cy} r="5.5" fill={color} fillOpacity="0.9" />
-                    <circle cx={cx} cy={cy} r="11" fill="none" stroke={color} strokeOpacity="0.35" />
+                    <circle cx={cx} cy={cy} r="22" fill={color} fillOpacity="0.0" stroke={color} strokeOpacity="0.45" className={cls} style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: "fill-box" as const }} />
+                    <circle cx={cx} cy={cy} r="4.5" fill={color} fillOpacity="0.8" />
+                    <circle cx={cx} cy={cy} r="9" fill="none" stroke={color} strokeOpacity="0.3" />
                   </g>
                 );
               })}
 
-              {/* Center hub */}
-              <circle cx="500" cy="620" r="8" fill="#1a2347" fillOpacity="0.65" />
-              <circle cx="500" cy="620" r="18" fill="none" stroke="#1a2347" strokeOpacity="0.18" />
-              <circle cx="500" cy="620" r="30" fill="none" stroke="#1a2347" strokeOpacity="0.08" />
+              {/* Center hub dot */}
+              <circle cx="500" cy="560" r="6" fill="#1a2347" fillOpacity="0.55" />
+              <circle cx="500" cy="560" r="14" fill="none" stroke="#1a2347" strokeOpacity="0.12" />
             </svg>
           </div>
 
-          {/* Cards row (desktop) — sit on top of the radar arcs */}
-          <div className="relative z-10 hidden min-h-[460px] lg:block">
-            <div className="grid grid-cols-3 items-start gap-6 pt-2">
+          {/* Cards row (desktop) */}
+          <div className="relative z-10 hidden lg:block">
+            <div className="grid grid-cols-3 items-start gap-6">
               <div className="relative">
-                <span aria-hidden className="bm-glow-human pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${human.color}40, transparent 70%)`, opacity: 0 }} />
+                <span aria-hidden className="bm-glow-human pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${human.color}30, transparent 70%)`, opacity: 0 }} />
                 <BionicModuleCard layer={human} align="left" />
               </div>
               <div className="relative">
-                <span aria-hidden className="bm-glow-tech pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${tech.color}40, transparent 70%)`, opacity: 0 }} />
+                <span aria-hidden className="bm-glow-tech pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${tech.color}30, transparent 70%)`, opacity: 0 }} />
                 <BionicModuleCard layer={tech} align="left" />
               </div>
               <div className="relative">
-                <span aria-hidden className="bm-glow-intel pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${intel.color}40, transparent 70%)`, opacity: 0 }} />
+                <span aria-hidden className="bm-glow-intel pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${intel.color}30, transparent 70%)`, opacity: 0 }} />
                 <BionicModuleCard layer={intel} align="left" />
               </div>
             </div>
+            {/* Spacer so the radar arcs have room beneath the cards */}
+            <div aria-hidden className="h-56" />
           </div>
-
 
           {/* Mobile/tablet: stacked, no radar */}
           <div className="space-y-6 lg:hidden">
