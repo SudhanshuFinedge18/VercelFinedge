@@ -607,7 +607,170 @@ const BIONIC_LAYERS = [
   },
 ] as const;
 
+/**
+ * OrbitalConvergence — premium 3D orbital visual for the Bionic Model.
+ * Three tilted rings rotate slowly around a luminous core. Each ring carries
+ * one pillar node (Human / Technology / Intelligence). Pure CSS 3D (preserve-3d)
+ * — no WebGL. Respects prefers-reduced-motion via the global setting.
+ */
+function OrbitalConvergence() {
+  const pillars = [
+    { label: "Human Expertise",       short: "Human",        color: "#2E8C5A", glow: "rgba(46,140,90,0.55)",  tiltX: 62,  tiltZ: 0,    duration: 38, phase: 0 },
+    { label: "Structured Technology", short: "Technology",   color: "#6D58A8", glow: "rgba(109,88,168,0.55)", tiltX: 58,  tiltZ: 60,   duration: 46, phase: 120 },
+    { label: "Intelligence Layer",    short: "Intelligence", color: "#2BB6A6", glow: "rgba(43,182,166,0.55)", tiltX: 60,  tiltZ: -55,  duration: 52, phase: 240 },
+  ] as const;
+
+  return (
+    <div className="relative mx-auto h-[380px] w-full max-w-[640px] sm:h-[440px]">
+      {/* Ambient backdrop glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl sm:h-[520px] sm:w-[520px]"
+        style={{
+          background:
+            "radial-gradient(circle at center, rgba(125,111,209,0.18) 0%, rgba(43,182,166,0.10) 35%, rgba(46,140,90,0.06) 60%, transparent 75%)",
+        }}
+      />
+      {/* Fine grid floor for depth */}
+      <svg
+        aria-hidden
+        viewBox="0 0 640 440"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
+      >
+        <defs>
+          <radialGradient id="bmFloorFade" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stopColor="#1a2347" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#1a2347" stopOpacity="0" />
+          </radialGradient>
+          <mask id="bmFloorMask">
+            <rect width="640" height="440" fill="url(#bmFloorFade)" />
+          </mask>
+        </defs>
+        <g mask="url(#bmFloorMask)" stroke="#1a2347" strokeWidth="0.4" fill="none">
+          {Array.from({ length: 11 }).map((_, i) => (
+            <ellipse key={`e${i}`} cx="320" cy="240" rx={40 + i * 22} ry={(40 + i * 22) * 0.28} />
+          ))}
+        </g>
+      </svg>
+
+      {/* 3D stage */}
+      <div
+        className="absolute inset-0 [perspective:1400px]"
+        style={{ perspective: "1400px" }}
+      >
+        <div
+          className="relative h-full w-full [transform-style:preserve-3d]"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          {/* Central luminous core */}
+          <div
+            className="absolute left-1/2 top-1/2 h-[120px] w-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at 35% 30%, #ffffff 0%, #efeaff 25%, #b8a8e8 55%, #6d58a8 90%)",
+              boxShadow:
+                "0 0 60px rgba(125,111,209,0.55), 0 0 120px rgba(43,182,166,0.25), inset 0 -8px 24px rgba(26,35,71,0.25)",
+            }}
+          >
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <div className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
+                  Bionic
+                </div>
+                <div className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
+                  Model
+                </div>
+              </div>
+            </div>
+            {/* outer pulse */}
+            <div
+              aria-hidden
+              className="absolute -inset-3 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(125,111,209,0.35) 0%, transparent 65%)",
+                animation: "bmCorePulse 3.6s ease-in-out infinite",
+              }}
+            />
+          </div>
+
+          {/* Orbits */}
+          {pillars.map((p, i) => (
+            <div
+              key={p.label}
+              className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 sm:h-[380px] sm:w-[380px]"
+              style={{
+                transformStyle: "preserve-3d",
+                transform: `rotateX(${p.tiltX}deg) rotateZ(${p.tiltZ}deg)`,
+              }}
+            >
+              {/* Rotating wrapper carries the node + the ring */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  transformStyle: "preserve-3d",
+                  animation: `bmOrbitSpin ${p.duration}s linear infinite`,
+                  animationDelay: `${-p.phase * (p.duration / 360)}s`,
+                }}
+              >
+                {/* Orbit ring (drawn as bordered ellipse via div) */}
+                <div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    border: `1px solid ${p.color}`,
+                    opacity: 0.45,
+                    boxShadow: `0 0 24px ${p.glow}`,
+                  }}
+                />
+                {/* Node — sits on the ring's "front" point and counter-rotates so it always faces camera */}
+                <div
+                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
+                  style={{
+                    transform: `translate(-50%, -50%) rotateZ(${-p.tiltZ}deg) rotateX(${-p.tiltX}deg)`,
+                    transformStyle: "preserve-3d",
+                  }}
+                >
+                  <div
+                    className="flex items-center gap-2 rounded-full border bg-white/95 px-3 py-1.5 backdrop-blur-sm"
+                    style={{
+                      borderColor: p.color,
+                      boxShadow: `0 6px 20px -6px ${p.glow}, 0 0 0 4px rgba(255,255,255,0.6)`,
+                    }}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{
+                        background: p.color,
+                        boxShadow: `0 0 10px ${p.color}`,
+                      }}
+                    />
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1a2347]">
+                      {p.short}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes bmOrbitSpin {
+          from { transform: rotateY(0deg); }
+          to   { transform: rotateY(360deg); }
+        }
+        @keyframes bmCorePulse {
+          0%, 100% { opacity: 0.55; transform: scale(1); }
+          50%      { opacity: 0.95; transform: scale(1.08); }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 function OperatingModel() {
+
   return (
     <section className="relative overflow-hidden border-y border-[#e8e6f0] bg-white">
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
