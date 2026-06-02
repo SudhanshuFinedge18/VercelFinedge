@@ -776,7 +776,7 @@ function OperatingModel() {
             {BIONIC_LAYERS.map((layer, i) => {
               const iconKind = i === 0 ? "people" : i === 1 ? "stack" : "brain";
               return (
-                <React.Fragment key={layer.label}>
+                <Fragment key={layer.label}>
                   <article
                     style={{ animationDelay: `${500 + i * 220}ms` }}
                     className="opacity-0 [animation:fade-in_0.8s_cubic-bezier(0.22,1,0.36,1)_both] group relative flex flex-col rounded-2xl border border-white bg-white/85 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1"
@@ -858,7 +858,7 @@ function OperatingModel() {
                       </span>
                     </div>
                   )}
-                </React.Fragment>
+                </Fragment>
               );
             })}
           </div>
