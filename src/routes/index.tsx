@@ -668,83 +668,91 @@ function OutcomeIcon({ idx, color }: { idx: number; color: string }) {
 
 function BionicCore() {
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center">
-      {/* soft aura */}
+    <div className="relative mx-auto flex aspect-square w-full max-w-[340px] items-center justify-center">
+      {/* layered atmospheric gradients */}
+      <span
+        aria-hidden
+        className="absolute -inset-6 rounded-full blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 30%, rgba(46,140,90,0.18) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 75% 35%, rgba(63,143,203,0.16) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 50% 80%, rgba(109,88,168,0.16) 0%, rgba(255,255,255,0) 55%)",
+        }}
+      />
       <span
         aria-hidden
         className="absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.10) 0%, rgba(109,88,168,0.07) 40%, rgba(43,182,166,0.06) 65%, rgba(255,255,255,0) 75%)",
+            "radial-gradient(circle at 50% 50%, rgba(43,182,166,0.10) 0%, rgba(255,255,255,0) 70%)",
         }}
       />
-      {/* outer dotted ring */}
+
+      {/* outer dotted + gradient rings */}
       <svg viewBox="0 0 320 320" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="bmRingGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.55" />
-            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.55" />
+            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.7" />
           </linearGradient>
+          <linearGradient id="bmRingGrad2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3F8FCB" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.45" />
+          </linearGradient>
+          <radialGradient id="bmSphereGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="55%" stopColor="#f4f1fb" stopOpacity="1" />
+            <stop offset="100%" stopColor="#e6e0f2" stopOpacity="1" />
+          </radialGradient>
+          <radialGradient id="bmSphereGlow" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.18" />
+            <stop offset="55%" stopColor="#6D58A8" stopOpacity="0.10" />
+            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
+          </radialGradient>
+          <filter id="bmSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
         </defs>
-        <circle
-          cx="160"
-          cy="160"
-          r="148"
-          fill="none"
-          stroke="#d8d3e8"
-          strokeWidth="1"
-          strokeDasharray="2 6"
-          opacity="0.7"
-        />
-        <circle
-          cx="160"
-          cy="160"
-          r="120"
-          fill="none"
-          stroke="url(#bmRingGrad)"
-          strokeWidth="1.2"
-          opacity="0.7"
-        />
-        <circle
-          cx="160"
-          cy="160"
-          r="92"
-          fill="none"
-          stroke="#ece9f3"
-          strokeWidth="1"
-        />
-        {/* three orbit anchor dots aligned with the modules */}
+
+        <circle cx="160" cy="160" r="150" fill="none" stroke="#d8d3e8" strokeWidth="1" strokeDasharray="2 6" opacity="0.65" />
+        <circle cx="160" cy="160" r="124" fill="none" stroke="url(#bmRingGrad)" strokeWidth="1.2" opacity="0.75" />
+        <circle cx="160" cy="160" r="100" fill="none" stroke="url(#bmRingGrad2)" strokeWidth="1" opacity="0.55" strokeDasharray="1 4" />
+
+        {/* sphere shadow */}
+        <ellipse cx="160" cy="240" rx="62" ry="10" fill="#1a2347" opacity="0.10" filter="url(#bmSoftShadow)" />
+
+        {/* 3D-ish glass sphere */}
+        <circle cx="160" cy="160" r="74" fill="url(#bmSphereGrad)" />
+        <circle cx="160" cy="160" r="74" fill="url(#bmSphereGlow)" />
+        <circle cx="160" cy="160" r="74" fill="none" stroke="#ffffff" strokeWidth="1.2" opacity="0.9" />
+        <circle cx="160" cy="160" r="73" fill="none" stroke="url(#bmRingGrad)" strokeWidth="0.8" opacity="0.5" />
+        {/* specular highlight */}
+        <ellipse cx="140" cy="135" rx="28" ry="14" fill="#ffffff" opacity="0.55" />
+        <ellipse cx="135" cy="128" rx="10" ry="5" fill="#ffffff" opacity="0.85" />
+
+        {/* three orbit anchor nodes */}
         {[
-          { x: 160, y: 40, c: "#2E8C5A" }, // top -> Human
-          { x: 264, y: 220, c: "#2BB6A6" }, // bottom-right -> Intelligence
-          { x: 56, y: 220, c: "#6D58A8" }, // bottom-left -> Structured Tech
+          { x: 160, y: 36, c: "#2E8C5A" },
+          { x: 268, y: 224, c: "#2BB6A6" },
+          { x: 52, y: 224, c: "#6D58A8" },
         ].map((p, i) => (
           <g key={i}>
+            <circle cx={p.x} cy={p.y} r="10" fill={p.c} opacity="0.12" />
             <circle cx={p.x} cy={p.y} r="6" fill="white" stroke={p.c} strokeWidth="1.4" />
-            <circle cx={p.x} cy={p.y} r="2" fill={p.c} />
+            <circle cx={p.x} cy={p.y} r="2.2" fill={p.c} />
           </g>
         ))}
       </svg>
-      {/* core disc */}
-      <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-white shadow-[0_20px_60px_-20px_rgba(26,35,71,0.18),0_0_0_1px_#ece9f3_inset]">
-        <span
-          aria-hidden
-          className="absolute inset-1 rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 30%, rgba(46,140,90,0.10), rgba(255,255,255,0) 60%), radial-gradient(circle at 70% 70%, rgba(43,182,166,0.10), rgba(255,255,255,0) 60%)",
-          }}
-        />
-        <div className="relative text-center">
-          <div className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#1a2347]/55">
-            Bionic
-          </div>
-          <div className="font-display text-[0.95rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
-            Operating Model
-          </div>
-          <div className="mx-auto mt-1.5 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6] opacity-80" />
+
+      {/* center label sitting on the sphere */}
+      <div className="relative z-10 text-center">
+        <div className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-[#1a2347]/55">
+          Bionic
         </div>
+        <div className="font-display text-[0.98rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+          Operating Model
+        </div>
+        <div className="mx-auto mt-1.5 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6] opacity-85" />
       </div>
     </div>
   );
@@ -760,17 +768,34 @@ function BionicModuleCard({
   const iconKind = layer.label === "Human Expertise" ? "people" : layer.label === "Structured Technology" ? "stack" : "brain";
   return (
     <article
-      className={`group relative flex flex-col rounded-2xl border border-[#ece9f3] bg-white p-5 transition-all duration-500 hover:-translate-y-0.5 ${align === "center" ? "text-center items-center" : ""}`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/70 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5 ${align === "center" ? "items-center text-center" : ""}`}
       style={{
-        boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${layer.color}14 inset, 0 18px 40px -24px ${layer.color}44, 0 6px 18px -14px rgba(26,35,71,0.08)`,
+        background: `linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.82) 55%, ${layer.color}0D 100%)`,
+        boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px ${layer.color}1F inset, 0 24px 50px -28px ${layer.color}66, 0 10px 28px -18px rgba(26,35,71,0.12)`,
       }}
     >
-      <div className={`flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}>
+      {/* corner gradient sheen */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-70 blur-2xl"
+        style={{ background: `radial-gradient(circle, ${layer.color}33 0%, ${layer.color}00 70%)` }}
+      />
+      {/* inner top highlight */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-4 top-0 h-px"
+        style={{ background: `linear-gradient(90deg, transparent, ${layer.color}55, transparent)` }}
+      />
+
+      <div className={`relative flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}>
         <span
-          className="flex h-10 w-10 flex-none items-center justify-center rounded-xl"
-          style={{ background: `${layer.color}14` }}
+          className="relative flex h-11 w-11 flex-none items-center justify-center rounded-xl"
+          style={{
+            background: `linear-gradient(140deg, ${layer.color}26 0%, ${layer.color}0A 100%)`,
+            boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${layer.color}2A inset, 0 6px 14px -8px ${layer.color}66`,
+          }}
         >
-          <span className="scale-[0.6]">
+          <span className="scale-[0.62]">
             <BionicIcon kind={iconKind} color={layer.color} />
           </span>
         </span>
@@ -787,7 +812,7 @@ function BionicModuleCard({
         </div>
       </div>
 
-      <ul className={`mt-4 grid gap-2 ${align === "center" ? "sm:grid-cols-2" : ""}`}>
+      <ul className={`relative mt-4 grid gap-2 ${align === "center" ? "sm:grid-cols-2" : ""}`}>
         {layer.bullets.map((b) => (
           <li
             key={b}
