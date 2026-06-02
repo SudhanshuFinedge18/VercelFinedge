@@ -669,82 +669,97 @@ function OutcomeIcon({ idx, color }: { idx: number; color: string }) {
 function BionicCore() {
   return (
     <div className="relative mx-auto flex aspect-square w-full max-w-[340px] items-center justify-center">
-      {/* layered atmospheric gradients */}
+      {/* Layered atmospheric color wash */}
       <span
         aria-hidden
-        className="absolute -inset-6 rounded-full blur-3xl"
+        className="absolute -inset-10 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 30% 30%, rgba(46,140,90,0.18) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 75% 35%, rgba(63,143,203,0.16) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 50% 80%, rgba(109,88,168,0.16) 0%, rgba(255,255,255,0) 55%)",
-        }}
-      />
-      <span
-        aria-hidden
-        className="absolute inset-0 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(43,182,166,0.10) 0%, rgba(255,255,255,0) 70%)",
+            "radial-gradient(circle at 28% 28%, rgba(46,140,90,0.22) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 78% 32%, rgba(63,143,203,0.20) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 50% 82%, rgba(109,88,168,0.20) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 70% 70%, rgba(43,182,166,0.18) 0%, rgba(255,255,255,0) 55%)",
         }}
       />
 
-      {/* outer dotted + gradient rings */}
-      <svg viewBox="0 0 320 320" className="absolute inset-0 h-full w-full">
-        <defs>
-          <linearGradient id="bmRingGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.7" />
-            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.7" />
-          </linearGradient>
-          <linearGradient id="bmRingGrad2" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3F8FCB" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.45" />
-          </linearGradient>
-          <radialGradient id="bmSphereGrad" cx="35%" cy="30%" r="75%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="55%" stopColor="#f4f1fb" stopOpacity="1" />
-            <stop offset="100%" stopColor="#e6e0f2" stopOpacity="1" />
-          </radialGradient>
-          <radialGradient id="bmSphereGlow" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.18" />
-            <stop offset="55%" stopColor="#6D58A8" stopOpacity="0.10" />
-            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
-          </radialGradient>
-          <filter id="bmSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-        </defs>
+      {/* Outer translucent glass disc */}
+      <div
+        className="absolute inset-0 rounded-full backdrop-blur-xl"
+        style={{
+          background:
+            "radial-gradient(circle at 35% 28%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.25) 100%)",
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(255,255,255,0.55) inset, 0 30px 70px -28px rgba(26,35,71,0.20), 0 12px 30px -18px rgba(109,88,168,0.20)",
+        }}
+      />
+      {/* Outer disc color rim */}
+      <div
+        aria-hidden
+        className="absolute inset-0 rounded-full opacity-70"
+        style={{
+          background:
+            "conic-gradient(from 220deg, rgba(46,140,90,0.0), rgba(46,140,90,0.35), rgba(63,143,203,0.30), rgba(109,88,168,0.32), rgba(43,182,166,0.35), rgba(46,140,90,0.0))",
+          maskImage:
+            "radial-gradient(circle, transparent 64%, black 66%, black 70%, transparent 72%)",
+          WebkitMaskImage:
+            "radial-gradient(circle, transparent 64%, black 66%, black 70%, transparent 72%)",
+        }}
+      />
 
-        <circle cx="160" cy="160" r="150" fill="none" stroke="#d8d3e8" strokeWidth="1" strokeDasharray="2 6" opacity="0.65" />
-        <circle cx="160" cy="160" r="124" fill="none" stroke="url(#bmRingGrad)" strokeWidth="1.2" opacity="0.75" />
-        <circle cx="160" cy="160" r="100" fill="none" stroke="url(#bmRingGrad2)" strokeWidth="1" opacity="0.55" strokeDasharray="1 4" />
+      {/* Mid translucent disc */}
+      <div
+        className="absolute inset-[14%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95) 0%, rgba(248,246,253,0.85) 60%, rgba(238,233,247,0.75) 100%)",
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(255,255,255,0.6) inset, 0 18px 40px -22px rgba(26,35,71,0.18)",
+        }}
+      />
+      {/* Mid disc soft color halo */}
+      <div
+        aria-hidden
+        className="absolute inset-[14%] rounded-full opacity-80 mix-blend-multiply"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 35%, rgba(46,140,90,0.10), transparent 55%), radial-gradient(circle at 72% 38%, rgba(63,143,203,0.10), transparent 55%), radial-gradient(circle at 50% 78%, rgba(109,88,168,0.10), transparent 55%)",
+        }}
+      />
 
-        {/* sphere shadow */}
-        <ellipse cx="160" cy="240" rx="62" ry="10" fill="#1a2347" opacity="0.10" filter="url(#bmSoftShadow)" />
+      {/* Inner core sphere */}
+      <div
+        className="absolute inset-[30%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 32% 28%, #ffffff 0%, #f6f4fb 45%, #ece6f5 100%)",
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.9) inset, 0 -10px 20px -10px rgba(109,88,168,0.20) inset, 0 14px 30px -16px rgba(26,35,71,0.22), 0 6px 16px -10px rgba(43,182,166,0.30)",
+        }}
+      />
+      {/* Inner sphere color glow */}
+      <div
+        aria-hidden
+        className="absolute inset-[30%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 55%, rgba(46,140,90,0.16) 0%, rgba(43,182,166,0.10) 35%, rgba(109,88,168,0.10) 70%, transparent 100%)",
+        }}
+      />
+      {/* Specular highlight */}
+      <div
+        aria-hidden
+        className="absolute inset-[30%] rounded-full overflow-hidden"
+      >
+        <span
+          className="absolute left-[18%] top-[14%] h-[28%] w-[40%] rounded-full"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%)",
+          }}
+        />
+        <span
+          className="absolute left-[26%] top-[20%] h-[10%] w-[18%] rounded-full bg-white/90 blur-[1px]"
+        />
+      </div>
 
-        {/* 3D-ish glass sphere */}
-        <circle cx="160" cy="160" r="74" fill="url(#bmSphereGrad)" />
-        <circle cx="160" cy="160" r="74" fill="url(#bmSphereGlow)" />
-        <circle cx="160" cy="160" r="74" fill="none" stroke="#ffffff" strokeWidth="1.2" opacity="0.9" />
-        <circle cx="160" cy="160" r="73" fill="none" stroke="url(#bmRingGrad)" strokeWidth="0.8" opacity="0.5" />
-        {/* specular highlight */}
-        <ellipse cx="140" cy="135" rx="28" ry="14" fill="#ffffff" opacity="0.55" />
-        <ellipse cx="135" cy="128" rx="10" ry="5" fill="#ffffff" opacity="0.85" />
-
-        {/* three orbit anchor nodes */}
-        {[
-          { x: 160, y: 36, c: "#2E8C5A" },
-          { x: 268, y: 224, c: "#2BB6A6" },
-          { x: 52, y: 224, c: "#6D58A8" },
-        ].map((p, i) => (
-          <g key={i}>
-            <circle cx={p.x} cy={p.y} r="10" fill={p.c} opacity="0.12" />
-            <circle cx={p.x} cy={p.y} r="6" fill="white" stroke={p.c} strokeWidth="1.4" />
-            <circle cx={p.x} cy={p.y} r="2.2" fill={p.c} />
-          </g>
-        ))}
-      </svg>
-
-      {/* center label sitting on the sphere */}
+      {/* Center label */}
       <div className="relative z-10 text-center">
         <div className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-[#1a2347]/55">
           Bionic
