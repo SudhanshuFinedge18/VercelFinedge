@@ -322,17 +322,17 @@ function ProblemSection() {
   // Narrative timeline (ms). Single source of truth so order stays readable.
   const T = {
     eyebrow: 0,
-    headline: 150,
+    headline: 300,
     income: 1100,
     wealth1: 2300,
     wealth2: 2700,
     wealth3: 3050,
     gap: 3400,
-    paradox: 3700,
-    question: 4400,
-    noise: 5400,
-    behaviour: 6000,
-    structure: 6450,
+    paradox: 3400,
+    question: 5400,
+    noise: 7400,
+    behaviour: 8000,
+    structure: 8450,
   };
   const chipStagger = 160;
 
