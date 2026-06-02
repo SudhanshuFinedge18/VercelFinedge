@@ -872,47 +872,8 @@ function OperatingModel() {
         <div className="relative z-10 mt-14">
           {/* Desktop: 3 columns with core in middle */}
           <div className="relative hidden lg:block">
-            {/* Connector lines behind everything — soft energy flows */}
-            <svg
-              aria-hidden
-              viewBox="0 0 1200 560"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-            >
-              <defs>
-                <linearGradient id="bmSpokeG" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="bmSpokeB" x1="1" y1="0" x2="0" y2="0">
-                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="bmSpokeP" x1="0.5" y1="1" x2="0.5" y2="0">
-                  <stop offset="0%" stopColor="#6D58A8" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
-                </linearGradient>
-                <filter id="bmFlowBlur" x="-10%" y="-10%" width="120%" height="120%">
-                  <feGaussianBlur stdDeviation="2.5" />
-                </filter>
-              </defs>
-              {/* soft glow underlays */}
-              <g filter="url(#bmFlowBlur)" opacity="0.7">
-                <path d="M 340 140 Q 500 200 600 280" stroke="url(#bmSpokeG)" strokeWidth="6" fill="none" />
-                <path d="M 860 140 Q 700 200 600 280" stroke="url(#bmSpokeB)" strokeWidth="6" fill="none" />
-                <path d="M 600 480 L 600 360" stroke="url(#bmSpokeP)" strokeWidth="6" fill="none" />
-              </g>
-              {/* crisp inner strokes */}
-              <path d="M 340 140 Q 500 200 600 280" stroke="url(#bmSpokeG)" strokeWidth="1.4" fill="none" />
-              <path d="M 860 140 Q 700 200 600 280" stroke="url(#bmSpokeB)" strokeWidth="1.4" fill="none" />
-              <path d="M 600 480 L 600 360" stroke="url(#bmSpokeP)" strokeWidth="1.4" fill="none" />
-              {/* dashed data-flow overlay */}
-              <g opacity="0.5">
-                <path d="M 340 140 Q 500 200 600 280" stroke="#2E8C5A" strokeWidth="0.9" strokeDasharray="2 7" fill="none" />
-                <path d="M 860 140 Q 700 200 600 280" stroke="#2BB6A6" strokeWidth="0.9" strokeDasharray="2 7" fill="none" />
-                <path d="M 600 480 L 600 360" stroke="#6D58A8" strokeWidth="0.9" strokeDasharray="2 7" fill="none" />
-              </g>
-            </svg>
+            {/* connector lines removed — the glass core carries the convergence on its own */}
+
 
 
             <div className="relative z-10 grid grid-cols-3 items-center gap-8">
