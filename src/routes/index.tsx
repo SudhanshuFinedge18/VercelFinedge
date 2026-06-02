@@ -634,65 +634,62 @@ function OperatingModel() {
             <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {/* Radial perspective lines — straight rays converging at a single vanishing point above the cards */}
+        {/* Tunnel perspective — upper curves bow down to horizon, lower curves bow up to horizon */}
         {(() => {
-          const cx = 720;
-          const cy = 430;
-          // Angles in degrees, measured from horizontal. Negative = upward fan, positive = downward fan.
-          const rays: Array<{ angle: number; stroke: string; dashed: boolean; width: number; opacity: number }> = [
-            // Upper fan — left side (angles going up-left)
-            { angle: -2, stroke: "neutral", dashed: true, width: 1, opacity: 0.4 },
-            { angle: -5, stroke: "neutral", dashed: false, width: 1, opacity: 0.5 },
-            { angle: -9, stroke: "neutral", dashed: true, width: 1, opacity: 0.5 },
-            { angle: -14, stroke: "purple", dashed: false, width: 1.1, opacity: 1 },
-            { angle: -20, stroke: "neutral", dashed: true, width: 1, opacity: 0.55 },
-            { angle: -27, stroke: "neutral", dashed: false, width: 1, opacity: 0.5 },
-            { angle: -35, stroke: "green", dashed: false, width: 1.1, opacity: 1 },
-            { angle: -44, stroke: "neutral", dashed: true, width: 1, opacity: 0.45 },
-            { angle: -55, stroke: "neutral", dashed: false, width: 1, opacity: 0.4 },
-            // Lower fan — left
-            { angle: 6, stroke: "neutral", dashed: true, width: 1, opacity: 0.35 },
-            { angle: 14, stroke: "neutral", dashed: false, width: 1, opacity: 0.4 },
-            { angle: 24, stroke: "neutral", dashed: true, width: 1, opacity: 0.4 },
-            { angle: 38, stroke: "neutral", dashed: false, width: 1, opacity: 0.35 },
+          const hy = 380; // horizon y
+          // Upper curves: edge y at left/right, all converge near horizon mid-point
+          const upper = [
+            { edge: 30, color: "neutral", dashed: true, w: 1, op: 0.35 },
+            { edge: 70, color: "neutral", dashed: false, w: 1, op: 0.4 },
+            { edge: 115, color: "neutral", dashed: true, w: 1, op: 0.45 },
+            { edge: 160, color: "purple", dashed: false, w: 1.1, op: 1 },
+            { edge: 205, color: "neutral", dashed: true, w: 1, op: 0.5 },
+            { edge: 250, color: "neutral", dashed: false, w: 1, op: 0.5 },
+            { edge: 295, color: "green", dashed: false, w: 1.1, op: 1 },
+            { edge: 330, color: "neutral", dashed: true, w: 1, op: 0.45 },
           ];
-          const colorFor = (s: string) =>
-            s === "green" ? "url(#opLineGreen)" : s === "purple" ? "url(#opLinePurple)" : "url(#opLineNeutral)";
-          const R = 1700;
+          // Lower curves: edge y at left/right, bow up to horizon
+          const lower = [
+            { edge: 430, color: "neutral", dashed: true, w: 1, op: 0.4 },
+            { edge: 470, color: "neutral", dashed: false, w: 1, op: 0.45 },
+            { edge: 520, color: "neutral", dashed: true, w: 1, op: 0.45 },
+            { edge: 580, color: "neutral", dashed: false, w: 1, op: 0.4 },
+            { edge: 650, color: "neutral", dashed: true, w: 1, op: 0.35 },
+            { edge: 730, color: "neutral", dashed: false, w: 1, op: 0.3 },
+          ];
+          const stroke = (c: string) =>
+            c === "green" ? "url(#opLineGreen)" : c === "purple" ? "url(#opLinePurple)" : "url(#opLineNeutral)";
           return (
             <>
-              {rays.map((r, i) => {
-                // left ray
-                const aL = (180 - r.angle) * (Math.PI / 180);
-                const x1L = cx + R * Math.cos(aL);
-                const y1L = cy + R * Math.sin(aL);
-                // right ray (mirror)
-                const aR = (r.angle) * (Math.PI / 180);
-                const x2R = cx + R * Math.cos(aR);
-                const y2R = cy + R * Math.sin(aR);
+              {upper.map((l, i) => {
+                // valley at middle (horizon). Quadratic control point pulled past horizon for true U-curve.
+                const ctrlY = hy - (hy - l.edge) * 0.15; // control pulls toward horizon, slight overshoot
+                const d = `M -60 ${l.edge} Q 720 ${ctrlY} 1500 ${l.edge}`;
                 return (
-                  <g key={i}>
-                    <line
-                      x1={cx}
-                      y1={cy}
-                      x2={x1L}
-                      y2={y1L}
-                      stroke={colorFor(r.stroke)}
-                      strokeWidth={r.width}
-                      strokeDasharray={r.dashed ? "2 6" : undefined}
-                      opacity={r.opacity}
-                    />
-                    <line
-                      x1={cx}
-                      y1={cy}
-                      x2={x2R}
-                      y2={y2R}
-                      stroke={colorFor(r.stroke)}
-                      strokeWidth={r.width}
-                      strokeDasharray={r.dashed ? "2 6" : undefined}
-                      opacity={r.opacity}
-                    />
-                  </g>
+                  <path
+                    key={`u${i}`}
+                    d={d}
+                    stroke={stroke(l.color)}
+                    strokeWidth={l.w}
+                    fill="none"
+                    strokeDasharray={l.dashed ? "2 6" : undefined}
+                    opacity={l.op}
+                  />
+                );
+              })}
+              {lower.map((l, i) => {
+                const ctrlY = hy + (l.edge - hy) * 0.15;
+                const d = `M -60 ${l.edge} Q 720 ${ctrlY} 1500 ${l.edge}`;
+                return (
+                  <path
+                    key={`l${i}`}
+                    d={d}
+                    stroke={stroke(l.color)}
+                    strokeWidth={l.w}
+                    fill="none"
+                    strokeDasharray={l.dashed ? "2 6" : undefined}
+                    opacity={l.op}
+                  />
                 );
               })}
             </>
