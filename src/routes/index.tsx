@@ -620,112 +620,83 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Trinity — three pillars converge on the FinEdge Bionic Model core */}
-        <div className="mt-12 sm:mt-14">
-          {/* Mobile / tablet: clean vertical stack with central rail */}
-          <div className="relative mx-auto max-w-md lg:hidden">
-            <div
-              aria-hidden
-              className="absolute left-1/2 top-0 bottom-0 -z-10 w-px -translate-x-1/2"
-              style={{
-                background:
-                  "linear-gradient(180deg, transparent, rgba(26,35,71,0.18) 12%, rgba(26,35,71,0.18) 88%, transparent)",
-              }}
-            />
-            <div className="grid gap-5">
-              {BIONIC_LAYERS.map((layer) => (
-                <BionicPanel key={layer.label} layer={layer} align="left" />
-              ))}
-            </div>
-          </div>
+        {/* Convergence system — starts below heading; lines flow from left/right edges toward a focal point centred above the cards */}
+        <div className="relative mt-12 sm:mt-14">
+          <svg
+            aria-hidden
+            viewBox="0 0 1440 520"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute -inset-x-[10vw] -top-8 bottom-0 h-[calc(100%+2rem)] w-[calc(100%+20vw)]"
+          >
+            <defs>
+              <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
+                <stop offset="50%" stopColor="#b8c0d0" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
+                <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
+                <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="opFocal" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.18" />
+                <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.04" />
+                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
+              </radialGradient>
+            </defs>
 
-          {/* Desktop: triangle convergence on a central "Bionic Model" core */}
-          <div className="relative mx-auto hidden h-[520px] max-w-5xl lg:block">
-            {/* Connector lines + core glow */}
-            <svg
-              aria-hidden
-              viewBox="0 0 1024 520"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-            >
-              <defs>
-                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#1a2347" stopOpacity="0.12" />
-                  <stop offset="55%" stopColor="#1a2347" stopOpacity="0.04" />
-                  <stop offset="100%" stopColor="#1a2347" stopOpacity="0" />
-                </radialGradient>
-                <linearGradient id="lineGreen" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.15" />
-                </linearGradient>
-                <linearGradient id="linePurple" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#6D58A8" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0.15" />
-                </linearGradient>
-                <linearGradient id="lineAqua" x1="0" y1="1" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.15" />
-                </linearGradient>
-              </defs>
+            {/* Subtle focal point — convergence zone above the card row */}
+            <circle cx="720" cy="320" r="180" fill="url(#opFocal)" />
 
-              {/* Soft focal halo behind the core */}
-              <circle cx="512" cy="260" r="170" fill="url(#coreGlow)" />
+            {(() => {
+              const fx = 720;
+              const fy = 320;
+              const lines = [
+                { edge: 20,  color: "neutral", dashed: true,  w: 1,   op: 0.4 },
+                { edge: 60,  color: "neutral", dashed: false, w: 1,   op: 0.5 },
+                { edge: 105, color: "neutral", dashed: true,  w: 1,   op: 0.45 },
+                { edge: 150, color: "purple",  dashed: false, w: 1.1, op: 1 },
+                { edge: 195, color: "neutral", dashed: true,  w: 1,   op: 0.5 },
+                { edge: 240, color: "neutral", dashed: false, w: 1,   op: 0.5 },
+                { edge: 285, color: "green",   dashed: false, w: 1.1, op: 1 },
+                { edge: 325, color: "neutral", dashed: true,  w: 1,   op: 0.45 },
+                { edge: 370, color: "neutral", dashed: false, w: 1,   op: 0.4 },
+                { edge: 415, color: "neutral", dashed: true,  w: 1,   op: 0.35 },
+              ];
+              const stroke = (c: string) =>
+                c === "green" ? "url(#opLineGreen)" : c === "purple" ? "url(#opLinePurple)" : "url(#opLineNeutral)";
+              return (
+                <>
+                  {lines.map((l, i) => {
+                    const ctrlY = l.edge + (fy - l.edge) * 0.85;
+                    const d = `M -60 ${l.edge} Q ${fx} ${ctrlY} 1500 ${l.edge}`;
+                    return (
+                      <path
+                        key={`c${i}`}
+                        d={d}
+                        stroke={stroke(l.color)}
+                        strokeWidth={l.w}
+                        fill="none"
+                        strokeDasharray={l.dashed ? "2 6" : undefined}
+                        opacity={l.op}
+                      />
+                    );
+                  })}
+                </>
+              );
+            })()}
+          </svg>
 
-              {/* Lines from each pillar center → core (panels sit above and crop the ends) */}
-              {/* Top pillar (Human) → core */}
-              <line x1="512" y1="110" x2="512" y2="260" stroke="url(#lineGreen)" strokeWidth="1.25" />
-              {/* Bottom-left pillar (Tech) → core */}
-              <line x1="170" y1="410" x2="512" y2="260" stroke="url(#linePurple)" strokeWidth="1.25" />
-              {/* Bottom-right pillar (Intelligence) → core */}
-              <line x1="854" y1="410" x2="512" y2="260" stroke="url(#lineAqua)" strokeWidth="1.25" />
-
-              {/* Faint dashed triangle edge tying the three pillars together */}
-              <path
-                d="M 512 110 L 854 410 L 170 410 Z"
-                fill="none"
-                stroke="#1a2347"
-                strokeOpacity="0.10"
-                strokeDasharray="2 6"
-                strokeWidth="1"
-              />
-            </svg>
-
-            {/* Central core badge */}
-            <div className="pointer-events-none absolute left-1/2 top-[260px] z-20 -translate-x-1/2 -translate-y-1/2">
-              <div
-                className="relative flex h-[120px] w-[120px] flex-col items-center justify-center rounded-full border border-[#1a2347]/12 bg-white text-center"
-                style={{
-                  boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.9) inset, 0 24px 48px -28px rgba(26,35,71,0.30), 0 0 0 6px rgba(255,255,255,0.6)",
-                }}
-              >
-                {/* tri-color ring of accent dots */}
-                <span aria-hidden className="absolute -top-1.5 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full" style={{ background: "#2E8C5A", boxShadow: "0 0 8px #2E8C5A" }} />
-                <span aria-hidden className="absolute -bottom-1.5 left-[22%] h-2 w-2 rounded-full" style={{ background: "#6D58A8", boxShadow: "0 0 8px #6D58A8" }} />
-                <span aria-hidden className="absolute -bottom-1.5 right-[22%] h-2 w-2 rounded-full" style={{ background: "#2BB6A6", boxShadow: "0 0 8px #2BB6A6" }} />
-                <span className="text-[0.58rem] font-medium uppercase tracking-[0.22em] text-[#1a2347]/55">
-                  FinEdge
-                </span>
-                <span className="mt-1 font-display text-[0.95rem] font-medium leading-tight text-[#1a2347]">
-                  Bionic
-                  <br />
-                  Model
-                </span>
-              </div>
-            </div>
-
-            {/* Top pillar — Human Expertise */}
-            <div className="absolute left-1/2 top-0 z-10 w-[300px] -translate-x-1/2">
-              <BionicPanel layer={BIONIC_LAYERS[0]} align="center" />
-            </div>
-            {/* Bottom-left pillar — Structured Technology */}
-            <div className="absolute bottom-0 left-0 z-10 w-[300px]">
-              <BionicPanel layer={BIONIC_LAYERS[1]} align="left" />
-            </div>
-            {/* Bottom-right pillar — Intelligence Layer */}
-            <div className="absolute bottom-0 right-0 z-10 w-[300px]">
-              <BionicPanel layer={BIONIC_LAYERS[2]} align="right" />
-            </div>
+          <div className="relative z-10 mx-auto grid max-w-6xl gap-5 md:grid-cols-3 md:gap-6">
+            {BIONIC_LAYERS.map((layer) => (
+              <BionicPanel key={layer.label} layer={layer} align="left" />
+            ))}
           </div>
         </div>
       </div>
