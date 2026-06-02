@@ -865,7 +865,7 @@ function OperatingModel() {
 
           {/* "Working together as one bionic model" connector */}
           <div
-            className="relative z-10 mt-10 flex flex-col items-center opacity-0 [animation:fade-in_0.8s_ease-out_both]"
+            className="relative z-20 mt-10 flex flex-col items-center [animation:fade-in_0.8s_ease-out_both]"
             style={{ animationDelay: "1400ms" }}
           >
             <span className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
@@ -879,7 +879,7 @@ function OperatingModel() {
 
         {/* Outcomes bar */}
         <div
-          className="relative z-10 mt-10 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)] opacity-0 [animation:fade-in_0.9s_ease-out_both]"
+          className="relative z-20 mt-10 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)] [animation:fade-in_0.9s_ease-out_both]"
           style={{ animationDelay: "1600ms" }}
         >
           <h3 className="text-center font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
@@ -898,7 +898,7 @@ function OperatingModel() {
         </div>
       </div>
 
-      <style>{`@keyframes bmPulse{0%,100%{transform:scale(1);opacity:0.55}50%{transform:scale(1.08);opacity:0.85}}`}</style>
+      <style>{`@keyframes fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes bmPulse{0%,100%{transform:scale(1);opacity:0.55}50%{transform:scale(1.08);opacity:0.85}}`}</style>
     </section>
   );
 }
