@@ -644,7 +644,7 @@ function OperatingModel() {
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <header className="mx-auto max-w-4xl text-center">
           <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.4rem]">
-            The Bionic Model
+            How Our Bionic Model Helps You Become a Better Investor
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.08rem]">
             FinEdge combines dedicated investment managers, intelligent
