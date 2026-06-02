@@ -667,107 +667,159 @@ function OutcomeIcon({ idx, color }: { idx: number; color: string }) {
 }
 
 function BionicCore() {
+  // Layered 3D glass hub: stacked translucent planes with perspective + circuit tracings
   return (
     <div className="relative mx-auto flex aspect-square w-full max-w-[340px] items-center justify-center">
-      {/* Layered atmospheric color wash */}
+      {/* Soft atmospheric color wash */}
       <span
         aria-hidden
-        className="absolute -inset-10 rounded-full blur-3xl"
+        className="absolute -inset-12 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 28% 28%, rgba(46,140,90,0.22) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 78% 32%, rgba(63,143,203,0.20) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 50% 82%, rgba(109,88,168,0.20) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 70% 70%, rgba(43,182,166,0.18) 0%, rgba(255,255,255,0) 55%)",
+            "radial-gradient(circle at 30% 28%, rgba(46,140,90,0.20) 0%, transparent 55%), radial-gradient(circle at 75% 30%, rgba(63,143,203,0.18) 0%, transparent 55%), radial-gradient(circle at 55% 82%, rgba(109,88,168,0.20) 0%, transparent 55%), radial-gradient(circle at 75% 70%, rgba(43,182,166,0.16) 0%, transparent 55%)",
         }}
       />
 
-      {/* Outer translucent glass disc */}
-      <div
-        className="absolute inset-0 rounded-full backdrop-blur-xl"
-        style={{
-          background:
-            "radial-gradient(circle at 35% 28%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.25) 100%)",
-          boxShadow:
-            "0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(255,255,255,0.55) inset, 0 30px 70px -28px rgba(26,35,71,0.20), 0 12px 30px -18px rgba(109,88,168,0.20)",
-        }}
-      />
-      {/* Outer disc color rim */}
-      <div
+      {/* Circuit tracings radiating from the hub */}
+      <svg
         aria-hidden
-        className="absolute inset-0 rounded-full opacity-70"
-        style={{
-          background:
-            "conic-gradient(from 220deg, rgba(46,140,90,0.0), rgba(46,140,90,0.35), rgba(63,143,203,0.30), rgba(109,88,168,0.32), rgba(43,182,166,0.35), rgba(46,140,90,0.0))",
-          maskImage:
-            "radial-gradient(circle, transparent 64%, black 66%, black 70%, transparent 72%)",
-          WebkitMaskImage:
-            "radial-gradient(circle, transparent 64%, black 66%, black 70%, transparent 72%)",
-        }}
-      />
-
-      {/* Mid translucent disc */}
-      <div
-        className="absolute inset-[14%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95) 0%, rgba(248,246,253,0.85) 60%, rgba(238,233,247,0.75) 100%)",
-          boxShadow:
-            "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(255,255,255,0.6) inset, 0 18px 40px -22px rgba(26,35,71,0.18)",
-        }}
-      />
-      {/* Mid disc soft color halo */}
-      <div
-        aria-hidden
-        className="absolute inset-[14%] rounded-full opacity-80 mix-blend-multiply"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 35%, rgba(46,140,90,0.10), transparent 55%), radial-gradient(circle at 72% 38%, rgba(63,143,203,0.10), transparent 55%), radial-gradient(circle at 50% 78%, rgba(109,88,168,0.10), transparent 55%)",
-        }}
-      />
-
-      {/* Inner core sphere */}
-      <div
-        className="absolute inset-[30%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 32% 28%, #ffffff 0%, #f6f4fb 45%, #ece6f5 100%)",
-          boxShadow:
-            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.9) inset, 0 -10px 20px -10px rgba(109,88,168,0.20) inset, 0 14px 30px -16px rgba(26,35,71,0.22), 0 6px 16px -10px rgba(43,182,166,0.30)",
-        }}
-      />
-      {/* Inner sphere color glow */}
-      <div
-        aria-hidden
-        className="absolute inset-[30%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 55%, rgba(46,140,90,0.16) 0%, rgba(43,182,166,0.10) 35%, rgba(109,88,168,0.10) 70%, transparent 100%)",
-        }}
-      />
-      {/* Specular highlight */}
-      <div
-        aria-hidden
-        className="absolute inset-[30%] rounded-full overflow-hidden"
+        viewBox="0 0 340 340"
+        className="absolute inset-0 h-full w-full"
+        preserveAspectRatio="xMidYMid meet"
       >
-        <span
-          className="absolute left-[18%] top-[14%] h-[28%] w-[40%] rounded-full"
+        <defs>
+          <linearGradient id="bcTraceG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0" />
+            <stop offset="40%" stopColor="#2E8C5A" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="bcTraceB" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stopColor="#3F8FCB" stopOpacity="0" />
+            <stop offset="40%" stopColor="#3F8FCB" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#3F8FCB" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="bcTraceP" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#6D58A8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="bcTraceT" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0" />
+            <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* horizontal traces */}
+        <path d="M10 170 L120 170 L138 152" stroke="url(#bcTraceG)" strokeWidth="1.2" fill="none" />
+        <path d="M330 170 L220 170 L202 188" stroke="url(#bcTraceB)" strokeWidth="1.2" fill="none" />
+        {/* diagonal feeds */}
+        <path d="M40 60 L110 130 L130 130" stroke="url(#bcTraceT)" strokeWidth="1" fill="none" />
+        <path d="M300 60 L230 130 L210 130" stroke="url(#bcTraceG)" strokeWidth="1" fill="none" />
+        <path d="M40 280 L110 210 L130 210" stroke="url(#bcTraceP)" strokeWidth="1" fill="none" />
+        <path d="M300 280 L230 210 L210 210" stroke="url(#bcTraceP)" strokeWidth="1" fill="none" />
+        {/* node dots */}
+        {[
+          [10, 170, "#2E8C5A"],
+          [330, 170, "#3F8FCB"],
+          [40, 60, "#2BB6A6"],
+          [300, 60, "#2E8C5A"],
+          [40, 280, "#6D58A8"],
+          [300, 280, "#6D58A8"],
+        ].map(([cx, cy, c], i) => (
+          <circle key={i} cx={cx as number} cy={cy as number} r="2.2" fill={c as string} opacity="0.7" />
+        ))}
+      </svg>
+
+      {/* Stacked 3D glass planes (isometric feel) */}
+      <div
+        aria-hidden
+        className="absolute inset-[16%]"
+        style={{ perspective: "900px" }}
+      >
+        {/* Base plane (deepest) */}
+        <div
+          className="absolute inset-0 rounded-[28px]"
           style={{
+            transform: "rotateX(54deg) rotateZ(45deg) translateZ(-22px) scale(0.92)",
             background:
-              "radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%)",
+              "linear-gradient(135deg, rgba(46,140,90,0.16), rgba(63,143,203,0.14) 50%, rgba(109,88,168,0.16))",
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.7) inset, 0 0 0 1px rgba(255,255,255,0.5) inset, 0 28px 50px -28px rgba(26,35,71,0.28)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
           }}
         />
-        <span
-          className="absolute left-[26%] top-[20%] h-[10%] w-[18%] rounded-full bg-white/90 blur-[1px]"
+        {/* Mid plane */}
+        <div
+          className="absolute inset-[6%] rounded-[24px]"
+          style={{
+            transform: "rotateX(54deg) rotateZ(45deg) translateZ(0px)",
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0.85), rgba(248,246,253,0.7) 60%, rgba(232,242,238,0.78))",
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(255,255,255,0.7) inset, 0 18px 40px -22px rgba(26,35,71,0.22)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+          }}
         />
+        {/* Top plane (raised) */}
+        <div
+          className="absolute inset-[14%] rounded-[20px]"
+          style={{
+            transform: "rotateX(54deg) rotateZ(45deg) translateZ(26px)",
+            background:
+              "linear-gradient(135deg, #ffffff 0%, #f6f4fb 55%, #eef4f1 100%)",
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.9) inset, 0 -10px 24px -12px rgba(109,88,168,0.22) inset, 0 18px 36px -18px rgba(26,35,71,0.28), 0 8px 18px -12px rgba(43,182,166,0.32)",
+          }}
+        />
+        {/* Circuit grid on top plane */}
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-[14%] h-[72%] w-[72%]"
+          style={{ transform: "rotateX(54deg) rotateZ(45deg) translateZ(27px)" }}
+        >
+          <g stroke="#1a2347" strokeWidth="0.3" opacity="0.18" fill="none">
+            <path d="M20 50 H45 V30 H70" />
+            <path d="M20 70 H40 V80 H75" />
+            <path d="M50 20 V42 H80" />
+            <path d="M30 30 H50" />
+          </g>
+          <g fill="#2E8C5A" opacity="0.7">
+            <circle cx="45" cy="30" r="1.1" />
+            <circle cx="70" cy="30" r="1.1" />
+          </g>
+          <g fill="#3F8FCB" opacity="0.7">
+            <circle cx="40" cy="80" r="1.1" />
+            <circle cx="75" cy="80" r="1.1" />
+          </g>
+          <g fill="#6D58A8" opacity="0.7">
+            <circle cx="50" cy="42" r="1.1" />
+            <circle cx="80" cy="42" r="1.1" />
+          </g>
+        </svg>
       </div>
 
-      {/* Center label */}
+      {/* Soft inner glow disc behind label */}
+      <div
+        aria-hidden
+        className="absolute inset-[34%] rounded-full blur-2xl"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(43,182,166,0.35), rgba(109,88,168,0.18) 55%, transparent 75%)",
+        }}
+      />
+
+      {/* Center label (crisp, in front) */}
       <div className="relative z-10 text-center">
-        <div className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-[#1a2347]/55">
+        <div className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.26em] text-[#1a2347]/60">
           Bionic
         </div>
-        <div className="font-display text-[0.98rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+        <div className="font-display text-[1rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
           Operating Model
         </div>
-        <div className="mx-auto mt-1.5 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6] opacity-85" />
+        <div className="mx-auto mt-1.5 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6] opacity-90" />
       </div>
     </div>
   );
