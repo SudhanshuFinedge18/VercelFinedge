@@ -919,14 +919,44 @@ function OperatingModel() {
           </div>
         </div>
 
-        {/* Outcomes bar */}
-        <div className="relative z-20 mt-12 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)]">
-          <h3 className="text-center font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+        {/* Outcomes bar — elevated glass */}
+        <div
+          className="relative z-20 mt-12 overflow-hidden rounded-2xl border border-white/70 px-6 py-6 backdrop-blur-xl"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(250,251,255,0.85) 100%)",
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(26,35,71,0.04) inset, 0 18px 50px -28px rgba(26,35,71,0.18), 0 8px 20px -14px rgba(109,88,168,0.18)",
+          }}
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-px"
+            style={{ background: "linear-gradient(90deg, transparent, rgba(46,140,90,0.5), rgba(109,88,168,0.5), rgba(43,182,166,0.5), transparent)" }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -left-20 -top-16 h-48 w-48 rounded-full opacity-50 blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(46,140,90,0.20), transparent 70%)" }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-20 -bottom-16 h-48 w-48 rounded-full opacity-50 blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(63,143,203,0.18), transparent 70%)" }}
+          />
+          <h3 className="relative text-center font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
             Better Investor Outcomes
           </h3>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {BIONIC_OUTCOMES.map((o, i) => (
-              <div key={o.label} className="flex items-center gap-3">
+              <div
+                key={o.label}
+                className="flex items-center gap-3 rounded-xl border border-white/60 px-3 py-2.5"
+                style={{
+                  background: `linear-gradient(135deg, rgba(255,255,255,0.9) 0%, ${o.color}0D 100%)`,
+                  boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${o.color}1A inset, 0 8px 18px -12px ${o.color}55`,
+                }}
+              >
                 <OutcomeIcon idx={i} color={o.color} />
                 <span className="text-[0.95rem] font-medium leading-snug" style={{ color: o.color }}>
                   {o.label}
