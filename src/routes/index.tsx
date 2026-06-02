@@ -329,10 +329,10 @@ function ProblemSection() {
     wealth3: 3050,
     gap: 3400,
     paradox: 3700,
-    noise: 4400,
-    behaviour: 5000,
-    structure: 5450,
-    question: 6100,
+    question: 4400,
+    noise: 5400,
+    behaviour: 6000,
+    structure: 6450,
   };
   const chipStagger = 160;
 
