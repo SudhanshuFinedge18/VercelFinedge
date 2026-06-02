@@ -634,24 +634,70 @@ function OperatingModel() {
             <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {/* Horizon vanishing point at (720, 360) — lines arc upward above and downward below to form a perspective tunnel */}
-        {/* Upper arcs (curve up toward horizon) */}
-        <path d="M -50 80 Q 720 360 1490 80" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.45" />
-        <path d="M -50 140 Q 720 360 1490 140" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.55" />
-        <path d="M -50 190 Q 720 360 1490 190" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.5" />
-        <path d="M -50 230 Q 720 360 1490 230" stroke="url(#opLinePurple)" strokeWidth="1.1" fill="none" />
-        <path d="M -50 265 Q 720 360 1490 265" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
-        <path d="M -50 295 Q 720 360 1490 295" stroke="url(#opLineGreen)" strokeWidth="1.1" fill="none" />
-        <path d="M -50 320 Q 720 360 1490 320" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
-        <path d="M -50 340 Q 720 360 1490 340" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
-        {/* Lower arcs (curve down away from horizon) */}
-        <path d="M -50 380 Q 720 360 1490 380" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
-        <path d="M -50 405 Q 720 360 1490 405" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
-        <path d="M -50 440 Q 720 360 1490 440" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
-        <path d="M -50 485 Q 720 360 1490 485" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.55" />
-        <path d="M -50 540 Q 720 360 1490 540" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.5" />
-        <path d="M -50 605 Q 720 360 1490 605" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.45" />
-        <path d="M -50 680 Q 720 360 1490 680" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
+        {/* Radial perspective lines — straight rays converging at a single vanishing point above the cards */}
+        {(() => {
+          const cx = 720;
+          const cy = 430;
+          // Angles in degrees, measured from horizontal. Negative = upward fan, positive = downward fan.
+          const rays: Array<{ angle: number; stroke: string; dashed: boolean; width: number; opacity: number }> = [
+            // Upper fan — left side (angles going up-left)
+            { angle: -2, stroke: "neutral", dashed: true, width: 1, opacity: 0.4 },
+            { angle: -5, stroke: "neutral", dashed: false, width: 1, opacity: 0.5 },
+            { angle: -9, stroke: "neutral", dashed: true, width: 1, opacity: 0.5 },
+            { angle: -14, stroke: "purple", dashed: false, width: 1.1, opacity: 1 },
+            { angle: -20, stroke: "neutral", dashed: true, width: 1, opacity: 0.55 },
+            { angle: -27, stroke: "neutral", dashed: false, width: 1, opacity: 0.5 },
+            { angle: -35, stroke: "green", dashed: false, width: 1.1, opacity: 1 },
+            { angle: -44, stroke: "neutral", dashed: true, width: 1, opacity: 0.45 },
+            { angle: -55, stroke: "neutral", dashed: false, width: 1, opacity: 0.4 },
+            // Lower fan — left
+            { angle: 6, stroke: "neutral", dashed: true, width: 1, opacity: 0.35 },
+            { angle: 14, stroke: "neutral", dashed: false, width: 1, opacity: 0.4 },
+            { angle: 24, stroke: "neutral", dashed: true, width: 1, opacity: 0.4 },
+            { angle: 38, stroke: "neutral", dashed: false, width: 1, opacity: 0.35 },
+          ];
+          const colorFor = (s: string) =>
+            s === "green" ? "url(#opLineGreen)" : s === "purple" ? "url(#opLinePurple)" : "url(#opLineNeutral)";
+          const R = 1700;
+          return (
+            <>
+              {rays.map((r, i) => {
+                // left ray
+                const aL = (180 - r.angle) * (Math.PI / 180);
+                const x1L = cx + R * Math.cos(aL);
+                const y1L = cy + R * Math.sin(aL);
+                // right ray (mirror)
+                const aR = (r.angle) * (Math.PI / 180);
+                const x2R = cx + R * Math.cos(aR);
+                const y2R = cy + R * Math.sin(aR);
+                return (
+                  <g key={i}>
+                    <line
+                      x1={cx}
+                      y1={cy}
+                      x2={x1L}
+                      y2={y1L}
+                      stroke={colorFor(r.stroke)}
+                      strokeWidth={r.width}
+                      strokeDasharray={r.dashed ? "2 6" : undefined}
+                      opacity={r.opacity}
+                    />
+                    <line
+                      x1={cx}
+                      y1={cy}
+                      x2={x2R}
+                      y2={y2R}
+                      stroke={colorFor(r.stroke)}
+                      strokeWidth={r.width}
+                      strokeDasharray={r.dashed ? "2 6" : undefined}
+                      opacity={r.opacity}
+                    />
+                  </g>
+                );
+              })}
+            </>
+          );
+        })()}
       </svg>
 
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
