@@ -301,40 +301,17 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  const problems = [
-    { label: "Too many products", top: "8%", left: "6%", rotate: "-6deg", from: "left", tone: "lavender" },
-    { label: "Return chasing", top: "14%", left: "56%", rotate: "5deg", from: "right", tone: "sky" },
-    { label: "Market noise", top: "34%", left: "20%", rotate: "-3deg", from: "left", tone: "mint" },
-    { label: "Emotional decisions", top: "44%", left: "54%", rotate: "4deg", from: "right", tone: "lavender" },
-    { label: "Comparing with others", top: "62%", left: "8%", rotate: "-5deg", from: "left", tone: "sky" },
-    { label: "Past-performance traps", top: "70%", left: "50%", rotate: "3deg", from: "right", tone: "mint" },
-    { label: "Scattered investments", top: "86%", left: "22%", rotate: "-2deg", from: "left", tone: "lavender" },
-    { label: "Mis-sold products", top: "26%", left: "52%", rotate: "-4deg", from: "right", tone: "lavender" },
-    { label: "Ad hoc decisions", top: "54%", left: "14%", rotate: "2deg", from: "left", tone: "sky" },
-    { label: "Information overload", top: "76%", left: "48%", rotate: "-3deg", from: "right", tone: "mint" },
+  const blockers = [
+    { label: "Too much market noise", top: "6%", left: "4%", from: "left" },
+    { label: "Return chasing", top: "10%", left: "62%", from: "right" },
+    { label: "Product-first advice", top: "26%", left: "2%", from: "left" },
+    { label: "Emotional decisions", top: "30%", left: "68%", from: "right" },
+    { label: "No clear structure", top: "50%", left: "4%", from: "left" },
+    { label: "Delayed reviews", top: "54%", left: "70%", from: "right" },
+    { label: "Finfluencer-driven choices", top: "74%", left: "6%", from: "left" },
+    { label: "Comparison and FOMO", top: "78%", left: "64%", from: "right" },
   ] as const;
 
-  const needs = [
-    { label: "Goal clarity", dot: "#7FB8AC" },
-    { label: "Behavioural guidance", dot: "#8AA7D6" },
-    { label: "Disciplined investing", dot: "#A99BCB" },
-    { label: "Portfolio structure", dot: "#7FB8AC" },
-    { label: "Periodic reviews", dot: "#8AA7D6" },
-    { label: "Long-term alignment", dot: "#A99BCB" },
-  ];
-
-  const toneBg: Record<string, string> = {
-    lavender: "rgba(169,155,203,0.10)",
-    sky: "rgba(138,167,214,0.10)",
-    mint: "rgba(127,184,172,0.12)",
-  };
-  const toneBorder: Record<string, string> = {
-    lavender: "rgba(169,155,203,0.40)",
-    sky: "rgba(138,167,214,0.40)",
-    mint: "rgba(127,184,172,0.45)",
-  };
-
-  // Trigger sequenced animation when section scrolls into view.
   const wrapRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
   useEffect(() => {
@@ -343,7 +320,10 @@ function ProblemSection() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          setActive(e.isIntersecting);
+          if (e.isIntersecting) {
+            setActive(true);
+            io.disconnect();
+          }
         }
       },
       { threshold: 0.25 },
@@ -352,110 +332,161 @@ function ProblemSection() {
     return () => io.disconnect();
   }, []);
 
-  // Chips finish entering ~ (n-1)*180 + 700 = ~1980ms; right starts at 2100ms.
-  const chipStep = 180;
-  const chipDuration = 700;
-  const rightStart = (problems.length - 1) * chipStep + chipDuration + 120;
-  const needStep = 130;
-
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div
           ref={wrapRef}
           data-active={active ? "true" : "false"}
-          className="problem-stage grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14"
+          className="fold2-stage grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16"
         >
-          {/* LEFT — Header copy */}
+          {/* LEFT — Narrative beats */}
           <div className="max-w-xl">
-            <span className="mb-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Why Choose Us?
+            <span
+              className="fold2-beat mb-5 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground"
+              style={{ animationDelay: "60ms" }}
+            >
+              The investor paradox
             </span>
-            <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-5xl">
-              Investing is easy.{" "}
-              <span className="text-muted-foreground">Staying invested is hard.</span>
+            <h2
+              className="fold2-beat text-balance font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2.75rem]"
+              style={{ animationDelay: "200ms" }}
+            >
+              Isn’t it frustrating when your income grows, but your wealth doesn’t seem to keep pace?
             </h2>
-            <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Today, investors have more tools, platforms, opinions, and past-return data than
-              ever before. But wealth is rarely created by access alone. It is created by
-              staying disciplined when emotions, comparisons, and market noise get in the way.
+            <p
+              className="fold2-beat mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+              style={{ animationDelay: "900ms" }}
+            >
+              Information, tools, and investment access are everywhere. Investing has never been easier.
+            </p>
+            <p
+              className="fold2-beat mt-5 text-pretty font-display text-xl font-medium tracking-[-0.01em] text-foreground sm:text-2xl"
+              style={{ animationDelay: "1500ms" }}
+            >
+              Then why does creating wealth <span className="text-[color:var(--pop-mint)]">feel so difficult</span>?
             </p>
           </div>
 
-          {/* RIGHT — Two compact stacked panels */}
-          <div className="grid gap-4">
-            {/* Problems */}
-            <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F4F1FA_0%,#FAFBFC_70%)] p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  The noise
-                </span>
-                <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color:var(--pop-lavender)]/60" aria-hidden />
-              </div>
-              <h3 className="mt-1 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
-                Problems investors face
-              </h3>
+          {/* RIGHT — Wealth-journey visual */}
+          <div
+            className="fold2-beat relative h-[460px] w-full overflow-hidden rounded-3xl border border-border/70 bg-[radial-gradient(circle_at_30%_20%,#F2F8F6_0%,#F6F8FC_60%,#FAFBFC_100%)] sm:h-[520px]"
+            style={{ animationDelay: "400ms" }}
+            aria-hidden="false"
+          >
+            {/* soft grid */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-[0.35]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(80,110,140,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(80,110,140,0.08) 1px, transparent 1px)",
+                backgroundSize: "40px 40px",
+              }}
+            />
+            {/* soft glow */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-20 top-1/3 h-72 w-72 rounded-full"
+              style={{ background: "radial-gradient(circle, rgba(127,184,172,0.28), transparent 70%)" }}
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full"
+              style={{ background: "radial-gradient(circle, rgba(63,108,181,0.18), transparent 70%)" }}
+            />
 
-              <div className="relative mt-3 flex-1 min-h-[200px]">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 opacity-[0.4]"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle, rgba(150,140,190,0.18) 1px, transparent 1.5px)",
-                    backgroundSize: "16px 16px",
-                  }}
-                />
-                {problems.map((p, i) => (
-                  <span
-                    key={p.label}
-                    className="problem-chip absolute inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium text-foreground/80 backdrop-blur"
-                    style={{
-                      top: p.top,
-                      left: p.left,
-                      background: toneBg[p.tone],
-                      border: `1px solid ${toneBorder[p.tone]}`,
-                      boxShadow: "0 6px 16px -14px rgba(80,70,140,0.35)",
-                      ["--chip-rot" as string]: p.rotate,
-                      ["--chip-dx" as string]: p.from === "left" ? "-14px" : "14px",
-                      animationDelay: `${i * chipStep}ms`,
-                    }}
-                  >
-                    {p.label}
-                  </span>
-                ))}
-              </div>
-            </div>
+            {/* paths */}
+            <svg
+              viewBox="0 0 600 460"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+              aria-hidden
+            >
+              <defs>
+                <linearGradient id="incomeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#7FB8AC" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#2E8C77" stopOpacity="0.95" />
+                </linearGradient>
+                <linearGradient id="wealthGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#3F6CB5" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#3F6CB5" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
 
-            {/* Needs */}
-            <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#F2F8F6_0%,#FAFBFC_100%)] p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  The clarity
-                </span>
-                <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color:var(--pop-mint)]/70" aria-hidden />
-              </div>
-              <h3 className="mt-1 font-display text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
-                What investors actually need
-              </h3>
+              {/* Income — smooth rising */}
+              <path
+                d="M 20 360 C 160 320, 260 230, 360 160 S 540 70, 580 50"
+                fill="none"
+                stroke="url(#incomeGrad)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                className="fold2-line-income"
+              />
+              {/* Wealth — lags, flattens, slightly fragmented */}
+              <path
+                d="M 20 380 C 140 370, 220 340, 300 320"
+                fill="none"
+                stroke="url(#wealthGrad)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                className="fold2-line-wealth"
+              />
+              <path
+                d="M 310 322 C 360 318, 400 305, 440 295"
+                fill="none"
+                stroke="url(#wealthGrad)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="4 6"
+                className="fold2-line-wealth"
+                style={{ animationDelay: "1100ms" }}
+              />
+              <path
+                d="M 450 293 C 490 288, 540 280, 580 270"
+                fill="none"
+                stroke="url(#wealthGrad)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="2 8"
+                className="fold2-line-wealth"
+                style={{ animationDelay: "1400ms" }}
+              />
 
-              <ul className="mt-3 grid grid-cols-2 gap-1.5">
-                {needs.map((n, i) => (
-                  <li
-                    key={n.label}
-                    className="clarity-card flex items-center gap-2 rounded-md border border-border/70 bg-white px-2.5 py-1.5 text-[0.72rem] font-medium text-foreground shadow-[0_4px_12px_-10px_rgba(60,90,120,0.30)]"
-                    style={{ animationDelay: `${rightStart + i * needStep}ms` }}
-                  >
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ background: n.dot }}
-                      aria-hidden
-                    />
-                    {n.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              {/* end dots */}
+              <circle cx="580" cy="50" r="4" fill="#2E8C77" className="fold2-endpoint" style={{ animationDelay: "1700ms" }} />
+              <circle cx="580" cy="270" r="4" fill="#3F6CB5" className="fold2-endpoint" style={{ animationDelay: "1900ms" }} />
+            </svg>
+
+            {/* line labels */}
+            <span
+              className="fold2-beat absolute right-4 top-6 rounded-full border border-border/60 bg-white/80 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--pop-mint)] backdrop-blur"
+              style={{ animationDelay: "1800ms" }}
+            >
+              Income
+            </span>
+            <span
+              className="fold2-beat absolute bottom-[34%] right-4 rounded-full border border-border/60 bg-white/80 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#3F6CB5] backdrop-blur"
+              style={{ animationDelay: "2000ms" }}
+            >
+              Wealth
+            </span>
+
+            {/* blocker chips */}
+            {blockers.map((b, i) => (
+              <span
+                key={b.label}
+                className="fold2-blocker absolute inline-flex items-center rounded-full border border-border/70 bg-white/85 px-2.5 py-1 text-[0.68rem] font-medium text-foreground/75 shadow-[0_8px_22px_-18px_rgba(40,60,90,0.45)] backdrop-blur"
+                style={{
+                  top: b.top,
+                  left: b.left,
+                  ["--blk-dx" as string]: b.from === "left" ? "-12px" : "12px",
+                  animationDelay: `${600 + i * 160}ms`,
+                }}
+              >
+                {b.label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
