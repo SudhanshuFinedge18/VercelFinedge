@@ -649,6 +649,9 @@ function OperatingModel() {
         <path d="M 1480 220 Q 1120 500 720 800" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
         <path d="M 1480 320 Q 1080 540 720 820" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.45" />
         <path d="M 1480 440 Q 1040 600 720 820" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
+      </svg>
+
+
 
 
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
