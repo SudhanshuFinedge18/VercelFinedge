@@ -671,7 +671,7 @@ function OperatingModel() {
     <section className="relative overflow-hidden border-y border-[#ece9f3] bg-gradient-to-b from-white via-[#fafbff] to-white">
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
         {/* Header */}
-        <header className="relative z-10 mx-auto max-w-4xl text-center opacity-0 [animation:fade-in_0.8s_ease-out_both]">
+        <header className="relative z-20 mx-auto max-w-4xl text-center">
           <h2 className="text-balance font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.1rem]">
             How Our Bionic Model Helps<br className="hidden sm:block" /> You Become a Better Investor
           </h2>
@@ -686,13 +686,13 @@ function OperatingModel() {
         </header>
 
         {/* Cards + convergence backdrop */}
-        <div className="relative mt-14">
+        <div className="relative z-10 mt-14 isolate">
           {/* Convergence-line background (flowing in from L/R, low opacity) */}
           <svg
             aria-hidden
             viewBox="0 0 1440 560"
             preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute -inset-x-[8vw] -top-10 -bottom-10 h-[calc(100%+5rem)] w-[calc(100%+16vw)] opacity-60 [&_path]:[stroke-dasharray:2000] [&_path]:[stroke-dashoffset:2000] [&_path]:[animation:bmDraw_2.4s_cubic-bezier(0.22,1,0.36,1)_both]"
+            className="pointer-events-none absolute -inset-x-[8vw] -top-10 -bottom-10 z-0 h-[calc(100%+5rem)] w-[calc(100%+16vw)] opacity-35 [&_path]:[stroke-dasharray:2000] [&_path]:[stroke-dashoffset:2000] [&_path]:[animation:bmDraw_2.4s_cubic-bezier(0.22,1,0.36,1)_both]"
           >
             <defs>
               <linearGradient id="bmGreen" x1="0" y1="0" x2="1" y2="0">
@@ -772,14 +772,14 @@ function OperatingModel() {
           </svg>
 
           {/* Three pillar cards with "+" connectors */}
-          <div className="relative z-10 grid items-stretch gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4">
+          <div className="relative z-20 grid items-stretch gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4">
             {BIONIC_LAYERS.map((layer, i) => {
               const iconKind = i === 0 ? "people" : i === 1 ? "stack" : "brain";
               return (
                 <Fragment key={layer.label}>
                   <article
                     style={{ animationDelay: `${500 + i * 220}ms` }}
-                    className="opacity-0 [animation:fade-in_0.8s_cubic-bezier(0.22,1,0.36,1)_both] group relative flex flex-col rounded-2xl border border-white bg-white/85 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1"
+                    className="group relative flex flex-col rounded-2xl border border-white bg-white/90 p-6 backdrop-blur-md transition-all duration-500 [animation:fade-in_0.8s_cubic-bezier(0.22,1,0.36,1)_both] hover:-translate-y-1"
                   >
                     <div
                       aria-hidden
@@ -848,7 +848,7 @@ function OperatingModel() {
                   {i < BIONIC_LAYERS.length - 1 && (
                     <div
                       aria-hidden
-                      className="hidden items-center justify-center md:flex opacity-0 [animation:fade-in_0.6s_ease-out_both]"
+                      className="hidden items-center justify-center md:flex [animation:fade-in_0.6s_ease-out_both]"
                       style={{ animationDelay: `${900 + i * 220}ms` }}
                     >
                       <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e3e0ee] bg-white text-[#6D58A8] shadow-[0_4px_14px_-6px_rgba(109,88,168,0.35)]">
@@ -865,7 +865,7 @@ function OperatingModel() {
 
           {/* "Working together as one bionic model" connector */}
           <div
-            className="relative z-10 mt-10 flex flex-col items-center opacity-0 [animation:fade-in_0.8s_ease-out_both]"
+            className="relative z-20 mt-10 flex flex-col items-center [animation:fade-in_0.8s_ease-out_both]"
             style={{ animationDelay: "1400ms" }}
           >
             <span className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
@@ -879,7 +879,7 @@ function OperatingModel() {
 
         {/* Outcomes bar */}
         <div
-          className="relative z-10 mt-10 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)] opacity-0 [animation:fade-in_0.9s_ease-out_both]"
+          className="relative z-20 mt-10 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)] [animation:fade-in_0.9s_ease-out_both]"
           style={{ animationDelay: "1600ms" }}
         >
           <h3 className="text-center font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
@@ -898,7 +898,7 @@ function OperatingModel() {
         </div>
       </div>
 
-      <style>{`@keyframes bmPulse{0%,100%{transform:scale(1);opacity:0.55}50%{transform:scale(1.08);opacity:0.85}}`}</style>
+      <style>{`@keyframes fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes bmPulse{0%,100%{transform:scale(1);opacity:0.55}50%{transform:scale(1.08);opacity:0.85}}`}</style>
     </section>
   );
 }
