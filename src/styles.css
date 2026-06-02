@@ -321,46 +321,54 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes fold2-blocker-in {
-  0%   { opacity: 0; transform: translate(var(--blk-dx, 0px), 6px); }
-  100% { opacity: 1; transform: translate(0, 0); }
+  0%   { opacity: 0; transform: translate(var(--blk-dx, 0px), 6px) scale(0.96); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
 }
 @keyframes fold2-line-draw {
   0%   { stroke-dashoffset: var(--dash, 900); opacity: 0; }
-  20%  { opacity: 1; }
+  15%  { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes fold2-endpoint-in {
-  0%   { opacity: 0; transform: scale(0.4); transform-origin: center; }
+  0%   { opacity: 0; transform: scale(0.4); }
   100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fold2-gap-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 .fold2-beat    { opacity: 0; }
 .fold2-blocker { opacity: 0; }
 .fold2-line-income, .fold2-line-wealth { opacity: 0; }
 .fold2-endpoint { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fold2-gap      { opacity: 0; }
 
 .fold2-stage[data-active="true"] .fold2-beat {
   animation: fold2-beat-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .fold2-stage[data-active="true"] .fold2-blocker {
-  animation: fold2-blocker-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fold2-blocker-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .fold2-stage[data-active="true"] .fold2-line-income {
   stroke-dasharray: 900;
   --dash: 900;
-  animation: fold2-line-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 500ms both;
+  animation: fold2-line-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 1100ms both;
 }
 .fold2-stage[data-active="true"] .fold2-line-wealth {
-  stroke-dasharray: 600;
-  --dash: 600;
-  animation: fold2-line-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 800ms both;
+  stroke-dasharray: 400;
+  --dash: 400;
+  animation: fold2-line-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 .fold2-stage[data-active="true"] .fold2-endpoint {
-  animation: fold2-endpoint-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fold2-endpoint-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fold2-stage[data-active="true"] .fold2-gap {
+  animation: fold2-gap-in 1.2s ease-out 3400ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fold2-beat, .fold2-blocker, .fold2-line-income, .fold2-line-wealth, .fold2-endpoint {
+  .fold2-beat, .fold2-blocker, .fold2-line-income, .fold2-line-wealth, .fold2-endpoint, .fold2-gap {
     animation: none !important;
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
