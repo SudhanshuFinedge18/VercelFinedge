@@ -904,6 +904,47 @@ function OperatingModel() {
 
   return (
     <section className="relative overflow-hidden border-y border-[#ece9f3] bg-gradient-to-b from-white via-[#fafbff] to-white">
+      {/* Scoped animations for the radar */}
+      <style>{`
+        @keyframes bm-radar-sweep {
+          0%   { transform: rotate(-62deg); }
+          18%  { transform: rotate(-62deg); }
+          26%  { transform: rotate(0deg); }
+          44%  { transform: rotate(0deg); }
+          52%  { transform: rotate(62deg); }
+          70%  { transform: rotate(62deg); }
+          88%  { transform: rotate(-62deg); }
+          100% { transform: rotate(-62deg); }
+        }
+        @keyframes bm-card-pulse-human {
+          0%, 17%, 27%, 100% { opacity: 0; transform: scale(0.96); }
+          19%, 25%           { opacity: 1; transform: scale(1); }
+        }
+        @keyframes bm-card-pulse-tech {
+          0%, 43%, 53%, 100% { opacity: 0; transform: scale(0.96); }
+          45%, 51%           { opacity: 1; transform: scale(1); }
+        }
+        @keyframes bm-card-pulse-intel {
+          0%, 69%, 79%, 100% { opacity: 0; transform: scale(0.96); }
+          71%, 77%           { opacity: 1; transform: scale(1); }
+        }
+        @keyframes bm-ring-pulse {
+          0%   { transform: scale(0.6); opacity: 0.55; }
+          100% { transform: scale(1.25); opacity: 0; }
+        }
+        .bm-sweep        { animation: bm-radar-sweep 16s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+        .bm-glow-human   { animation: bm-card-pulse-human 16s ease-in-out infinite; }
+        .bm-glow-tech    { animation: bm-card-pulse-tech 16s ease-in-out infinite; }
+        .bm-glow-intel   { animation: bm-card-pulse-intel 16s ease-in-out infinite; }
+        .bm-pulse-human  { animation: bm-ring-pulse 2.2s ease-out infinite; animation-delay: 3s; }
+        .bm-pulse-tech   { animation: bm-ring-pulse 2.2s ease-out infinite; animation-delay: 7.2s; }
+        .bm-pulse-intel  { animation: bm-ring-pulse 2.2s ease-out infinite; animation-delay: 11.4s; }
+        @media (prefers-reduced-motion: reduce) {
+          .bm-sweep, .bm-glow-human, .bm-glow-tech, .bm-glow-intel,
+          .bm-pulse-human, .bm-pulse-tech, .bm-pulse-intel { animation: none; }
+        }
+      `}</style>
+
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
         {/* Header */}
         <header className="relative z-20 mx-auto max-w-4xl text-center">
@@ -920,27 +961,132 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Hub & spoke arrangement */}
-        <div className="relative z-10 mt-14">
-          {/* Desktop: 3 columns with core in middle */}
-          <div className="relative hidden lg:block">
-            {/* connector lines removed — the glass core carries the convergence on its own */}
+        {/* Radar + cards */}
+        <div className="relative mt-14">
+          {/* Semicircular radar backdrop — desktop */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-0 hidden lg:block">
+            {/* Soft color wash */}
+            <div
+              className="absolute left-1/2 bottom-0 h-[120%] w-[120%] -translate-x-1/2 rounded-full blur-3xl opacity-70"
+              style={{
+                background:
+                  "radial-gradient(ellipse 60% 50% at 50% 100%, rgba(46,140,90,0.12), transparent 60%), radial-gradient(ellipse 70% 55% at 30% 95%, rgba(63,143,203,0.10), transparent 60%), radial-gradient(ellipse 70% 55% at 70% 95%, rgba(109,88,168,0.10), transparent 60%), radial-gradient(ellipse 50% 45% at 50% 95%, rgba(43,182,166,0.10), transparent 60%)",
+              }}
+            />
+            <svg
+              viewBox="0 0 1000 560"
+              preserveAspectRatio="xMidYMax meet"
+              className="absolute inset-x-0 bottom-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="bmArcG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.35" />
+                  <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0.35" />
+                </linearGradient>
+                <linearGradient id="bmSweepGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.0" />
+                  <stop offset="40%" stopColor="#2BB6A6" stopOpacity="0.18" />
+                  <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.0" />
+                </linearGradient>
+                <radialGradient id="bmCenterGlow" cx="50%" cy="100%" r="50%">
+                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.35" />
+                  <stop offset="60%" stopColor="#6D58A8" stopOpacity="0.10" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </radialGradient>
+              </defs>
 
+              {/* Center glow */}
+              <circle cx="500" cy="560" r="220" fill="url(#bmCenterGlow)" />
 
+              {/* Concentric arcs (semicircle opening upward) */}
+              {[140, 220, 300, 380, 460].map((r, i) => (
+                <path
+                  key={r}
+                  d={`M ${500 - r} 560 A ${r} ${r} 0 0 1 ${500 + r} 560`}
+                  fill="none"
+                  stroke="url(#bmArcG)"
+                  strokeWidth={i === 0 ? 1.4 : 1}
+                  strokeDasharray={i % 2 === 0 ? "0" : "3 5"}
+                  opacity={0.7 - i * 0.08}
+                />
+              ))}
 
-            <div className="relative z-10 grid grid-cols-3 items-center gap-8">
-              <BionicModuleCard layer={human} align="right" />
-              <BionicCore />
-              <BionicModuleCard layer={intel} align="left" />
-            </div>
-            <div className="relative z-10 mx-auto mt-8 max-w-xl">
-              <BionicModuleCard layer={tech} align="center" />
-            </div>
+              {/* Radial guides to the three capabilities */}
+              {[-62, 0, 62].map((deg) => {
+                const rad = (deg - 90) * (Math.PI / 180);
+                const x2 = 500 + Math.cos(rad) * 460;
+                const y2 = 560 + Math.sin(rad) * 460;
+                return (
+                  <line
+                    key={deg}
+                    x1="500"
+                    y1="560"
+                    x2={x2}
+                    y2={y2}
+                    stroke="#1a2347"
+                    strokeOpacity="0.07"
+                    strokeWidth="1"
+                    strokeDasharray="2 6"
+                  />
+                );
+              })}
+
+              {/* Sweep beam — rotates around the radar origin */}
+              <g className="bm-sweep" style={{ transformOrigin: "500px 560px" }}>
+                <path
+                  d="M 500 560 L 500 100 A 460 460 0 0 1 580 110 Z"
+                  fill="url(#bmSweepGrad)"
+                />
+                <line x1="500" y1="560" x2="500" y2="100" stroke="#2BB6A6" strokeOpacity="0.5" strokeWidth="1.2" />
+              </g>
+
+              {/* Capability nodes + outward pulses */}
+              {[
+                { deg: -62, color: "#2E8C5A", cls: "bm-pulse-human" },
+                { deg: 0,   color: "#6D58A8", cls: "bm-pulse-tech" },
+                { deg: 62,  color: "#3F8FCB", cls: "bm-pulse-intel" },
+              ].map(({ deg, color, cls }) => {
+                const rad = (deg - 90) * (Math.PI / 180);
+                const cx = 500 + Math.cos(rad) * 380;
+                const cy = 560 + Math.sin(rad) * 380;
+                return (
+                  <g key={deg}>
+                    <circle cx={cx} cy={cy} r="22" fill={color} fillOpacity="0.0" stroke={color} strokeOpacity="0.45" className={cls} style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: "fill-box" } as React.CSSProperties} />
+                    <circle cx={cx} cy={cy} r="4.5" fill={color} fillOpacity="0.8" />
+                    <circle cx={cx} cy={cy} r="9" fill="none" stroke={color} strokeOpacity="0.3" />
+                  </g>
+                );
+              })}
+
+              {/* Center hub dot */}
+              <circle cx="500" cy="560" r="6" fill="#1a2347" fillOpacity="0.55" />
+              <circle cx="500" cy="560" r="14" fill="none" stroke="#1a2347" strokeOpacity="0.12" />
+            </svg>
           </div>
 
-          {/* Mobile/tablet: stacked */}
+          {/* Cards row (desktop) */}
+          <div className="relative z-10 hidden lg:block">
+            <div className="grid grid-cols-3 items-start gap-6">
+              <div className="relative">
+                <span aria-hidden className="bm-glow-human pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${human.color}30, transparent 70%)`, opacity: 0 }} />
+                <BionicModuleCard layer={human} align="left" />
+              </div>
+              <div className="relative">
+                <span aria-hidden className="bm-glow-tech pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${tech.color}30, transparent 70%)`, opacity: 0 }} />
+                <BionicModuleCard layer={tech} align="left" />
+              </div>
+              <div className="relative">
+                <span aria-hidden className="bm-glow-intel pointer-events-none absolute -inset-3 -z-10 rounded-3xl" style={{ background: `radial-gradient(circle at 50% 50%, ${intel.color}30, transparent 70%)`, opacity: 0 }} />
+                <BionicModuleCard layer={intel} align="left" />
+              </div>
+            </div>
+            {/* Spacer so the radar arcs have room beneath the cards */}
+            <div aria-hidden className="h-56" />
+          </div>
+
+          {/* Mobile/tablet: stacked, no radar */}
           <div className="space-y-6 lg:hidden">
-            <BionicCore />
             <BionicModuleCard layer={human} align="left" />
             <BionicModuleCard layer={tech} align="left" />
             <BionicModuleCard layer={intel} align="left" />
