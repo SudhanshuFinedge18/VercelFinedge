@@ -610,8 +610,98 @@ const BIONIC_LAYERS = [
 function OperatingModel() {
   return (
     <section className="relative overflow-hidden border-y border-[#e8e6f0] bg-white">
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-        <header className="relative z-10 mx-auto max-w-4xl text-center">
+      {/* Full-fold convergence field — perspective rays span the ENTIRE section behind heading, subhead and cards, meeting at a focal point near the upper-third horizon */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full [&_path]:[stroke-dasharray:1800] [&_path]:[stroke-dashoffset:1800] [&_path]:[animation:opLineDraw_1.8s_cubic-bezier(0.22,1,0.36,1)_both]"
+      >
+        <defs>
+          <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
+            <stop offset="50%" stopColor="#9aa3b8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
+            <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
+            <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="opLineSky" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#6ba9d6" stopOpacity="0" />
+            <stop offset="50%" stopColor="#6ba9d6" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#6ba9d6" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="opFocal" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.14" />
+            <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <style>{`@keyframes opLineDraw{to{stroke-dashoffset:0}}`}</style>
+
+        <circle cx="720" cy="450" r="280" fill="url(#opFocal)" />
+
+        {(() => {
+          const fx = 720;
+          const fy = 450;
+          // Y offset from focal on LEFT edge; right edge mirrors so each ray passes through focal — true perspective fan spanning the full fold
+          const offsets = [
+            -560, -500, -440, -390, -340, -295, -250, -210, -175, -145, -115, -90, -68, -48, -30, -14,
+            14, 30, 48, 68, 90, 115, 145, 175, 210, 250, 295, 340, 390, 440, 500, 560,
+          ];
+          const accent: Record<number, "purple" | "green" | "sky"> = {
+            5: "purple",
+            15: "sky",
+            26: "green",
+          };
+          const stroke = (c: string) =>
+            c === "green" ? "url(#opLineGreen)"
+            : c === "purple" ? "url(#opLinePurple)"
+            : c === "sky" ? "url(#opLineSky)"
+            : "url(#opLineNeutral)";
+
+          return (
+            <g>
+              {offsets.map((off, i) => {
+                const accentColor = accent[i] as "purple" | "green" | "sky" | undefined;
+                const color: "neutral" | "purple" | "green" | "sky" = accentColor ?? "neutral";
+                const isAccent = accentColor !== undefined;
+                const yL = fy + off;
+                const yR = fy - off;
+                const ctrlY = fy + off * 0.12;
+                const dashed = !isAccent && i % 3 === 0;
+                const distance = Math.abs(off);
+                const op = isAccent ? 0.85 : 0.16 + Math.min(0.30, distance / 1400);
+                const w = isAccent ? 1.1 : 0.85;
+                const delay = (offsets.length - distance / 25) * 22 + (isAccent ? 280 : 0);
+                return (
+                  <path
+                    key={`l${i}`}
+                    d={`M -120 ${yL} Q ${fx} ${ctrlY} 1560 ${yR}`}
+                    stroke={stroke(color)}
+                    strokeWidth={w}
+                    fill="none"
+                    strokeDasharray={dashed ? "2 6" : undefined}
+                    opacity={op}
+                    style={{ animationDelay: `${delay}ms` }}
+                  />
+                );
+              })}
+            </g>
+          );
+        })()}
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+        <header className="mx-auto max-w-4xl text-center">
           <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.2rem]">
             How Our Bionic Model Helps You Become a Better Investor
           </h2>
@@ -620,109 +710,16 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Convergence field — fine lines arc from both side edges toward a central horizon focal point, passing behind the cards. Inspired by Algolia-style perspective fields. */}
-        <div className="relative mt-12 sm:mt-14">
-          <svg
-            aria-hidden
-            viewBox="0 0 1440 520"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute -inset-x-[10vw] -top-10 bottom-0 h-[calc(100%+2.5rem)] w-[calc(100%+20vw)] [&_path]:[stroke-dasharray:1600] [&_path]:[stroke-dashoffset:1600] [&_path]:[animation:opLineDraw_1.6s_cubic-bezier(0.22,1,0.36,1)_both]"
-          >
-            <defs>
-              <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
-                <stop offset="50%" stopColor="#9aa3b8" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
-                <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
-                <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="opLineSky" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#6ba9d6" stopOpacity="0" />
-                <stop offset="50%" stopColor="#6ba9d6" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#6ba9d6" stopOpacity="0" />
-              </linearGradient>
-              <radialGradient id="opFocal" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.12" />
-                <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.03" />
-                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            <style>{`@keyframes opLineDraw{to{stroke-dashoffset:0}}`}</style>
-
-            <circle cx="720" cy="260" r="220" fill="url(#opFocal)" />
-
-            {(() => {
-              const fx = 720;
-              const fy = 260;
-              // Each entry = Y offset from focal on the LEFT edge. Right edge mirrors (-offset) so the line passes through focal — true perspective fan.
-              const offsets = [
-                -340, -300, -260, -220, -185, -150, -120, -95, -70, -50, -32, -16,
-                16, 32, 50, 70, 95, 120, 150, 185, 220, 260, 300, 340,
-              ];
-              const accent: Record<number, "purple" | "green" | "sky"> = {
-                4: "purple",
-                11: "sky",
-                19: "green",
-              };
-              const stroke = (c: string) =>
-                c === "green" ? "url(#opLineGreen)"
-                : c === "purple" ? "url(#opLinePurple)"
-                : c === "sky" ? "url(#opLineSky)"
-                : "url(#opLineNeutral)";
-
-              return (
-                <g>
-                  {offsets.map((off, i) => {
-                    const accentColor = accent[i] as "purple" | "green" | "sky" | undefined;
-                    const color: "neutral" | "purple" | "green" | "sky" = accentColor ?? "neutral";
-                    const isAccent = accentColor !== undefined;
-                    const yL = fy + off;
-                    const yR = fy - off;
-                    // Slight bow: control point pulled toward focal Y so the line curves gently as it passes through center
-                    const ctrlY = fy + off * 0.15;
-                    const dashed = !isAccent && i % 3 === 0;
-                    const distance = Math.abs(off);
-                    const op = isAccent ? 0.85 : 0.18 + Math.min(0.32, distance / 900);
-                    const w = isAccent ? 1.1 : 0.85;
-                    const delay = (offsets.length - distance / 20) * 25 + (isAccent ? 250 : 0);
-                    return (
-                      <path
-                        key={`l${i}`}
-                        d={`M -120 ${yL} Q ${fx} ${ctrlY} 1560 ${yR}`}
-                        stroke={stroke(color)}
-                        strokeWidth={w}
-                        fill="none"
-                        strokeDasharray={dashed ? "2 6" : undefined}
-                        opacity={op}
-                        style={{ animationDelay: `${delay}ms` }}
-                      />
-                    );
-                  })}
-                </g>
-              );
-            })()}
-          </svg>
-
-          <div className="relative z-10 mx-auto grid max-w-6xl gap-5 md:grid-cols-3 md:gap-6">
-            {BIONIC_LAYERS.map((layer, i) => (
-              <div
-                key={layer.label}
-                style={{ animationDelay: `${800 + i * 160}ms` }}
-                className="opacity-0 [animation:fade-in_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
-              >
-                <BionicPanel layer={layer} align="left" />
-              </div>
-            ))}
-          </div>
+        <div className="mt-12 grid gap-5 sm:mt-14 md:grid-cols-3 md:gap-6">
+          {BIONIC_LAYERS.map((layer, i) => (
+            <div
+              key={layer.label}
+              style={{ animationDelay: `${900 + i * 160}ms` }}
+              className="opacity-0 [animation:fade-in_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
+            >
+              <BionicPanel layer={layer} align="left" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
