@@ -647,10 +647,7 @@ function OperatingModel() {
             How Our Bionic Model Helps You Become a Better Investor
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.08rem]">
-            FinEdge combines dedicated investment managers, intelligent
-            technology, and enterprise-wide AI deployment to bring better
-            context, stronger structure, deeper insights, and more consistent
-            portfolio guidance.
+            Human expertise, intelligent technology, and AI working together to help you invest with greater clarity, discipline, and confidence.
           </p>
         </header>
 
