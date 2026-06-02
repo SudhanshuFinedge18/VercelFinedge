@@ -614,16 +614,6 @@ const BIONIC_BANDS = [
   "Artificial Intelligence",
 ] as const;
 
-
-/* Lower-arc node bubbles */
-const BIONIC_NODES = [
-  "People",
-  "Personalisation",
-  "Purpose",
-  "Process",
-  "Products",
-] as const;
-
 function OperatingModel() {
   return (
     <section
@@ -951,78 +941,6 @@ function BionicStage({ compact = false }: { compact?: boolean }) {
       >
         <CoreOrb />
       </div>
-
-      {/* Flat node overlay — 5 small markers OUTSIDE the outer ring along the lower arc */}
-      <div className="pointer-events-none absolute inset-0">
-        {BIONIC_NODES.map((label, i) => {
-          const total = BIONIC_NODES.length;
-          const startDeg = 145;
-          const endDeg = 35;
-          const deg = startDeg + ((endDeg - startDeg) / (total - 1)) * i;
-          const rad = (deg * Math.PI) / 180;
-          const cx = W * 0.5;
-          const cy = H * 0.55;
-          const rx = W * 0.62;
-          const ry = W * 0.30;
-          const x = cx + rx * Math.cos(rad);
-          const y = cy + ry * Math.sin(rad);
-          return (
-            <div
-              key={label}
-              className="absolute flex flex-col items-center"
-              style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
-            >
-              <div className="relative">
-                {/* soft contact shadow underneath */}
-                <div
-                  aria-hidden
-                  className="absolute left-1/2 -translate-x-1/2 rounded-[50%]"
-                  style={{
-                    top: 24,
-                    width: 22,
-                    height: 5,
-                    background:
-                      "radial-gradient(ellipse, rgba(70,55,110,0.35), rgba(70,55,110,0) 70%)",
-                    filter: "blur(3px)",
-                  }}
-                />
-                <div
-                  className="h-[30px] w-[30px] rounded-full bionic-node-pulse"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 30% 24%, #ffffff 0%, #f3ebff 26%, #cdb8ea 58%, #8c6fc1 88%, #5b4490 100%)",
-                    border: "1px solid rgba(210,195,235,0.75)",
-                    boxShadow:
-                      "0 8px 20px rgba(95,70,150,0.32), 0 0 22px rgba(180,160,215,0.45), inset 0 2.5px 3.5px rgba(255,255,255,0.95), inset 0 -5px 8px rgba(80,60,130,0.42)",
-                    animationDelay: `${i * 0.4}s`,
-                  }}
-                />
-                {/* tiny specular */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute rounded-full"
-                  style={{
-                    top: 4,
-                    left: 7,
-                    width: 8,
-                    height: 5,
-                    background:
-                      "radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
-                    filter: "blur(0.6px)",
-                  }}
-                />
-              </div>
-              <span
-                className="mt-2 whitespace-nowrap text-[10px] font-semibold tracking-[0.06em] text-[#1a2347]/85"
-              >
-                {label}
-              </span>
-            </div>
-          );
-
-        })}
-      </div>
-
 
     </div>
   );
