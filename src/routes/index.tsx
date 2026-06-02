@@ -666,7 +666,150 @@ function OutcomeIcon({ idx, color }: { idx: number; color: string }) {
   );
 }
 
+function BionicCore() {
+  return (
+    <div className="relative mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center">
+      {/* soft aura */}
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.10) 0%, rgba(109,88,168,0.07) 40%, rgba(43,182,166,0.06) 65%, rgba(255,255,255,0) 75%)",
+        }}
+      />
+      {/* outer dotted ring */}
+      <svg viewBox="0 0 320 320" className="absolute inset-0 h-full w-full">
+        <defs>
+          <linearGradient id="bmRingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="160"
+          cy="160"
+          r="148"
+          fill="none"
+          stroke="#d8d3e8"
+          strokeWidth="1"
+          strokeDasharray="2 6"
+          opacity="0.7"
+        />
+        <circle
+          cx="160"
+          cy="160"
+          r="120"
+          fill="none"
+          stroke="url(#bmRingGrad)"
+          strokeWidth="1.2"
+          opacity="0.7"
+        />
+        <circle
+          cx="160"
+          cy="160"
+          r="92"
+          fill="none"
+          stroke="#ece9f3"
+          strokeWidth="1"
+        />
+        {/* three orbit anchor dots aligned with the modules */}
+        {[
+          { x: 160, y: 40, c: "#2E8C5A" }, // top -> Human
+          { x: 264, y: 220, c: "#2BB6A6" }, // bottom-right -> Intelligence
+          { x: 56, y: 220, c: "#6D58A8" }, // bottom-left -> Structured Tech
+        ].map((p, i) => (
+          <g key={i}>
+            <circle cx={p.x} cy={p.y} r="6" fill="white" stroke={p.c} strokeWidth="1.4" />
+            <circle cx={p.x} cy={p.y} r="2" fill={p.c} />
+          </g>
+        ))}
+      </svg>
+      {/* core disc */}
+      <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-white shadow-[0_20px_60px_-20px_rgba(26,35,71,0.18),0_0_0_1px_#ece9f3_inset]">
+        <span
+          aria-hidden
+          className="absolute inset-1 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at 30% 30%, rgba(46,140,90,0.10), rgba(255,255,255,0) 60%), radial-gradient(circle at 70% 70%, rgba(43,182,166,0.10), rgba(255,255,255,0) 60%)",
+          }}
+        />
+        <div className="relative text-center">
+          <div className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#1a2347]/55">
+            Bionic
+          </div>
+          <div className="font-display text-[0.95rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+            Operating Model
+          </div>
+          <div className="mx-auto mt-1.5 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6] opacity-80" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BionicModuleCard({
+  layer,
+  align,
+}: {
+  layer: (typeof BIONIC_LAYERS)[number];
+  align: "left" | "right" | "center";
+}) {
+  const iconKind = layer.label === "Human Expertise" ? "people" : layer.label === "Structured Technology" ? "stack" : "brain";
+  return (
+    <article
+      className={`group relative flex flex-col rounded-2xl border border-[#ece9f3] bg-white p-5 transition-all duration-500 hover:-translate-y-0.5 ${align === "center" ? "text-center items-center" : ""}`}
+      style={{
+        boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${layer.color}14 inset, 0 18px 40px -24px ${layer.color}44, 0 6px 18px -14px rgba(26,35,71,0.08)`,
+      }}
+    >
+      <div className={`flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}>
+        <span
+          className="flex h-10 w-10 flex-none items-center justify-center rounded-xl"
+          style={{ background: `${layer.color}14` }}
+        >
+          <span className="scale-[0.6]">
+            <BionicIcon kind={iconKind} color={layer.color} />
+          </span>
+        </span>
+        <div className={align === "center" ? "text-center" : ""}>
+          <div
+            className="text-[0.6rem] font-semibold uppercase tracking-[0.2em]"
+            style={{ color: layer.color }}
+          >
+            {layer.number} · {layer.tag}
+          </div>
+          <h3 className="font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.01em] text-[#1a2347]">
+            {layer.label}
+          </h3>
+        </div>
+      </div>
+
+      <ul className={`mt-4 grid gap-2 ${align === "center" ? "sm:grid-cols-2" : ""}`}>
+        {layer.bullets.map((b) => (
+          <li
+            key={b}
+            className="flex items-start gap-2 text-[0.85rem] font-light leading-snug text-[#1a2347]/80"
+          >
+            <svg viewBox="0 0 16 16" className="mt-[3px] h-[13px] w-[13px] flex-none" style={{ color: layer.color }}>
+              <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+              <path d="M5 8.2 L7.2 10.3 L11 6.2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 function OperatingModel() {
+  const human = BIONIC_LAYERS[0];
+  const tech = BIONIC_LAYERS[1];
+  const intel = BIONIC_LAYERS[2];
+
   return (
     <section className="relative overflow-hidden border-y border-[#ece9f3] bg-gradient-to-b from-white via-[#fafbff] to-white">
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
@@ -685,203 +828,60 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Cards + convergence backdrop */}
-        <div className="relative z-10 mt-14 isolate">
-          {/* Convergence-line background (flowing in from L/R, low opacity) */}
-          <svg
-            aria-hidden
-            viewBox="0 0 1440 560"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute -inset-x-[8vw] -top-10 -bottom-10 z-0 h-[calc(100%+5rem)] w-[calc(100%+16vw)] opacity-35 [&_path]:[stroke-dasharray:2000] [&_path]:[stroke-dashoffset:2000] [&_path]:[animation:bmDraw_2.4s_cubic-bezier(0.22,1,0.36,1)_both]"
-          >
-            <defs>
-              <linearGradient id="bmGreen" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0" />
-                <stop offset="35%" stopColor="#2E8C5A" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="bmPurple" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
-                <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.3" />
-                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="bmBlue" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stopColor="#3F8FCB" stopOpacity="0" />
-                <stop offset="35%" stopColor="#3F8FCB" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#3F8FCB" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="bmNeutral" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#9aa3b8" stopOpacity="0" />
-                <stop offset="50%" stopColor="#9aa3b8" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#9aa3b8" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <style>{`@keyframes bmDraw{to{stroke-dashoffset:0}}`}</style>
-            {(() => {
-              const lines: { d: string; g: string; w: number; o: number; delay: number }[] = [];
-              // Left-side flowing curves toward the cards
-              for (let i = 0; i < 14; i++) {
-                const y = 60 + i * 32;
-                const grad = i % 5 === 0 ? "bmGreen" : "bmNeutral";
-                lines.push({
-                  d: `M -40 ${y} Q 360 ${y + 80} 720 ${280 + (i - 7) * 6}`,
-                  g: grad,
-                  w: grad === "bmGreen" ? 1 : 0.7,
-                  o: grad === "bmGreen" ? 0.7 : 0.35,
-                  delay: i * 60,
-                });
-              }
-              // Right-side flowing curves
-              for (let i = 0; i < 14; i++) {
-                const y = 60 + i * 32;
-                const grad = i % 5 === 2 ? "bmBlue" : "bmNeutral";
-                lines.push({
-                  d: `M 1480 ${y} Q 1080 ${y + 80} 720 ${280 + (i - 7) * 6}`,
-                  g: grad,
-                  w: grad === "bmBlue" ? 1 : 0.7,
-                  o: grad === "bmBlue" ? 0.7 : 0.35,
-                  delay: i * 60 + 120,
-                });
-              }
-              // A couple of soft purple cross-currents
-              for (let i = 0; i < 4; i++) {
-                lines.push({
-                  d: `M -40 ${180 + i * 60} Q 720 ${260 + i * 20} 1480 ${180 + i * 60}`,
-                  g: "bmPurple",
-                  w: 0.8,
-                  o: 0.45,
-                  delay: 400 + i * 80,
-                });
-              }
-              return (
-                <g>
-                  {lines.map((l, idx) => (
-                    <path
-                      key={idx}
-                      d={l.d}
-                      stroke={`url(#${l.g})`}
-                      strokeWidth={l.w}
-                      fill="none"
-                      opacity={l.o}
-                      style={{ animationDelay: `${l.delay}ms` }}
-                    />
-                  ))}
-                </g>
-              );
-            })()}
-          </svg>
+        {/* Hub & spoke arrangement */}
+        <div className="relative z-10 mt-14">
+          {/* Desktop: 3 columns with core in middle */}
+          <div className="relative hidden lg:block">
+            {/* Connector lines behind everything */}
+            <svg
+              aria-hidden
+              viewBox="0 0 1200 560"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="bmSpokeG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="bmSpokeB" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="bmSpokeP" x1="0.5" y1="1" x2="0.5" y2="0">
+                  <stop offset="0%" stopColor="#6D58A8" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {/* left card -> core */}
+              <path d="M 340 140 Q 500 200 600 280" stroke="url(#bmSpokeG)" strokeWidth="1.2" fill="none" />
+              {/* right card -> core */}
+              <path d="M 860 140 Q 700 200 600 280" stroke="url(#bmSpokeB)" strokeWidth="1.2" fill="none" />
+              {/* bottom card -> core */}
+              <path d="M 600 480 L 600 360" stroke="url(#bmSpokeP)" strokeWidth="1.2" fill="none" />
+            </svg>
 
-          {/* Three pillar cards with "+" connectors */}
-          <div className="relative z-20 grid items-stretch gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4">
-            {BIONIC_LAYERS.map((layer, i) => {
-              const iconKind = i === 0 ? "people" : i === 1 ? "stack" : "brain";
-              return (
-                <Fragment key={layer.label}>
-                  <article
-                    style={{ animationDelay: `${500 + i * 220}ms` }}
-                    className="group relative flex flex-col rounded-2xl border border-white bg-white/90 p-6 backdrop-blur-md transition-all duration-500 [animation:fade-in_0.8s_cubic-bezier(0.22,1,0.36,1)_both] hover:-translate-y-1"
-                  >
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 rounded-2xl"
-                      style={{
-                        boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${layer.color}22 inset, 0 24px 50px -28px ${layer.color}55, 0 8px 24px -16px rgba(26,35,71,0.10)`,
-                      }}
-                    />
-                    {/* Number badge */}
-                    <span
-                      className="relative inline-flex h-6 w-7 items-center justify-center self-start rounded-md font-display text-[0.7rem] font-semibold tabular-nums"
-                      style={{ background: `${layer.color}1A`, color: layer.color }}
-                    >
-                      {layer.number}
-                    </span>
-
-                    {/* Icon with breathing ring */}
-                    <div className="relative mt-5 flex justify-center">
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 m-auto h-20 w-20 rounded-full"
-                        style={{
-                          background: `radial-gradient(circle, ${layer.color}1F 0%, ${layer.color}00 70%)`,
-                          animation: "fade-in 1.2s ease-out both",
-                          animationDelay: `${800 + i * 220}ms`,
-                        }}
-                      />
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 m-auto h-20 w-20 rounded-full border opacity-60"
-                        style={{
-                          borderColor: `${layer.color}33`,
-                          animation: "bmPulse 4s ease-in-out infinite",
-                          animationDelay: `${i * 600}ms`,
-                        }}
-                      />
-                      <BionicIcon kind={iconKind} color={layer.color} />
-                    </div>
-
-                    <h3 className="relative mt-6 text-center font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.01em] text-[#1a2347]">
-                      {layer.label}
-                    </h3>
-                    <p
-                      className="relative mt-2 text-center text-[0.65rem] font-semibold uppercase tracking-[0.18em]"
-                      style={{ color: layer.color }}
-                    >
-                      {layer.tag}
-                    </p>
-
-                    <ul className="relative mt-5 space-y-2.5">
-                      {layer.bullets.map((b) => (
-                        <li
-                          key={b}
-                          className="flex items-start gap-2.5 text-[0.88rem] font-light leading-snug text-[#1a2347]/80"
-                        >
-                          <svg viewBox="0 0 16 16" className="mt-[3px] h-[14px] w-[14px] flex-none" style={{ color: layer.color }}>
-                            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
-                            <path d="M5 8.2 L7.2 10.3 L11 6.2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-
-                  {i < BIONIC_LAYERS.length - 1 && (
-                    <div
-                      aria-hidden
-                      className="hidden items-center justify-center md:flex [animation:fade-in_0.6s_ease-out_both]"
-                      style={{ animationDelay: `${900 + i * 220}ms` }}
-                    >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e3e0ee] bg-white text-[#6D58A8] shadow-[0_4px_14px_-6px_rgba(109,88,168,0.35)]">
-                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5">
-                          <path d="M8 2 V14 M2 8 H14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                        </svg>
-                      </span>
-                    </div>
-                  )}
-                </Fragment>
-              );
-            })}
+            <div className="relative z-10 grid grid-cols-3 items-center gap-8">
+              <BionicModuleCard layer={human} align="right" />
+              <BionicCore />
+              <BionicModuleCard layer={intel} align="left" />
+            </div>
+            <div className="relative z-10 mx-auto mt-8 max-w-xl">
+              <BionicModuleCard layer={tech} align="center" />
+            </div>
           </div>
 
-          {/* "Working together as one bionic model" connector */}
-          <div
-            className="relative z-20 mt-10 flex flex-col items-center [animation:fade-in_0.8s_ease-out_both]"
-            style={{ animationDelay: "1400ms" }}
-          >
-            <span className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
-              Working together as one bionic model
-            </span>
-            <span aria-hidden className="mt-3 flex h-6 w-6 items-center justify-center rounded-full border border-[#d8d3e8] bg-white">
-              <span className="h-2 w-2 rounded-full bg-gradient-to-br from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6]" />
-            </span>
+          {/* Mobile/tablet: stacked */}
+          <div className="space-y-6 lg:hidden">
+            <BionicCore />
+            <BionicModuleCard layer={human} align="left" />
+            <BionicModuleCard layer={tech} align="left" />
+            <BionicModuleCard layer={intel} align="left" />
           </div>
         </div>
 
         {/* Outcomes bar */}
-        <div
-          className="relative z-20 mt-10 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)] [animation:fade-in_0.9s_ease-out_both]"
-          style={{ animationDelay: "1600ms" }}
-        >
+        <div className="relative z-20 mt-12 rounded-2xl border border-[#ece9f3] bg-white/90 px-6 py-6 shadow-[0_10px_40px_-20px_rgba(26,35,71,0.12)]">
           <h3 className="text-center font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
             Better Investor Outcomes
           </h3>
@@ -897,8 +897,6 @@ function OperatingModel() {
           </div>
         </div>
       </div>
-
-      <style>{`@keyframes fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes bmPulse{0%,100%{transform:scale(1);opacity:0.55}50%{transform:scale(1.08);opacity:0.85}}`}</style>
     </section>
   );
 }
