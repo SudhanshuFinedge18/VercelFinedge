@@ -388,3 +388,37 @@
 @media (prefers-reduced-motion: reduce) {
   .fold2-beat-slow { animation: none !important; opacity: 1 !important; filter: none !important; }
 }
+
+/* Problem blocks drift in from above like slow raindrops, then settle.
+   Runs once on section entry (data-active=true) and then stops. */
+@keyframes fold2-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-70px) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--blk-rot, 0deg));
+  }
+}
+
+.fold2-drop {
+  opacity: 0;
+  transform: translateY(-70px);
+  will-change: transform, opacity;
+}
+
+.fold2-stage[data-active="true"] .fold2-drop {
+  animation: fold2-drop 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold2-drop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: rotate(var(--blk-rot, 0deg)) !important;
+  }
+}
