@@ -322,17 +322,17 @@ function ProblemSection() {
   // Narrative timeline (ms). Single source of truth so order stays readable.
   const T = {
     eyebrow: 0,
-    headline: 150,
+    headline: 300,
     income: 1100,
     wealth1: 2300,
     wealth2: 2700,
     wealth3: 3050,
     gap: 3400,
-    paradox: 3700,
-    question: 4400,
-    noise: 5400,
-    behaviour: 6000,
-    structure: 6450,
+    paradox: 3400,
+    question: 5400,
+    noise: 7400,
+    behaviour: 8000,
+    structure: 8450,
   };
   const chipStagger = 160;
 
@@ -392,19 +392,19 @@ function ProblemSection() {
               The investor paradox
             </span>
             <h2
-              className="fold2-beat text-balance font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2.75rem]"
+              className="fold2-beat fold2-beat-slow text-balance font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2.75rem]"
               style={{ animationDelay: `${T.headline}ms` }}
             >
               Isn’t it frustrating when your income grows, but your wealth doesn’t seem to keep pace?
             </h2>
             <p
-              className="fold2-beat mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+              className="fold2-beat fold2-beat-slow mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
               style={{ animationDelay: `${T.paradox}ms` }}
             >
               Information, tools, and investment access are everywhere. Investing has never been easier.
             </p>
             <p
-              className="fold2-beat mt-5 text-pretty font-display text-xl font-medium tracking-[-0.01em] text-foreground sm:text-2xl"
+              className="fold2-beat fold2-beat-slow mt-5 text-pretty font-display text-xl font-medium tracking-[-0.01em] text-foreground sm:text-2xl"
               style={{ animationDelay: `${T.question}ms` }}
             >
               Then why does creating wealth <span className="text-[color:var(--pop-mint)]">feel so difficult</span>?

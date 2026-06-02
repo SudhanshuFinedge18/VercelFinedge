@@ -374,3 +374,17 @@
     stroke-dashoffset: 0 !important;
   }
 }
+
+/* Slower, more elegant variant for fold2 narrative text beats */
+@keyframes fold2-beat-in-slow {
+  0%   { opacity: 0; transform: translateY(14px); filter: blur(2px); }
+  60%  { filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.fold2-stage[data-active="true"] .fold2-beat-slow {
+  animation: fold2-beat-in-slow 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold2-beat-slow { animation: none !important; opacity: 1 !important; filter: none !important; }
+}
