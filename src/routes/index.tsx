@@ -583,7 +583,7 @@ const BIONIC_LAYERS = [
     color: "#2E8C77",
     soft: "rgba(46,140,119,0.12)",
     number: "02",
-    tag: "DiA Platform + Advisor Central",
+    tag: "Proprietary Tech Stack",
     label: "Structured Technology",
     bullets: [
       "Goal planning",
