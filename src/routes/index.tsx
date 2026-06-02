@@ -567,8 +567,8 @@ function ProblemSection() {
 
 const BIONIC_LAYERS = [
   {
-    color: "#3F6CB5",
-    soft: "rgba(63,108,181,0.12)",
+    color: "#2E8C5A", // FinEdge green
+    soft: "rgba(46,140,90,0.12)",
     number: "01",
     tag: "Dedicated Investment Managers",
     label: "Human Expertise",
@@ -580,8 +580,8 @@ const BIONIC_LAYERS = [
     ],
   },
   {
-    color: "#2E8C77",
-    soft: "rgba(46,140,119,0.12)",
+    color: "#6D58A8", // muted purple/blue
+    soft: "rgba(109,88,168,0.12)",
     number: "02",
     tag: "Proprietary Tech Stack",
     label: "Structured Technology",
@@ -593,8 +593,8 @@ const BIONIC_LAYERS = [
     ],
   },
   {
-    color: "#6D58A8",
-    soft: "rgba(109,88,168,0.14)",
+    color: "#2BB6A6", // aqua / soft green
+    soft: "rgba(43,182,166,0.14)",
     number: "03",
     tag: "Enterprise-Wide AI Deployment",
     label: "Intelligence Layer",
@@ -607,116 +607,62 @@ const BIONIC_LAYERS = [
   },
 ] as const;
 
-/* Three labels distributed around the operational ring (Layer 2) */
-const BIONIC_BANDS = [
-  "Human Expertise",
-  "Technology",
-  "Artificial Intelligence",
-] as const;
-
 function OperatingModel() {
   return (
-    <section
-      className="relative overflow-hidden border-y border-[#e8e6f0] bg-white"
-    >
-      {/* Subtle grain only — color comes from the diagram itself */}
-      <div
+    <section className="relative overflow-hidden border-y border-[#e8e6f0] bg-white">
+      {/* Curved perspective lines — Algolia-style */}
+      <svg
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E\")",
-        }}
-      />
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <defs>
+          <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#c8cfdc" stopOpacity="0" />
+            <stop offset="50%" stopColor="#c8cfdc" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#c8cfdc" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0" />
+            <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#6D58A8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* Lines converging toward upper-center */}
+        <path d="M -50 700 Q 720 240 1490 700" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
+        <path d="M -50 760 Q 720 300 1490 760" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
+        <path d="M -50 640 Q 720 200 1490 640" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" />
+        <path d="M -50 580 Q 720 180 1490 580" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
+        <path d="M -50 520 Q 720 160 1490 520" stroke="url(#opLinePurple)" strokeWidth="1" fill="none" />
+        <path d="M -50 460 Q 720 140 1490 460" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.45" />
+        <path d="M -50 400 Q 720 130 1490 400" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
+        <path d="M -50 340 Q 720 120 1490 340" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" opacity="0.7" />
+        <path d="M -50 280 Q 720 110 1490 280" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.35" />
+      </svg>
 
-
-
-      <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
         <header className="mx-auto max-w-4xl text-center">
-          <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.2rem]">
             How Our Bionic Model Helps You Become a Better Investor
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.08rem]">
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.05rem]">
             Human expertise, intelligent technology, and AI working together to help you invest with greater clarity, discipline, and confidence.
           </p>
         </header>
 
-
-        <BionicCenterpiece />
-
-      </div>
-    </section>
-  );
-}
-
-
-/**
- * Tiered amphitheater platform with three stepped ring bands, small node
- * bubbles around the outer rim, a glowing core orb at the apex, and three
- * floating glass panels (top-center, left, right) connected to the platform
- * edge via thin curved lines.
- */
-function BionicCenterpiece() {
-  return (
-    <div className="relative mt-12 lg:mt-16">
-      {/* DESKTOP / TABLET */}
-      <div className="relative mx-auto hidden h-[520px] w-full max-w-[1040px] md:block">
-        {/* Single soft connector — top panel to orb */}
-        <svg
-          aria-hidden
-          viewBox="0 0 1040 520"
-          className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-        >
-          <defs>
-            <linearGradient id="bConnT" x1="0.5" y1="1" x2="0.5" y2="0">
-              <stop offset="0%" stopColor="#CBB6FF" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#CBB6FF" stopOpacity="0.04" />
-            </linearGradient>
-            <filter id="bConnGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.6" result="b" />
-              <feMerge>
-                <feMergeNode in="b" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <path d="M 520 230 Q 520 170 520 120" stroke="url(#bConnT)" strokeWidth="1.2" fill="none" filter="url(#bConnGlow)" className="bionic-line-pulse" />
-          <path d="M 520 230 Q 520 170 520 120" stroke="#EEE4FF" strokeOpacity="0.85" strokeWidth="1.4" fill="none" strokeLinecap="round" filter="url(#bConnGlow)" className="bionic-line-travel" />
-        </svg>
-
-
-        {/* Stage — anchored in the lower-middle so full base is visible */}
-        <div className="absolute left-1/2 bottom-2 z-10 -translate-x-1/2">
-          <BionicStage />
-        </div>
-
-        {/* Top center panel — Intelligence */}
-        <div className="absolute left-1/2 top-4 z-30 w-[320px] -translate-x-1/2 bionic-panel-float">
-          <BionicPanel layer={BIONIC_LAYERS[2]} align="center" />
-        </div>
-        {/* Left panel — Human */}
-        <div className="absolute left-[60px] top-[150px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "2.1s" }}>
-          <BionicPanel layer={BIONIC_LAYERS[0]} align="left" />
-        </div>
-        {/* Right panel — Technology */}
-        <div className="absolute right-[60px] top-[150px] z-30 w-[260px] bionic-panel-float" style={{ animationDelay: "4.2s" }}>
-          <BionicPanel layer={BIONIC_LAYERS[1]} align="right" />
-        </div>
-      </div>
-
-
-      {/* MOBILE only */}
-      <div className="md:hidden">
-        <div className="mx-auto flex justify-center">
-          <BionicStage compact />
-        </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:mt-14 md:grid-cols-3 md:gap-6">
           {BIONIC_LAYERS.map((layer) => (
             <BionicPanel key={layer.label} layer={layer} align="left" />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
