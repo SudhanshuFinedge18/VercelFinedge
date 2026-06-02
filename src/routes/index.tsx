@@ -304,19 +304,20 @@ function ProblemSection() {
   // Narrative-ordered blocker groups. Each chip's animationDelay is set from
   // its position in this list, so they enter as three storytelling beats.
   type Blocker = { label: string; top: string; left: string; from: "left" | "right" };
+  // Placed along the widening gap between income (upper) and wealth (lower) lines.
   const noiseGroup: Blocker[] = [
-    { label: "Too much market noise", top: "6%", left: "4%", from: "left" },
-    { label: "Finfluencer-driven choices", top: "10%", left: "62%", from: "right" },
-    { label: "Comparison and FOMO", top: "20%", left: "70%", from: "right" },
+    { label: "Too much market noise", top: "76%", left: "4%", from: "left" },
+    { label: "Finfluencer-driven choices", top: "62%", left: "8%", from: "left" },
+    { label: "Comparison and FOMO", top: "54%", left: "28%", from: "left" },
   ];
   const behaviourGroup: Blocker[] = [
-    { label: "Return chasing", top: "40%", left: "3%", from: "left" },
-    { label: "Emotional decisions", top: "46%", left: "68%", from: "right" },
+    { label: "Return chasing", top: "66%", left: "40%", from: "left" },
+    { label: "Emotional decisions", top: "44%", left: "44%", from: "right" },
   ];
   const structureGroup: Blocker[] = [
-    { label: "Product-first advice", top: "70%", left: "6%", from: "left" },
-    { label: "No clear structure", top: "82%", left: "44%", from: "left" },
-    { label: "Delayed reviews", top: "76%", left: "70%", from: "right" },
+    { label: "Product-first advice", top: "56%", left: "60%", from: "right" },
+    { label: "No clear structure", top: "36%", left: "62%", from: "right" },
+    { label: "Delayed reviews", top: "26%", left: "74%", from: "right" },
   ];
 
   // Narrative timeline (ms). Single source of truth so order stays readable.
