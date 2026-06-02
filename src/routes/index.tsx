@@ -304,19 +304,20 @@ function ProblemSection() {
   // Narrative-ordered blocker groups. Each chip's animationDelay is set from
   // its position in this list, so they enter as three storytelling beats.
   type Blocker = { label: string; top: string; left: string; from: "left" | "right" };
+  // Placed along the widening gap between income (upper) and wealth (lower) lines.
   const noiseGroup: Blocker[] = [
-    { label: "Too much market noise", top: "6%", left: "4%", from: "left" },
-    { label: "Finfluencer-driven choices", top: "10%", left: "62%", from: "right" },
-    { label: "Comparison and FOMO", top: "20%", left: "70%", from: "right" },
+    { label: "Too much market noise", top: "76%", left: "4%", from: "left" },
+    { label: "Finfluencer-driven choices", top: "62%", left: "8%", from: "left" },
+    { label: "Comparison and FOMO", top: "54%", left: "28%", from: "left" },
   ];
   const behaviourGroup: Blocker[] = [
-    { label: "Return chasing", top: "40%", left: "3%", from: "left" },
-    { label: "Emotional decisions", top: "46%", left: "68%", from: "right" },
+    { label: "Return chasing", top: "66%", left: "40%", from: "left" },
+    { label: "Emotional decisions", top: "44%", left: "44%", from: "right" },
   ];
   const structureGroup: Blocker[] = [
-    { label: "Product-first advice", top: "70%", left: "6%", from: "left" },
-    { label: "No clear structure", top: "82%", left: "44%", from: "left" },
-    { label: "Delayed reviews", top: "76%", left: "70%", from: "right" },
+    { label: "Product-first advice", top: "56%", left: "60%", from: "right" },
+    { label: "No clear structure", top: "36%", left: "62%", from: "right" },
+    { label: "Delayed reviews", top: "26%", left: "74%", from: "right" },
   ];
 
   // Narrative timeline (ms). Single source of truth so order stays readable.
@@ -413,7 +414,7 @@ function ProblemSection() {
 
           {/* RIGHT — Wealth-journey visual */}
           <div
-            className="fold2-stage-visual relative h-[480px] w-full overflow-hidden rounded-3xl border border-border/60 bg-[radial-gradient(120%_80%_at_20%_15%,#F1F7F5_0%,#EEF3FA_55%,#F8FAFC_100%)] shadow-[0_30px_80px_-50px_rgba(40,70,110,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] sm:h-[540px]"
+            className="fold2-stage-visual relative h-[400px] w-full overflow-hidden rounded-3xl border border-border/60 bg-[radial-gradient(120%_80%_at_20%_15%,#F1F7F5_0%,#EEF3FA_55%,#F8FAFC_100%)] shadow-[0_30px_80px_-50px_rgba(40,70,110,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] sm:h-[450px]"
           >
             {/* soft grid */}
             <div
@@ -550,13 +551,6 @@ function ProblemSection() {
               Wealth
             </span>
 
-            {/* "the gap" caption */}
-            <span
-              className="fold2-beat absolute left-5 rounded-full border border-white/70 bg-white/80 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55 shadow-sm backdrop-blur"
-              style={{ top: "52%", animationDelay: `${T.gap}ms` }}
-            >
-              The gap
-            </span>
 
             {/* Blocker chips — narrative groups */}
             {noiseGroup.map((b, i) => renderChip(b, T.noise + i * chipStagger))}
