@@ -414,7 +414,7 @@ function ProblemSection() {
 
           {/* RIGHT — Wealth-journey visual */}
           <div
-            className="fold2-stage-visual relative h-[480px] w-full overflow-hidden rounded-3xl border border-border/60 bg-[radial-gradient(120%_80%_at_20%_15%,#F1F7F5_0%,#EEF3FA_55%,#F8FAFC_100%)] shadow-[0_30px_80px_-50px_rgba(40,70,110,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] sm:h-[540px]"
+            className="fold2-stage-visual relative h-[400px] w-full overflow-hidden rounded-3xl border border-border/60 bg-[radial-gradient(120%_80%_at_20%_15%,#F1F7F5_0%,#EEF3FA_55%,#F8FAFC_100%)] shadow-[0_30px_80px_-50px_rgba(40,70,110,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] sm:h-[450px]"
           >
             {/* soft grid */}
             <div
