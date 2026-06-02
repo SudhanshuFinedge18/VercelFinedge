@@ -607,7 +607,170 @@ const BIONIC_LAYERS = [
   },
 ] as const;
 
+/**
+ * OrbitalConvergence — premium 3D orbital visual for the Bionic Model.
+ * Three tilted rings rotate slowly around a luminous core. Each ring carries
+ * one pillar node (Human / Technology / Intelligence). Pure CSS 3D (preserve-3d)
+ * — no WebGL. Respects prefers-reduced-motion via the global setting.
+ */
+function OrbitalConvergence() {
+  const pillars = [
+    { label: "Human Expertise",       short: "Human",        color: "#2E8C5A", glow: "rgba(46,140,90,0.55)",  tiltX: 62,  tiltZ: 0,    duration: 38, phase: 0 },
+    { label: "Structured Technology", short: "Technology",   color: "#6D58A8", glow: "rgba(109,88,168,0.55)", tiltX: 58,  tiltZ: 60,   duration: 46, phase: 120 },
+    { label: "Intelligence Layer",    short: "Intelligence", color: "#2BB6A6", glow: "rgba(43,182,166,0.55)", tiltX: 60,  tiltZ: -55,  duration: 52, phase: 240 },
+  ] as const;
+
+  return (
+    <div className="relative mx-auto h-[380px] w-full max-w-[640px] sm:h-[440px]">
+      {/* Ambient backdrop glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl sm:h-[520px] sm:w-[520px]"
+        style={{
+          background:
+            "radial-gradient(circle at center, rgba(125,111,209,0.18) 0%, rgba(43,182,166,0.10) 35%, rgba(46,140,90,0.06) 60%, transparent 75%)",
+        }}
+      />
+      {/* Fine grid floor for depth */}
+      <svg
+        aria-hidden
+        viewBox="0 0 640 440"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
+      >
+        <defs>
+          <radialGradient id="bmFloorFade" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stopColor="#1a2347" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#1a2347" stopOpacity="0" />
+          </radialGradient>
+          <mask id="bmFloorMask">
+            <rect width="640" height="440" fill="url(#bmFloorFade)" />
+          </mask>
+        </defs>
+        <g mask="url(#bmFloorMask)" stroke="#1a2347" strokeWidth="0.4" fill="none">
+          {Array.from({ length: 11 }).map((_, i) => (
+            <ellipse key={`e${i}`} cx="320" cy="240" rx={40 + i * 22} ry={(40 + i * 22) * 0.28} />
+          ))}
+        </g>
+      </svg>
+
+      {/* 3D stage */}
+      <div
+        className="absolute inset-0 [perspective:1400px]"
+        style={{ perspective: "1400px" }}
+      >
+        <div
+          className="relative h-full w-full [transform-style:preserve-3d]"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          {/* Central luminous core */}
+          <div
+            className="absolute left-1/2 top-1/2 h-[120px] w-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at 35% 30%, #ffffff 0%, #efeaff 25%, #b8a8e8 55%, #6d58a8 90%)",
+              boxShadow:
+                "0 0 60px rgba(125,111,209,0.55), 0 0 120px rgba(43,182,166,0.25), inset 0 -8px 24px rgba(26,35,71,0.25)",
+            }}
+          >
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <div className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
+                  Bionic
+                </div>
+                <div className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
+                  Model
+                </div>
+              </div>
+            </div>
+            {/* outer pulse */}
+            <div
+              aria-hidden
+              className="absolute -inset-3 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(125,111,209,0.35) 0%, transparent 65%)",
+                animation: "bmCorePulse 3.6s ease-in-out infinite",
+              }}
+            />
+          </div>
+
+          {/* Orbits */}
+          {pillars.map((p, i) => (
+            <div
+              key={p.label}
+              className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 sm:h-[380px] sm:w-[380px]"
+              style={{
+                transformStyle: "preserve-3d",
+                transform: `rotateX(${p.tiltX}deg) rotateZ(${p.tiltZ}deg)`,
+              }}
+            >
+              {/* Rotating wrapper carries the node + the ring */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  transformStyle: "preserve-3d",
+                  animation: `bmOrbitSpin ${p.duration}s linear infinite`,
+                  animationDelay: `${-p.phase * (p.duration / 360)}s`,
+                }}
+              >
+                {/* Orbit ring (drawn as bordered ellipse via div) */}
+                <div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    border: `1px solid ${p.color}`,
+                    opacity: 0.45,
+                    boxShadow: `0 0 24px ${p.glow}`,
+                  }}
+                />
+                {/* Node — sits on the ring's "front" point and counter-rotates so it always faces camera */}
+                <div
+                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
+                  style={{
+                    transform: `translate(-50%, -50%) rotateZ(${-p.tiltZ}deg) rotateX(${-p.tiltX}deg)`,
+                    transformStyle: "preserve-3d",
+                  }}
+                >
+                  <div
+                    className="flex items-center gap-2 rounded-full border bg-white/95 px-3 py-1.5 backdrop-blur-sm"
+                    style={{
+                      borderColor: p.color,
+                      boxShadow: `0 6px 20px -6px ${p.glow}, 0 0 0 4px rgba(255,255,255,0.6)`,
+                    }}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{
+                        background: p.color,
+                        boxShadow: `0 0 10px ${p.color}`,
+                      }}
+                    />
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1a2347]">
+                      {p.short}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes bmOrbitSpin {
+          from { transform: rotateY(0deg); }
+          to   { transform: rotateY(360deg); }
+        }
+        @keyframes bmCorePulse {
+          0%, 100% { opacity: 0.55; transform: scale(1); }
+          50%      { opacity: 0.95; transform: scale(1.08); }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 function OperatingModel() {
+
   return (
     <section className="relative overflow-hidden border-y border-[#e8e6f0] bg-white">
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
@@ -620,110 +783,22 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Three cards sit directly below the heading; convergence lines remain a quiet backdrop only */}
-        <div className="relative mt-12 sm:mt-14">
-          {/* Subtle convergence-line backdrop — scoped behind the three mandatory cards */}
-          <svg
-            aria-hidden
-            viewBox="0 0 1440 380"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute -inset-x-[6vw] -top-8 h-[calc(100%+4rem)] w-[calc(100%+12vw)] opacity-35 [&_path]:[stroke-dasharray:1600] [&_path]:[stroke-dashoffset:1600] [&_path]:[animation:opLineDraw_1.5s_cubic-bezier(0.22,1,0.36,1)_both]"
-          >
-            <defs>
-              <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
-                <stop offset="50%" stopColor="#9aa3b8" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
-                <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
-                <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="opLineSky" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#6ba9d6" stopOpacity="0" />
-                <stop offset="50%" stopColor="#6ba9d6" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#6ba9d6" stopOpacity="0" />
-              </linearGradient>
-              <radialGradient id="opFocal" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.04" />
-                <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.015" />
-                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            <style>{`@keyframes opLineDraw{to{stroke-dashoffset:0}}`}</style>
-
-            <circle cx="720" cy="205" r="150" fill="url(#opFocal)" />
-
-            {(() => {
-              const fx = 720;
-              const fy = 205;
-              const offsets = [
-                -210, -175, -140, -110, -84, -62, -42, -24, -10,
-                10, 24, 42, 62, 84, 110, 140, 175, 210,
-              ];
-              const accent: Record<number, "purple" | "green" | "sky"> = {
-                3: "purple",
-                8: "sky",
-                14: "green",
-              };
-              const stroke = (c: string) =>
-                c === "green" ? "url(#opLineGreen)"
-                : c === "purple" ? "url(#opLinePurple)"
-                : c === "sky" ? "url(#opLineSky)"
-                : "url(#opLineNeutral)";
-
-              return (
-                <g>
-                  {offsets.map((off, i) => {
-                    const accentColor = accent[i] as "purple" | "green" | "sky" | undefined;
-                    const color: "neutral" | "purple" | "green" | "sky" = accentColor ?? "neutral";
-                    const isAccent = accentColor !== undefined;
-                    const yL = fy + off;
-                    const yR = fy - off;
-                    const ctrlY = fy + off * 0.12;
-                    const dashed = !isAccent && i % 3 === 0;
-                    const distance = Math.abs(off);
-                    const op = isAccent ? 0.42 : 0.08 + Math.min(0.16, distance / 1800);
-                    const w = isAccent ? 0.9 : 0.7;
-                    const delay = (offsets.length - distance / 25) * 22 + (isAccent ? 280 : 0);
-                    return (
-                      <path
-                        key={`l${i}`}
-                        d={`M -120 ${yL} Q ${fx} ${ctrlY} 1560 ${yR}`}
-                        stroke={stroke(color)}
-                        strokeWidth={w}
-                        fill="none"
-                        strokeDasharray={dashed ? "2 6" : undefined}
-                        opacity={op}
-                        style={{ animationDelay: `${delay}ms` }}
-                      />
-                    );
-                  })}
-                </g>
-              );
-            })()}
-          </svg>
+        {/* Orbital convergence stage — three rings rotate slowly around a luminous core */}
+        <div className="relative mt-14 sm:mt-16">
+          <OrbitalConvergence />
 
           {/* Three pillar cards */}
-          <div className="relative z-10 grid gap-5 md:grid-cols-3 md:gap-6">
+          <div className="relative z-10 mt-14 grid gap-5 sm:mt-16 md:grid-cols-3 md:gap-6">
             {BIONIC_LAYERS.map((layer, i) => (
               <div
                 key={layer.label}
-                style={{ animationDelay: `${500 + i * 160}ms` }}
+                style={{ animationDelay: `${600 + i * 160}ms` }}
                 className="opacity-0 [animation:fade-in_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
               >
                 <BionicPanel layer={layer} align="left" />
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>
