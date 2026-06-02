@@ -619,31 +619,39 @@ function OperatingModel() {
       >
         <defs>
           <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#c8cfdc" stopOpacity="0" />
-            <stop offset="50%" stopColor="#c8cfdc" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#c8cfdc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
+            <stop offset="50%" stopColor="#b8c0d0" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0" />
-            <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
+            <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
+            <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#6D58A8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
+            <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
+            <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {/* Lines converging toward upper-center */}
-        <path d="M -50 700 Q 720 240 1490 700" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
-        <path d="M -50 760 Q 720 300 1490 760" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
-        <path d="M -50 640 Q 720 200 1490 640" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" />
-        <path d="M -50 580 Q 720 180 1490 580" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
-        <path d="M -50 520 Q 720 160 1490 520" stroke="url(#opLinePurple)" strokeWidth="1" fill="none" />
-        <path d="M -50 460 Q 720 140 1490 460" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.45" />
-        <path d="M -50 400 Q 720 130 1490 400" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
-        <path d="M -50 340 Q 720 120 1490 340" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" opacity="0.7" />
-        <path d="M -50 280 Q 720 110 1490 280" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.35" />
+        {/* Horizon vanishing point at (720, 360) — lines arc upward above and downward below to form a perspective tunnel */}
+        {/* Upper arcs (curve up toward horizon) */}
+        <path d="M -50 80 Q 720 360 1490 80" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.45" />
+        <path d="M -50 140 Q 720 360 1490 140" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.55" />
+        <path d="M -50 190 Q 720 360 1490 190" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.5" />
+        <path d="M -50 230 Q 720 360 1490 230" stroke="url(#opLinePurple)" strokeWidth="1.1" fill="none" />
+        <path d="M -50 265 Q 720 360 1490 265" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
+        <path d="M -50 295 Q 720 360 1490 295" stroke="url(#opLineGreen)" strokeWidth="1.1" fill="none" />
+        <path d="M -50 320 Q 720 360 1490 320" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
+        <path d="M -50 340 Q 720 360 1490 340" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
+        {/* Lower arcs (curve down away from horizon) */}
+        <path d="M -50 380 Q 720 360 1490 380" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
+        <path d="M -50 405 Q 720 360 1490 405" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
+        <path d="M -50 440 Q 720 360 1490 440" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
+        <path d="M -50 485 Q 720 360 1490 485" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.55" />
+        <path d="M -50 540 Q 720 360 1490 540" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.5" />
+        <path d="M -50 605 Q 720 360 1490 605" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.45" />
+        <path d="M -50 680 Q 720 360 1490 680" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
       </svg>
 
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
