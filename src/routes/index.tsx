@@ -620,14 +620,14 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Cards + outcome block sit inside this relative container; convergence lines are scoped to it only */}
+        {/* Three cards sit directly below the heading; convergence lines remain a quiet backdrop only */}
         <div className="relative mt-12 sm:mt-14">
-          {/* Subtle convergence-line backdrop — scoped to cards+outcomes, low intensity */}
+          {/* Subtle convergence-line backdrop — scoped behind the three mandatory cards */}
           <svg
             aria-hidden
-            viewBox="0 0 1440 600"
+            viewBox="0 0 1440 380"
             preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute -inset-x-[8vw] -top-6 bottom-0 h-[calc(100%+1.5rem)] w-[calc(100%+16vw)] opacity-70 [&_path]:[stroke-dasharray:1800] [&_path]:[stroke-dashoffset:1800] [&_path]:[animation:opLineDraw_1.8s_cubic-bezier(0.22,1,0.36,1)_both]"
+            className="pointer-events-none absolute -inset-x-[6vw] -top-8 h-[calc(100%+4rem)] w-[calc(100%+12vw)] opacity-35 [&_path]:[stroke-dasharray:1600] [&_path]:[stroke-dashoffset:1600] [&_path]:[animation:opLineDraw_1.5s_cubic-bezier(0.22,1,0.36,1)_both]"
           >
             <defs>
               <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
@@ -651,28 +651,27 @@ function OperatingModel() {
                 <stop offset="100%" stopColor="#6ba9d6" stopOpacity="0" />
               </linearGradient>
               <radialGradient id="opFocal" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.10" />
-                <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.03" />
+                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.04" />
+                <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.015" />
                 <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
               </radialGradient>
             </defs>
 
             <style>{`@keyframes opLineDraw{to{stroke-dashoffset:0}}`}</style>
 
-            {/* Focal point sits below the cards, at the "outcomes" zone */}
-            <circle cx="720" cy="470" r="220" fill="url(#opFocal)" />
+            <circle cx="720" cy="205" r="150" fill="url(#opFocal)" />
 
             {(() => {
               const fx = 720;
-              const fy = 470;
+              const fy = 205;
               const offsets = [
-                -340, -290, -240, -200, -160, -125, -95, -70, -48, -28, -12,
-                12, 28, 48, 70, 95, 125, 160, 200, 240, 290, 340,
+                -210, -175, -140, -110, -84, -62, -42, -24, -10,
+                10, 24, 42, 62, 84, 110, 140, 175, 210,
               ];
               const accent: Record<number, "purple" | "green" | "sky"> = {
                 3: "purple",
-                10: "sky",
-                18: "green",
+                8: "sky",
+                14: "green",
               };
               const stroke = (c: string) =>
                 c === "green" ? "url(#opLineGreen)"
@@ -691,8 +690,8 @@ function OperatingModel() {
                     const ctrlY = fy + off * 0.12;
                     const dashed = !isAccent && i % 3 === 0;
                     const distance = Math.abs(off);
-                    const op = isAccent ? 0.65 : 0.12 + Math.min(0.22, distance / 1800);
-                    const w = isAccent ? 1 : 0.8;
+                    const op = isAccent ? 0.42 : 0.08 + Math.min(0.16, distance / 1800);
+                    const w = isAccent ? 0.9 : 0.7;
                     const delay = (offsets.length - distance / 25) * 22 + (isAccent ? 280 : 0);
                     return (
                       <path
@@ -725,22 +724,6 @@ function OperatingModel() {
             ))}
           </div>
 
-          {/* Better Investor Outcomes — convergence block */}
-          <div className="relative z-10 mx-auto mt-12 max-w-3xl">
-            <div className="relative rounded-2xl border border-[#e8e6f0] bg-white/85 px-7 py-7 text-center shadow-[0_8px_30px_-12px_rgba(26,35,71,0.08)] backdrop-blur-sm sm:px-10 sm:py-8">
-              <div className="mb-3 flex items-center justify-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-[#1a2347]/55">
-                <span className="h-px w-6 bg-[#1a2347]/20" />
-                Converging into
-                <span className="h-px w-6 bg-[#1a2347]/20" />
-              </div>
-              <h3 className="font-display text-2xl font-medium leading-tight tracking-[-0.02em] text-[#1a2347] sm:text-[1.75rem]">
-                Better Investor Outcomes
-              </h3>
-              <p className="mx-auto mt-3 max-w-xl text-pretty text-sm font-light leading-relaxed text-[#1a2347]/65 sm:text-[0.95rem]">
-                Three pillars operating as one bionic system — designed to deliver clarity, discipline, and long-term wealth creation.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
