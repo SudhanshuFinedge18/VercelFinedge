@@ -663,14 +663,15 @@ function OperatingModel() {
             {(() => {
               const fx = 720;
               const fy = 260;
-              const edges = [
-                -40, 10, 50, 85, 120, 155, 190, 220, 250,
-                280, 310, 340, 370, 400, 435, 470, 505, 545,
+              // Each entry = Y offset from focal on the LEFT edge. Right edge mirrors (-offset) so the line passes through focal — true perspective fan.
+              const offsets = [
+                -340, -300, -260, -220, -185, -150, -120, -95, -70, -50, -32, -16,
+                16, 32, 50, 70, 95, 120, 150, 185, 220, 260, 300, 340,
               ];
               const accent: Record<number, "purple" | "green" | "sky"> = {
-                3: "purple",
-                8: "sky",
-                13: "green",
+                4: "purple",
+                11: "sky",
+                19: "green",
               };
               const stroke = (c: string) =>
                 c === "green" ? "url(#opLineGreen)"
@@ -680,19 +681,23 @@ function OperatingModel() {
 
               return (
                 <g>
-                  {edges.map((ey, i) => {
+                  {offsets.map((off, i) => {
                     const accentColor = accent[i] as "purple" | "green" | "sky" | undefined;
                     const color: "neutral" | "purple" | "green" | "sky" = accentColor ?? "neutral";
                     const isAccent = accentColor !== undefined;
-                    const ctrlY = ey + (fy - ey) * 0.78;
-                    const dashed = !isAccent && i % 2 === 0;
-                    const op = isAccent ? 0.9 : 0.45 - Math.min(0.2, Math.abs(ey - fy) / 1400);
-                    const w = isAccent ? 1.1 : 0.9;
-                    const delay = Math.abs(i - edges.length / 2) * 60 + (isAccent ? 200 : 0);
+                    const yL = fy + off;
+                    const yR = fy - off;
+                    // Slight bow: control point pulled toward focal Y so the line curves gently as it passes through center
+                    const ctrlY = fy + off * 0.15;
+                    const dashed = !isAccent && i % 3 === 0;
+                    const distance = Math.abs(off);
+                    const op = isAccent ? 0.85 : 0.18 + Math.min(0.32, distance / 900);
+                    const w = isAccent ? 1.1 : 0.85;
+                    const delay = (offsets.length - distance / 20) * 25 + (isAccent ? 250 : 0);
                     return (
                       <path
                         key={`l${i}`}
-                        d={`M -80 ${ey} Q ${fx} ${ctrlY} 1520 ${ey}`}
+                        d={`M -120 ${yL} Q ${fx} ${ctrlY} 1560 ${yR}`}
                         stroke={stroke(color)}
                         strokeWidth={w}
                         fill="none"
