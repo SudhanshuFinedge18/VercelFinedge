@@ -610,95 +610,8 @@ const BIONIC_LAYERS = [
 function OperatingModel() {
   return (
     <section className="relative overflow-hidden border-y border-[#e8e6f0] bg-white">
-      {/* Curved perspective lines — Algolia-style */}
-      <svg
-        aria-hidden
-        viewBox="0 0 1440 760"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <defs>
-          <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
-            <stop offset="50%" stopColor="#b8c0d0" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
-            <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
-            <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {/* Tunnel perspective — upper curves bow down to horizon, lower curves bow up to horizon */}
-        {(() => {
-          const hy = 380; // horizon y
-          // Upper curves: edge y at left/right, all converge near horizon mid-point
-          const upper = [
-            { edge: 30, color: "neutral", dashed: true, w: 1, op: 0.35 },
-            { edge: 70, color: "neutral", dashed: false, w: 1, op: 0.4 },
-            { edge: 115, color: "neutral", dashed: true, w: 1, op: 0.45 },
-            { edge: 160, color: "purple", dashed: false, w: 1.1, op: 1 },
-            { edge: 205, color: "neutral", dashed: true, w: 1, op: 0.5 },
-            { edge: 250, color: "neutral", dashed: false, w: 1, op: 0.5 },
-            { edge: 295, color: "green", dashed: false, w: 1.1, op: 1 },
-            { edge: 330, color: "neutral", dashed: true, w: 1, op: 0.45 },
-          ];
-          // Lower curves: edge y at left/right, bow up to horizon
-          const lower = [
-            { edge: 430, color: "neutral", dashed: true, w: 1, op: 0.4 },
-            { edge: 470, color: "neutral", dashed: false, w: 1, op: 0.45 },
-            { edge: 520, color: "neutral", dashed: true, w: 1, op: 0.45 },
-            { edge: 580, color: "neutral", dashed: false, w: 1, op: 0.4 },
-            { edge: 650, color: "neutral", dashed: true, w: 1, op: 0.35 },
-            { edge: 730, color: "neutral", dashed: false, w: 1, op: 0.3 },
-          ];
-          const stroke = (c: string) =>
-            c === "green" ? "url(#opLineGreen)" : c === "purple" ? "url(#opLinePurple)" : "url(#opLineNeutral)";
-          return (
-            <>
-              {upper.map((l, i) => {
-                // valley at middle (horizon). Quadratic control point pulled past horizon for true U-curve.
-                const ctrlY = hy - (hy - l.edge) * 0.15; // control pulls toward horizon, slight overshoot
-                const d = `M -60 ${l.edge} Q 720 ${ctrlY} 1500 ${l.edge}`;
-                return (
-                  <path
-                    key={`u${i}`}
-                    d={d}
-                    stroke={stroke(l.color)}
-                    strokeWidth={l.w}
-                    fill="none"
-                    strokeDasharray={l.dashed ? "2 6" : undefined}
-                    opacity={l.op}
-                  />
-                );
-              })}
-              {lower.map((l, i) => {
-                const ctrlY = hy + (l.edge - hy) * 0.15;
-                const d = `M -60 ${l.edge} Q 720 ${ctrlY} 1500 ${l.edge}`;
-                return (
-                  <path
-                    key={`l${i}`}
-                    d={d}
-                    stroke={stroke(l.color)}
-                    strokeWidth={l.w}
-                    fill="none"
-                    strokeDasharray={l.dashed ? "2 6" : undefined}
-                    opacity={l.op}
-                  />
-                );
-              })}
-            </>
-          );
-        })()}
-      </svg>
-
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-        <header className="mx-auto max-w-4xl text-center">
+        <header className="relative z-10 mx-auto max-w-4xl text-center">
           <h2 className="text-balance font-display text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1a2347] sm:text-5xl lg:text-[3.2rem]">
             How Our Bionic Model Helps You Become a Better Investor
           </h2>
@@ -707,10 +620,84 @@ function OperatingModel() {
           </p>
         </header>
 
-        <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:mt-14 md:grid-cols-3 md:gap-6">
-          {BIONIC_LAYERS.map((layer) => (
-            <BionicPanel key={layer.label} layer={layer} align="left" />
-          ))}
+        {/* Convergence system — starts below heading; lines flow from left/right edges toward a focal point centred above the cards */}
+        <div className="relative mt-12 sm:mt-14">
+          <svg
+            aria-hidden
+            viewBox="0 0 1440 520"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute -inset-x-[10vw] -top-8 bottom-0 h-[calc(100%+2rem)] w-[calc(100%+20vw)]"
+          >
+            <defs>
+              <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#b8c0d0" stopOpacity="0" />
+                <stop offset="50%" stopColor="#b8c0d0" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#b8c0d0" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#4ec38a" stopOpacity="0" />
+                <stop offset="50%" stopColor="#4ec38a" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="#4ec38a" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0" />
+                <stop offset="50%" stopColor="#7d6fd1" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="opFocal" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#7d6fd1" stopOpacity="0.18" />
+                <stop offset="60%" stopColor="#7d6fd1" stopOpacity="0.04" />
+                <stop offset="100%" stopColor="#7d6fd1" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Subtle focal point — convergence zone above the card row */}
+            <circle cx="720" cy="320" r="180" fill="url(#opFocal)" />
+
+            {(() => {
+              const fx = 720;
+              const fy = 320;
+              const lines = [
+                { edge: 20,  color: "neutral", dashed: true,  w: 1,   op: 0.4 },
+                { edge: 60,  color: "neutral", dashed: false, w: 1,   op: 0.5 },
+                { edge: 105, color: "neutral", dashed: true,  w: 1,   op: 0.45 },
+                { edge: 150, color: "purple",  dashed: false, w: 1.1, op: 1 },
+                { edge: 195, color: "neutral", dashed: true,  w: 1,   op: 0.5 },
+                { edge: 240, color: "neutral", dashed: false, w: 1,   op: 0.5 },
+                { edge: 285, color: "green",   dashed: false, w: 1.1, op: 1 },
+                { edge: 325, color: "neutral", dashed: true,  w: 1,   op: 0.45 },
+                { edge: 370, color: "neutral", dashed: false, w: 1,   op: 0.4 },
+                { edge: 415, color: "neutral", dashed: true,  w: 1,   op: 0.35 },
+              ];
+              const stroke = (c: string) =>
+                c === "green" ? "url(#opLineGreen)" : c === "purple" ? "url(#opLinePurple)" : "url(#opLineNeutral)";
+              return (
+                <>
+                  {lines.map((l, i) => {
+                    const ctrlY = l.edge + (fy - l.edge) * 0.85;
+                    const d = `M -60 ${l.edge} Q ${fx} ${ctrlY} 1500 ${l.edge}`;
+                    return (
+                      <path
+                        key={`c${i}`}
+                        d={d}
+                        stroke={stroke(l.color)}
+                        strokeWidth={l.w}
+                        fill="none"
+                        strokeDasharray={l.dashed ? "2 6" : undefined}
+                        opacity={l.op}
+                      />
+                    );
+                  })}
+                </>
+              );
+            })()}
+          </svg>
+
+          <div className="relative z-10 mx-auto grid max-w-6xl gap-5 md:grid-cols-3 md:gap-6">
+            {BIONIC_LAYERS.map((layer) => (
+              <BionicPanel key={layer.label} layer={layer} align="left" />
+            ))}
+          </div>
         </div>
       </div>
     </section>
