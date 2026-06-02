@@ -551,13 +551,6 @@ function ProblemSection() {
               Wealth
             </span>
 
-            {/* "the gap" caption */}
-            <span
-              className="fold2-beat absolute left-5 rounded-full border border-white/70 bg-white/80 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55 shadow-sm backdrop-blur"
-              style={{ top: "52%", animationDelay: `${T.gap}ms` }}
-            >
-              The gap
-            </span>
 
             {/* Blocker chips — narrative groups */}
             {noiseGroup.map((b, i) => renderChip(b, T.noise + i * chipStagger))}
