@@ -618,33 +618,41 @@ function OperatingModel() {
         className="pointer-events-none absolute inset-0 h-full w-full"
       >
         <defs>
-          <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#c8cfdc" stopOpacity="0" />
-            <stop offset="50%" stopColor="#c8cfdc" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#c8cfdc" stopOpacity="0" />
+          <linearGradient id="opLineNeutral" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#b9c0d4" stopOpacity="0" />
+            <stop offset="35%" stopColor="#b9c0d4" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#b9c0d4" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="opLineGreen" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0" />
             <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.35" />
             <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="opLinePurple" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="opLinePurple" x1="1" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#6D58A8" stopOpacity="0" />
             <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.3" />
             <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {/* Lines converging toward upper-center */}
-        <path d="M -50 700 Q 720 240 1490 700" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
-        <path d="M -50 760 Q 720 300 1490 760" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
-        <path d="M -50 640 Q 720 200 1490 640" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" />
-        <path d="M -50 580 Q 720 180 1490 580" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
-        <path d="M -50 520 Q 720 160 1490 520" stroke="url(#opLinePurple)" strokeWidth="1" fill="none" />
-        <path d="M -50 460 Q 720 140 1490 460" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.45" />
-        <path d="M -50 400 Q 720 130 1490 400" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.5" />
-        <path d="M -50 340 Q 720 120 1490 340" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" opacity="0.7" />
-        <path d="M -50 280 Q 720 110 1490 280" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.35" />
+        {/* Algolia-style perspective: sweeping curves from upper corners toward lower-center */}
+        {/* Left side — curves sweeping from top-left down toward center */}
+        <path d="M -40 -20 Q 200 380 720 720" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
+        <path d="M -40 60 Q 240 420 720 760" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.7" />
+        <path d="M -40 140 Q 280 460 720 780" stroke="url(#opLineGreen)" strokeWidth="1" fill="none" />
+        <path d="M -40 220 Q 320 500 720 800" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
+        <path d="M -40 320 Q 360 540 720 820" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.45" />
+        <path d="M -40 440 Q 400 600 720 820" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
+        {/* Right side — mirror */}
+        <path d="M 1480 -20 Q 1240 380 720 720" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" />
+        <path d="M 1480 60 Q 1200 420 720 760" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.7" />
+        <path d="M 1480 140 Q 1160 460 720 780" stroke="url(#opLinePurple)" strokeWidth="1" fill="none" />
+        <path d="M 1480 220 Q 1120 500 720 800" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.55" />
+        <path d="M 1480 320 Q 1080 540 720 820" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" opacity="0.45" />
+        <path d="M 1480 440 Q 1040 600 720 820" stroke="url(#opLineNeutral)" strokeWidth="1" fill="none" strokeDasharray="2 6" opacity="0.4" />
       </svg>
+
+
+
 
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
         <header className="mx-auto max-w-4xl text-center">
