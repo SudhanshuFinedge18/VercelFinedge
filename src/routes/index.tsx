@@ -681,7 +681,7 @@ function OperatingModel() {
               return (
                 <g>
                   {edges.map((ey, i) => {
-                    const color = accent[i] ?? "neutral";
+                    const color: "neutral" | "purple" | "green" | "sky" = accent[i] ?? "neutral";
                     const isAccent = color !== "neutral";
                     const ctrlY = ey + (fy - ey) * 0.78;
                     const dashed = !isAccent && i % 2 === 0;
