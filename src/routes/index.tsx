@@ -963,10 +963,9 @@ function OperatingModel() {
 
         {/* Radar + cards */}
         <div className="relative mt-14">
-          {/* Semicircular radar backdrop — desktop */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-0 hidden lg:block">
           {/* Semicircular radar — desktop, prominent */}
           <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+
             {/* Soft color wash anchored at the radar origin */}
             <div
               className="absolute left-1/2 bottom-[-10%] h-[110%] w-[95%] -translate-x-1/2 rounded-full blur-3xl"
