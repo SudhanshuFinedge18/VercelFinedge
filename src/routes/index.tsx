@@ -1233,29 +1233,29 @@ const RECOGNITIONS = [
     description: "Honoured DiA as the Most Innovative Wealth Planning Tool.",
   },
   {
-    name: "Franklin Templeton 2018",
+    name: "Franklin Templeton",
     logo: franklinLogo.url,
-    description: "Recognised for excellence in mutual fund distribution and advisory.",
+    description: "Advisor of the Year (2018) Most Innovative Investing Platform (2024)",
   },
   {
-    name: "IIM Calcutta",
-    logo: iimcLogo.url,
-    description: "Featured as a case study in wealth-tech innovation and growth.",
-  },
-  {
-    name: "CNBC TV18",
+    name: "CNBCTV - 2018",
     logo: cnbcLogo.url,
-    description: "Spotlighted on national television for redefining financial planning.",
+    description: "Received the Jury Award for Financial Advisory.",
   },
   {
-    name: "Great Place To Work Certified",
+    name: "IIM Calcutta - 2019",
+    logo: iimcLogo.url,
+    description: "Our bionic investing model was featured as a case study in their curriculum.",
+  },
+  {
+    name: "Great Place to Work - 2023",
     logo: gptwLogo.url,
-    description: "Certified for an exceptional culture of trust, pride and camaraderie.",
+    description: "Certified as one of India's most trusted workplaces.",
   },
   {
-    name: "ET Edge Bharat's Best A Billion",
+    name: "ET Edge - Bharat's Best to a Billion 2026",
     logo: etedgeLogo.url,
-    description: "Awarded among India's most promising brands shaping a billion lives.",
+    description: "Recognised by ET Edge as a high growth brand.",
   },
 ];
 
