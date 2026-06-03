@@ -429,8 +429,8 @@ const BIONIC_LAYERS = [
     color: "#2BB6A6", // aqua / soft green
     soft: "rgba(43,182,166,0.14)",
     number: "03",
-    tag: "Enterprise-Wide AI Deployment",
-    label: "Intelligence Layer",
+    tag: "Intelligence Layer",
+    label: "Enterprise-Wide AI Deployment",
     bullets: [
       "AI-assisted review quality",
       "Pattern detection",
