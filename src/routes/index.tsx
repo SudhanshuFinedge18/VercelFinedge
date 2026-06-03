@@ -978,7 +978,7 @@ function OperatingModel() {
   // viewBox 1180 x 540, arc center at (590, 470), radius 360
   // angles: left 135°, top 90°, right 45° (measured from +x axis, going up)
   // → top card center (590, 110); left (335, 215); right (845, 215)
-  const CARD_W = 236;
+  const CARD_W = 216;
   const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
 
   return (
@@ -1098,7 +1098,7 @@ function OperatingModel() {
         </div>
       </div>
 
-      <div className="h-8 lg:h-10" />
+      <div className="h-4 lg:h-4" />
     </section>
   );
 }
@@ -1122,7 +1122,7 @@ function BionicCard({
 }) {
   return (
     <div
-      className="group relative rounded-2xl border bg-white/65 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5"
+      className="group relative rounded-2xl border bg-white/65 p-3.5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5"
       style={{
         borderColor: "rgba(20,30,60,0.08)",
         boxShadow:
@@ -1167,7 +1167,7 @@ function BionicCard({
 
 function BionicCoreOrb() {
   return (
-    <div className="relative h-[170px] w-[170px]" style={{ animation: "om-orb-pulse 6s ease-in-out infinite" }}>
+    <div className="relative h-[150px] w-[150px]" style={{ animation: "om-orb-pulse 6s ease-in-out infinite" }}>
       {/* Soft outer halo */}
       <div
         aria-hidden
