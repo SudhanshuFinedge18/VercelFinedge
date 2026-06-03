@@ -205,92 +205,90 @@ function RotatingWords() {
   );
 }
 
-function HeroAura() {
+function HeroRadar() {
+  // Ambient revolving radar — quiet metaphor for continuous monitoring.
+  // Origin (0,0) is the radar center; SVG bleeds off the right edge.
+  const blips: Array<{ x: number; y: number; r: number; o: number; pulse?: boolean }> = [
+    { x: -120, y: -90, r: 2.5, o: 0.9, pulse: true }, // closest to center → pulses
+    { x: 260,  y: 140, r: 3,   o: 0.7 },
+    { x: -340, y: 220, r: 2.5, o: 0.55 },
+    { x: 380,  y: -260, r: 2, o: 0.6 },
+  ];
+
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-background"
       aria-hidden
     >
-      {/* Clean off-white base */}
-      <div className="absolute inset-0 bg-[#FAFBFC]" />
-
-      {/* Atmospheric glow blobs — soft aqua, blue, muted purple */}
-      <div
-        className="absolute -right-[10%] top-[20%] h-[55%] w-[55%] rounded-full opacity-60 blur-[110px] sm:opacity-70"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, #BFE3DB 0%, rgba(191,227,219,0) 70%)",
-        }}
-      />
-      <div
-        className="absolute right-[5%] top-[45%] h-[60%] w-[60%] rounded-full opacity-50 blur-[120px] sm:opacity-60"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, #C8D3F0 0%, rgba(200,211,240,0) 70%)",
-        }}
-      />
-      <div
-        className="absolute -bottom-[15%] right-[15%] h-[50%] w-[55%] rounded-full opacity-40 blur-[120px] sm:opacity-50"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, #D4C8EC 0%, rgba(212,200,236,0) 70%)",
-        }}
-      />
-
-      {/* Abstract glassy ribbon — rising from lower-left to upper-right */}
+      {/* Oversized radar anchored to right edge, vertically centered */}
       <svg
-        className="absolute inset-0 h-full w-full opacity-80 sm:opacity-90"
-        viewBox="0 0 1440 800"
-        preserveAspectRatio="xMidYMid slice"
+        viewBox="-500 -500 1000 1000"
         xmlns="http://www.w3.org/2000/svg"
+        className="absolute top-1/2 -right-[28%] h-[140vh] w-[140vh] -translate-y-1/2 lg:-right-[20%]"
       >
         <defs>
-          <linearGradient id="ribbon-a" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#A8D8CD" stopOpacity="0" />
-            <stop offset="35%" stopColor="#A8D8CD" stopOpacity="0.55" />
-            <stop offset="70%" stopColor="#9FB4E8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#B9A8E0" stopOpacity="0.45" />
+          <radialGradient id="hero-radar-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"  stopColor="oklch(0.95 0.025 160)" stopOpacity="0.55" />
+            <stop offset="70%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="hero-radar-sweep-grad" x1="1" y1="0" x2="0" y2="0">
+            {/* leading edge (x=1) deep forest green → trailing edge transparent */}
+            <stop offset="0%"   stopColor="var(--green, #0d3c41)" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="var(--green, #0d3c41)" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="ribbon-b" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#C9E4DC" stopOpacity="0" />
-            <stop offset="50%" stopColor="#B6C9EE" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#D2C2EC" stopOpacity="0.55" />
-          </linearGradient>
-          <linearGradient id="ribbon-c" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#DDEFE6" stopOpacity="0" />
-            <stop offset="60%" stopColor="#DCE5F6" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#E5DCF2" stopOpacity="0.6" />
-          </linearGradient>
-          <filter id="ribbon-blur" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="14" />
-          </filter>
-          <filter id="ribbon-blur-soft" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="28" />
-          </filter>
         </defs>
 
-        {/* Wide diffused base ribbon */}
-        <path
-          d="M-50,720 C300,680 560,580 820,460 C1080,340 1280,240 1500,160 L1500,820 L-50,820 Z"
-          fill="url(#ribbon-c)"
-          filter="url(#ribbon-blur-soft)"
-        />
-        {/* Mid ribbon */}
-        <path
-          d="M-50,680 C280,640 540,540 800,420 C1060,300 1280,190 1500,110 L1500,820 L-50,820 Z"
-          fill="url(#ribbon-b)"
-          filter="url(#ribbon-blur)"
-        />
-        {/* Foreground ribbon — the upward arc */}
-        <path
-          d="M-50,640 C260,620 520,520 780,400 C1040,280 1260,170 1500,90 L1500,820 L-50,820 Z"
-          fill="url(#ribbon-a)"
-          filter="url(#ribbon-blur)"
-        />
+        {/* Halo */}
+        <circle cx="0" cy="0" r="500" fill="url(#hero-radar-halo)" />
+
+        {/* Concentric rings */}
+        {[80, 160, 240, 320, 400, 480].map((r) => (
+          <circle
+            key={r}
+            cx="0"
+            cy="0"
+            r={r}
+            fill="none"
+            stroke="oklch(0.86 0.012 160)"
+            strokeWidth="0.6"
+            opacity="0.55"
+          />
+        ))}
+
+        {/* Crosshairs */}
+        <line x1="-500" y1="0" x2="500" y2="0" stroke="oklch(0.9 0.01 160)" strokeWidth="0.4" />
+        <line x1="0" y1="-500" x2="0" y2="500" stroke="oklch(0.9 0.01 160)" strokeWidth="0.4" />
+
+        {/* Revolving sweep wedge — 45° pie slice, full 360° in 6s */}
+        <g className="hero-radar-sweep" style={{ transformOrigin: "0 0" }}>
+          <path
+            d="M 0 0 L 500 0 A 500 500 0 0 0 354 -354 Z"
+            fill="url(#hero-radar-sweep-grad)"
+          />
+        </g>
+
+        {/* Blips */}
+        {blips.map((b, i) => (
+          <circle
+            key={i}
+            cx={b.x}
+            cy={b.y}
+            r={b.r}
+            fill="var(--green, #0d3c41)"
+            opacity={b.o}
+            className={b.pulse ? "hero-radar-pulse" : undefined}
+          />
+        ))}
+
+        {/* Center pip */}
+        <circle cx="0" cy="0" r="3.5" fill="var(--green, #0d3c41)" />
       </svg>
 
-      {/* Top fade to keep nav crisp */}
-      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FAFBFC] to-transparent" />
+      {/* Edge masking — fade radar into the page background */}
+      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-background to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
     </div>
   );
 }
