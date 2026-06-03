@@ -106,7 +106,7 @@ function HomePage() {
         <Hero />
         <ProblemSection />
         <OperatingModel />
-        
+        <FivePsFramework />
         <OutcomePillars />
 
         <WhoFor />
@@ -2891,31 +2891,26 @@ const FIVE_PS = [
     n: "01",
     title: "People",
     body: "Expert-led guidance from dedicated Investment Managers.",
-    Icon: Users,
   },
   {
     n: "02",
     title: "Personalisation",
-    body: "Portfolios aligned to your life, goals, and financial reality.",
-    Icon: UserCog,
+    body: "Portfolios aligned to your life, goals, timelines, cash flows and risk comfort.",
   },
   {
     n: "03",
     title: "Purpose",
     body: "Goal-based investing brings clarity, commitment, and better decisions.",
-    Icon: Target,
   },
   {
     n: "04",
     title: "Process",
-    body: "A disciplined review and decision framework reduces noise and impulsive action.",
-    Icon: ClipboardCheck,
+    body: "A disciplined review and decision framework helps reduce noise, emotional reactions, and impulsive action.",
   },
   {
     n: "05",
     title: "Platform",
-    body: "Technology that enables visibility, collaboration, continuity, and intelligent support.",
-    Icon: MonitorSmartphone,
+    body: "Technology that enables visibility, collaboration, continuity, and intelligent support throughout the investing journey.",
   },
 ];
 
@@ -2940,7 +2935,7 @@ function FivePsFramework() {
           }
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -2951,115 +2946,103 @@ function FivePsFramework() {
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            The 5P Investing Framework
-          </h2>
-          <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-            The thinking behind our bionic model and the discipline behind better investing outcomes.
-          </p>
-        </div>
-
-        {/* Desktop: cards with arrow connectors */}
-        <div className="mt-14 hidden lg:flex lg:items-stretch lg:justify-between">
-          {FIVE_PS.map((p, i) => (
-            <Fragment key={p.n}>
-              <FivePCard p={p} index={i} inView={inView} />
-              {i < FIVE_PS.length - 1 && (
-                <div
-                  className="flex flex-1 items-center px-2 transition-opacity duration-700 ease-out"
-                  style={{
-                    opacity: inView ? 1 : 0,
-                    transitionDelay: `${i * 120 + 200}ms`,
-                  }}
-                  aria-hidden
-                >
-                  <span className="h-px flex-1 bg-border" />
-                  <span className="mx-1 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-[#4FA896] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </span>
-                  <span className="h-px flex-1 bg-border" />
-                </div>
-              )}
-            </Fragment>
-          ))}
-        </div>
-
-        {/* Mobile / tablet stacked cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
-          {FIVE_PS.map((p, i) => (
-            <FivePCard key={p.n} p={p} index={i} inView={inView} />
-          ))}
-        </div>
-
-
-        {/* Footer gradient line + tagline */}
-        <div className="mt-16 flex flex-col items-center">
-          <div className="flex w-full max-w-4xl items-center gap-3">
-            <span
-              className="h-px flex-1"
-              style={{
-                background:
-                  "linear-gradient(to right, transparent, #6FBFAE 50%, #4FA896)",
-              }}
-            />
-            <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#4FA896]">
-              <path
-                d="M12 2 L13.6 10.4 L22 12 L13.6 13.6 L12 22 L10.4 13.6 L2 12 L10.4 10.4 Z"
-                fill="currentColor"
-                opacity="0.9"
-              />
-            </svg>
-            <span
-              className="h-px flex-1"
-              style={{
-                background:
-                  "linear-gradient(to right, #4FA896, #6B8DC9 50%, transparent)",
-              }}
-            />
+          <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-[#4FA896]">
+            Our Investing Philosophy
           </div>
-          <p className="mt-6 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground">
-            Together, these five pillars help transform investing from scattered activity into a structured wealth-creation journey.
+          <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            The 5 Ps Framework
+          </h2>
+          <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+            Our bionic model, powered by the 5P investing framework, keeps every
+            investment plan goal-led, personalised, process-driven, and aligned
+            to the client's best interests, with no sales targets and no
+            product pushing.
           </p>
+        </div>
+
+        {/* Desktop / tablet: overlapping dark circles */}
+        <div className="mt-16 hidden md:block">
+          <div className="relative flex items-stretch justify-center">
+            {FIVE_PS.map((p, i) => (
+              <div
+                key={p.n}
+                className="relative flex-1 transition-all duration-700 ease-out"
+                style={{
+                  marginLeft: i === 0 ? 0 : "-6%",
+                  zIndex: 10 + i,
+                  opacity: inView ? 1 : 0,
+                  transform: inView ? "translateY(0)" : "translateY(24px)",
+                  transitionDelay: `${i * 120}ms`,
+                }}
+              >
+                <FivePCircle p={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile: stacked cards */}
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:hidden">
+          {FIVE_PS.map((p, i) => (
+            <article
+              key={p.n}
+              className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[#0a1740] via-[#0d1f55] to-[#050d2b] p-6 text-center text-white transition-all duration-700 ease-out"
+              style={{
+                opacity: inView ? 1 : 0,
+                transform: inView ? "translateY(0)" : "translateY(20px)",
+                transitionDelay: `${i * 100}ms`,
+              }}
+            >
+              <div className="text-sm font-medium text-white/60">{p.n}</div>
+              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight">
+                {p.title}
+              </h3>
+              <span aria-hidden className="mx-auto mt-3 block h-px w-10 bg-white/30" />
+              <p className="mt-3 text-[13.5px] leading-[1.6] text-white/70">
+                {p.body}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function FivePCard({
+function FivePCircle({
   p,
-  index = 0,
-  inView = true,
 }: {
-  p: { n: string; title: string; body: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
-  index?: number;
-  inView?: boolean;
+  p: { n: string; title: string; body: string };
 }) {
-  const Icon = p.Icon;
   return (
-    <article
-      className="group relative flex w-full flex-col items-center rounded-2xl border border-border bg-white p-6 text-center transition-all duration-700 ease-out hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-25px_rgba(20,20,50,0.18)] lg:w-[180px] lg:flex-none xl:w-[200px]"
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? "translateX(0)" : "translateX(-32px)",
-        transitionDelay: `${index * 120}ms`,
-        transitionProperty: "opacity, transform, box-shadow",
-      }}
-    >
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F2F6FB] text-[#4FA896]">
-        <Icon className="h-7 w-7" strokeWidth={1.6} />
+    <div className="relative aspect-square w-full">
+      {/* Circle */}
+      <div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 35% 30%, #1a2f7a 0%, #0d1f55 35%, #050d2b 75%, #02061a 100%)",
+          boxShadow:
+            "inset 0 0 60px rgba(0,0,0,0.5), 0 10px 40px -10px rgba(5,13,43,0.6)",
+        }}
+      />
+      {/* Content */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-[14%] text-center text-white">
+        <h3 className="font-display text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
+          {p.title}
+        </h3>
+        <span aria-hidden className="mt-2 block h-px w-8 bg-white/40" />
+        <p className="mt-3 text-[10px] leading-[1.5] text-white/75 sm:text-[11px] lg:text-[12.5px]">
+          {p.body}
+        </p>
+        <div className="mt-3 text-[10px] font-medium tracking-[0.15em] text-white/50 sm:text-[11px]">
+          {p.n}
+        </div>
       </div>
-      <div className="mt-5 text-[15px] font-medium text-[#4FA896]">{p.n}</div>
-      <h3 className="mt-1 font-display text-[20px] font-semibold tracking-tight text-foreground">
-        {p.title}
-      </h3>
-      <span aria-hidden className="mt-3 block h-px w-6 bg-border" />
-      <p className="mt-4 text-[13.5px] leading-[1.6] text-muted-foreground">
-        {p.body}
-      </p>
-    </article>
+    </div>
   );
 }
+
 
 
 
