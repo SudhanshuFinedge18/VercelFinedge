@@ -303,16 +303,16 @@ function HeroAura() {
 function ProblemSection() {
   // Problem blocks drift in from above like slow raindrops and settle around
   // the central question. Positions are tuned so nothing overlaps the text.
-  type Block = { label: string; top: string; left: string; rot: number };
+  type Block = { label: string; desc: string; icon: string; top: string; left: string; rot: number };
   const blocks: Block[] = [
-    { label: "Too much market noise",     top: "6%",  left: "8%",  rot: -3 },
-    { label: "Return chasing",            top: "12%", left: "62%", rot: 2  },
-    { label: "Product-first advice",      top: "22%", left: "82%", rot: -2 },
-    { label: "Emotional decisions",       top: "26%", left: "4%",  rot: 3  },
-    { label: "No clear structure",        top: "74%", left: "6%",  rot: 2  },
-    { label: "Delayed reviews",           top: "80%", left: "72%", rot: -2 },
-    { label: "Finfluencer-driven choices",top: "88%", left: "30%", rot: 3  },
-    { label: "Comparison and FOMO",       top: "70%", left: "82%", rot: -3 },
+    { label: "Market noise",          desc: "Too many opinions, too little signal.",        icon: "📈", top: "2%",  left: "2%",  rot: -3 },
+    { label: "Return chasing",        desc: "Yesterday's winners rarely repeat.",           icon: "🎯", top: "4%",  left: "70%", rot: 2  },
+    { label: "Product-first advice",  desc: "Sold what pays, not what fits.",               icon: "🏷️", top: "26%", left: "84%", rot: -2 },
+    { label: "Emotional decisions",   desc: "Fear and greed override the plan.",            icon: "💭", top: "24%", left: "0%",  rot: 3  },
+    { label: "No clear structure",    desc: "Investments without a framework drift.",       icon: "🧭", top: "72%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Portfolios go years without a check-in.",      icon: "⏳", top: "78%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Tips from feeds, not from fundamentals.",      icon: "📱", top: "88%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's portfolio shapes yours.",       icon: "👀", top: "70%", left: "84%", rot: -3 },
   ];
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -355,19 +355,26 @@ function ProblemSection() {
 
           {/* Falling problem blocks */}
           {blocks.map((b, i) => (
-            <span
+            <div
               key={b.label}
-              className="fold2-drop absolute inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3.5 py-1.5 text-[0.72rem] font-medium text-foreground/75 shadow-[0_18px_36px_-24px_rgba(30,50,90,0.45),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md sm:text-[0.78rem]"
+              className="fold2-drop absolute w-[180px] rounded-2xl border border-border bg-white/95 p-3.5 text-left shadow-[0_18px_36px_-20px_rgba(30,50,90,0.35),0_2px_6px_-2px_rgba(30,50,90,0.08)] backdrop-blur-md sm:w-[200px]"
               style={{
                 top: b.top,
                 left: b.left,
                 ["--blk-rot" as string]: `${b.rot}deg`,
-                animationDelay: `${600 + i * 220}ms`,
+                animationDelay: `${2400 + i * 180}ms`,
               }}
             >
-              <span aria-hidden className="h-1 w-1 rounded-full bg-foreground/30" />
-              {b.label}
-            </span>
+              <div className="mb-1.5 flex items-center gap-2">
+                <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-[color:var(--muted)] text-sm">
+                  {b.icon}
+                </span>
+                <span className="font-display text-[0.88rem] font-semibold tracking-tight text-foreground">
+                  {b.label}
+                </span>
+              </div>
+              <p className="text-[0.72rem] leading-snug text-muted-foreground">{b.desc}</p>
+            </div>
           ))}
 
           {/* Centered narrative */}
