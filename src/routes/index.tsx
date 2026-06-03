@@ -303,16 +303,16 @@ function HeroAura() {
 function ProblemSection() {
   // Problem blocks drift in from above like slow raindrops and settle around
   // the central question. Positions are tuned so nothing overlaps the text.
-  type Block = { label: string; desc: string; icon: string; top: string; left: string; rot: number };
+  type Block = { label: string; desc: string; top: string; left: string; rot: number };
   const blocks: Block[] = [
-    { label: "Market noise",          desc: "Too many opinions, too little signal.",        icon: "📈", top: "2%",  left: "2%",  rot: -3 },
-    { label: "Return chasing",        desc: "Yesterday's winners rarely repeat.",           icon: "🎯", top: "4%",  left: "70%", rot: 2  },
-    { label: "Product-first advice",  desc: "Sold what pays, not what fits.",               icon: "🏷️", top: "26%", left: "84%", rot: -2 },
-    { label: "Emotional decisions",   desc: "Fear and greed override the plan.",            icon: "💭", top: "24%", left: "0%",  rot: 3  },
-    { label: "No clear structure",    desc: "Investments without a framework drift.",       icon: "🧭", top: "72%", left: "1%",  rot: 2  },
-    { label: "Delayed reviews",       desc: "Portfolios go years without a check-in.",      icon: "⏳", top: "78%", left: "72%", rot: -2 },
-    { label: "Finfluencer choices",   desc: "Tips from feeds, not from fundamentals.",      icon: "📱", top: "88%", left: "26%", rot: 3  },
-    { label: "Comparison & FOMO",     desc: "Someone else's portfolio shapes yours.",       icon: "👀", top: "70%", left: "84%", rot: -3 },
+    { label: "Market noise",          desc: "Too many opinions, too little signal.",        top: "2%",  left: "2%",  rot: -3 },
+    { label: "Return chasing",        desc: "Yesterday's winners rarely repeat.",           top: "4%",  left: "70%", rot: 2  },
+    { label: "Product-first advice",  desc: "Sold what pays, not what fits.",               top: "26%", left: "84%", rot: -2 },
+    { label: "Emotional decisions",   desc: "Fear and greed override the plan.",            top: "24%", left: "0%",  rot: 3  },
+    { label: "No clear structure",    desc: "Investments without a framework drift.",       top: "72%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Portfolios go years without a check-in.",      top: "78%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Tips from feeds, not from fundamentals.",      top: "88%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's portfolio shapes yours.",       top: "70%", left: "84%", rot: -3 },
   ];
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -365,10 +365,7 @@ function ProblemSection() {
                 animationDelay: `${2400 + i * 180}ms`,
               }}
             >
-              <div className="mb-1.5 flex items-center gap-2">
-                <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-[color:var(--muted)] text-sm">
-                  {b.icon}
-                </span>
+              <div className="mb-1.5">
                 <span className="font-display text-[0.88rem] font-semibold tracking-tight text-foreground">
                   {b.label}
                 </span>
@@ -386,8 +383,8 @@ function ProblemSection() {
               Information, tools, and investment access are everywhere. Investing has never been easier.
             </p>
             <p
-              className="fold2-beat fold2-beat-slow mt-8 text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-[2.25rem] lg:text-[2.625rem]"
-              style={{ animationDelay: `1400ms` }}
+              className="fold2-beat fold2-beat-slow mt-8 text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
+              style={{ animationDelay: `2400ms` }}
             >
               Then why does creating wealth{" "}
               <span className="text-[color:var(--pop-mint)]">feel so difficult</span>?
