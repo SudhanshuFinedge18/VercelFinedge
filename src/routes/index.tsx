@@ -1154,13 +1154,14 @@ function OperatingModel() {
         </div>
 
         {/* Better Investor Outcomes strip */}
-        <div className="relative z-10 mt-10 lg:mt-6">
+        <div className="relative z-10 mt-16 lg:mt-14">
           <div
-            className="mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
+            className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
               borderColor: "rgba(20,30,60,0.10)",
               background:
                 "linear-gradient(90deg, rgba(168,230,207,0.18) 0%, rgba(214,200,255,0.16) 50%, rgba(168,222,232,0.18) 100%)",
+              backgroundSize: "200% 100%",
               boxShadow:
                 "0 1px 0 rgba(255,255,255,0.7) inset, 0 10px 30px -18px rgba(20,30,60,0.25)",
             }}
@@ -1168,7 +1169,7 @@ function OperatingModel() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
                 <span
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[15px]"
+                  className="outcomes-badge inline-flex h-8 w-8 items-center justify-center rounded-full text-[15px]"
                   style={{
                     background: "linear-gradient(135deg,#A8E6CF,#7FD1B9)",
                     color: "#0f3d2e",
@@ -1188,11 +1189,16 @@ function OperatingModel() {
                   "Deeper Insights",
                   "More Consistent Portfolio Guidance",
                 ].map((item, i) => (
-                  <li key={item} className="flex items-center gap-2">
+                  <li
+                    key={item}
+                    className="outcomes-item flex items-center gap-2"
+                    style={{ animationDelay: `${300 + i * 120}ms` }}
+                  >
                     <span
-                      className="h-1.5 w-1.5 rounded-full"
+                      className="outcomes-dot h-1.5 w-1.5 rounded-full"
                       style={{
                         background: ["#7FD1B9", "#B7A6F0", "#7CC6E8", "#F0C28E"][i],
+                        animationDelay: `${600 + i * 200}ms`,
                       }}
                       aria-hidden
                     />
@@ -1203,6 +1209,7 @@ function OperatingModel() {
             </div>
           </div>
         </div>
+
       </div>
 
       <div className="h-8 lg:h-10" />
