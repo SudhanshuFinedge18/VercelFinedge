@@ -1009,22 +1009,22 @@ function OperatingModel() {
               </radialGradient>
             </defs>
 
-            {/* Orbital semi-circle rings around the core (cx=590, cy=470) */}
-            <path d="M 230 470 A 360 360 0 0 1 950 470" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 310 470 A 280 280 0 0 1 870 470" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 390 470 A 200 200 0 0 1 790 470" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
+            {/* Orbital semi-circle rings around the core (cx=590, cy=380) */}
+            <path d="M 270 380 A 320 320 0 0 1 910 380" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 340 380 A 250 250 0 0 1 840 380" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 410 380 A 170 170 0 0 1 770 380" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
 
             {/* Subtle arc highlights aligned with each card's orbit */}
             <path
               id="om-arc-left"
-              d="M 230 470 A 360 360 0 0 1 590 110"
+              d="M 270 380 A 320 320 0 0 1 590 60"
               fill="none"
               stroke="rgba(63,169,114,0.28)"
               strokeWidth="1.1"
             />
             <path
               id="om-arc-right"
-              d="M 590 110 A 360 360 0 0 1 950 470"
+              d="M 590 60 A 320 320 0 0 1 910 380"
               fill="none"
               stroke="rgba(43,182,166,0.28)"
               strokeWidth="1.1"
@@ -1032,7 +1032,7 @@ function OperatingModel() {
             {/* small accent at top crown */}
             <path
               id="om-arc-top"
-              d="M 470 130 A 360 360 0 0 1 710 130"
+              d="M 490 80 A 320 320 0 0 1 690 80"
               fill="none"
               stroke="rgba(109,116,216,0.30)"
               strokeWidth="1.1"
@@ -1066,14 +1066,14 @@ function OperatingModel() {
           {/* Bottom-left card (Human Expertise) — lower on the arc */}
           <div
             className="absolute"
-            style={{ left: 24, top: 150, width: CARD_W }}
+            style={{ left: 40, top: 120, width: CARD_W }}
           >
             <BionicCard {...cards[0]} />
           </div>
           {/* Bottom-right card (Intelligence Layer) — lower on the arc */}
           <div
             className="absolute"
-            style={{ right: 24, top: 150, width: CARD_W }}
+            style={{ right: 40, top: 120, width: CARD_W }}
           >
             <BionicCard {...cards[2]} />
           </div>
@@ -1081,7 +1081,7 @@ function OperatingModel() {
           {/* Central Bionic Core — beneath the cards, sitting on the arc base */}
           <div
             className="absolute"
-            style={{ left: "50%", top: 470, transform: "translate(-50%, -50%)" }}
+            style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
           >
             <BionicCoreOrb />
           </div>
@@ -1167,7 +1167,7 @@ function BionicCard({
 
 function BionicCoreOrb() {
   return (
-    <div className="relative h-[200px] w-[200px]" style={{ animation: "om-orb-pulse 6s ease-in-out infinite" }}>
+    <div className="relative h-[170px] w-[170px]" style={{ animation: "om-orb-pulse 6s ease-in-out infinite" }}>
       {/* Soft outer halo */}
       <div
         aria-hidden
