@@ -1292,7 +1292,7 @@ function RecognitionsMarquee() {
                   <div className="text-sm sm:text-base font-semibold text-[#0B1220] leading-tight whitespace-normal">
                     {item.name}
                   </div>
-                  <p className="mt-1 text-xs sm:text-[13px] leading-snug text-[#0B1220]/70 whitespace-normal line-clamp-2">
+                  <p className="mt-1 text-xs sm:text-[13px] leading-snug text-[#0B1220]/70 break-words line-clamp-2 overflow-hidden">
                     {item.description}
                   </p>
                 </div>
