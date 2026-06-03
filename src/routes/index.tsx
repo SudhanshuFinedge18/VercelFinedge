@@ -928,6 +928,79 @@ function OrbitalCore() {
   );
 }
 
+function RadarBackdrop() {
+  // Radar centered on the Bionic Core position. On desktop the orb sits roughly
+  // at the horizontal center, ~86% down the visual stage. We anchor the radar
+  // there and let it bleed softly into the fold via low-opacity layers.
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Faint blueprint grid across the whole fold */}
+      <svg className="absolute inset-0 h-full w-full opacity-[0.35]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="radar-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(30,60,110,0.07)" strokeWidth="1" />
+          </pattern>
+          <radialGradient id="radar-grid-fade" cx="50%" cy="78%" r="55%">
+            <stop offset="0%" stopColor="#000" stopOpacity="1" />
+            <stop offset="70%" stopColor="#000" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#000" stopOpacity="0" />
+          </radialGradient>
+          <mask id="radar-grid-mask">
+            <rect width="100%" height="100%" fill="url(#radar-grid-fade)" />
+          </mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#radar-grid)" mask="url(#radar-grid-mask)" />
+      </svg>
+
+      {/* Radar dish — concentric rings, crosshairs, sweep — centered on the orb */}
+      <div
+        className="absolute"
+        style={{
+          left: "50%",
+          top: "78%",
+          width: 720,
+          height: 720,
+          transform: "translate(-50%, -50%)",
+        }}
+      >
+        {/* concentric rings */}
+        <svg viewBox="0 0 720 720" className="absolute inset-0 h-full w-full">
+          <g fill="none" stroke="rgba(40,80,140,0.16)" strokeWidth="1">
+            <circle cx="360" cy="360" r="120" />
+            <circle cx="360" cy="360" r="200" strokeDasharray="3 5" />
+            <circle cx="360" cy="360" r="280" />
+            <circle cx="360" cy="360" r="350" strokeDasharray="3 7" opacity="0.7" />
+          </g>
+          {/* crosshairs */}
+          <g stroke="rgba(40,80,140,0.18)" strokeWidth="1">
+            <line x1="10" y1="360" x2="710" y2="360" strokeDasharray="2 6" />
+            <line x1="360" y1="10" x2="360" y2="710" strokeDasharray="2 6" />
+          </g>
+          {/* faint center dot */}
+          <circle cx="360" cy="360" r="3" fill="rgba(43,182,166,0.55)" />
+        </svg>
+
+        {/* Rotating sweep wedge (conic gradient masked to a circle) */}
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "conic-gradient(from 0deg, rgba(43,182,166,0.28) 0deg, rgba(43,182,166,0.08) 25deg, rgba(43,182,166,0) 60deg, rgba(43,182,166,0) 360deg)",
+            WebkitMaskImage:
+              "radial-gradient(circle at center, black 0%, black 48%, transparent 49%)",
+            maskImage:
+              "radial-gradient(circle at center, black 0%, black 48%, transparent 49%)",
+            animation: "radar-spin 8s linear infinite",
+            transformOrigin: "center",
+            mixBlendMode: "multiply",
+            opacity: 0.9,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function OperatingModel() {
   const cards = [
     {
