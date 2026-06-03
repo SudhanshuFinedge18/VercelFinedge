@@ -1227,12 +1227,36 @@ function OperatingModel() {
 
 
 const RECOGNITIONS = [
-  { name: "ETBFSI FinNext Awards", logo: etbfsiLogo.url },
-  { name: "Franklin Templeton 2018", logo: franklinLogo.url },
-  { name: "IIM Calcutta", logo: iimcLogo.url },
-  { name: "CNBC TV18", logo: cnbcLogo.url },
-  { name: "Great Place To Work Certified", logo: gptwLogo.url },
-  { name: "ET Edge Bharat's Best A Billion", logo: etedgeLogo.url },
+  {
+    name: "ETBFSI FinNext Awards 2025",
+    logo: etbfsiLogo.url,
+    description: "Honoured DiA as the Most Innovative Wealth Planning Tool.",
+  },
+  {
+    name: "Franklin Templeton 2018",
+    logo: franklinLogo.url,
+    description: "Recognised for excellence in mutual fund distribution and advisory.",
+  },
+  {
+    name: "IIM Calcutta",
+    logo: iimcLogo.url,
+    description: "Featured as a case study in wealth-tech innovation and growth.",
+  },
+  {
+    name: "CNBC TV18",
+    logo: cnbcLogo.url,
+    description: "Spotlighted on national television for redefining financial planning.",
+  },
+  {
+    name: "Great Place To Work Certified",
+    logo: gptwLogo.url,
+    description: "Certified for an exceptional culture of trust, pride and camaraderie.",
+  },
+  {
+    name: "ET Edge Bharat's Best A Billion",
+    logo: etedgeLogo.url,
+    description: "Awarded among India's most promising brands shaping a billion lives.",
+  },
 ];
 
 function RecognitionsMarquee() {
@@ -1255,16 +1279,23 @@ function RecognitionsMarquee() {
               "linear-gradient(90deg, rgba(168,222,232,0.10) 0%, rgba(214,200,255,0.08) 50%, rgba(168,230,207,0.10) 100%)",
           }}
         >
-          <div className="recognitions-track flex w-max items-center gap-6 sm:gap-8 lg:gap-10 whitespace-nowrap">
+          <div className="recognitions-track flex w-max items-stretch gap-4 sm:gap-6 lg:gap-8">
             {items.map((item, i) => (
               <div
                 key={`${item.name}-${i}`}
-                className="flex items-center gap-2.5 sm:gap-3 lg:gap-4 rounded-lg sm:rounded-xl border border-[rgba(20,30,60,0.08)] bg-white px-3 sm:px-4 lg:px-5 py-2 sm:py-2.5 lg:py-3"
+                className="flex items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white px-4 sm:px-5 py-3 sm:py-3.5 w-[300px] sm:w-[340px] lg:w-[380px] shrink-0"
               >
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 lg:h-16 lg:w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+                <div className="flex h-14 w-14 sm:h-16 sm:w-16 lg:h-20 lg:w-20 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
                   <img src={item.logo} alt={item.name} className="h-full w-full object-contain" />
                 </div>
-                <span className="text-xs sm:text-sm font-medium text-[#0B1220]">{item.name}</span>
+                <div className="flex min-w-0 flex-col justify-center">
+                  <div className="text-sm sm:text-base font-semibold text-[#0B1220] leading-tight whitespace-normal">
+                    {item.name}
+                  </div>
+                  <p className="mt-1 text-xs sm:text-[13px] leading-snug text-[#0B1220]/70 whitespace-normal line-clamp-2">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -1273,6 +1304,7 @@ function RecognitionsMarquee() {
     </div>
   );
 }
+
 
 
 function BionicCard({
