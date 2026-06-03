@@ -416,8 +416,8 @@ const BIONIC_LAYERS = [
     color: "#6D58A8", // muted purple/blue
     soft: "rgba(109,88,168,0.12)",
     number: "02",
-    tag: "Proprietary Tech Stack",
-    label: "Structured Technology",
+    tag: "Structured Technology",
+    label: "Proprietary Tech Stack",
     bullets: [
       "Goal planning",
       "Portfolio reviews",
@@ -429,8 +429,8 @@ const BIONIC_LAYERS = [
     color: "#2BB6A6", // aqua / soft green
     soft: "rgba(43,182,166,0.14)",
     number: "03",
-    tag: "Enterprise-Wide AI Deployment",
-    label: "Intelligence Layer",
+    tag: "Intelligence Layer",
+    label: "Enterprise-Wide AI Deployment",
     bullets: [
       "AI-assisted review quality",
       "Pattern detection",
@@ -668,7 +668,7 @@ function BionicModuleCard({
   const iconKind =
     layer.tag === "Human Expertise"
       ? "people"
-      : layer.tag === "Proprietary Tech Stack"
+      : layer.tag === "Structured Technology"
         ? "stack"
         : "brain";
   return (
