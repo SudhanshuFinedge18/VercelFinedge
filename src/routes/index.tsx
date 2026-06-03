@@ -843,24 +843,6 @@ function EcosystemBackground() {
 
       {/* Floating glass panels */}
       <div
-        className="bm-panel bm-panel-1 absolute left-[4%] top-[14%] h-28 w-44 rounded-2xl border border-white/60"
-        style={{
-          background: "linear-gradient(140deg, rgba(255,255,255,0.7), rgba(232,242,255,0.45))",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          boxShadow: "0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(46,140,90,0.18) inset, 0 18px 40px -22px rgba(46,140,90,0.35)",
-        }}
-      />
-      <div
-        className="bm-panel bm-panel-2 absolute right-[5%] top-[10%] h-32 w-52 rounded-2xl border border-white/60"
-        style={{
-          background: "linear-gradient(140deg, rgba(255,255,255,0.72), rgba(244,238,255,0.5))",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          boxShadow: "0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(109,88,168,0.18) inset, 0 18px 40px -22px rgba(109,88,168,0.35)",
-        }}
-      />
-      <div
         className="bm-panel bm-panel-3 absolute left-[8%] bottom-[10%] h-24 w-40 rounded-2xl border border-white/60"
         style={{
           background: "linear-gradient(140deg, rgba(255,255,255,0.7), rgba(232,250,246,0.5))",
