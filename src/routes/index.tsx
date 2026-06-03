@@ -926,7 +926,6 @@ function OrbitalCore() {
         </div>
       </div>
     </div>
-    </div>
   );
 }
 
