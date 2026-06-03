@@ -1259,9 +1259,9 @@ function RecognitionsMarquee() {
             {items.map((item, i) => (
               <div
                 key={`${item.name}-${i}`}
-                className="flex items-center gap-3 rounded-xl border border-[rgba(20,30,60,0.08)] bg-white px-4 py-2.5"
+                className="flex items-center gap-4 rounded-xl border border-[rgba(20,30,60,0.08)] bg-white px-5 py-3"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
                   <img src={item.logo} alt={item.name} className="h-full w-full object-contain" />
                 </div>
                 <span className="text-sm font-medium text-[#0B1220]">{item.name}</span>
