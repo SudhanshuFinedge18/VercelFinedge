@@ -857,23 +857,114 @@ function EcosystemBackground() {
   );
 }
 
+function OrbitalCore() {
+  return (
+    <div className="relative flex h-[200px] w-[200px] items-center justify-center">
+      {/* Soft atmospheric glow */}
+      <span
+        aria-hidden
+        className="absolute -inset-10 rounded-full blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.18) 0%, rgba(43,182,166,0.14) 35%, rgba(63,143,203,0.10) 60%, transparent 80%)",
+        }}
+      />
+      {/* Outer ring */}
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full"
+        style={{
+          border: "1px solid rgba(26,35,71,0.10)",
+          background:
+            "conic-gradient(from 0deg, rgba(46,140,90,0.18), rgba(43,182,166,0.18), rgba(63,143,203,0.18), rgba(109,88,168,0.18), rgba(46,140,90,0.18))",
+          WebkitMask: "radial-gradient(circle, transparent 64%, #000 65%, #000 100%)",
+          mask: "radial-gradient(circle, transparent 64%, #000 65%, #000 100%)",
+        }}
+      />
+      {/* Mid ring */}
+      <span
+        aria-hidden
+        className="absolute inset-[16%] rounded-full"
+        style={{
+          border: "1px dashed rgba(26,35,71,0.14)",
+        }}
+      />
+      {/* Glass disc */}
+      <span
+        aria-hidden
+        className="absolute inset-[24%] rounded-full"
+        style={{
+          background:
+            "linear-gradient(150deg, rgba(255,255,255,0.95) 0%, rgba(248,250,253,0.85) 60%, rgba(238,246,242,0.9) 100%)",
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.8) inset, 0 18px 36px -18px rgba(26,35,71,0.25), 0 6px 18px -10px rgba(43,182,166,0.30)",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
+        }}
+      />
+      {/* Label */}
+      <div className="relative z-10 text-center">
+        <div className="mx-auto mb-2 flex h-7 w-7 items-center justify-center rounded-full"
+          style={{
+            background: "linear-gradient(135deg, #2E8C5A 0%, #2BB6A6 50%, #3F8FCB 100%)",
+            boxShadow: "0 4px 10px -2px rgba(43,182,166,0.5)",
+          }}
+        >
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
+          </svg>
+        </div>
+        <div className="font-display text-[0.95rem] font-bold tracking-[0.02em] text-[#1a2347]">
+          BIONIC CORE
+        </div>
+        <div className="mt-1 text-[0.62rem] font-medium leading-tight text-[#1a2347]/60">
+          Integrated investing<br />intelligence
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function OperatingModel() {
   const layers = BIONIC_LAYERS;
 
   return (
     <section className="relative overflow-hidden border-y border-[#ece9f3] bg-gradient-to-b from-white via-[#fafbff] to-white">
       <style>{`
-        /* Card sequential entrance */
-        @keyframes bm-card-in {
-          0%   { opacity: 0; transform: translateY(18px); }
+        /* Sequenced entrance */
+        @keyframes bm-fade-up {
+          0%   { opacity: 0; transform: translateY(16px); }
           100% { opacity: 1; transform: translateY(0); }
         }
-        .bm-card {
-          opacity: 0;
-          animation: bm-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        @keyframes bm-core-in {
+          0%   { opacity: 0; transform: scale(0.85); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes bm-line-draw {
+          0%   { stroke-dashoffset: 600; opacity: 0; }
+          30%  { opacity: 1; }
+          100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+        @keyframes bm-dot-flow {
+          from { offset-distance: 0%; }
+          to   { offset-distance: 100%; }
+        }
+        @keyframes bm-pulse {
+          0%, 100% { opacity: 0.55; transform: scale(1); }
+          50%      { opacity: 1;    transform: scale(1.18); }
         }
 
-        /* Card hover: dark navy bg + white text (synchronised) */
+        .bm-header   { opacity: 0; animation: bm-fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
+        .bm-sub      { opacity: 0; animation: bm-fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .bm-core-wrap{ opacity: 0; animation: bm-core-in 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s both; }
+        .bm-card     { opacity: 0; animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+        .bm-line     { stroke-dasharray: 6 8; stroke-dashoffset: 600; animation: bm-line-draw 1.6s ease-out 1.5s both; }
+        .bm-flow-dot { animation: bm-dot-flow 6s linear infinite; }
+        .bm-pulse-node { transform-origin: center; animation: bm-pulse 3.6s ease-in-out infinite; }
+        .bm-outcome  { opacity: 0; animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 2.4s both; }
+
+        /* Card hover: dark navy bg + white text */
         .bm-card:hover {
           background: linear-gradient(150deg, #0f1b3d 0%, #14224a 55%, #1a2a5e 100%) !important;
           border-color: var(--bm-accent) !important;
@@ -889,59 +980,131 @@ function OperatingModel() {
         .bm-card:hover .bm-card-tag,
         .bm-card:hover .bm-card-tick { color: #ffffff !important; }
 
-        /* Floating glass panels — gentle drift */
-        @keyframes bm-float-a {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50%      { transform: translate3d(6px, -10px, 0); }
-        }
-        @keyframes bm-float-b {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50%      { transform: translate3d(-8px, -6px, 0); }
-        }
-        .bm-panel { will-change: transform; }
-        .bm-panel-1 { animation: bm-float-a 11s ease-in-out infinite; }
-        .bm-panel-2 { animation: bm-float-b 13s ease-in-out infinite; }
-        .bm-panel-3 { animation: bm-float-b 12s ease-in-out infinite; }
-        .bm-panel-4 { animation: bm-float-a 14s ease-in-out infinite; }
-
-        /* Subtle node pulses */
-        @keyframes bm-node-pulse {
-          0%, 100% { opacity: 0.55; transform: scale(1); }
-          50%      { opacity: 1;    transform: scale(1.12); }
-        }
-        .bm-node-0 { animation: bm-node-pulse 5.5s ease-in-out infinite; }
-        .bm-node-1 { animation: bm-node-pulse 6.5s ease-in-out infinite 0.6s; }
-        .bm-node-2 { animation: bm-node-pulse 7.2s ease-in-out infinite 1.1s; }
-        .bm-node-3 { animation: bm-node-pulse 5.9s ease-in-out infinite 1.6s; }
-
         @media (prefers-reduced-motion: reduce) {
-          .bm-card { animation: none; opacity: 1; }
-          .bm-panel, .bm-node-0, .bm-node-1, .bm-node-2, .bm-node-3 { animation: none !important; }
+          .bm-header, .bm-sub, .bm-core-wrap, .bm-card, .bm-outcome {
+            animation: none !important; opacity: 1 !important; transform: none !important;
+          }
+          .bm-line { animation: none !important; stroke-dashoffset: 0 !important; }
+          .bm-flow-dot, .bm-pulse-node { animation: none !important; }
         }
       `}</style>
 
       <EcosystemBackground />
 
-      <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center px-5 py-16 sm:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center px-5 py-12 sm:px-8 lg:py-14">
         {/* Header */}
         <header className="mx-auto max-w-4xl text-center">
-          <h2 className="text-balance font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1a2347] sm:text-4xl lg:text-[2.85rem]">
+          <h2 className="bm-header text-balance font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1a2347] sm:text-4xl lg:text-[2.6rem]">
             How Our Bionic Model Helps<br className="hidden sm:block" /> You Become a Better Investor
           </h2>
-          <span
-            aria-hidden
-            className="mx-auto mt-4 block h-[3px] w-40 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6] opacity-70"
-          />
-          <p className="mx-auto mt-5 max-w-3xl text-pretty text-[0.98rem] font-light leading-relaxed text-[#1a2347]/70 sm:text-[1.02rem]">
+          <p className="bm-sub mx-auto mt-4 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-[#1a2347]/70">
             Human expertise, intelligent technology, and AI working together to help you invest with greater clarity, discipline, and confidence.
           </p>
         </header>
 
-        {/* Cards */}
-        <div className="relative mt-10 grid gap-6 sm:mt-12 md:grid-cols-3 md:gap-7">
-          {layers.map((layer, i) => (
-            <BionicModuleCard key={layer.label} layer={layer} index={i} />
-          ))}
+        {/* Orbital Stage */}
+        <div className="relative mx-auto mt-8 w-full max-w-[1080px]">
+          {/* Connecting SVG layer (behind cards) */}
+          <svg
+            aria-hidden
+            viewBox="0 0 1080 460"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            style={{ overflow: "visible" }}
+          >
+            <defs>
+              <radialGradient id="bm-orbit-fade" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#1a2347" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#1a2347" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Soft orbital ellipses around the core */}
+            <ellipse cx="540" cy="200" rx="430" ry="170" fill="none"
+              stroke="rgba(26,35,71,0.08)" strokeWidth="1" strokeDasharray="2 6" />
+            <ellipse cx="540" cy="200" rx="330" ry="130" fill="none"
+              stroke="rgba(26,35,71,0.06)" strokeWidth="1" strokeDasharray="2 6" />
+
+            {/* Curved connectors: Core (540,200) → Left card (200,160) → Right card (880,160) → Bottom (540,400) */}
+            <path id="bm-path-left"   d="M 440 200 C 360 200, 320 170, 260 160" fill="none" stroke="#2E8C5A" strokeOpacity="0.55" strokeWidth="1.3" className="bm-line" />
+            <path id="bm-path-right"  d="M 640 200 C 720 200, 760 170, 820 160" fill="none" stroke="#6D58A8" strokeOpacity="0.55" strokeWidth="1.3" className="bm-line" />
+            <path id="bm-path-bottom" d="M 540 270 C 540 320, 540 360, 540 400" fill="none" stroke="#2BB6A6" strokeOpacity="0.55" strokeWidth="1.3" className="bm-line" />
+
+            {/* Endpoint pulse nodes */}
+            <circle cx="260" cy="160" r="4" fill="#2E8C5A" className="bm-pulse-node" />
+            <circle cx="820" cy="160" r="4" fill="#6D58A8" className="bm-pulse-node" style={{ animationDelay: "0.6s" }} />
+            <circle cx="540" cy="400" r="4" fill="#2BB6A6" className="bm-pulse-node" style={{ animationDelay: "1.2s" }} />
+
+            {/* Travelling dots along each orbital path */}
+            <circle r="3" fill="#2E8C5A" className="bm-flow-dot"
+              style={{ offsetPath: "path('M 440 200 C 360 200, 320 170, 260 160')", animationDelay: "1.6s" } as React.CSSProperties} />
+            <circle r="3" fill="#6D58A8" className="bm-flow-dot"
+              style={{ offsetPath: "path('M 640 200 C 720 200, 760 170, 820 160')", animationDelay: "2.0s" } as React.CSSProperties} />
+            <circle r="3" fill="#2BB6A6" className="bm-flow-dot"
+              style={{ offsetPath: "path('M 540 270 C 540 320, 540 360, 540 400')", animationDelay: "2.4s" } as React.CSSProperties} />
+          </svg>
+
+          {/* Layout grid: positions cards around the central core.
+              Uses CSS grid for responsiveness; orbital lines only show on lg+. */}
+          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-6 lg:h-[460px] lg:[&>*]:absolute">
+            {/* Left card */}
+            <div className="bm-card lg:left-0 lg:top-[60px] lg:w-[300px]" style={{ animationDelay: "0.9s" }}>
+              <BionicModuleCard layer={layers[0]} index={0} />
+            </div>
+
+            {/* Right card */}
+            <div className="bm-card lg:right-0 lg:top-[60px] lg:w-[300px]" style={{ animationDelay: "1.1s" }}>
+              <BionicModuleCard layer={layers[1]} index={1} />
+            </div>
+
+            {/* Bottom centre card */}
+            <div className="bm-card md:col-span-3 md:mx-auto md:max-w-md lg:left-1/2 lg:bottom-0 lg:max-w-none lg:w-[320px] lg:-translate-x-1/2" style={{ animationDelay: "1.3s" }}>
+              <BionicModuleCard layer={layers[2]} index={2} />
+            </div>
+
+            {/* Central Bionic Core (lg only — hidden on smaller for clean stack) */}
+            <div className="bm-core-wrap hidden lg:left-1/2 lg:top-[110px] lg:flex lg:-translate-x-1/2 lg:items-center lg:justify-center">
+              <OrbitalCore />
+            </div>
+          </div>
+        </div>
+
+        {/* Outcome bar */}
+        <div className="bm-outcome mx-auto mt-8 w-full max-w-5xl">
+          <div
+            className="flex flex-col items-center gap-3 rounded-2xl px-5 py-3 sm:flex-row sm:justify-between sm:gap-4"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(248,250,253,0.85) 100%)",
+              border: "1px solid rgba(26,35,71,0.08)",
+              boxShadow:
+                "0 1px 0 rgba(255,255,255,0.9) inset, 0 12px 30px -18px rgba(26,35,71,0.18)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+            }}
+          >
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#2E8C5A] to-[#2BB6A6]" />
+              <span className="font-display text-[0.85rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+                Better Investor Outcomes
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
+              {BIONIC_OUTCOMES.map((o) => (
+                <span
+                  key={o.label}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.72rem] font-medium text-[#1a2347]"
+                  style={{
+                    background: `${o.color}10`,
+                    border: `1px solid ${o.color}33`,
+                  }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: o.color }} />
+                  {o.label}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
