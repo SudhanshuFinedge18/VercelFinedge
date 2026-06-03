@@ -1009,7 +1009,7 @@ function OperatingModel() {
           </defs>
 
           {/* Flowing horizontal wave-grid lines */}
-          <g opacity="0.11" fill="none" strokeWidth="1">
+          <g opacity="0.22" fill="none" strokeWidth="1.2">
             {Array.from({ length: 14 }).map((_, i) => {
               const offset = i * 10;
               return (
@@ -1021,7 +1021,7 @@ function OperatingModel() {
               );
             })}
           </g>
-          <g opacity="0.09" fill="none" strokeWidth="1">
+          <g opacity="0.18" fill="none" strokeWidth="1.1">
             {Array.from({ length: 10 }).map((_, i) => {
               const offset = i * 12;
               return (
@@ -1034,7 +1034,7 @@ function OperatingModel() {
             })}
           </g>
 
-          {/* White vignette to keep cards/text crisp */}
+          {/* Soft white vignette to keep cards/text crisp */}
           <rect width="1440" height="800" fill="url(#om-bg-soft)" />
         </svg>
       </div>
