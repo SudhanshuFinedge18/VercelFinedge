@@ -1178,20 +1178,31 @@ function BionicCard({
 }) {
   return (
     <div
-      className="group relative rounded-2xl border bg-white/65 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5"
+      className="group relative overflow-hidden rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white/65 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-3 hover:border-[rgba(20,30,60,0.18)]"
       style={{
-        borderColor: "rgba(20,30,60,0.08)",
         boxShadow:
           "0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 40px -20px rgba(20,30,60,0.22), 0 2px 8px -4px rgba(20,30,60,0.06)",
       }}
     >
+      {/* Soft coloured glow that fades in on hover */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-px rounded-t-2xl"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+        style={{
+          boxShadow: `0 0 0 1.5px ${accent}40 inset, 0 24px 60px -20px rgba(20,30,60,0.35), 0 0 50px -16px ${accent}35`,
+        }}
+      />
+      {/* Top accent line — brighter on hover */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px rounded-t-2xl opacity-70 transition-opacity duration-300 group-hover:opacity-100"
         style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
       />
       <div className="flex items-center gap-3">
-        <span className="font-display text-[0.7rem] font-semibold tracking-[0.18em]" style={{ color: accent }}>
+        <span
+          className="font-display text-[0.7rem] font-semibold tracking-[0.18em] transition-transform duration-300 ease-out group-hover:scale-110"
+          style={{ color: accent }}
+        >
           {num}
         </span>
         <span className="h-px flex-1" style={{ background: `linear-gradient(90deg, ${ring}, transparent)` }} />
@@ -1210,7 +1221,7 @@ function BionicCard({
           <li key={p} className="flex items-start gap-2 text-[0.82rem] text-[#3a4566]">
             <span
               aria-hidden
-              className="mt-[0.5rem] h-1.5 w-1.5 flex-none rounded-full"
+              className="mt-[0.5rem] h-1.5 w-1.5 flex-none rounded-full transition-transform duration-300 ease-out group-hover:scale-125"
               style={{ background: accent, boxShadow: `0 0 0 3px ${accentSoft}` }}
             />
             <span className="leading-snug">{p}</span>
