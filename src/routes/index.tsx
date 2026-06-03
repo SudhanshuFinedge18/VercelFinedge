@@ -307,12 +307,12 @@ function ProblemSection() {
   const blocks: Block[] = [
     { label: "Market noise",          desc: "Too many opinions. Too little context.",        top: "2%",  left: "2%",  rot: -3 },
     { label: "Return chasing",        desc: "Yesterday's winners rarely build tomorrow's plan.", top: "4%",  left: "70%", rot: 2  },
-    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "24%", left: "0%",  rot: 3  },
-    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "26%", left: "84%", rot: -2 },
-    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "72%", left: "1%",  rot: 2  },
-    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "78%", left: "72%", rot: -2 },
-    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "88%", left: "26%", rot: 3  },
-    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "70%", left: "84%", rot: -3 },
+    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "30%", left: "0%",  rot: 3  },
+    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "32%", left: "84%", rot: -2 },
+    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "70%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "76%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "86%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "68%", left: "84%", rot: -3 },
   ];
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -337,11 +337,11 @@ function ProblemSection() {
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <div
           ref={wrapRef}
           data-active={active ? "true" : "false"}
-          className="fold2-stage relative mx-auto min-h-[620px] w-full"
+          className="fold2-stage relative mx-auto min-h-[460px] w-full"
         >
           {/* Soft ambient backdrop */}
           <div
@@ -375,7 +375,7 @@ function ProblemSection() {
           ))}
 
           {/* Centered narrative */}
-          <div className="relative z-10 mx-auto flex min-h-[620px] max-w-3xl flex-col items-center justify-center px-2 text-center">
+          <div className="relative z-10 mx-auto flex min-h-[460px] max-w-3xl flex-col items-center justify-center px-2 text-center">
             <p
               className="fold2-beat fold2-beat-slow text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
               style={{ animationDelay: `0ms` }}
@@ -2406,7 +2406,7 @@ function FromTheDesk() {
 function FinalCTA() {
   return (
     <section className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <div className="relative overflow-hidden rounded-3xl border border-border-strong bg-surface p-10 sm:p-14 lg:p-20">
           <div
             className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full opacity-30 blur-3xl"
