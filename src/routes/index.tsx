@@ -1009,22 +1009,22 @@ function OperatingModel() {
               </radialGradient>
             </defs>
 
-            {/* Orbital semi-circle rings around the core (cx=590, cy=380) */}
-            <path d="M 270 380 A 320 320 0 0 1 910 380" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 340 380 A 250 250 0 0 1 840 380" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 410 380 A 170 170 0 0 1 770 380" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
+            {/* Orbital semi-circle rings around the core (cx=590, cy=330) */}
+            <path d="M 310 330 A 280 280 0 0 1 870 330" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 370 330 A 220 220 0 0 1 810 330" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 440 330 A 150 150 0 0 1 740 330" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
 
             {/* Subtle arc highlights aligned with each card's orbit */}
             <path
               id="om-arc-left"
-              d="M 270 380 A 320 320 0 0 1 590 60"
+              d="M 310 330 A 280 280 0 0 1 590 50"
               fill="none"
               stroke="rgba(63,169,114,0.28)"
               strokeWidth="1.1"
             />
             <path
               id="om-arc-right"
-              d="M 590 60 A 320 320 0 0 1 910 380"
+              d="M 590 50 A 280 280 0 0 1 870 330"
               fill="none"
               stroke="rgba(43,182,166,0.28)"
               strokeWidth="1.1"
@@ -1032,7 +1032,7 @@ function OperatingModel() {
             {/* small accent at top crown */}
             <path
               id="om-arc-top"
-              d="M 490 80 A 320 320 0 0 1 690 80"
+              d="M 500 70 A 280 280 0 0 1 680 70"
               fill="none"
               stroke="rgba(109,116,216,0.30)"
               strokeWidth="1.1"
