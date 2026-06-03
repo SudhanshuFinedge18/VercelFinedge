@@ -2968,7 +2968,7 @@ function FivePsFramework() {
                 key={p.n}
                 className="relative flex-1 transition-all duration-700 ease-out"
                 style={{
-                  marginLeft: i === 0 ? 0 : "-6%",
+                  marginLeft: i === 0 ? 0 : "-3%",
                   zIndex: 10 + i,
                   opacity: inView ? 1 : 0,
                   transform: inView ? "translateY(0)" : "translateY(24px)",
