@@ -1006,7 +1006,48 @@ function OperatingModel() {
               <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0.6" />
             </radialGradient>
+            <linearGradient id="om-grid-fade" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0" />
+              <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="om-diag" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#4FA8E0" stopOpacity="0" />
+              <stop offset="50%" stopColor="#4FA8E0" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#6D74D8" stopOpacity="0" />
+            </linearGradient>
+            <pattern id="om-tech-grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2BB6A6" strokeOpacity="0.18" strokeWidth="0.6" />
+            </pattern>
+            <pattern id="om-tech-grid-sm" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+              <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#4FA8E0" strokeOpacity="0.08" strokeWidth="0.4" />
+            </pattern>
           </defs>
+
+          {/* Futuristic tech grid */}
+          <rect width="1440" height="800" fill="url(#om-tech-grid-sm)" />
+          <rect width="1440" height="800" fill="url(#om-tech-grid)" mask="url(#om-grid-mask)" />
+
+          {/* Diagonal AI connector lines */}
+          <g opacity="0.55" fill="none" strokeWidth="0.9">
+            <line x1="0" y1="120" x2="1440" y2="640" stroke="url(#om-diag)" />
+            <line x1="0" y1="260" x2="1440" y2="780" stroke="url(#om-diag)" />
+            <line x1="1440" y1="80" x2="0" y2="600" stroke="url(#om-diag)" />
+            <line x1="1440" y1="240" x2="0" y2="760" stroke="url(#om-diag)" />
+          </g>
+
+          {/* Node dots at intersections */}
+          <g fill="#2BB6A6" opacity="0.45">
+            {[
+              [120, 180], [240, 360], [360, 240], [480, 480], [600, 180],
+              [720, 420], [840, 300], [960, 540], [1080, 240], [1200, 420],
+              [1320, 300], [180, 540], [540, 600], [900, 600], [1260, 600],
+            ].map(([cx, cy], i) => (
+              <circle key={`nd-${i}`} cx={cx} cy={cy} r="1.6" />
+            ))}
+          </g>
+
+
 
           {/* Flowing horizontal wave-grid lines */}
           <g opacity="0.22" fill="none" strokeWidth="1.2">
