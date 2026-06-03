@@ -422,3 +422,24 @@
     transform: rotate(var(--blk-rot, 0deg)) !important;
   }
 }
+
+/* Hero radar — slow continuous 6s sweep + soft pulse for the closest blip */
+@keyframes hero-radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.hero-radar-sweep {
+  animation: hero-radar-sweep 6s linear infinite;
+  transform-origin: 0 0;
+  transform-box: fill-box;
+}
+@keyframes hero-radar-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.7;  }
+}
+.hero-radar-pulse {
+  animation: hero-radar-pulse 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-radar-sweep, .hero-radar-pulse { animation: none !important; }
+}
