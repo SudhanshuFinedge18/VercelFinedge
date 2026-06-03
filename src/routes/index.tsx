@@ -1213,9 +1213,78 @@ function OperatingModel() {
       </div>
 
       <div className="h-8 lg:h-10" />
+
+      <RecognitionsMarquee />
     </section>
   );
 }
+
+const RECOGNITIONS = [
+  { name: "ETBFSI FinNext Awards 2025", logo: "" },
+  { name: "Franklin Templeton — Advisor of the Year 2018", logo: "" },
+  { name: "Most Innovative Investing Platform 2024", logo: "" },
+  { name: "Business Standard", logo: "" },
+  { name: "CNBC TV18", logo: "" },
+  { name: "Moneycontrol", logo: "" },
+  { name: "BW Businessworld", logo: "" },
+];
+
+function RecognitionsMarquee() {
+  const items = [...RECOGNITIONS, ...RECOGNITIONS];
+  return (
+    <div className="relative z-10 mt-10 lg:mt-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex items-center gap-6">
+          <h3 className="shrink-0 text-[15px] sm:text-base font-semibold tracking-tight text-[#0B1220]">
+            Recognitions
+          </h3>
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.12)] to-transparent" />
+        </div>
+
+        <div
+          className="recognitions-mask relative mt-5 overflow-hidden rounded-2xl border py-5"
+          style={{
+            borderColor: "rgba(20,30,60,0.08)",
+            background:
+              "linear-gradient(90deg, rgba(168,222,232,0.10) 0%, rgba(214,200,255,0.08) 50%, rgba(168,230,207,0.10) 100%)",
+          }}
+        >
+          <div className="recognitions-track flex w-max items-center gap-10 whitespace-nowrap">
+            {items.map((item, i) => (
+              <div
+                key={`${item.name}-${i}`}
+                className="flex items-center gap-3 rounded-xl border border-[rgba(20,30,60,0.08)] bg-white/70 px-4 py-2.5 backdrop-blur-sm"
+              >
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(168,222,232,0.35), rgba(214,200,255,0.30))",
+                  }}
+                  aria-hidden
+                >
+                  {item.logo ? (
+                    <img src={item.logo} alt="" className="h-full w-full object-contain" />
+                  ) : (
+                    <span className="text-[11px] font-semibold text-[#0B1220]/60">
+                      {item.name
+                        .split(" ")
+                        .slice(0, 2)
+                        .map((w) => w[0])
+                        .join("")}
+                    </span>
+                  )}
+                </div>
+                <span className="text-sm font-medium text-[#0B1220]">{item.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 function BionicCard({
   num,
