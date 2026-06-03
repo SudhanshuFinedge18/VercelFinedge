@@ -154,14 +154,14 @@ function Hero() {
 
         <dl className="mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
           {[
-            { v: "1,600 Cr+", l: "Assets Under Management" },
-            { v: "22,000+", l: "Clients Investing With Purpose" },
-            { v: "1,800+", l: "Cities with Our Clients" },
-            { v: "2,000+", l: "Google Reviews" },
+            { n: 1600, suffix: " Cr+", l: "Assets Under Management" },
+            { n: 22000, suffix: "+", l: "Clients Investing With Purpose" },
+            { n: 1800, suffix: "+", l: "Cities with Our Clients" },
+            { n: 2000, suffix: "+", l: "Google Reviews" },
           ].map((s) => (
             <div key={s.l} className="text-left">
               <dt className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                {s.v}
+                <AnimatedCounter to={s.n} suffix={s.suffix} />
               </dt>
               <dd className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 {s.l}
@@ -169,12 +169,60 @@ function Hero() {
             </div>
           ))}
         </dl>
+
       </div>
     </section>
   );
 }
 
+function AnimatedCounter({
+  to,
+  suffix = "",
+  duration = 2000,
+}: {
+  to: number;
+  suffix?: string;
+  duration?: number;
+}) {
+  const [value, setValue] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && !started.current) {
+            started.current = true;
+            const start = performance.now();
+            const tick = (now: number) => {
+              const p = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              setValue(Math.round(to * eased));
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to, duration]);
+
+  return (
+    <span ref={ref}>
+      {value.toLocaleString("en-IN")}
+      {suffix}
+    </span>
+  );
+}
+
 function RotatingWords() {
+
   const longest = ROTATING_WORDS.reduce((a, b) =>
     a.word.length >= b.word.length ? a : b,
   ).word;
