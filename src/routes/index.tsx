@@ -983,6 +983,62 @@ function OperatingModel() {
 
   return (
     <section className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+      {/* Subtle flowing wave-grid background */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1440 800"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            <linearGradient id="om-bg-wave-a" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3FA972" stopOpacity="0" />
+              <stop offset="35%" stopColor="#2BB6A6" stopOpacity="0.55" />
+              <stop offset="70%" stopColor="#4FA8E0" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#6D74D8" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="om-bg-wave-b" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#4FA8E0" stopOpacity="0" />
+              <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#3FA972" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="om-bg-soft" cx="50%" cy="55%" r="60%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.6" />
+            </radialGradient>
+          </defs>
+
+          {/* Flowing horizontal wave-grid lines */}
+          <g opacity="0.11" fill="none" strokeWidth="1">
+            {Array.from({ length: 14 }).map((_, i) => {
+              const offset = i * 10;
+              return (
+                <path
+                  key={`wa-${i}`}
+                  d={`M -50 ${360 + offset} C 280 ${260 + offset}, 520 ${480 + offset}, 780 ${380 + offset} S 1240 ${280 + offset}, 1500 ${360 + offset}`}
+                  stroke="url(#om-bg-wave-a)"
+                />
+              );
+            })}
+          </g>
+          <g opacity="0.09" fill="none" strokeWidth="1">
+            {Array.from({ length: 10 }).map((_, i) => {
+              const offset = i * 12;
+              return (
+                <path
+                  key={`wb-${i}`}
+                  d={`M -50 ${500 + offset} C 320 ${420 + offset}, 600 ${600 + offset}, 880 ${500 + offset} S 1260 ${440 + offset}, 1500 ${500 + offset}`}
+                  stroke="url(#om-bg-wave-b)"
+                />
+              );
+            })}
+          </g>
+
+          {/* White vignette to keep cards/text crisp */}
+          <rect width="1440" height="800" fill="url(#om-bg-soft)" />
+        </svg>
+      </div>
+
       <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
           <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
