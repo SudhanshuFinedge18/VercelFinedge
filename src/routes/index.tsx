@@ -668,7 +668,7 @@ function BionicModuleCard({
   const iconKind =
     layer.tag === "Human Expertise"
       ? "people"
-      : layer.tag === "Structured Technology"
+      : layer.tag === "Proprietary Tech Stack"
         ? "stack"
         : "brain";
   return (
