@@ -939,58 +939,52 @@ function OperatingModel() {
   return (
     <section className="relative overflow-hidden border-y border-[#ece9f3] bg-gradient-to-b from-white via-[#fafbff] to-white">
       <style>{`
-        /* Sequenced entrance */
-        @keyframes bm-fade-up {
-          0%   { opacity: 0; transform: translateY(16px); }
+        @keyframes om-fade-up {
+          0%   { opacity: 0; transform: translateY(14px); }
           100% { opacity: 1; transform: translateY(0); }
         }
-        @keyframes bm-core-in {
+        @keyframes om-core-in {
           0%   { opacity: 0; transform: scale(0.85); }
           100% { opacity: 1; transform: scale(1); }
         }
-        @keyframes bm-line-draw {
-          0%   { stroke-dashoffset: 600; opacity: 0; }
-          30%  { opacity: 1; }
-          100% { stroke-dashoffset: 0; opacity: 1; }
+        @keyframes om-core-pulse {
+          0%, 100% { transform: scale(1);    opacity: 0.95; }
+          50%      { transform: scale(1.04); opacity: 1; }
         }
-        @keyframes bm-dot-flow {
-          from { offset-distance: 0%; }
-          to   { offset-distance: 100%; }
+        @keyframes om-ring-rot {
+          to { transform: rotate(360deg); }
         }
-        @keyframes bm-core-pulse {
-          0%, 100% { opacity: 0.72; transform: scale(0.98); }
-          50%      { opacity: 1; transform: scale(1.04); }
+        @keyframes om-flow {
+          0%   { stroke-dashoffset: 60;  opacity: 0; }
+          18%  { opacity: 1; }
+          100% { stroke-dashoffset: 0;   opacity: 1; }
         }
-        @keyframes bm-card-glow {
-          0%, 68%, 100% { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px color-mix(in oklab, var(--bm-accent) 18%, transparent) inset, 0 18px 40px -22px color-mix(in oklab, var(--bm-accent) 38%, transparent), 0 8px 22px -16px rgba(26,35,71,0.18); }
-          78%           { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px color-mix(in oklab, var(--bm-accent) 42%, transparent) inset, 0 20px 46px -18px color-mix(in oklab, var(--bm-accent) 58%, transparent), 0 0 18px -8px var(--bm-accent); }
+        @keyframes om-dot-down {
+          0%   { transform: translateY(-100%); opacity: 0; }
+          20%  { opacity: 1; }
+          80%  { opacity: 1; }
+          100% { transform: translateY(120%); opacity: 0; }
         }
-        @keyframes bm-pulse {
-          0%, 100% { opacity: 0.55; transform: scale(1); }
-          50%      { opacity: 1;    transform: scale(1.18); }
+        @keyframes om-bar-glow {
+          0%, 100% { box-shadow: 0 0 0 1px rgba(26,35,71,0.10) inset, 0 18px 40px -22px rgba(26,35,71,0.22); }
+          50%      { box-shadow: 0 0 0 1px rgba(46,140,90,0.30) inset, 0 24px 50px -22px rgba(46,140,90,0.30); }
         }
 
-        .bm-header   { opacity: 0; animation: bm-fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
-        .bm-sub      { opacity: 0; animation: bm-fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
-        .bm-core-wrap{ opacity: 0; animation: bm-core-in 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s both; }
-        .bm-card     { opacity: 0; animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both; }
-        .bm-core-pulse { animation: bm-core-pulse 4.8s ease-in-out infinite; transform-origin: center; }
-        .bm-orbit-path { fill: none; stroke-dasharray: 8 10; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(43,182,166,0.12)); }
-        .bm-orbit-path-1 { stroke: #2E8C5A; stroke-opacity: 0.34; }
-        .bm-orbit-path-2 { stroke: #6D58A8; stroke-opacity: 0.29; }
-        .bm-orbit-path-3 { stroke: #2BB6A6; stroke-opacity: 0.32; }
-        .bm-flow-dot { animation: bm-dot-flow 13s linear infinite; offset-rotate: 0deg; filter: drop-shadow(0 0 7px currentColor); }
-        .bm-flow-dot-slow { animation-duration: 16s; }
-        .bm-flow-dot-delay { animation-delay: -5.25s; }
-        .bm-orbit-card { opacity: 1; animation: none; transform: none; }
-        .bm-orbit-card > .bm-card { animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both, bm-card-glow 13s ease-in-out infinite; animation-delay: 0.9s, 2.2s !important; }
-        .bm-orbit-card-tech > .bm-card { animation-delay: 1.1s, 6.5s !important; }
-        .bm-orbit-card-ai > .bm-card { animation-delay: 1.3s, 10.8s !important; }
-        .bm-pulse-node { transform-origin: center; animation: bm-pulse 3.6s ease-in-out infinite; }
-        .bm-outcome  { opacity: 0; animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 2.4s both; }
+        .om-header   { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
+        .om-sub      { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+        .om-card     { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+        .om-spine    { opacity: 0; animation: om-fade-up 0.6s cubic-bezier(0.22,1,0.36,1) 1.4s both; }
+        .om-core     { opacity: 0; animation: om-core-in 0.9s cubic-bezier(0.22,1,0.36,1) 1.6s both; }
+        .om-core-orb { animation: om-core-pulse 5s ease-in-out infinite; transform-origin: center; }
+        .om-core-ring{ animation: om-ring-rot 28s linear infinite; transform-origin: center; }
+        .om-flow-line{ stroke-dasharray: 6 8; animation: om-flow 1.2s cubic-bezier(0.22,1,0.36,1) 1.2s both; }
+        .om-flow-dot { animation: om-dot-down 2.6s ease-in-out infinite; }
+        .om-outcome  { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 2.0s both, om-bar-glow 5.5s ease-in-out 2.6s infinite; }
 
-        /* Card hover: dark navy bg + white text */
+        /* Card hover: dark navy bg + white text (kept from before) */
+        .bm-card { transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
         .bm-card:hover {
+          transform: translateY(-4px);
           background: linear-gradient(150deg, #0f1b3d 0%, #14224a 55%, #1a2a5e 100%) !important;
           border-color: var(--bm-accent) !important;
           box-shadow:
@@ -1005,117 +999,196 @@ function OperatingModel() {
         .bm-card:hover .bm-card-tag,
         .bm-card:hover .bm-card-tick { color: #ffffff !important; }
 
-        /* Orbital cards — slightly larger text for readability */
-        .bm-orbit .bm-card-title  { font-size: 1.15rem; }
-        .bm-orbit .bm-card-bullet { font-size: 0.95rem; }
-        .bm-orbit .bm-card-tag    { font-size: 0.65rem; }
-
         @media (prefers-reduced-motion: reduce) {
-          .bm-header, .bm-sub, .bm-core-wrap, .bm-card, .bm-outcome {
+          .om-header, .om-sub, .om-card, .om-spine, .om-core, .om-outcome {
             animation: none !important; opacity: 1 !important; transform: none !important;
           }
-          .bm-line { animation: none !important; stroke-dashoffset: 0 !important; }
-          .bm-flow-dot, .bm-pulse-node, .bm-core-pulse, .bm-orbit-card { animation: none !important; }
+          .om-core-orb, .om-core-ring, .om-flow-line, .om-flow-dot { animation: none !important; }
         }
       `}</style>
 
       <EcosystemBackground />
 
-      <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center px-5 py-12 sm:px-8 lg:py-14">
+      <div className="relative z-10 mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-5 py-14 sm:px-8">
         {/* Header */}
-        <header className="mx-auto max-w-4xl text-center">
-          <h2 className="bm-header text-balance font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1a2347] sm:text-4xl lg:text-[2.6rem]">
+        <header className="mx-auto max-w-3xl text-center">
+          <span className="om-header inline-flex items-center gap-2 rounded-full border border-[#1a2347]/12 bg-white/70 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#1a2347]/70 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6]" />
+            The Bionic Model
+          </span>
+          <h2 className="om-header mt-4 text-balance font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1a2347] sm:text-4xl lg:text-[2.5rem]">
             How Our Bionic Model Helps<br className="hidden sm:block" /> You Become a Better Investor
           </h2>
-          <p className="bm-sub mx-auto mt-4 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-[#1a2347]/70">
-            Human expertise, intelligent technology, and AI working together to help you invest with greater clarity, discipline, and confidence.
+          <p className="om-sub mx-auto mt-4 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-[#1a2347]/70">
+            Human expertise, intelligent technology, and AI working as one system — so every
+            decision you make is built on clarity, discipline, and confidence.
           </p>
         </header>
 
-        {/* Orbital Stage */}
-        <div className="relative mx-auto mt-7 w-full max-w-[1040px] bm-orbit">
-          {/* Orbital SVG layer (behind core and cards) */}
-          <svg
-            aria-hidden
-            viewBox="0 0 1040 430"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-            style={{ overflow: "visible" }}
-          >
-            <defs>
-              <linearGradient id="bm-orbit-human" x1="290" y1="182" x2="750" y2="182" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.12" />
-                <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.48" />
-                <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.18" />
-              </linearGradient>
-              <linearGradient id="bm-orbit-tech" x1="286" y1="215" x2="754" y2="149" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#6D58A8" stopOpacity="0.10" />
-                <stop offset="52%" stopColor="#6D58A8" stopOpacity="0.42" />
-                <stop offset="100%" stopColor="#3F8FCB" stopOpacity="0.16" />
-              </linearGradient>
-              <linearGradient id="bm-orbit-ai" x1="520" y1="16" x2="520" y2="348" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.12" />
-                <stop offset="58%" stopColor="#2BB6A6" stopOpacity="0.44" />
-                <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.16" />
-              </linearGradient>
-            </defs>
+        {/* Three pillars feeding a central core */}
+        <div className="relative mx-auto mt-10 w-full max-w-[1100px]">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+            {layers.map((layer, i) => (
+              <div
+                key={layer.label}
+                className="om-card relative"
+                style={{ animationDelay: `${600 + i * 180}ms` }}
+              >
+                <BionicModuleCard layer={layer} index={i} />
+              </div>
+            ))}
+          </div>
 
-            {/* Three visible orbital paths feeding the centred Bionic Core */}
-            <path d="M 750.0 182.0 C 750.0 239.4, 647.0 286.0, 520.0 286.0 C 393.0 286.0, 290.0 239.4, 290.0 182.0 C 290.0 124.6, 393.0 78.0, 520.0 78.0 C 647.0 78.0, 750.0 124.6, 750.0 182.0 Z" className="bm-orbit-path bm-orbit-path-1" stroke="url(#bm-orbit-human)" strokeWidth="1.55" />
-            <path d="M 753.7 149.2 C 762.2 209.3, 664.4 272.8, 535.3 290.9 C 406.2 309.1, 294.8 275.0, 286.3 214.8 C 277.8 154.7, 375.6 91.2, 504.7 73.1 C 633.8 54.9, 745.2 89.0, 753.7 149.2 Z" className="bm-orbit-path bm-orbit-path-2" stroke="url(#bm-orbit-tech)" strokeWidth="1.45" />
-            <path d="M 670.0 182.0 C 670.0 273.7, 602.8 348.0, 520.0 348.0 C 437.2 348.0, 370.0 273.7, 370.0 182.0 C 370.0 90.3, 437.2 16.0, 520.0 16.0 C 602.8 16.0, 670.0 90.3, 670.0 182.0 Z" className="bm-orbit-path bm-orbit-path-3" stroke="url(#bm-orbit-ai)" strokeWidth="1.5" />
+          {/* Spine: 3 flow lines from each card down into the core */}
+          <div className="om-spine relative mt-6 hidden h-[90px] md:block">
+            <svg
+              aria-hidden
+              viewBox="0 0 1100 90"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+              style={{ overflow: "visible" }}
+            >
+              <defs>
+                {layers.map((l, i) => (
+                  <linearGradient
+                    key={l.label}
+                    id={`om-flow-${i}`}
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor={l.color} stopOpacity="0.0" />
+                    <stop offset="30%" stopColor={l.color} stopOpacity="0.55" />
+                    <stop offset="100%" stopColor={l.color} stopOpacity="0.85" />
+                  </linearGradient>
+                ))}
+              </defs>
 
-            {/* Small glowing dots orbiting the core on the paths */}
-            <circle r="4" fill="#2E8C5A" className="bm-flow-dot"
-              style={{ color: "#2E8C5A", offsetPath: "path('M 750.0 182.0 C 750.0 239.4, 647.0 286.0, 520.0 286.0 C 393.0 286.0, 290.0 239.4, 290.0 182.0 C 290.0 124.6, 393.0 78.0, 520.0 78.0 C 647.0 78.0, 750.0 124.6, 750.0 182.0 Z')", animationDelay: "-2s" } as React.CSSProperties} />
-            <circle r="3.2" fill="#8FCFA9" className="bm-flow-dot bm-flow-dot-slow bm-flow-dot-delay"
-              style={{ color: "#2E8C5A", offsetPath: "path('M 750.0 182.0 C 750.0 239.4, 647.0 286.0, 520.0 286.0 C 393.0 286.0, 290.0 239.4, 290.0 182.0 C 290.0 124.6, 393.0 78.0, 520.0 78.0 C 647.0 78.0, 750.0 124.6, 750.0 182.0 Z')" } as React.CSSProperties} />
-            <circle r="4" fill="#6D58A8" className="bm-flow-dot"
-              style={{ color: "#6D58A8", offsetPath: "path('M 753.7 149.2 C 762.2 209.3, 664.4 272.8, 535.3 290.9 C 406.2 309.1, 294.8 275.0, 286.3 214.8 C 277.8 154.7, 375.6 91.2, 504.7 73.1 C 633.8 54.9, 745.2 89.0, 753.7 149.2 Z')", animationDelay: "-5.1s" } as React.CSSProperties} />
-            <circle r="4" fill="#2BB6A6" className="bm-flow-dot"
-              style={{ color: "#2BB6A6", offsetPath: "path('M 670.0 182.0 C 670.0 273.7, 602.8 348.0, 520.0 348.0 C 437.2 348.0, 370.0 273.7, 370.0 182.0 C 370.0 90.3, 437.2 16.0, 520.0 16.0 C 602.8 16.0, 670.0 90.3, 670.0 182.0 Z')", animationDelay: "-8.2s" } as React.CSSProperties} />
-          </svg>
+              {/* Card x-anchors (approx column centres for max-w 1100, 3 cols, gap-6) */}
+              {[183, 550, 917].map((x, i) => (
+                <path
+                  key={i}
+                  d={`M ${x} 0 C ${x} 36, 550 36, 550 86`}
+                  fill="none"
+                  stroke={`url(#om-flow-${i})`}
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  className="om-flow-line"
+                  style={{ animationDelay: `${1.2 + i * 0.12}s` }}
+                />
+              ))}
+            </svg>
 
-          {/* Layout grid: positions cards around the central core. */}
-          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-6 lg:h-[430px] lg:[&>*]:absolute">
-            {/* Left card */}
-            <div className="bm-orbit-card lg:left-0 lg:top-[92px] lg:w-[292px]" style={{ animationDelay: "0.9s" }}>
-              <BionicModuleCard layer={layers[0]} index={0} />
+            {/* Animated descending dots along each path (approx, using translate) */}
+            <div className="pointer-events-none absolute inset-0">
+              {layers.map((l, i) => (
+                <span
+                  key={l.label}
+                  className="om-flow-dot absolute top-0 h-1.5 w-1.5 rounded-full"
+                  style={{
+                    left: `calc(${[16.6, 50, 83.4][i]}% - 3px)`,
+                    background: l.color,
+                    boxShadow: `0 0 10px ${l.color}`,
+                    animationDelay: `${2.0 + i * 0.4}s`,
+                  }}
+                />
+              ))}
             </div>
+          </div>
 
-            {/* Right card */}
-            <div className="bm-orbit-card bm-orbit-card-tech lg:right-0 lg:top-[92px] lg:w-[292px]" style={{ animationDelay: "1.1s" }}>
-              <BionicModuleCard layer={layers[1]} index={1} />
-            </div>
+          {/* Central Bionic Core */}
+          <div className="om-core relative mt-4 flex justify-center md:mt-0">
+            <div className="relative h-[150px] w-[150px]">
+              {/* Outer rotating ring */}
+              <svg
+                aria-hidden
+                viewBox="0 0 150 150"
+                className="om-core-ring absolute inset-0 h-full w-full"
+              >
+                <defs>
+                  <linearGradient id="om-ring-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#2E8C5A" />
+                    <stop offset="50%" stopColor="#6D58A8" />
+                    <stop offset="100%" stopColor="#2BB6A6" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="75"
+                  cy="75"
+                  r="70"
+                  fill="none"
+                  stroke="url(#om-ring-grad)"
+                  strokeWidth="1.2"
+                  strokeDasharray="4 7"
+                  opacity="0.7"
+                />
+              </svg>
 
-            {/* Bottom centre card */}
-            <div className="bm-orbit-card bm-orbit-card-ai md:col-span-3 md:mx-auto md:max-w-md lg:bottom-0 lg:left-1/2 lg:max-w-none lg:w-[330px] lg:-translate-x-1/2" style={{ animationDelay: "1.3s" }}>
-              <BionicModuleCard layer={layers[2]} index={2} />
-            </div>
+              {/* Inner orb */}
+              <div
+                className="om-core-orb absolute inset-3 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #f0f4ff 30%, #d9e1f5 60%, #b9c5e8 100%)",
+                  boxShadow:
+                    "0 0 0 1px rgba(26,35,71,0.10) inset, 0 0 40px -8px rgba(109,88,168,0.45), 0 18px 40px -16px rgba(26,35,71,0.35), 0 0 70px -10px rgba(43,182,166,0.30)",
+                }}
+              >
+                <div className="flex h-full w-full flex-col items-center justify-center text-center">
+                  <span className="text-[0.55rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
+                    Bionic
+                  </span>
+                  <span className="font-display text-[1.05rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+                    Core
+                  </span>
+                  <span className="mt-1 h-px w-7 bg-gradient-to-r from-transparent via-[#6D58A8]/60 to-transparent" />
+                  <span className="mt-1 text-[0.6rem] font-light text-[#1a2347]/55">
+                    One unified system
+                  </span>
+                </div>
+              </div>
 
-            {/* Central Bionic Core (lg only) */}
-            <div className="bm-core-wrap hidden lg:left-1/2 lg:top-[42px] lg:flex lg:-translate-x-1/2 lg:items-center lg:justify-center">
-              <OrbitalCore />
+              {/* Three accent nodes anchored to the ring (top, bottom-left, bottom-right) */}
+              {[
+                { angle: -90, color: "#2E8C5A" },
+                { angle: 150, color: "#6D58A8" },
+                { angle: 30, color: "#2BB6A6" },
+              ].map((n, i) => {
+                const r = 70;
+                const x = 75 + r * Math.cos((n.angle * Math.PI) / 180);
+                const y = 75 + r * Math.sin((n.angle * Math.PI) / 180);
+                return (
+                  <span
+                    key={i}
+                    className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                    style={{
+                      left: x,
+                      top: y,
+                      background: n.color,
+                      boxShadow: `0 0 8px ${n.color}, 0 0 0 3px ${n.color}22`,
+                    }}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* Outcome bar */}
-        <div className="bm-outcome mx-auto mt-10 w-full max-w-5xl">
+        <div className="om-outcome mx-auto mt-10 w-full max-w-5xl">
           <div
             className="flex flex-col items-center gap-4 rounded-2xl px-7 py-5 sm:flex-row sm:justify-between sm:gap-6"
             style={{
               background:
                 "linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(248,250,253,0.90) 100%)",
               border: "1px solid rgba(26,35,71,0.10)",
-              boxShadow:
-                "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -22px rgba(26,35,71,0.22)",
               backdropFilter: "blur(14px)",
               WebkitBackdropFilter: "blur(14px)",
             }}
           >
             <div className="flex items-center gap-2.5 whitespace-nowrap">
-              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#2BB6A6] to-[#3F8FCB]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6]" />
               <span className="font-display text-[1rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
                 Better Investor Outcomes
               </span>
