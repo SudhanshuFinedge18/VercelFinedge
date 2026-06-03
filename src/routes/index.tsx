@@ -305,14 +305,14 @@ function ProblemSection() {
   // the central question. Positions are tuned so nothing overlaps the text.
   type Block = { label: string; desc: string; top: string; left: string; rot: number };
   const blocks: Block[] = [
-    { label: "Market noise",          desc: "Too many opinions, too little signal.",        top: "2%",  left: "2%",  rot: -3 },
-    { label: "Return chasing",        desc: "Yesterday's winners rarely repeat.",           top: "4%",  left: "70%", rot: 2  },
-    { label: "Product-first advice",  desc: "Sold what pays, not what fits.",               top: "26%", left: "84%", rot: -2 },
-    { label: "Emotional decisions",   desc: "Fear and greed override the plan.",            top: "24%", left: "0%",  rot: 3  },
-    { label: "No clear structure",    desc: "Investments without a framework drift.",       top: "72%", left: "1%",  rot: 2  },
-    { label: "Delayed reviews",       desc: "Portfolios go years without a check-in.",      top: "78%", left: "72%", rot: -2 },
-    { label: "Finfluencer choices",   desc: "Tips from feeds, not from fundamentals.",      top: "88%", left: "26%", rot: 3  },
-    { label: "Comparison & FOMO",     desc: "Someone else's portfolio shapes yours.",       top: "70%", left: "84%", rot: -3 },
+    { label: "Market noise",          desc: "Too many opinions. Too little context.",        top: "2%",  left: "2%",  rot: -3 },
+    { label: "Return chasing",        desc: "Yesterday's winners rarely build tomorrow's plan.", top: "4%",  left: "70%", rot: 2  },
+    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "24%", left: "0%",  rot: 3  },
+    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "26%", left: "84%", rot: -2 },
+    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "72%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "78%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "88%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "70%", left: "84%", rot: -3 },
   ];
 
   const wrapRef = useRef<HTMLDivElement>(null);
