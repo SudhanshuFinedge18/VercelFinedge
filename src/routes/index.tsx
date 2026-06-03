@@ -859,66 +859,69 @@ function EcosystemBackground() {
 
 function OrbitalCore() {
   return (
-    <div className="relative flex h-[200px] w-[200px] items-center justify-center">
+    <div className="relative flex h-[260px] w-[260px] items-center justify-center">
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
-        className="absolute -inset-10 rounded-full blur-3xl"
+        className="absolute -inset-12 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.18) 0%, rgba(43,182,166,0.14) 35%, rgba(63,143,203,0.10) 60%, transparent 80%)",
+            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.22) 0%, rgba(43,182,166,0.18) 35%, rgba(63,143,203,0.12) 60%, transparent 80%)",
         }}
       />
-      {/* Outer ring */}
+      {/* Outer conic ring */}
       <span
         aria-hidden
         className="absolute inset-0 rounded-full"
         style={{
-          border: "1px solid rgba(26,35,71,0.10)",
           background:
-            "conic-gradient(from 0deg, rgba(46,140,90,0.18), rgba(43,182,166,0.18), rgba(63,143,203,0.18), rgba(109,88,168,0.18), rgba(46,140,90,0.18))",
-          WebkitMask: "radial-gradient(circle, transparent 64%, #000 65%, #000 100%)",
-          mask: "radial-gradient(circle, transparent 64%, #000 65%, #000 100%)",
+            "conic-gradient(from 0deg, rgba(46,140,90,0.22), rgba(43,182,166,0.22), rgba(63,143,203,0.22), rgba(109,88,168,0.22), rgba(46,140,90,0.22))",
+          WebkitMask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
+          mask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
         }}
       />
-      {/* Mid ring */}
+      {/* Outer dashed ring */}
       <span
         aria-hidden
-        className="absolute inset-[16%] rounded-full"
-        style={{
-          border: "1px dashed rgba(26,35,71,0.14)",
-        }}
+        className="absolute inset-[8%] rounded-full"
+        style={{ border: "1px dashed rgba(26,35,71,0.16)" }}
+      />
+      {/* Mid dashed ring */}
+      <span
+        aria-hidden
+        className="absolute inset-[18%] rounded-full"
+        style={{ border: "1px dashed rgba(26,35,71,0.12)" }}
       />
       {/* Glass disc */}
       <span
         aria-hidden
-        className="absolute inset-[24%] rounded-full"
+        className="absolute inset-[26%] rounded-full"
         style={{
           background:
-            "linear-gradient(150deg, rgba(255,255,255,0.95) 0%, rgba(248,250,253,0.85) 60%, rgba(238,246,242,0.9) 100%)",
+            "linear-gradient(150deg, rgba(255,255,255,0.97) 0%, rgba(248,250,253,0.88) 60%, rgba(238,246,242,0.92) 100%)",
           boxShadow:
-            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.8) inset, 0 18px 36px -18px rgba(26,35,71,0.25), 0 6px 18px -10px rgba(43,182,166,0.30)",
-          backdropFilter: "blur(10px)",
-          WebkitBackdropFilter: "blur(10px)",
+            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.85) inset, 0 22px 44px -20px rgba(26,35,71,0.28), 0 8px 22px -10px rgba(43,182,166,0.32)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
         }}
       />
       {/* Label */}
       <div className="relative z-10 text-center">
-        <div className="mx-auto mb-2 flex h-7 w-7 items-center justify-center rounded-full"
+        <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full"
           style={{
             background: "linear-gradient(135deg, #2E8C5A 0%, #2BB6A6 50%, #3F8FCB 100%)",
-            boxShadow: "0 4px 10px -2px rgba(43,182,166,0.5)",
+            boxShadow: "0 6px 14px -2px rgba(43,182,166,0.55)",
           }}
         >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
           </svg>
         </div>
-        <div className="font-display text-[0.95rem] font-bold tracking-[0.02em] text-[#1a2347]">
+        <div className="font-display text-[1.15rem] font-bold tracking-[0.02em] text-[#1a2347]">
           BIONIC CORE
         </div>
-        <div className="mt-1 text-[0.62rem] font-medium leading-tight text-[#1a2347]/60">
+        <div className="mt-1.5 text-[0.72rem] font-medium leading-tight text-[#1a2347]/65">
           Integrated investing<br />intelligence
         </div>
       </div>
@@ -980,6 +983,11 @@ function OperatingModel() {
         .bm-card:hover .bm-card-tag,
         .bm-card:hover .bm-card-tick { color: #ffffff !important; }
 
+        /* Orbital cards — slightly larger text for readability */
+        .bm-orbit .bm-card-title  { font-size: 1.15rem; }
+        .bm-orbit .bm-card-bullet { font-size: 0.95rem; }
+        .bm-orbit .bm-card-tag    { font-size: 0.65rem; }
+
         @media (prefers-reduced-motion: reduce) {
           .bm-header, .bm-sub, .bm-core-wrap, .bm-card, .bm-outcome {
             animation: none !important; opacity: 1 !important; transform: none !important;
@@ -1003,103 +1011,95 @@ function OperatingModel() {
         </header>
 
         {/* Orbital Stage */}
-        <div className="relative mx-auto mt-8 w-full max-w-[1080px]">
+        <div className="relative mx-auto mt-7 w-full max-w-[960px] bm-orbit">
           {/* Connecting SVG layer (behind cards) */}
           <svg
             aria-hidden
-            viewBox="0 0 1080 460"
+            viewBox="0 0 960 440"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
             style={{ overflow: "visible" }}
           >
-            <defs>
-              <radialGradient id="bm-orbit-fade" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#1a2347" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#1a2347" stopOpacity="0" />
-              </radialGradient>
-            </defs>
+            {/* Soft symmetrical orbital ellipses around the core */}
+            <ellipse cx="480" cy="200" rx="430" ry="175" fill="none"
+              stroke="rgba(26,35,71,0.10)" strokeWidth="1" strokeDasharray="2 6" />
+            <ellipse cx="480" cy="200" rx="340" ry="135" fill="none"
+              stroke="rgba(26,35,71,0.07)" strokeWidth="1" strokeDasharray="2 6" />
 
-            {/* Soft orbital ellipses around the core */}
-            <ellipse cx="540" cy="200" rx="430" ry="170" fill="none"
-              stroke="rgba(26,35,71,0.08)" strokeWidth="1" strokeDasharray="2 6" />
-            <ellipse cx="540" cy="200" rx="330" ry="130" fill="none"
-              stroke="rgba(26,35,71,0.06)" strokeWidth="1" strokeDasharray="2 6" />
-
-            {/* Curved connectors: Core (540,200) → Left card (200,160) → Right card (880,160) → Bottom (540,400) */}
-            <path id="bm-path-left"   d="M 440 200 C 360 200, 320 170, 260 160" fill="none" stroke="#2E8C5A" strokeOpacity="0.55" strokeWidth="1.3" className="bm-line" />
-            <path id="bm-path-right"  d="M 640 200 C 720 200, 760 170, 820 160" fill="none" stroke="#6D58A8" strokeOpacity="0.55" strokeWidth="1.3" className="bm-line" />
-            <path id="bm-path-bottom" d="M 540 270 C 540 320, 540 360, 540 400" fill="none" stroke="#2BB6A6" strokeOpacity="0.55" strokeWidth="1.3" className="bm-line" />
+            {/* Curved connectors — core surface to inner card edge */}
+            <path id="bm-path-left"   d="M 365 200 Q 325 195 290 180" fill="none" stroke="#2E8C5A" strokeOpacity="0.6" strokeWidth="1.4" className="bm-line" />
+            <path id="bm-path-right"  d="M 595 200 Q 635 195 670 180" fill="none" stroke="#6D58A8" strokeOpacity="0.6" strokeWidth="1.4" className="bm-line" />
+            <path id="bm-path-bottom" d="M 480 320 Q 480 340 480 360" fill="none" stroke="#2BB6A6" strokeOpacity="0.6" strokeWidth="1.4" className="bm-line" />
 
             {/* Endpoint pulse nodes */}
-            <circle cx="260" cy="160" r="4" fill="#2E8C5A" className="bm-pulse-node" />
-            <circle cx="820" cy="160" r="4" fill="#6D58A8" className="bm-pulse-node" style={{ animationDelay: "0.6s" }} />
-            <circle cx="540" cy="400" r="4" fill="#2BB6A6" className="bm-pulse-node" style={{ animationDelay: "1.2s" }} />
+            <circle cx="290" cy="180" r="4.5" fill="#2E8C5A" className="bm-pulse-node" />
+            <circle cx="670" cy="180" r="4.5" fill="#6D58A8" className="bm-pulse-node" style={{ animationDelay: "0.6s" }} />
+            <circle cx="480" cy="360" r="4.5" fill="#2BB6A6" className="bm-pulse-node" style={{ animationDelay: "1.2s" }} />
 
             {/* Travelling dots along each orbital path */}
-            <circle r="3" fill="#2E8C5A" className="bm-flow-dot"
-              style={{ offsetPath: "path('M 440 200 C 360 200, 320 170, 260 160')", animationDelay: "1.6s" } as React.CSSProperties} />
-            <circle r="3" fill="#6D58A8" className="bm-flow-dot"
-              style={{ offsetPath: "path('M 640 200 C 720 200, 760 170, 820 160')", animationDelay: "2.0s" } as React.CSSProperties} />
-            <circle r="3" fill="#2BB6A6" className="bm-flow-dot"
-              style={{ offsetPath: "path('M 540 270 C 540 320, 540 360, 540 400')", animationDelay: "2.4s" } as React.CSSProperties} />
+            <circle r="3.2" fill="#2E8C5A" className="bm-flow-dot"
+              style={{ offsetPath: "path('M 365 200 Q 325 195 290 180')", animationDelay: "1.6s" } as React.CSSProperties} />
+            <circle r="3.2" fill="#6D58A8" className="bm-flow-dot"
+              style={{ offsetPath: "path('M 595 200 Q 635 195 670 180')", animationDelay: "2.0s" } as React.CSSProperties} />
+            <circle r="3.2" fill="#2BB6A6" className="bm-flow-dot"
+              style={{ offsetPath: "path('M 480 320 Q 480 340 480 360')", animationDelay: "2.4s" } as React.CSSProperties} />
           </svg>
 
-          {/* Layout grid: positions cards around the central core.
-              Uses CSS grid for responsiveness; orbital lines only show on lg+. */}
-          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-6 lg:h-[460px] lg:[&>*]:absolute">
+          {/* Layout grid: positions cards around the central core. */}
+          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-6 lg:h-[440px] lg:[&>*]:absolute">
             {/* Left card */}
-            <div className="bm-card lg:left-0 lg:top-[60px] lg:w-[300px]" style={{ animationDelay: "0.9s" }}>
+            <div className="bm-card lg:left-0 lg:top-[70px] lg:w-[290px]" style={{ animationDelay: "0.9s" }}>
               <BionicModuleCard layer={layers[0]} index={0} />
             </div>
 
             {/* Right card */}
-            <div className="bm-card lg:right-0 lg:top-[60px] lg:w-[300px]" style={{ animationDelay: "1.1s" }}>
+            <div className="bm-card lg:right-0 lg:top-[70px] lg:w-[290px]" style={{ animationDelay: "1.1s" }}>
               <BionicModuleCard layer={layers[1]} index={1} />
             </div>
 
             {/* Bottom centre card */}
-            <div className="bm-card md:col-span-3 md:mx-auto md:max-w-md lg:left-1/2 lg:bottom-0 lg:max-w-none lg:w-[320px] lg:-translate-x-1/2" style={{ animationDelay: "1.3s" }}>
+            <div className="bm-card md:col-span-3 md:mx-auto md:max-w-md lg:bottom-0 lg:left-1/2 lg:max-w-none lg:w-[320px] lg:-translate-x-1/2" style={{ animationDelay: "1.3s" }}>
               <BionicModuleCard layer={layers[2]} index={2} />
             </div>
 
-            {/* Central Bionic Core (lg only — hidden on smaller for clean stack) */}
-            <div className="bm-core-wrap hidden lg:left-1/2 lg:top-[110px] lg:flex lg:-translate-x-1/2 lg:items-center lg:justify-center">
+            {/* Central Bionic Core (lg only) */}
+            <div className="bm-core-wrap hidden lg:left-1/2 lg:top-[70px] lg:flex lg:-translate-x-1/2 lg:items-center lg:justify-center">
               <OrbitalCore />
             </div>
           </div>
         </div>
 
         {/* Outcome bar */}
-        <div className="bm-outcome mx-auto mt-8 w-full max-w-5xl">
+        <div className="bm-outcome mx-auto mt-10 w-full max-w-5xl">
           <div
-            className="flex flex-col items-center gap-3 rounded-2xl px-5 py-3 sm:flex-row sm:justify-between sm:gap-4"
+            className="flex flex-col items-center gap-4 rounded-2xl px-7 py-5 sm:flex-row sm:justify-between sm:gap-6"
             style={{
               background:
-                "linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(248,250,253,0.85) 100%)",
-              border: "1px solid rgba(26,35,71,0.08)",
+                "linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(248,250,253,0.90) 100%)",
+              border: "1px solid rgba(26,35,71,0.10)",
               boxShadow:
-                "0 1px 0 rgba(255,255,255,0.9) inset, 0 12px 30px -18px rgba(26,35,71,0.18)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
+                "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -22px rgba(26,35,71,0.22)",
+              backdropFilter: "blur(14px)",
+              WebkitBackdropFilter: "blur(14px)",
             }}
           >
-            <div className="flex items-center gap-2 whitespace-nowrap">
-              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#2E8C5A] to-[#2BB6A6]" />
-              <span className="font-display text-[0.85rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+            <div className="flex items-center gap-2.5 whitespace-nowrap">
+              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#2BB6A6] to-[#3F8FCB]" />
+              <span className="font-display text-[1rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
                 Better Investor Outcomes
               </span>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4">
               {BIONIC_OUTCOMES.map((o) => (
                 <span
                   key={o.label}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.72rem] font-medium text-[#1a2347]"
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.82rem] font-medium text-[#1a2347]"
                   style={{
-                    background: `${o.color}10`,
-                    border: `1px solid ${o.color}33`,
+                    background: `${o.color}12`,
+                    border: `1px solid ${o.color}40`,
                   }}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: o.color }} />
+                  <span className="h-2 w-2 rounded-full" style={{ background: o.color }} />
                   {o.label}
                 </span>
               ))}
