@@ -935,6 +935,10 @@ function OrbitalCore() {
 
 function OperatingModel() {
   const layers = BIONIC_LAYERS;
+  // Arc positions: left = Human Expertise, top = Structured Technology, right = Intelligence Layer
+  const human = layers[0];
+  const structured = layers[1];
+  const intelligence = layers[2];
 
   return (
     <section className="relative overflow-hidden border-y border-[#ece9f3] bg-gradient-to-b from-white via-[#fafbff] to-white">
@@ -951,19 +955,11 @@ function OperatingModel() {
           0%, 100% { transform: scale(1);    opacity: 0.95; }
           50%      { transform: scale(1.04); opacity: 1; }
         }
-        @keyframes om-ring-rot {
-          to { transform: rotate(360deg); }
-        }
-        @keyframes om-flow {
-          0%   { stroke-dashoffset: 60;  opacity: 0; }
-          18%  { opacity: 1; }
-          100% { stroke-dashoffset: 0;   opacity: 1; }
-        }
-        @keyframes om-dot-down {
-          0%   { transform: translateY(-100%); opacity: 0; }
+        @keyframes om-ring-rot { to { transform: rotate(360deg); } }
+        @keyframes om-arc-draw {
+          0%   { stroke-dashoffset: var(--om-arc-len, 1400); opacity: 0; }
           20%  { opacity: 1; }
-          80%  { opacity: 1; }
-          100% { transform: translateY(120%); opacity: 0; }
+          100% { stroke-dashoffset: 0; opacity: 1; }
         }
         @keyframes om-bar-glow {
           0%, 100% { box-shadow: 0 0 0 1px rgba(26,35,71,0.10) inset, 0 18px 40px -22px rgba(26,35,71,0.22); }
@@ -973,15 +969,12 @@ function OperatingModel() {
         .om-header   { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
         .om-sub      { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
         .om-card     { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both; }
-        .om-spine    { opacity: 0; animation: om-fade-up 0.6s cubic-bezier(0.22,1,0.36,1) 1.4s both; }
-        .om-core     { opacity: 0; animation: om-core-in 0.9s cubic-bezier(0.22,1,0.36,1) 1.6s both; }
+        .om-core     { opacity: 0; animation: om-core-in 0.9s cubic-bezier(0.22,1,0.36,1) 1.5s both; }
         .om-core-orb { animation: om-core-pulse 5s ease-in-out infinite; transform-origin: center; }
         .om-core-ring{ animation: om-ring-rot 28s linear infinite; transform-origin: center; }
-        .om-flow-line{ stroke-dasharray: 6 8; animation: om-flow 1.2s cubic-bezier(0.22,1,0.36,1) 1.2s both; }
-        .om-flow-dot { animation: om-dot-down 2.6s ease-in-out infinite; }
+        .om-arc      { stroke-dasharray: var(--om-arc-len, 1400); animation: om-arc-draw 1.6s cubic-bezier(0.22,1,0.36,1) 1.1s both; }
         .om-outcome  { opacity: 0; animation: om-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 2.0s both, om-bar-glow 5.5s ease-in-out 2.6s infinite; }
 
-        /* Card hover: dark navy bg + white text (kept from before) */
         .bm-card { transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
         .bm-card:hover {
           transform: translateY(-4px);
@@ -999,91 +992,18 @@ function OperatingModel() {
         .bm-card:hover .bm-card-tag,
         .bm-card:hover .bm-card-tick { color: #ffffff !important; }
 
-        @keyframes om-radar-sweep {
-          to { transform: rotate(360deg); }
-        }
-        @keyframes om-radar-ping {
-          0%   { transform: scale(0.6); opacity: 0.8; }
-          100% { transform: scale(1.8); opacity: 0; }
-        }
-        .om-radar-sweep { transform-origin: center; animation: om-radar-sweep 6s linear infinite; }
-        .om-radar-ping  { transform-origin: center; animation: om-radar-ping 3.2s ease-out infinite; }
-
         @media (prefers-reduced-motion: reduce) {
-          .om-header, .om-sub, .om-card, .om-spine, .om-core, .om-outcome {
+          .om-header, .om-sub, .om-card, .om-core, .om-outcome, .om-arc {
             animation: none !important; opacity: 1 !important; transform: none !important;
+            stroke-dashoffset: 0 !important;
           }
-          .om-core-orb, .om-core-ring, .om-flow-line, .om-flow-dot, .om-radar-sweep, .om-radar-ping { animation: none !important; }
+          .om-core-orb, .om-core-ring { animation: none !important; }
         }
       `}</style>
 
       <EcosystemBackground />
 
-      {/* Decorative radar — right side */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-0 top-1/2 z-0 hidden -translate-y-1/2 opacity-[0.55] lg:block"
-        style={{ width: "560px", height: "560px" }}
-      >
-        <svg viewBox="0 0 400 400" className="h-full w-full">
-          <defs>
-            <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.18" />
-              <stop offset="60%" stopColor="#2E8C5A" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="radarSweep" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stopColor="#1a2347" stopOpacity="0" />
-              <stop offset="100%" stopColor="#1a2347" stopOpacity="0.45" />
-            </linearGradient>
-          </defs>
-
-          {/* Glow */}
-          <circle cx="200" cy="200" r="180" fill="url(#radarGlow)" />
-
-          {/* Concentric rings */}
-          {[40, 80, 120, 160, 195].map((r) => (
-            <circle
-              key={r}
-              cx="200"
-              cy="200"
-              r={r}
-              fill="none"
-              stroke="#1a2347"
-              strokeOpacity="0.22"
-              strokeWidth="0.8"
-            />
-          ))}
-
-          {/* Crosshair */}
-          <line x1="0" y1="200" x2="400" y2="200" stroke="#1a2347" strokeOpacity="0.18" strokeWidth="0.6" />
-          <line x1="200" y1="0" x2="200" y2="400" stroke="#1a2347" strokeOpacity="0.18" strokeWidth="0.6" />
-
-          {/* Rotating sweep cone */}
-          <g className="om-radar-sweep">
-            <path d="M200,200 L200,5 A195,195 0 0,1 365,295 Z" fill="url(#radarSweep)" opacity="0.7" />
-          </g>
-
-          {/* Blips */}
-          {[
-            { cx: 305, cy: 150 },
-            { cx: 250, cy: 295 },
-            { cx: 120, cy: 245 },
-            { cx: 150, cy: 110 },
-          ].map((p, i) => (
-            <g key={i} style={{ transformOrigin: `${p.cx}px ${p.cy}px` }}>
-              <circle cx={p.cx} cy={p.cy} r="6" fill="#2E8C5A" fillOpacity="0.18" className="om-radar-ping" style={{ transformOrigin: `${p.cx}px ${p.cy}px`, animationDelay: `${i * 0.7}s` }} />
-              <circle cx={p.cx} cy={p.cy} r="2.5" fill="#1a2347" />
-            </g>
-          ))}
-
-          {/* Center dot */}
-          <circle cx="200" cy="200" r="4" fill="#1a2347" />
-        </svg>
-      </div>
-
-
-      <div className="relative z-10 mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-5 py-14 sm:px-8">
+      <div className="relative z-10 mx-auto flex flex-col justify-center px-5 py-16 sm:px-8 lg:max-w-7xl lg:py-20">
         {/* Header */}
         <header className="mx-auto max-w-3xl text-center">
           <span className="om-header inline-flex items-center gap-2 rounded-full border border-[#1a2347]/12 bg-white/70 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#1a2347]/70 backdrop-blur">
@@ -1099,193 +1019,313 @@ function OperatingModel() {
           </p>
         </header>
 
-        {/* Three pillars feeding a central core */}
-        <div className="relative mx-auto mt-10 w-full max-w-[1100px]">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
-            {layers.map((layer, i) => (
-              <div
-                key={layer.label}
-                className="om-card relative"
-                style={{ animationDelay: `${600 + i * 180}ms` }}
-              >
-                <BionicModuleCard layer={layer} index={i} />
-              </div>
-            ))}
+        {/* ===== Mobile / tablet: clean stacked layout ===== */}
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:hidden">
+          <div className="om-card" style={{ animationDelay: "600ms" }}>
+            <BionicModuleCard layer={structured} index={1} />
           </div>
-
-          {/* Spine: 3 flow lines from each card down into the core */}
-          <div className="om-spine relative mt-6 hidden h-[90px] md:block">
-            <svg
-              aria-hidden
-              viewBox="0 0 1100 90"
-              preserveAspectRatio="none"
-              className="absolute inset-0 h-full w-full"
-              style={{ overflow: "visible" }}
-            >
-              <defs>
-                {layers.map((l, i) => (
-                  <linearGradient
-                    key={l.label}
-                    id={`om-flow-${i}`}
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="1"
-                  >
-                    <stop offset="0%" stopColor={l.color} stopOpacity="0.0" />
-                    <stop offset="30%" stopColor={l.color} stopOpacity="0.55" />
-                    <stop offset="100%" stopColor={l.color} stopOpacity="0.85" />
-                  </linearGradient>
-                ))}
-              </defs>
-
-              {/* Card x-anchors (approx column centres for max-w 1100, 3 cols, gap-6) */}
-              {[183, 550, 917].map((x, i) => (
-                <path
-                  key={i}
-                  d={`M ${x} 0 C ${x} 36, 550 36, 550 86`}
-                  fill="none"
-                  stroke={`url(#om-flow-${i})`}
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  className="om-flow-line"
-                  style={{ animationDelay: `${1.2 + i * 0.12}s` }}
-                />
-              ))}
-            </svg>
-
-            {/* Animated descending dots along each path (approx, using translate) */}
-            <div className="pointer-events-none absolute inset-0">
-              {layers.map((l, i) => (
-                <span
-                  key={l.label}
-                  className="om-flow-dot absolute top-0 h-1.5 w-1.5 rounded-full"
-                  style={{
-                    left: `calc(${[16.6, 50, 83.4][i]}% - 3px)`,
-                    background: l.color,
-                    boxShadow: `0 0 10px ${l.color}`,
-                    animationDelay: `${2.0 + i * 0.4}s`,
-                  }}
-                />
-              ))}
-            </div>
+          <div className="om-card" style={{ animationDelay: "780ms" }}>
+            <BionicModuleCard layer={human} index={0} />
           </div>
-
-          {/* Central Bionic Core */}
-          <div className="om-core relative mt-4 flex justify-center md:mt-0">
-            <div className="relative h-[150px] w-[150px]">
-              {/* Outer rotating ring */}
-              <svg
-                aria-hidden
-                viewBox="0 0 150 150"
-                className="om-core-ring absolute inset-0 h-full w-full"
-              >
-                <defs>
-                  <linearGradient id="om-ring-grad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#2E8C5A" />
-                    <stop offset="50%" stopColor="#6D58A8" />
-                    <stop offset="100%" stopColor="#2BB6A6" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="75"
-                  cy="75"
-                  r="70"
-                  fill="none"
-                  stroke="url(#om-ring-grad)"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 7"
-                  opacity="0.7"
-                />
-              </svg>
-
-              {/* Inner orb */}
-              <div
-                className="om-core-orb absolute inset-3 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #f0f4ff 30%, #d9e1f5 60%, #b9c5e8 100%)",
-                  boxShadow:
-                    "0 0 0 1px rgba(26,35,71,0.10) inset, 0 0 40px -8px rgba(109,88,168,0.45), 0 18px 40px -16px rgba(26,35,71,0.35), 0 0 70px -10px rgba(43,182,166,0.30)",
-                }}
-              >
-                <div className="flex h-full w-full flex-col items-center justify-center text-center">
-                  <span className="text-[0.55rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
-                    Bionic
-                  </span>
-                  <span className="font-display text-[1.05rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
-                    Core
-                  </span>
-                  <span className="mt-1 h-px w-7 bg-gradient-to-r from-transparent via-[#6D58A8]/60 to-transparent" />
-                  <span className="mt-1 text-[0.6rem] font-light text-[#1a2347]/55">
-                    One unified system
-                  </span>
-                </div>
-              </div>
-
-              {/* Three accent nodes anchored to the ring (top, bottom-left, bottom-right) */}
-              {[
-                { angle: -90, color: "#2E8C5A" },
-                { angle: 150, color: "#6D58A8" },
-                { angle: 30, color: "#2BB6A6" },
-              ].map((n, i) => {
-                const r = 70;
-                const x = 75 + r * Math.cos((n.angle * Math.PI) / 180);
-                const y = 75 + r * Math.sin((n.angle * Math.PI) / 180);
-                return (
-                  <span
-                    key={i}
-                    className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                    style={{
-                      left: x,
-                      top: y,
-                      background: n.color,
-                      boxShadow: `0 0 8px ${n.color}, 0 0 0 3px ${n.color}22`,
-                    }}
-                  />
-                );
-              })}
-            </div>
+          <div className="om-card" style={{ animationDelay: "960ms" }}>
+            <BionicModuleCard layer={intelligence} index={2} />
+          </div>
+          <div className="om-core mx-auto mt-2">
+            <BionicCenter />
           </div>
         </div>
 
-        {/* Outcome bar */}
-        <div className="om-outcome mx-auto mt-10 w-full max-w-5xl">
+        {/* ===== Desktop: semi-circular arc composition ===== */}
+        <div
+          className="relative mx-auto mt-12 hidden w-full lg:block"
+          style={{ maxWidth: "1180px", height: "640px" }}
+        >
+          {/* Arc connector SVG — three curves converging from cards into core, then down into outcomes */}
+          <svg
+            aria-hidden
+            viewBox="0 0 1180 640"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            style={{ overflow: "visible" }}
+          >
+            <defs>
+              <linearGradient id="om-arc-left" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={human.color} stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.35" />
+              </linearGradient>
+              <linearGradient id="om-arc-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={structured.color} stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.35" />
+              </linearGradient>
+              <linearGradient id="om-arc-right" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={intelligence.color} stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.35" />
+              </linearGradient>
+              <linearGradient id="om-arc-down" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1a2347" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.55" />
+              </linearGradient>
+            </defs>
+
+            {/* Soft semi-circle guide arc behind everything */}
+            <path
+              d="M 170 380 A 420 360 0 0 1 1010 380"
+              fill="none"
+              stroke="#1a2347"
+              strokeOpacity="0.08"
+              strokeWidth="1"
+              strokeDasharray="3 6"
+            />
+
+            {/* Connectors from each card anchor to the core (core center ~ 590, 400) */}
+            {/* Left card anchor ~ (220, 330) */}
+            <path
+              d="M 235 340 C 360 360, 470 380, 540 395"
+              fill="none"
+              stroke="url(#om-arc-left)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "360" }}
+            />
+            {/* Top card anchor ~ (590, 165) */}
+            <path
+              d="M 590 200 C 590 280, 590 320, 590 355"
+              fill="none"
+              stroke="url(#om-arc-top)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "180", animationDelay: "1.2s" }}
+            />
+            {/* Right card anchor ~ (960, 330) */}
+            <path
+              d="M 945 340 C 820 360, 710 380, 640 395"
+              fill="none"
+              stroke="url(#om-arc-right)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "360", animationDelay: "1.3s" }}
+            />
+
+            {/* Convergence flow from core down into outcomes bar */}
+            <path
+              d="M 590 460 C 590 510, 590 540, 590 580"
+              fill="none"
+              stroke="url(#om-arc-down)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "160", animationDelay: "1.7s" }}
+            />
+            {/* Outcome fan-out */}
+            <path
+              d="M 590 580 C 420 600, 280 605, 200 612"
+              fill="none"
+              stroke="#1a2347"
+              strokeOpacity="0.18"
+              strokeWidth="1"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "420", animationDelay: "1.9s" }}
+            />
+            <path
+              d="M 590 580 C 760 600, 900 605, 980 612"
+              fill="none"
+              stroke="#1a2347"
+              strokeOpacity="0.18"
+              strokeWidth="1"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "420", animationDelay: "1.9s" }}
+            />
+          </svg>
+
+          {/* Top-centre card: Structured Technology */}
           <div
-            className="flex flex-col items-center gap-4 rounded-2xl px-7 py-5 sm:flex-row sm:justify-between sm:gap-6"
+            className="om-card absolute"
             style={{
-              background:
-                "linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(248,250,253,0.90) 100%)",
-              border: "1px solid rgba(26,35,71,0.10)",
-              backdropFilter: "blur(14px)",
-              WebkitBackdropFilter: "blur(14px)",
+              top: "0px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "320px",
+              animationDelay: "600ms",
             }}
           >
-            <div className="flex items-center gap-2.5 whitespace-nowrap">
-              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#2E8C5A] via-[#6D58A8] to-[#2BB6A6]" />
-              <span className="font-display text-[1rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
-                Better Investor Outcomes
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4">
-              {BIONIC_OUTCOMES.map((o) => (
-                <span
-                  key={o.label}
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.82rem] font-medium text-[#1a2347]"
-                  style={{
-                    background: `${o.color}12`,
-                    border: `1px solid ${o.color}40`,
-                  }}
-                >
-                  <span className="h-2 w-2 rounded-full" style={{ background: o.color }} />
-                  {o.label}
-                </span>
-              ))}
-            </div>
+            <BionicModuleCard layer={structured} index={1} />
           </div>
+
+          {/* Left card: Human Expertise */}
+          <div
+            className="om-card absolute"
+            style={{
+              top: "180px",
+              left: "0px",
+              width: "320px",
+              animationDelay: "780ms",
+            }}
+          >
+            <BionicModuleCard layer={human} index={0} />
+          </div>
+
+          {/* Right card: Intelligence Layer */}
+          <div
+            className="om-card absolute"
+            style={{
+              top: "180px",
+              right: "0px",
+              width: "320px",
+              animationDelay: "960ms",
+            }}
+          >
+            <BionicModuleCard layer={intelligence} index={2} />
+          </div>
+
+          {/* Centre: Bionic Model core */}
+          <div
+            className="om-core absolute"
+            style={{
+              top: "330px",
+              left: "50%",
+              transform: "translateX(-50%)",
+            }}
+          >
+            <BionicCenter />
+          </div>
+
+          {/* Foundation: Better Investor Outcomes */}
+          <div
+            className="om-outcome absolute"
+            style={{
+              bottom: "0px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "100%",
+              maxWidth: "1100px",
+            }}
+          >
+            <OutcomeFoundation />
+          </div>
+        </div>
+
+        {/* Mobile outcome foundation */}
+        <div className="om-outcome mt-10 lg:hidden">
+          <OutcomeFoundation />
         </div>
       </div>
     </section>
+  );
+}
+
+function BionicCenter() {
+  return (
+    <div className="relative h-[180px] w-[180px]">
+      <svg
+        aria-hidden
+        viewBox="0 0 180 180"
+        className="om-core-ring absolute inset-0 h-full w-full"
+      >
+        <defs>
+          <linearGradient id="om-ring-grad-c" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#2E8C5A" />
+            <stop offset="50%" stopColor="#6D58A8" />
+            <stop offset="100%" stopColor="#2BB6A6" />
+          </linearGradient>
+        </defs>
+        <circle cx="90" cy="90" r="84" fill="none" stroke="url(#om-ring-grad-c)" strokeWidth="1.2" strokeDasharray="4 7" opacity="0.7" />
+      </svg>
+      <div
+        className="om-core-orb absolute inset-3 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 35% 30%, #ffffff 0%, #f0f4ff 30%, #d9e1f5 60%, #b9c5e8 100%)",
+          boxShadow:
+            "0 0 0 1px rgba(26,35,71,0.10) inset, 0 0 40px -8px rgba(109,88,168,0.45), 0 18px 40px -16px rgba(26,35,71,0.35), 0 0 70px -10px rgba(43,182,166,0.30)",
+        }}
+      >
+        <div className="flex h-full w-full flex-col items-center justify-center text-center">
+          <span className="text-[0.55rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
+            The
+          </span>
+          <span className="font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-[#1a2347]">
+            Bionic Model
+          </span>
+          <span className="mt-1 h-px w-8 bg-gradient-to-r from-transparent via-[#6D58A8]/60 to-transparent" />
+          <span className="mt-1 max-w-[120px] text-[0.6rem] font-light leading-snug text-[#1a2347]/55">
+            One unified operating core
+          </span>
+        </div>
+      </div>
+      {/* Three accent nodes anchored to top, left, right */}
+      {[
+        { angle: -90, color: "#6D58A8" },
+        { angle: 180, color: "#2E8C5A" },
+        { angle: 0, color: "#2BB6A6" },
+      ].map((n, i) => {
+        const r = 84;
+        const x = 90 + r * Math.cos((n.angle * Math.PI) / 180);
+        const y = 90 + r * Math.sin((n.angle * Math.PI) / 180);
+        return (
+          <span
+            key={i}
+            className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              left: x,
+              top: y,
+              background: n.color,
+              boxShadow: `0 0 8px ${n.color}, 0 0 0 3px ${n.color}22`,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function OutcomeFoundation() {
+  return (
+    <div
+      className="relative overflow-hidden rounded-2xl px-6 py-6 sm:px-8 sm:py-7"
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(245,249,246,0.94) 100%)",
+        border: "1px solid rgba(26,35,71,0.10)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
+      }}
+    >
+      {/* Subtle accent bar at top to signal "foundation receiving the flow" */}
+      <span
+        aria-hidden
+        className="absolute left-0 right-0 top-0 h-[2px]"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, #2E8C5A 25%, #6D58A8 50%, #2BB6A6 75%, transparent 100%)",
+          opacity: 0.55,
+        }}
+      />
+      <div className="flex flex-col items-center gap-1 text-center">
+        <span className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-[#1a2347]/55">
+          The Result
+        </span>
+        <h3 className="font-display text-[1.35rem] font-semibold tracking-[-0.015em] text-[#1a2347] sm:text-[1.5rem]">
+          Better Investor Outcomes
+        </h3>
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+        {BIONIC_OUTCOMES.map((o) => (
+          <span
+            key={o.label}
+            className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-[0.82rem] font-medium text-[#1a2347]"
+            style={{
+              background: `${o.color}12`,
+              border: `1px solid ${o.color}40`,
+            }}
+          >
+            <span className="h-2 w-2 rounded-full" style={{ background: o.color }} />
+            {o.label}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
