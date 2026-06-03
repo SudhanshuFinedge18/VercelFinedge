@@ -1037,105 +1037,87 @@ function OperatingModel() {
 
         {/* ===== Desktop: semi-circular arc composition ===== */}
         <div
-          className="relative mx-auto mt-12 hidden w-full lg:block"
-          style={{ maxWidth: "1180px", height: "640px" }}
+          className="relative mx-auto mt-14 hidden w-full lg:block"
+          style={{ maxWidth: "1180px", height: "780px" }}
         >
-          {/* Arc connector SVG — three curves converging from cards into core, then down into outcomes */}
+          {/* Minimal connector SVG — 3 inward feeds + 1 downward flow */}
           <svg
             aria-hidden
-            viewBox="0 0 1180 640"
+            viewBox="0 0 1180 780"
             className="pointer-events-none absolute inset-0 h-full w-full"
             style={{ overflow: "visible" }}
           >
             <defs>
-              <linearGradient id="om-arc-left" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={human.color} stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.35" />
+              <linearGradient id="om-feed-left" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor={human.color} stopOpacity="0.7" />
+                <stop offset="100%" stopColor={human.color} stopOpacity="0.15" />
               </linearGradient>
-              <linearGradient id="om-arc-top" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={structured.color} stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.35" />
+              <linearGradient id="om-feed-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={structured.color} stopOpacity="0.7" />
+                <stop offset="100%" stopColor={structured.color} stopOpacity="0.15" />
               </linearGradient>
-              <linearGradient id="om-arc-right" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={intelligence.color} stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.35" />
+              <linearGradient id="om-feed-right" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stopColor={intelligence.color} stopOpacity="0.7" />
+                <stop offset="100%" stopColor={intelligence.color} stopOpacity="0.15" />
               </linearGradient>
-              <linearGradient id="om-arc-down" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1a2347" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.55" />
+              <linearGradient id="om-out" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1a2347" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#1a2347" stopOpacity="0.05" />
               </linearGradient>
             </defs>
 
-            {/* Soft semi-circle guide arc behind everything */}
+            {/* Left card → core (left edge) */}
             <path
-              d="M 170 380 A 420 360 0 0 1 1010 380"
+              d="M 410 320 C 460 360, 480 380, 500 400"
               fill="none"
-              stroke="#1a2347"
-              strokeOpacity="0.08"
-              strokeWidth="1"
-              strokeDasharray="3 6"
-            />
-
-            {/* Connectors from each card anchor to the core (core center ~ 590, 400) */}
-            {/* Left card anchor ~ (220, 330) */}
-            <path
-              d="M 235 340 C 360 360, 470 380, 540 395"
-              fill="none"
-              stroke="url(#om-arc-left)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="om-arc"
-              style={{ ["--om-arc-len" as string]: "360" }}
-            />
-            {/* Top card anchor ~ (590, 165) */}
-            <path
-              d="M 590 200 C 590 280, 590 320, 590 355"
-              fill="none"
-              stroke="url(#om-arc-top)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="om-arc"
-              style={{ ["--om-arc-len" as string]: "180", animationDelay: "1.2s" }}
-            />
-            {/* Right card anchor ~ (960, 330) */}
-            <path
-              d="M 945 340 C 820 360, 710 380, 640 395"
-              fill="none"
-              stroke="url(#om-arc-right)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="om-arc"
-              style={{ ["--om-arc-len" as string]: "360", animationDelay: "1.3s" }}
-            />
-
-            {/* Convergence flow from core down into outcomes bar */}
-            <path
-              d="M 590 460 C 590 510, 590 540, 590 580"
-              fill="none"
-              stroke="url(#om-arc-down)"
+              stroke="url(#om-feed-left)"
               strokeWidth="1.6"
               strokeLinecap="round"
               className="om-arc"
-              style={{ ["--om-arc-len" as string]: "160", animationDelay: "1.7s" }}
+              style={{ ["--om-arc-len" as string]: "180" }}
             />
-            {/* Outcome fan-out */}
+            {/* Top card → core (top edge) */}
             <path
-              d="M 590 580 C 420 600, 280 605, 200 612"
+              d="M 590 230 L 590 280"
+              fill="none"
+              stroke="url(#om-feed-top)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "60", animationDelay: "1.2s" }}
+            />
+            {/* Right card → core (right edge) */}
+            <path
+              d="M 770 320 C 720 360, 700 380, 680 400"
+              fill="none"
+              stroke="url(#om-feed-right)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "180", animationDelay: "1.3s" }}
+            />
+
+            {/* Core → foundation: clear single downward flow */}
+            <path
+              d="M 590 520 L 590 640"
+              fill="none"
+              stroke="url(#om-out)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="om-arc"
+              style={{ ["--om-arc-len" as string]: "140", animationDelay: "1.8s" }}
+            />
+            {/* Arrow tip into foundation */}
+            <path
+              d="M 583 632 L 590 642 L 597 632"
               fill="none"
               stroke="#1a2347"
-              strokeOpacity="0.18"
-              strokeWidth="1"
+              strokeOpacity="0.45"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               className="om-arc"
-              style={{ ["--om-arc-len" as string]: "420", animationDelay: "1.9s" }}
-            />
-            <path
-              d="M 590 580 C 760 600, 900 605, 980 612"
-              fill="none"
-              stroke="#1a2347"
-              strokeOpacity="0.18"
-              strokeWidth="1"
-              className="om-arc"
-              style={{ ["--om-arc-len" as string]: "420", animationDelay: "1.9s" }}
+              style={{ ["--om-arc-len" as string]: "30", animationDelay: "2.0s" }}
             />
           </svg>
 
@@ -1143,7 +1125,7 @@ function OperatingModel() {
           <div
             className="om-card absolute"
             style={{
-              top: "0px",
+              top: "10px",
               left: "50%",
               transform: "translateX(-50%)",
               width: "320px",
@@ -1157,8 +1139,8 @@ function OperatingModel() {
           <div
             className="om-card absolute"
             style={{
-              top: "180px",
-              left: "0px",
+              top: "170px",
+              left: "30px",
               width: "320px",
               animationDelay: "780ms",
             }}
@@ -1170,8 +1152,8 @@ function OperatingModel() {
           <div
             className="om-card absolute"
             style={{
-              top: "180px",
-              right: "0px",
+              top: "170px",
+              right: "30px",
               width: "320px",
               animationDelay: "960ms",
             }}
@@ -1179,11 +1161,11 @@ function OperatingModel() {
             <BionicModuleCard layer={intelligence} index={2} />
           </div>
 
-          {/* Centre: Bionic Model core */}
+          {/* Centre: Bionic Model — visually dominant anchor */}
           <div
             className="om-core absolute"
             style={{
-              top: "330px",
+              top: "280px",
               left: "50%",
               transform: "translateX(-50%)",
             }}
@@ -1191,20 +1173,20 @@ function OperatingModel() {
             <BionicCenter />
           </div>
 
-          {/* Foundation: Better Investor Outcomes */}
+          {/* Foundation: Better Investor Outcomes (full width slab) */}
           <div
             className="om-outcome absolute"
             style={{
               bottom: "0px",
-              left: "50%",
-              transform: "translateX(-50%)",
+              left: "0",
+              right: "0",
               width: "100%",
-              maxWidth: "1100px",
             }}
           >
             <OutcomeFoundation />
           </div>
         </div>
+
 
         {/* Mobile outcome foundation */}
         <div className="om-outcome mt-10 lg:hidden">
