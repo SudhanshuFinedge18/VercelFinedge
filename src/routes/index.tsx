@@ -983,21 +983,21 @@ function OperatingModel() {
 
   return (
     <section className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-6 sm:px-8 sm:pt-7 lg:pt-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
-          <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+          <h2 className="text-balance font-display text-[1.4rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[1.6rem] lg:text-[1.85rem]">
             How Our Bionic Model Helps You Become a Better Investor
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-2 max-w-2xl text-pretty text-[0.82rem] font-light leading-snug text-muted-foreground sm:text-[0.9rem]">
             Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
           </p>
         </div>
 
         {/* Desktop semi-circle composition */}
-        <div className="relative mx-auto mt-4 hidden lg:block" style={{ height: 440, maxWidth: 1100 }}>
+        <div className="relative mx-auto mt-2 hidden lg:block" style={{ height: 380, maxWidth: 1100 }}>
           <svg
             aria-hidden
-            viewBox="0 0 1180 440"
+            viewBox="0 0 1180 380"
             className="pointer-events-none absolute inset-0 h-full w-full"
             preserveAspectRatio="xMidYMid meet"
           >
@@ -1066,14 +1066,14 @@ function OperatingModel() {
           {/* Bottom-left card (Human Expertise) — lower on the arc */}
           <div
             className="absolute"
-            style={{ left: 40, top: 120, width: CARD_W }}
+            style={{ left: 32, top: 80, width: CARD_W }}
           >
             <BionicCard {...cards[0]} />
           </div>
           {/* Bottom-right card (Intelligence Layer) — lower on the arc */}
           <div
             className="absolute"
-            style={{ right: 40, top: 120, width: CARD_W }}
+            style={{ right: 32, top: 80, width: CARD_W }}
           >
             <BionicCard {...cards[2]} />
           </div>
@@ -1081,7 +1081,7 @@ function OperatingModel() {
           {/* Central Bionic Core — beneath the cards, sitting on the arc base */}
           <div
             className="absolute"
-            style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
+            style={{ left: "50%", top: 330, transform: "translate(-50%, -50%)" }}
           >
             <BionicCoreOrb />
           </div>
