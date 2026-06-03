@@ -307,12 +307,12 @@ function ProblemSection() {
   const blocks: Block[] = [
     { label: "Market noise",          desc: "Too many opinions. Too little context.",        top: "2%",  left: "2%",  rot: -3 },
     { label: "Return chasing",        desc: "Yesterday's winners rarely build tomorrow's plan.", top: "4%",  left: "70%", rot: 2  },
-    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "24%", left: "0%",  rot: 3  },
-    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "26%", left: "84%", rot: -2 },
-    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "72%", left: "1%",  rot: 2  },
-    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "78%", left: "72%", rot: -2 },
-    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "88%", left: "26%", rot: 3  },
-    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "70%", left: "84%", rot: -3 },
+    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "30%", left: "0%",  rot: 3  },
+    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "32%", left: "84%", rot: -2 },
+    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "70%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "76%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "86%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "68%", left: "84%", rot: -3 },
   ];
 
   const wrapRef = useRef<HTMLDivElement>(null);
