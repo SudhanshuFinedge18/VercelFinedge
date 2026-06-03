@@ -355,19 +355,26 @@ function ProblemSection() {
 
           {/* Falling problem blocks */}
           {blocks.map((b, i) => (
-            <span
+            <div
               key={b.label}
-              className="fold2-drop absolute inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3.5 py-1.5 text-[0.72rem] font-medium text-foreground/75 shadow-[0_18px_36px_-24px_rgba(30,50,90,0.45),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md sm:text-[0.78rem]"
+              className="fold2-drop absolute w-[180px] rounded-2xl border border-border bg-white/95 p-3.5 text-left shadow-[0_18px_36px_-20px_rgba(30,50,90,0.35),0_2px_6px_-2px_rgba(30,50,90,0.08)] backdrop-blur-md sm:w-[200px]"
               style={{
                 top: b.top,
                 left: b.left,
                 ["--blk-rot" as string]: `${b.rot}deg`,
-                animationDelay: `${600 + i * 220}ms`,
+                animationDelay: `${2400 + i * 180}ms`,
               }}
             >
-              <span aria-hidden className="h-1 w-1 rounded-full bg-foreground/30" />
-              {b.label}
-            </span>
+              <div className="mb-1.5 flex items-center gap-2">
+                <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-[color:var(--muted)] text-sm">
+                  {b.icon}
+                </span>
+                <span className="font-display text-[0.88rem] font-semibold tracking-tight text-foreground">
+                  {b.label}
+                </span>
+              </div>
+              <p className="text-[0.72rem] leading-snug text-muted-foreground">{b.desc}</p>
+            </div>
           ))}
 
           {/* Centered narrative */}
