@@ -513,7 +513,7 @@ function BionicCore() {
       <svg
         aria-hidden
         viewBox="0 0 340 340"
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 h-full w-full opacity-45"
         preserveAspectRatio="xMidYMid meet"
       >
         <defs>
@@ -772,19 +772,19 @@ function EcosystemBackground() {
 
       {/* Soft color auras — very low opacity, FinEdge tones */}
       <div
-        className="absolute -left-40 top-1/3 h-[520px] w-[520px] rounded-full blur-3xl opacity-50"
+        className="absolute -left-40 top-1/3 h-[520px] w-[520px] rounded-full blur-3xl opacity-35"
         style={{ background: "radial-gradient(circle, rgba(46,140,90,0.10), transparent 70%)" }}
       />
       <div
-        className="absolute -right-40 top-10 h-[560px] w-[560px] rounded-full blur-3xl opacity-50"
+        className="absolute -right-40 top-10 h-[560px] w-[560px] rounded-full blur-3xl opacity-35"
         style={{ background: "radial-gradient(circle, rgba(63,143,203,0.10), transparent 70%)" }}
       />
       <div
-        className="absolute left-1/2 -bottom-48 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-3xl opacity-45"
+        className="absolute left-1/2 -bottom-48 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-3xl opacity-30"
         style={{ background: "radial-gradient(ellipse, rgba(109,88,168,0.08), transparent 70%)" }}
       />
       <div
-        className="absolute right-1/3 bottom-20 h-[360px] w-[360px] rounded-full blur-3xl opacity-45"
+        className="absolute right-1/3 bottom-20 h-[360px] w-[360px] rounded-full blur-3xl opacity-30"
         style={{ background: "radial-gradient(circle, rgba(43,182,166,0.10), transparent 70%)" }}
       />
 
@@ -792,7 +792,7 @@ function EcosystemBackground() {
       <svg
         viewBox="0 0 1400 800"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 h-full w-full opacity-25"
       >
         <defs>
           <linearGradient id="bm-wave-green" x1="0" y1="0" x2="1" y2="0">
@@ -859,14 +859,14 @@ function EcosystemBackground() {
 
 function OrbitalCore() {
   return (
-    <div className="relative flex h-[260px] w-[260px] items-center justify-center">
+    <div className="relative flex h-[280px] w-[280px] items-center justify-center">
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
-        className="absolute -inset-12 rounded-full blur-3xl"
+        className="bm-core-pulse absolute -inset-10 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.22) 0%, rgba(43,182,166,0.18) 35%, rgba(63,143,203,0.12) 60%, transparent 80%)",
+            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.20) 0%, rgba(43,182,166,0.16) 36%, rgba(63,143,203,0.10) 62%, transparent 80%)",
         }}
       />
       {/* Outer conic ring */}
@@ -895,7 +895,7 @@ function OrbitalCore() {
       {/* Glass disc */}
       <span
         aria-hidden
-        className="absolute inset-[26%] rounded-full"
+        className="absolute inset-[24%] rounded-full"
         style={{
           background:
             "linear-gradient(150deg, rgba(255,255,255,0.97) 0%, rgba(248,250,253,0.88) 60%, rgba(238,246,242,0.92) 100%)",
@@ -918,11 +918,11 @@ function OrbitalCore() {
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
           </svg>
         </div>
-        <div className="font-display text-[1.15rem] font-bold tracking-[0.02em] text-[#1a2347]">
+        <div className="font-display text-[1.22rem] font-bold tracking-[0.02em] text-[#1a2347]">
           BIONIC CORE
         </div>
-        <div className="mt-1.5 text-[0.72rem] font-medium leading-tight text-[#1a2347]/65">
-          Integrated investing<br />intelligence
+        <div className="mt-1.5 text-[0.78rem] font-medium leading-tight text-[#1a2347]/65">
+          Human + Tech + AI
         </div>
       </div>
     </div>
@@ -953,6 +953,14 @@ function OperatingModel() {
           from { offset-distance: 0%; }
           to   { offset-distance: 100%; }
         }
+        @keyframes bm-core-pulse {
+          0%, 100% { opacity: 0.72; transform: scale(0.98); }
+          50%      { opacity: 1; transform: scale(1.04); }
+        }
+        @keyframes bm-card-glow {
+          0%, 68%, 100% { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px color-mix(in oklab, var(--bm-accent) 18%, transparent) inset, 0 18px 40px -22px color-mix(in oklab, var(--bm-accent) 38%, transparent), 0 8px 22px -16px rgba(26,35,71,0.18); }
+          78%           { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px color-mix(in oklab, var(--bm-accent) 42%, transparent) inset, 0 20px 46px -18px color-mix(in oklab, var(--bm-accent) 58%, transparent), 0 0 18px -8px var(--bm-accent); }
+        }
         @keyframes bm-pulse {
           0%, 100% { opacity: 0.55; transform: scale(1); }
           50%      { opacity: 1;    transform: scale(1.18); }
@@ -962,8 +970,18 @@ function OperatingModel() {
         .bm-sub      { opacity: 0; animation: bm-fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
         .bm-core-wrap{ opacity: 0; animation: bm-core-in 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s both; }
         .bm-card     { opacity: 0; animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both; }
-        .bm-line     { stroke-dasharray: 6 8; stroke-dashoffset: 600; animation: bm-line-draw 1.6s ease-out 1.5s both; }
-        .bm-flow-dot { animation: bm-dot-flow 6s linear infinite; }
+        .bm-core-pulse { animation: bm-core-pulse 4.8s ease-in-out infinite; transform-origin: center; }
+        .bm-orbit-path { fill: none; stroke-dasharray: 8 10; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(43,182,166,0.12)); }
+        .bm-orbit-path-1 { stroke: #2E8C5A; stroke-opacity: 0.34; }
+        .bm-orbit-path-2 { stroke: #6D58A8; stroke-opacity: 0.29; }
+        .bm-orbit-path-3 { stroke: #2BB6A6; stroke-opacity: 0.32; }
+        .bm-flow-dot { animation: bm-dot-flow 13s linear infinite; offset-rotate: 0deg; filter: drop-shadow(0 0 7px currentColor); }
+        .bm-flow-dot-slow { animation-duration: 16s; }
+        .bm-flow-dot-delay { animation-delay: -5.25s; }
+        .bm-orbit-card { opacity: 1; animation: none; transform: none; }
+        .bm-orbit-card > .bm-card { animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both, bm-card-glow 13s ease-in-out infinite; animation-delay: 0.9s, 2.2s !important; }
+        .bm-orbit-card-tech > .bm-card { animation-delay: 1.1s, 6.5s !important; }
+        .bm-orbit-card-ai > .bm-card { animation-delay: 1.3s, 10.8s !important; }
         .bm-pulse-node { transform-origin: center; animation: bm-pulse 3.6s ease-in-out infinite; }
         .bm-outcome  { opacity: 0; animation: bm-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 2.4s both; }
 
@@ -993,7 +1011,7 @@ function OperatingModel() {
             animation: none !important; opacity: 1 !important; transform: none !important;
           }
           .bm-line { animation: none !important; stroke-dashoffset: 0 !important; }
-          .bm-flow-dot, .bm-pulse-node { animation: none !important; }
+          .bm-flow-dot, .bm-pulse-node, .bm-core-pulse, .bm-orbit-card { animation: none !important; }
         }
       `}</style>
 
@@ -1011,59 +1029,68 @@ function OperatingModel() {
         </header>
 
         {/* Orbital Stage */}
-        <div className="relative mx-auto mt-7 w-full max-w-[960px] bm-orbit">
-          {/* Connecting SVG layer (behind cards) */}
+        <div className="relative mx-auto mt-7 w-full max-w-[1040px] bm-orbit">
+          {/* Orbital SVG layer (behind core and cards) */}
           <svg
             aria-hidden
-            viewBox="0 0 960 440"
+            viewBox="0 0 1040 430"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
             style={{ overflow: "visible" }}
           >
-            {/* Soft symmetrical orbital ellipses around the core */}
-            <ellipse cx="480" cy="200" rx="430" ry="175" fill="none"
-              stroke="rgba(26,35,71,0.10)" strokeWidth="1" strokeDasharray="2 6" />
-            <ellipse cx="480" cy="200" rx="340" ry="135" fill="none"
-              stroke="rgba(26,35,71,0.07)" strokeWidth="1" strokeDasharray="2 6" />
+            <defs>
+              <linearGradient id="bm-orbit-human" x1="290" y1="182" x2="750" y2="182" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.12" />
+                <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.48" />
+                <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0.18" />
+              </linearGradient>
+              <linearGradient id="bm-orbit-tech" x1="286" y1="215" x2="754" y2="149" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#6D58A8" stopOpacity="0.10" />
+                <stop offset="52%" stopColor="#6D58A8" stopOpacity="0.42" />
+                <stop offset="100%" stopColor="#3F8FCB" stopOpacity="0.16" />
+              </linearGradient>
+              <linearGradient id="bm-orbit-ai" x1="520" y1="16" x2="520" y2="348" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0.12" />
+                <stop offset="58%" stopColor="#2BB6A6" stopOpacity="0.44" />
+                <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0.16" />
+              </linearGradient>
+            </defs>
 
-            {/* Curved connectors — core surface to inner card edge */}
-            <path id="bm-path-left"   d="M 365 200 Q 325 195 290 180" fill="none" stroke="#2E8C5A" strokeOpacity="0.6" strokeWidth="1.4" className="bm-line" />
-            <path id="bm-path-right"  d="M 595 200 Q 635 195 670 180" fill="none" stroke="#6D58A8" strokeOpacity="0.6" strokeWidth="1.4" className="bm-line" />
-            <path id="bm-path-bottom" d="M 480 320 Q 480 340 480 360" fill="none" stroke="#2BB6A6" strokeOpacity="0.6" strokeWidth="1.4" className="bm-line" />
+            {/* Three visible orbital paths feeding the centred Bionic Core */}
+            <path d="M 750.0 182.0 C 750.0 239.4, 647.0 286.0, 520.0 286.0 C 393.0 286.0, 290.0 239.4, 290.0 182.0 C 290.0 124.6, 393.0 78.0, 520.0 78.0 C 647.0 78.0, 750.0 124.6, 750.0 182.0 Z" className="bm-orbit-path bm-orbit-path-1" stroke="url(#bm-orbit-human)" strokeWidth="1.55" />
+            <path d="M 753.7 149.2 C 762.2 209.3, 664.4 272.8, 535.3 290.9 C 406.2 309.1, 294.8 275.0, 286.3 214.8 C 277.8 154.7, 375.6 91.2, 504.7 73.1 C 633.8 54.9, 745.2 89.0, 753.7 149.2 Z" className="bm-orbit-path bm-orbit-path-2" stroke="url(#bm-orbit-tech)" strokeWidth="1.45" />
+            <path d="M 670.0 182.0 C 670.0 273.7, 602.8 348.0, 520.0 348.0 C 437.2 348.0, 370.0 273.7, 370.0 182.0 C 370.0 90.3, 437.2 16.0, 520.0 16.0 C 602.8 16.0, 670.0 90.3, 670.0 182.0 Z" className="bm-orbit-path bm-orbit-path-3" stroke="url(#bm-orbit-ai)" strokeWidth="1.5" />
 
-            {/* Endpoint pulse nodes */}
-            <circle cx="290" cy="180" r="4.5" fill="#2E8C5A" className="bm-pulse-node" />
-            <circle cx="670" cy="180" r="4.5" fill="#6D58A8" className="bm-pulse-node" style={{ animationDelay: "0.6s" }} />
-            <circle cx="480" cy="360" r="4.5" fill="#2BB6A6" className="bm-pulse-node" style={{ animationDelay: "1.2s" }} />
-
-            {/* Travelling dots along each orbital path */}
-            <circle r="3.2" fill="#2E8C5A" className="bm-flow-dot"
-              style={{ offsetPath: "path('M 365 200 Q 325 195 290 180')", animationDelay: "1.6s" } as React.CSSProperties} />
-            <circle r="3.2" fill="#6D58A8" className="bm-flow-dot"
-              style={{ offsetPath: "path('M 595 200 Q 635 195 670 180')", animationDelay: "2.0s" } as React.CSSProperties} />
-            <circle r="3.2" fill="#2BB6A6" className="bm-flow-dot"
-              style={{ offsetPath: "path('M 480 320 Q 480 340 480 360')", animationDelay: "2.4s" } as React.CSSProperties} />
+            {/* Small glowing dots orbiting the core on the paths */}
+            <circle r="4" fill="#2E8C5A" className="bm-flow-dot"
+              style={{ color: "#2E8C5A", offsetPath: "path('M 750.0 182.0 C 750.0 239.4, 647.0 286.0, 520.0 286.0 C 393.0 286.0, 290.0 239.4, 290.0 182.0 C 290.0 124.6, 393.0 78.0, 520.0 78.0 C 647.0 78.0, 750.0 124.6, 750.0 182.0 Z')", animationDelay: "-2s" } as React.CSSProperties} />
+            <circle r="3.2" fill="#8FCFA9" className="bm-flow-dot bm-flow-dot-slow bm-flow-dot-delay"
+              style={{ color: "#2E8C5A", offsetPath: "path('M 750.0 182.0 C 750.0 239.4, 647.0 286.0, 520.0 286.0 C 393.0 286.0, 290.0 239.4, 290.0 182.0 C 290.0 124.6, 393.0 78.0, 520.0 78.0 C 647.0 78.0, 750.0 124.6, 750.0 182.0 Z')" } as React.CSSProperties} />
+            <circle r="4" fill="#6D58A8" className="bm-flow-dot"
+              style={{ color: "#6D58A8", offsetPath: "path('M 753.7 149.2 C 762.2 209.3, 664.4 272.8, 535.3 290.9 C 406.2 309.1, 294.8 275.0, 286.3 214.8 C 277.8 154.7, 375.6 91.2, 504.7 73.1 C 633.8 54.9, 745.2 89.0, 753.7 149.2 Z')", animationDelay: "-5.1s" } as React.CSSProperties} />
+            <circle r="4" fill="#2BB6A6" className="bm-flow-dot"
+              style={{ color: "#2BB6A6", offsetPath: "path('M 670.0 182.0 C 670.0 273.7, 602.8 348.0, 520.0 348.0 C 437.2 348.0, 370.0 273.7, 370.0 182.0 C 370.0 90.3, 437.2 16.0, 520.0 16.0 C 602.8 16.0, 670.0 90.3, 670.0 182.0 Z')", animationDelay: "-8.2s" } as React.CSSProperties} />
           </svg>
 
           {/* Layout grid: positions cards around the central core. */}
-          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-6 lg:h-[440px] lg:[&>*]:absolute">
+          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-6 lg:h-[430px] lg:[&>*]:absolute">
             {/* Left card */}
-            <div className="bm-card lg:left-0 lg:top-[70px] lg:w-[290px]" style={{ animationDelay: "0.9s" }}>
+            <div className="bm-orbit-card lg:left-0 lg:top-[92px] lg:w-[292px]" style={{ animationDelay: "0.9s" }}>
               <BionicModuleCard layer={layers[0]} index={0} />
             </div>
 
             {/* Right card */}
-            <div className="bm-card lg:right-0 lg:top-[70px] lg:w-[290px]" style={{ animationDelay: "1.1s" }}>
+            <div className="bm-orbit-card bm-orbit-card-tech lg:right-0 lg:top-[92px] lg:w-[292px]" style={{ animationDelay: "1.1s" }}>
               <BionicModuleCard layer={layers[1]} index={1} />
             </div>
 
             {/* Bottom centre card */}
-            <div className="bm-card md:col-span-3 md:mx-auto md:max-w-md lg:bottom-0 lg:left-1/2 lg:max-w-none lg:w-[320px] lg:-translate-x-1/2" style={{ animationDelay: "1.3s" }}>
+            <div className="bm-orbit-card bm-orbit-card-ai md:col-span-3 md:mx-auto md:max-w-md lg:bottom-0 lg:left-1/2 lg:max-w-none lg:w-[330px] lg:-translate-x-1/2" style={{ animationDelay: "1.3s" }}>
               <BionicModuleCard layer={layers[2]} index={2} />
             </div>
 
             {/* Central Bionic Core (lg only) */}
-            <div className="bm-core-wrap hidden lg:left-1/2 lg:top-[70px] lg:flex lg:-translate-x-1/2 lg:items-center lg:justify-center">
+            <div className="bm-core-wrap hidden lg:left-1/2 lg:top-[42px] lg:flex lg:-translate-x-1/2 lg:items-center lg:justify-center">
               <OrbitalCore />
             </div>
           </div>
