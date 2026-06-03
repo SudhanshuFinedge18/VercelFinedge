@@ -772,19 +772,19 @@ function EcosystemBackground() {
 
       {/* Soft color auras — very low opacity, FinEdge tones */}
       <div
-        className="absolute -left-40 top-1/3 h-[520px] w-[520px] rounded-full blur-3xl opacity-50"
+        className="absolute -left-40 top-1/3 h-[520px] w-[520px] rounded-full blur-3xl opacity-35"
         style={{ background: "radial-gradient(circle, rgba(46,140,90,0.10), transparent 70%)" }}
       />
       <div
-        className="absolute -right-40 top-10 h-[560px] w-[560px] rounded-full blur-3xl opacity-50"
+        className="absolute -right-40 top-10 h-[560px] w-[560px] rounded-full blur-3xl opacity-35"
         style={{ background: "radial-gradient(circle, rgba(63,143,203,0.10), transparent 70%)" }}
       />
       <div
-        className="absolute left-1/2 -bottom-48 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-3xl opacity-45"
+        className="absolute left-1/2 -bottom-48 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-3xl opacity-30"
         style={{ background: "radial-gradient(ellipse, rgba(109,88,168,0.08), transparent 70%)" }}
       />
       <div
-        className="absolute right-1/3 bottom-20 h-[360px] w-[360px] rounded-full blur-3xl opacity-45"
+        className="absolute right-1/3 bottom-20 h-[360px] w-[360px] rounded-full blur-3xl opacity-30"
         style={{ background: "radial-gradient(circle, rgba(43,182,166,0.10), transparent 70%)" }}
       />
 
@@ -792,7 +792,7 @@ function EcosystemBackground() {
       <svg
         viewBox="0 0 1400 800"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 h-full w-full opacity-25"
       >
         <defs>
           <linearGradient id="bm-wave-green" x1="0" y1="0" x2="1" y2="0">
