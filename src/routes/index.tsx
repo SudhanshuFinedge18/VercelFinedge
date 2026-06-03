@@ -403,8 +403,8 @@ const BIONIC_LAYERS = [
     color: "#2E8C5A", // FinEdge green
     soft: "rgba(46,140,90,0.12)",
     number: "01",
-    tag: "Dedicated Investment Managers",
-    label: "Human Expertise",
+    tag: "Human Expertise",
+    label: "Dedicated Investment Managers",
     bullets: [
       "Personalised guidance",
       "Goal understanding",
