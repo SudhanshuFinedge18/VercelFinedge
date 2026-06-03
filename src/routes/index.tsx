@@ -416,8 +416,8 @@ const BIONIC_LAYERS = [
     color: "#6D58A8", // muted purple/blue
     soft: "rgba(109,88,168,0.12)",
     number: "02",
-    tag: "Proprietary Tech Stack",
-    label: "Structured Technology",
+    tag: "Structured Technology",
+    label: "Proprietary Tech Stack",
     bullets: [
       "Goal planning",
       "Portfolio reviews",
