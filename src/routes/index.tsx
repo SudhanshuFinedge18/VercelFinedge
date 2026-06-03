@@ -983,6 +983,11 @@ function OperatingModel() {
         .bm-card:hover .bm-card-tag,
         .bm-card:hover .bm-card-tick { color: #ffffff !important; }
 
+        /* Orbital cards — slightly larger text for readability */
+        .bm-orbit .bm-card-title  { font-size: 1.15rem; }
+        .bm-orbit .bm-card-bullet { font-size: 0.95rem; }
+        .bm-orbit .bm-card-tag    { font-size: 0.65rem; }
+
         @media (prefers-reduced-motion: reduce) {
           .bm-header, .bm-sub, .bm-core-wrap, .bm-card, .bm-outcome {
             animation: none !important; opacity: 1 !important; transform: none !important;
