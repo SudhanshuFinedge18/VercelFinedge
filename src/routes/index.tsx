@@ -362,7 +362,7 @@ function ProblemSection() {
                 top: b.top,
                 left: b.left,
                 ["--blk-rot" as string]: `${b.rot}deg`,
-                animationDelay: `${2400 + i * 180}ms`,
+                animationDelay: `${3200 + i * 180}ms`,
               }}
             >
               <div className="mb-1.5">
