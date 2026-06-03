@@ -1140,18 +1140,18 @@ function BionicCard({
         </span>
         <span className="h-px flex-1" style={{ background: `linear-gradient(90deg, ${ring}, transparent)` }} />
       </div>
-      <h3 className="mt-2 font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.01em] text-[#101935]">
+      <h3 className="mt-1.5 font-display text-[1rem] font-semibold leading-tight tracking-[-0.01em] text-[#101935]">
         {title}
       </h3>
       <div
-        className="mt-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-[0.56rem] font-semibold tracking-[0.14em]"
+        className="mt-1 inline-flex items-center rounded-full px-1.5 py-0.5 text-[0.52rem] font-semibold tracking-[0.14em]"
         style={{ background: accentSoft, color: accent }}
       >
         {kicker}
       </div>
-      <ul className="mt-3 space-y-1.5">
+      <ul className="mt-2 space-y-1">
         {points.map((p) => (
-          <li key={p} className="flex items-start gap-2 text-[0.82rem] text-[#3a4566]">
+          <li key={p} className="flex items-start gap-2 text-[0.74rem] text-[#3a4566]">
             <span
               aria-hidden
               className="mt-[0.5rem] h-1.5 w-1.5 flex-none rounded-full"
