@@ -978,26 +978,26 @@ function OperatingModel() {
   // viewBox 1180 x 540, arc center at (590, 470), radius 360
   // angles: left 135°, top 90°, right 45° (measured from +x axis, going up)
   // → top card center (590, 110); left (335, 215); right (845, 215)
-  const CARD_W = 216;
+  const CARD_W = 236;
   const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
 
   return (
     <section className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-6 sm:px-8 sm:pt-7 lg:pt-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
-          <h2 className="text-balance font-display text-[1.4rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[1.6rem] lg:text-[1.85rem]">
+          <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
             How Our Bionic Model Helps You Become a Better Investor
           </h2>
-          <p className="mt-2 max-w-2xl text-pretty text-[0.82rem] font-light leading-snug text-muted-foreground sm:text-[0.9rem]">
+          <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
             Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
           </p>
         </div>
 
         {/* Desktop semi-circle composition */}
-        <div className="relative mx-auto mt-2 hidden lg:block" style={{ height: 380, maxWidth: 1100 }}>
+        <div className="relative mx-auto mt-4 hidden lg:block" style={{ height: 440, maxWidth: 1100 }}>
           <svg
             aria-hidden
-            viewBox="0 0 1180 380"
+            viewBox="0 0 1180 440"
             className="pointer-events-none absolute inset-0 h-full w-full"
             preserveAspectRatio="xMidYMid meet"
           >
@@ -1009,22 +1009,22 @@ function OperatingModel() {
               </radialGradient>
             </defs>
 
-            {/* Orbital semi-circle rings around the core (cx=590, cy=330) */}
-            <path d="M 310 330 A 280 280 0 0 1 870 330" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 370 330 A 220 220 0 0 1 810 330" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 440 330 A 150 150 0 0 1 740 330" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
+            {/* Orbital semi-circle rings around the core (cx=590, cy=380) */}
+            <path d="M 270 380 A 320 320 0 0 1 910 380" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 340 380 A 250 250 0 0 1 840 380" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 410 380 A 170 170 0 0 1 770 380" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
 
             {/* Subtle arc highlights aligned with each card's orbit */}
             <path
               id="om-arc-left"
-              d="M 310 330 A 280 280 0 0 1 590 50"
+              d="M 270 380 A 320 320 0 0 1 590 60"
               fill="none"
               stroke="rgba(63,169,114,0.28)"
               strokeWidth="1.1"
             />
             <path
               id="om-arc-right"
-              d="M 590 50 A 280 280 0 0 1 870 330"
+              d="M 590 60 A 320 320 0 0 1 910 380"
               fill="none"
               stroke="rgba(43,182,166,0.28)"
               strokeWidth="1.1"
@@ -1032,7 +1032,7 @@ function OperatingModel() {
             {/* small accent at top crown */}
             <path
               id="om-arc-top"
-              d="M 500 70 A 280 280 0 0 1 680 70"
+              d="M 490 80 A 320 320 0 0 1 690 80"
               fill="none"
               stroke="rgba(109,116,216,0.30)"
               strokeWidth="1.1"
@@ -1066,14 +1066,14 @@ function OperatingModel() {
           {/* Bottom-left card (Human Expertise) — lower on the arc */}
           <div
             className="absolute"
-            style={{ left: 32, top: 80, width: CARD_W }}
+            style={{ left: 40, top: 120, width: CARD_W }}
           >
             <BionicCard {...cards[0]} />
           </div>
           {/* Bottom-right card (Intelligence Layer) — lower on the arc */}
           <div
             className="absolute"
-            style={{ right: 32, top: 80, width: CARD_W }}
+            style={{ right: 40, top: 120, width: CARD_W }}
           >
             <BionicCard {...cards[2]} />
           </div>
@@ -1081,7 +1081,7 @@ function OperatingModel() {
           {/* Central Bionic Core — beneath the cards, sitting on the arc base */}
           <div
             className="absolute"
-            style={{ left: "50%", top: 330, transform: "translate(-50%, -50%)" }}
+            style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
           >
             <BionicCoreOrb />
           </div>
@@ -1098,7 +1098,7 @@ function OperatingModel() {
         </div>
       </div>
 
-      <div className="h-4 lg:h-4" />
+      <div className="h-8 lg:h-10" />
     </section>
   );
 }
@@ -1122,7 +1122,7 @@ function BionicCard({
 }) {
   return (
     <div
-      className="group relative rounded-2xl border bg-white/65 p-3.5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5"
+      className="group relative rounded-2xl border bg-white/65 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5"
       style={{
         borderColor: "rgba(20,30,60,0.08)",
         boxShadow:
@@ -1140,18 +1140,18 @@ function BionicCard({
         </span>
         <span className="h-px flex-1" style={{ background: `linear-gradient(90deg, ${ring}, transparent)` }} />
       </div>
-      <h3 className="mt-1.5 font-display text-[1rem] font-semibold leading-tight tracking-[-0.01em] text-[#101935]">
+      <h3 className="mt-2 font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.01em] text-[#101935]">
         {title}
       </h3>
       <div
-        className="mt-1 inline-flex items-center rounded-full px-1.5 py-0.5 text-[0.52rem] font-semibold tracking-[0.14em]"
+        className="mt-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-[0.56rem] font-semibold tracking-[0.14em]"
         style={{ background: accentSoft, color: accent }}
       >
         {kicker}
       </div>
-      <ul className="mt-2 space-y-1">
+      <ul className="mt-3 space-y-1.5">
         {points.map((p) => (
-          <li key={p} className="flex items-start gap-2 text-[0.74rem] text-[#3a4566]">
+          <li key={p} className="flex items-start gap-2 text-[0.82rem] text-[#3a4566]">
             <span
               aria-hidden
               className="mt-[0.5rem] h-1.5 w-1.5 flex-none rounded-full"
@@ -1167,7 +1167,7 @@ function BionicCard({
 
 function BionicCoreOrb() {
   return (
-    <div className="relative h-[150px] w-[150px]" style={{ animation: "om-orb-pulse 6s ease-in-out infinite" }}>
+    <div className="relative h-[170px] w-[170px]" style={{ animation: "om-orb-pulse 6s ease-in-out infinite" }}>
       {/* Soft outer halo */}
       <div
         aria-hidden
