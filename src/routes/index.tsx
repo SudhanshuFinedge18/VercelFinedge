@@ -999,15 +999,89 @@ function OperatingModel() {
         .bm-card:hover .bm-card-tag,
         .bm-card:hover .bm-card-tick { color: #ffffff !important; }
 
+        @keyframes om-radar-sweep {
+          to { transform: rotate(360deg); }
+        }
+        @keyframes om-radar-ping {
+          0%   { transform: scale(0.6); opacity: 0.8; }
+          100% { transform: scale(1.8); opacity: 0; }
+        }
+        .om-radar-sweep { transform-origin: center; animation: om-radar-sweep 6s linear infinite; }
+        .om-radar-ping  { transform-origin: center; animation: om-radar-ping 3.2s ease-out infinite; }
+
         @media (prefers-reduced-motion: reduce) {
           .om-header, .om-sub, .om-card, .om-spine, .om-core, .om-outcome {
             animation: none !important; opacity: 1 !important; transform: none !important;
           }
-          .om-core-orb, .om-core-ring, .om-flow-line, .om-flow-dot { animation: none !important; }
+          .om-core-orb, .om-core-ring, .om-flow-line, .om-flow-dot, .om-radar-sweep, .om-radar-ping { animation: none !important; }
         }
       `}</style>
 
       <EcosystemBackground />
+
+      {/* Decorative radar — right side */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-1/2 z-0 hidden -translate-y-1/2 opacity-[0.55] lg:block"
+        style={{ width: "560px", height: "560px" }}
+      >
+        <svg viewBox="0 0 400 400" className="h-full w-full">
+          <defs>
+            <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0.18" />
+              <stop offset="60%" stopColor="#2E8C5A" stopOpacity="0.05" />
+              <stop offset="100%" stopColor="#2E8C5A" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="radarSweep" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#1a2347" stopOpacity="0" />
+              <stop offset="100%" stopColor="#1a2347" stopOpacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          {/* Glow */}
+          <circle cx="200" cy="200" r="180" fill="url(#radarGlow)" />
+
+          {/* Concentric rings */}
+          {[40, 80, 120, 160, 195].map((r) => (
+            <circle
+              key={r}
+              cx="200"
+              cy="200"
+              r={r}
+              fill="none"
+              stroke="#1a2347"
+              strokeOpacity="0.22"
+              strokeWidth="0.8"
+            />
+          ))}
+
+          {/* Crosshair */}
+          <line x1="0" y1="200" x2="400" y2="200" stroke="#1a2347" strokeOpacity="0.18" strokeWidth="0.6" />
+          <line x1="200" y1="0" x2="200" y2="400" stroke="#1a2347" strokeOpacity="0.18" strokeWidth="0.6" />
+
+          {/* Rotating sweep cone */}
+          <g className="om-radar-sweep">
+            <path d="M200,200 L200,5 A195,195 0 0,1 365,295 Z" fill="url(#radarSweep)" opacity="0.7" />
+          </g>
+
+          {/* Blips */}
+          {[
+            { cx: 305, cy: 150 },
+            { cx: 250, cy: 295 },
+            { cx: 120, cy: 245 },
+            { cx: 150, cy: 110 },
+          ].map((p, i) => (
+            <g key={i} style={{ transformOrigin: `${p.cx}px ${p.cy}px` }}>
+              <circle cx={p.cx} cy={p.cy} r="6" fill="#2E8C5A" fillOpacity="0.18" className="om-radar-ping" style={{ transformOrigin: `${p.cx}px ${p.cy}px`, animationDelay: `${i * 0.7}s` }} />
+              <circle cx={p.cx} cy={p.cy} r="2.5" fill="#1a2347" />
+            </g>
+          ))}
+
+          {/* Center dot */}
+          <circle cx="200" cy="200" r="4" fill="#1a2347" />
+        </svg>
+      </div>
+
 
       <div className="relative z-10 mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-5 py-14 sm:px-8">
         {/* Header */}
