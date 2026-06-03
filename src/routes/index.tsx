@@ -2946,7 +2946,7 @@ function FivePsFramework() {
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-[#4FA896]">
+          <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">
             Our Investing Philosophy
           </div>
           <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -2960,7 +2960,7 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Desktop / tablet: overlapping dark circles */}
+        {/* Desktop / tablet: overlapping circles */}
         <div className="mt-16 hidden md:block">
           <div className="relative flex items-stretch justify-center">
             {FIVE_PS.map((p, i) => (
@@ -2975,7 +2975,7 @@ function FivePsFramework() {
                   transitionDelay: `${i * 120}ms`,
                 }}
               >
-                <FivePCircle p={p} />
+                <FivePCircle p={p} index={i} />
               </div>
             ))}
           </div>
@@ -2986,19 +2986,19 @@ function FivePsFramework() {
           {FIVE_PS.map((p, i) => (
             <article
               key={p.n}
-              className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[#0a1740] via-[#0d1f55] to-[#050d2b] p-6 text-center text-white transition-all duration-700 ease-out"
+              className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-all duration-700 ease-out"
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? "translateY(0)" : "translateY(20px)",
                 transitionDelay: `${i * 100}ms`,
               }}
             >
-              <div className="text-sm font-medium text-white/60">{p.n}</div>
-              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight">
+              <div className="text-sm font-medium text-primary">{p.n}</div>
+              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
                 {p.title}
               </h3>
-              <span aria-hidden className="mx-auto mt-3 block h-px w-10 bg-white/30" />
-              <p className="mt-3 text-[13.5px] leading-[1.6] text-white/70">
+              <span aria-hidden className="mx-auto mt-3 block h-px w-10 bg-border-strong" />
+              <p className="mt-3 text-[13.5px] leading-[1.6] text-muted-foreground">
                 {p.body}
               </p>
             </article>
@@ -3009,33 +3009,41 @@ function FivePsFramework() {
   );
 }
 
+const CIRCLE_ACCENT = [
+  "oklch(0.88 0.07 290)",   /* lavender  */
+  "oklch(0.92 0.08 165)",   /* mint      */
+  "oklch(0.90 0.07 55)",    /* peach     */
+  "oklch(0.90 0.06 230)",   /* sky       */
+  "oklch(0.88 0.07 290)",   /* lavender  */
+];
+
 function FivePCircle({
   p,
+  index,
 }: {
   p: { n: string; title: string; body: string };
+  index: number;
 }) {
+  const tint = CIRCLE_ACCENT[index % CIRCLE_ACCENT.length];
   return (
     <div className="relative aspect-square w-full">
       {/* Circle */}
       <div
-        className="absolute inset-0 rounded-full"
+        className="absolute inset-0 rounded-full border border-border bg-card"
         style={{
-          background:
-            "radial-gradient(circle at 35% 30%, #1a2f7a 0%, #0d1f55 35%, #050d2b 75%, #02061a 100%)",
-          boxShadow:
-            "inset 0 0 60px rgba(0,0,0,0.5), 0 10px 40px -10px rgba(5,13,43,0.6)",
+          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
         }}
       />
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-[14%] text-center text-white">
-        <h3 className="font-display text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-[14%] text-center">
+        <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl lg:text-2xl">
           {p.title}
         </h3>
-        <span aria-hidden className="mt-2 block h-px w-8 bg-white/40" />
-        <p className="mt-3 text-[10px] leading-[1.5] text-white/75 sm:text-[11px] lg:text-[12.5px]">
+        <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong" />
+        <p className="mt-3 text-[10px] leading-[1.5] text-muted-foreground sm:text-[11px] lg:text-[12.5px]">
           {p.body}
         </p>
-        <div className="mt-3 text-[10px] font-medium tracking-[0.15em] text-white/50 sm:text-[11px]">
+        <div className="mt-3 text-[10px] font-medium tracking-[0.15em] text-primary sm:text-[11px]">
           {p.n}
         </div>
       </div>
