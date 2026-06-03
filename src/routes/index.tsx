@@ -859,69 +859,73 @@ function EcosystemBackground() {
 
 function OrbitalCore() {
   return (
-    <div className="relative flex h-[200px] w-[200px] items-center justify-center">
+    <div className="relative flex h-[260px] w-[260px] items-center justify-center">
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
-        className="absolute -inset-10 rounded-full blur-3xl"
+        className="absolute -inset-12 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.18) 0%, rgba(43,182,166,0.14) 35%, rgba(63,143,203,0.10) 60%, transparent 80%)",
+            "radial-gradient(circle at 50% 50%, rgba(46,140,90,0.22) 0%, rgba(43,182,166,0.18) 35%, rgba(63,143,203,0.12) 60%, transparent 80%)",
         }}
       />
-      {/* Outer ring */}
+      {/* Outer conic ring */}
       <span
         aria-hidden
         className="absolute inset-0 rounded-full"
         style={{
-          border: "1px solid rgba(26,35,71,0.10)",
           background:
-            "conic-gradient(from 0deg, rgba(46,140,90,0.18), rgba(43,182,166,0.18), rgba(63,143,203,0.18), rgba(109,88,168,0.18), rgba(46,140,90,0.18))",
-          WebkitMask: "radial-gradient(circle, transparent 64%, #000 65%, #000 100%)",
-          mask: "radial-gradient(circle, transparent 64%, #000 65%, #000 100%)",
+            "conic-gradient(from 0deg, rgba(46,140,90,0.22), rgba(43,182,166,0.22), rgba(63,143,203,0.22), rgba(109,88,168,0.22), rgba(46,140,90,0.22))",
+          WebkitMask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
+          mask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
         }}
       />
-      {/* Mid ring */}
+      {/* Outer dashed ring */}
       <span
         aria-hidden
-        className="absolute inset-[16%] rounded-full"
-        style={{
-          border: "1px dashed rgba(26,35,71,0.14)",
-        }}
+        className="absolute inset-[8%] rounded-full"
+        style={{ border: "1px dashed rgba(26,35,71,0.16)" }}
+      />
+      {/* Mid dashed ring */}
+      <span
+        aria-hidden
+        className="absolute inset-[18%] rounded-full"
+        style={{ border: "1px dashed rgba(26,35,71,0.12)" }}
       />
       {/* Glass disc */}
       <span
         aria-hidden
-        className="absolute inset-[24%] rounded-full"
+        className="absolute inset-[26%] rounded-full"
         style={{
           background:
-            "linear-gradient(150deg, rgba(255,255,255,0.95) 0%, rgba(248,250,253,0.85) 60%, rgba(238,246,242,0.9) 100%)",
+            "linear-gradient(150deg, rgba(255,255,255,0.97) 0%, rgba(248,250,253,0.88) 60%, rgba(238,246,242,0.92) 100%)",
           boxShadow:
-            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.8) inset, 0 18px 36px -18px rgba(26,35,71,0.25), 0 6px 18px -10px rgba(43,182,166,0.30)",
-          backdropFilter: "blur(10px)",
-          WebkitBackdropFilter: "blur(10px)",
+            "0 1px 0 rgba(255,255,255,1) inset, 0 0 0 1px rgba(255,255,255,0.85) inset, 0 22px 44px -20px rgba(26,35,71,0.28), 0 8px 22px -10px rgba(43,182,166,0.32)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
         }}
       />
       {/* Label */}
       <div className="relative z-10 text-center">
-        <div className="mx-auto mb-2 flex h-7 w-7 items-center justify-center rounded-full"
+        <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full"
           style={{
             background: "linear-gradient(135deg, #2E8C5A 0%, #2BB6A6 50%, #3F8FCB 100%)",
-            boxShadow: "0 4px 10px -2px rgba(43,182,166,0.5)",
+            boxShadow: "0 6px 14px -2px rgba(43,182,166,0.55)",
           }}
         >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
           </svg>
         </div>
-        <div className="font-display text-[0.95rem] font-bold tracking-[0.02em] text-[#1a2347]">
+        <div className="font-display text-[1.15rem] font-bold tracking-[0.02em] text-[#1a2347]">
           BIONIC CORE
         </div>
-        <div className="mt-1 text-[0.62rem] font-medium leading-tight text-[#1a2347]/60">
+        <div className="mt-1.5 text-[0.72rem] font-medium leading-tight text-[#1a2347]/65">
           Integrated investing<br />intelligence
         </div>
       </div>
+    </div>
     </div>
   );
 }
