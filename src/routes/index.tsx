@@ -757,109 +757,102 @@ function BionicModuleCard({
 }
 
 function EcosystemBackground() {
-  // Premium animated background: floating glass panels, fine connection lines, nodes
+  // Premium calm background: off-white base with soft upward-flowing wave lines.
+  // FinEdge palette only — muted green, aqua/teal, soft blue, subtle violet.
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Soft color washes */}
+      {/* Off-white base wash */}
       <div
-        className="absolute -left-32 -top-24 h-[520px] w-[520px] rounded-full blur-3xl opacity-60"
-        style={{ background: "radial-gradient(circle, rgba(46,140,90,0.18), transparent 65%)" }}
-      />
-      <div
-        className="absolute -right-32 top-10 h-[560px] w-[560px] rounded-full blur-3xl opacity-55"
-        style={{ background: "radial-gradient(circle, rgba(63,143,203,0.18), transparent 65%)" }}
-      />
-      <div
-        className="absolute left-1/2 -bottom-40 h-[600px] w-[820px] -translate-x-1/2 rounded-full blur-3xl opacity-55"
-        style={{ background: "radial-gradient(ellipse, rgba(109,88,168,0.16), transparent 65%)" }}
-      />
-      <div
-        className="absolute right-1/4 bottom-10 h-[360px] w-[360px] rounded-full blur-3xl opacity-50"
-        style={{ background: "radial-gradient(circle, rgba(43,182,166,0.16), transparent 65%)" }}
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, #ffffff 0%, #fafcfb 45%, #f6faf9 100%)",
+        }}
       />
 
-      {/* Network / connection lines */}
+      {/* Soft color auras — very low opacity, FinEdge tones */}
+      <div
+        className="absolute -left-40 top-1/3 h-[520px] w-[520px] rounded-full blur-3xl opacity-50"
+        style={{ background: "radial-gradient(circle, rgba(46,140,90,0.10), transparent 70%)" }}
+      />
+      <div
+        className="absolute -right-40 top-10 h-[560px] w-[560px] rounded-full blur-3xl opacity-50"
+        style={{ background: "radial-gradient(circle, rgba(63,143,203,0.10), transparent 70%)" }}
+      />
+      <div
+        className="absolute left-1/2 -bottom-48 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-3xl opacity-45"
+        style={{ background: "radial-gradient(ellipse, rgba(109,88,168,0.08), transparent 70%)" }}
+      />
+      <div
+        className="absolute right-1/3 bottom-20 h-[360px] w-[360px] rounded-full blur-3xl opacity-45"
+        style={{ background: "radial-gradient(circle, rgba(43,182,166,0.10), transparent 70%)" }}
+      />
+
+      {/* Flowing wave lines — calm upward-moving intelligence layer */}
       <svg
         viewBox="0 0 1400 800"
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full"
       >
         <defs>
-          <linearGradient id="bm-line-a" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="bm-wave-green" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#2E8C5A" stopOpacity="0" />
-            <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.45" />
+            <stop offset="50%" stopColor="#2E8C5A" stopOpacity="0.35" />
             <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="bm-line-b" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6D58A8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.5" />
+          <linearGradient id="bm-wave-teal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0" />
+            <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.32" />
             <stop offset="100%" stopColor="#3F8FCB" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="bm-line-c" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="bm-wave-blue" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#3F8FCB" stopOpacity="0" />
-            <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#3F8FCB" stopOpacity="0.30" />
             <stop offset="100%" stopColor="#6D58A8" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="bm-wave-violet" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#6D58A8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#6D58A8" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* fine grid */}
-        <g stroke="#1a2347" strokeOpacity="0.04" strokeWidth="1">
-          {Array.from({ length: 14 }).map((_, i) => (
-            <line key={`h${i}`} x1="0" y1={i * 60} x2="1400" y2={i * 60} />
-          ))}
-          {Array.from({ length: 24 }).map((_, i) => (
-            <line key={`v${i}`} x1={i * 60} y1="0" x2={i * 60} y2="800" />
-          ))}
+        {/* Stacked, gently rising waves — each slightly higher and lighter than the last */}
+        <g fill="none" strokeLinecap="round">
+          <path
+            d="M -50 680 C 240 600, 520 720, 780 600 S 1240 520, 1500 560"
+            stroke="url(#bm-wave-green)" strokeWidth="1.4"
+          />
+          <path
+            d="M -50 640 C 260 560, 540 680, 800 560 S 1260 480, 1500 520"
+            stroke="url(#bm-wave-teal)" strokeWidth="1.2" opacity="0.9"
+          />
+          <path
+            d="M -50 600 C 280 520, 560 640, 820 520 S 1280 440, 1500 480"
+            stroke="url(#bm-wave-blue)" strokeWidth="1.1" opacity="0.85"
+          />
+          <path
+            d="M -50 560 C 300 480, 580 600, 840 480 S 1300 400, 1500 440"
+            stroke="url(#bm-wave-teal)" strokeWidth="1" opacity="0.75"
+          />
+          <path
+            d="M -50 520 C 320 440, 600 560, 860 440 S 1320 360, 1500 400"
+            stroke="url(#bm-wave-violet)" strokeWidth="0.9" opacity="0.7"
+          />
+          <path
+            d="M -50 480 C 340 400, 620 520, 880 400 S 1340 320, 1500 360"
+            stroke="url(#bm-wave-blue)" strokeWidth="0.9" opacity="0.6"
+          />
+          <path
+            d="M -50 440 C 360 360, 640 480, 900 360 S 1360 280, 1500 320"
+            stroke="url(#bm-wave-green)" strokeWidth="0.8" opacity="0.5"
+          />
+          <path
+            d="M -50 400 C 380 320, 660 440, 920 320 S 1380 240, 1500 280"
+            stroke="url(#bm-wave-teal)" strokeWidth="0.7" opacity="0.4"
+          />
         </g>
-
-        {/* curved connections */}
-        <path d="M 80 620 C 320 540, 460 720, 700 560" stroke="url(#bm-line-a)" strokeWidth="1.2" fill="none" />
-        <path d="M 200 120 C 480 220, 760 80, 1080 220" stroke="url(#bm-line-b)" strokeWidth="1.2" fill="none" />
-        <path d="M 1320 420 C 1100 360, 980 540, 760 460" stroke="url(#bm-line-c)" strokeWidth="1.2" fill="none" />
-        <path d="M 120 360 C 360 320, 540 480, 820 380" stroke="url(#bm-line-b)" strokeWidth="1" fill="none" opacity="0.7" />
-        <path d="M 1280 700 C 1040 620, 880 760, 640 700" stroke="url(#bm-line-a)" strokeWidth="1" fill="none" opacity="0.7" />
-
-        {/* intelligence nodes */}
-        {[
-          [80, 620, "#2E8C5A"],
-          [700, 560, "#2BB6A6"],
-          [200, 120, "#6D58A8"],
-          [1080, 220, "#3F8FCB"],
-          [1320, 420, "#6D58A8"],
-          [760, 460, "#2BB6A6"],
-          [120, 360, "#3F8FCB"],
-          [820, 380, "#2E8C5A"],
-          [1280, 700, "#6D58A8"],
-          [640, 700, "#2BB6A6"],
-          [420, 280, "#3F8FCB"],
-          [980, 640, "#2E8C5A"],
-        ].map(([x, y, c], i) => (
-          <g key={i} className={`bm-node-${i % 4}`} style={{ transformOrigin: `${x}px ${y}px`, transformBox: "fill-box" as const }}>
-            <circle cx={x as number} cy={y as number} r="10" fill={c as string} fillOpacity="0.06" />
-            <circle cx={x as number} cy={y as number} r="3" fill={c as string} fillOpacity="0.75" />
-          </g>
-        ))}
       </svg>
-
-      {/* Floating glass panels */}
-      <div
-        className="bm-panel bm-panel-3 absolute left-[8%] bottom-[10%] h-24 w-40 rounded-2xl border border-white/60"
-        style={{
-          background: "linear-gradient(140deg, rgba(255,255,255,0.7), rgba(232,250,246,0.5))",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          boxShadow: "0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(43,182,166,0.2) inset, 0 18px 40px -22px rgba(43,182,166,0.35)",
-        }}
-      />
-      <div
-        className="bm-panel bm-panel-4 absolute right-[7%] bottom-[14%] h-28 w-44 rounded-2xl border border-white/60"
-        style={{
-          background: "linear-gradient(140deg, rgba(255,255,255,0.72), rgba(232,242,255,0.5))",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          boxShadow: "0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(63,143,203,0.2) inset, 0 18px 40px -22px rgba(63,143,203,0.35)",
-        }}
-      />
     </div>
   );
 }
