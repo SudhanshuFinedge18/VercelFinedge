@@ -983,6 +983,8 @@ function OperatingModel() {
 
   return (
     <section className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+      {/* Radar background — merges with the fold, sweep aligned to Bionic Core */}
+      <RadarBackdrop />
       <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
           <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
