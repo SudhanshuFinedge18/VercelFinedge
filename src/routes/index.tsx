@@ -1219,14 +1219,20 @@ function OperatingModel() {
   );
 }
 
+import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
+import franklinLogo from "@/assets/awards/franklin.png.asset.json";
+import iimcLogo from "@/assets/awards/iimc.png.asset.json";
+import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
+import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
+
 const RECOGNITIONS = [
-  { name: "ETBFSI FinNext Awards 2025", logo: "" },
-  { name: "Franklin Templeton — Advisor of the Year 2018", logo: "" },
-  { name: "Most Innovative Investing Platform 2024", logo: "" },
-  { name: "Business Standard", logo: "" },
-  { name: "CNBC TV18", logo: "" },
-  { name: "Moneycontrol", logo: "" },
-  { name: "BW Businessworld", logo: "" },
+  { name: "ETBFSI FinNext Awards", logo: etbfsiLogo.url },
+  { name: "Franklin Templeton 2018", logo: franklinLogo.url },
+  { name: "IIM Calcutta", logo: iimcLogo.url },
+  { name: "CNBC TV18", logo: cnbcLogo.url },
+  { name: "Great Place To Work Certified", logo: gptwLogo.url },
+  { name: "ET Edge Bharat's Best A Billion", logo: etedgeLogo.url },
 ];
 
 function RecognitionsMarquee() {
