@@ -3035,17 +3035,17 @@ function FivePCircle({
         }}
       />
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-[14%] text-center">
-        <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl lg:text-2xl">
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-[10%] text-center">
+        <div className="text-[11px] font-semibold tracking-[0.18em] text-primary">
+          {p.n}
+        </div>
+        <h3 className="mt-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:text-lg lg:text-xl">
           {p.title}
         </h3>
         <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong" />
-        <p className="mt-3 text-[10px] leading-[1.5] text-muted-foreground sm:text-[11px] lg:text-[12.5px]">
+        <p className="mt-2.5 text-[12px] leading-[1.55] text-foreground/80 sm:text-[13px] lg:text-[14px]">
           {p.body}
         </p>
-        <div className="mt-3 text-[10px] font-medium tracking-[0.15em] text-primary sm:text-[11px]">
-          {p.n}
-        </div>
       </div>
     </div>
   );
