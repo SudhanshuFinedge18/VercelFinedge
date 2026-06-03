@@ -1255,16 +1255,16 @@ function RecognitionsMarquee() {
               "linear-gradient(90deg, rgba(168,222,232,0.10) 0%, rgba(214,200,255,0.08) 50%, rgba(168,230,207,0.10) 100%)",
           }}
         >
-          <div className="recognitions-track flex w-max items-center gap-10 whitespace-nowrap">
+          <div className="recognitions-track flex w-max items-center gap-6 sm:gap-8 lg:gap-10 whitespace-nowrap">
             {items.map((item, i) => (
               <div
                 key={`${item.name}-${i}`}
-                className="flex items-center gap-4 rounded-xl border border-[rgba(20,30,60,0.08)] bg-white px-5 py-3"
+                className="flex items-center gap-2.5 sm:gap-3 lg:gap-4 rounded-lg sm:rounded-xl border border-[rgba(20,30,60,0.08)] bg-white px-3 sm:px-4 lg:px-5 py-2 sm:py-2.5 lg:py-3"
               >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+                <div className="flex h-10 w-10 sm:h-12 sm:w-12 lg:h-16 lg:w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
                   <img src={item.logo} alt={item.name} className="h-full w-full object-contain" />
                 </div>
-                <span className="text-sm font-medium text-[#0B1220]">{item.name}</span>
+                <span className="text-xs sm:text-sm font-medium text-[#0B1220]">{item.name}</span>
               </div>
             ))}
           </div>
