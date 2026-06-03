@@ -978,7 +978,7 @@ function OperatingModel() {
   // viewBox 1180 x 540, arc center at (590, 470), radius 360
   // angles: left 135°, top 90°, right 45° (measured from +x axis, going up)
   // → top card center (590, 110); left (335, 215); right (845, 215)
-  const CARD_W = 272;
+  const CARD_W = 236;
   const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
 
   return (
@@ -994,10 +994,10 @@ function OperatingModel() {
         </div>
 
         {/* Desktop semi-circle composition */}
-        <div className="relative mx-auto mt-6 hidden lg:block" style={{ height: 540, maxWidth: 1180 }}>
+        <div className="relative mx-auto mt-4 hidden lg:block" style={{ height: 440, maxWidth: 1100 }}>
           <svg
             aria-hidden
-            viewBox="0 0 1180 540"
+            viewBox="0 0 1180 440"
             className="pointer-events-none absolute inset-0 h-full w-full"
             preserveAspectRatio="xMidYMid meet"
           >
