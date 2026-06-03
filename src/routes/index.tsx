@@ -15,6 +15,12 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
+import franklinLogo from "@/assets/awards/franklin.png.asset.json";
+import iimcLogo from "@/assets/awards/iimc.png.asset.json";
+import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
+import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
@@ -1219,14 +1225,14 @@ function OperatingModel() {
   );
 }
 
+
 const RECOGNITIONS = [
-  { name: "ETBFSI FinNext Awards 2025", logo: "" },
-  { name: "Franklin Templeton — Advisor of the Year 2018", logo: "" },
-  { name: "Most Innovative Investing Platform 2024", logo: "" },
-  { name: "Business Standard", logo: "" },
-  { name: "CNBC TV18", logo: "" },
-  { name: "Moneycontrol", logo: "" },
-  { name: "BW Businessworld", logo: "" },
+  { name: "ETBFSI FinNext Awards", logo: etbfsiLogo.url },
+  { name: "Franklin Templeton 2018", logo: franklinLogo.url },
+  { name: "IIM Calcutta", logo: iimcLogo.url },
+  { name: "CNBC TV18", logo: cnbcLogo.url },
+  { name: "Great Place To Work Certified", logo: gptwLogo.url },
+  { name: "ET Edge Bharat's Best A Billion", logo: etedgeLogo.url },
 ];
 
 function RecognitionsMarquee() {
@@ -1253,27 +1259,10 @@ function RecognitionsMarquee() {
             {items.map((item, i) => (
               <div
                 key={`${item.name}-${i}`}
-                className="flex items-center gap-3 rounded-xl border border-[rgba(20,30,60,0.08)] bg-white/70 px-4 py-2.5 backdrop-blur-sm"
+                className="flex items-center gap-3 rounded-xl border border-[rgba(20,30,60,0.08)] bg-white px-4 py-2.5"
               >
-                <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgba(168,222,232,0.35), rgba(214,200,255,0.30))",
-                  }}
-                  aria-hidden
-                >
-                  {item.logo ? (
-                    <img src={item.logo} alt="" className="h-full w-full object-contain" />
-                  ) : (
-                    <span className="text-[11px] font-semibold text-[#0B1220]/60">
-                      {item.name
-                        .split(" ")
-                        .slice(0, 2)
-                        .map((w) => w[0])
-                        .join("")}
-                    </span>
-                  )}
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+                  <img src={item.logo} alt={item.name} className="h-full w-full object-contain" />
                 </div>
                 <span className="text-sm font-medium text-[#0B1220]">{item.name}</span>
               </div>
