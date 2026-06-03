@@ -1178,26 +1178,28 @@ function BionicCard({
 }) {
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white/65 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-3 hover:border-[rgba(20,30,60,0.18)]"
+      className="group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-3"
       style={{
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 40px -20px rgba(20,30,60,0.22), 0 2px 8px -4px rgba(20,30,60,0.06)",
+        borderColor: `${accent}55`,
+        background: `linear-gradient(180deg, ${accentSoft} 0%, rgba(255,255,255,0.94) 55%, rgba(255,255,255,0.97) 100%)`,
+        boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${accent}22, 0 18px 44px -20px ${accent}55, 0 0 28px -10px ${accent}40`,
       }}
     >
-      {/* Soft coloured glow that fades in on hover */}
+      {/* Soft coloured glow that intensifies on hover */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
         style={{
-          boxShadow: `0 0 0 1.5px ${accent}40 inset, 0 24px 60px -20px rgba(20,30,60,0.35), 0 0 50px -16px ${accent}35`,
+          boxShadow: `0 0 0 1.5px ${accent}80 inset, 0 28px 64px -18px ${accent}66, 0 0 60px -14px ${accent}70`,
         }}
       />
-      {/* Top accent line — brighter on hover */}
+      {/* Top accent line — always visible, brighter on hover */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-px rounded-t-2xl opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+        className="absolute inset-x-0 top-0 h-[2px] rounded-t-2xl opacity-90 transition-opacity duration-300 group-hover:opacity-100"
         style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
       />
+
       <div className="flex items-center gap-3">
         <span
           className="font-display text-[0.7rem] font-semibold tracking-[0.18em] transition-transform duration-300 ease-out group-hover:scale-110"
