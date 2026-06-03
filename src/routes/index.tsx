@@ -303,16 +303,16 @@ function HeroAura() {
 function ProblemSection() {
   // Problem blocks drift in from above like slow raindrops and settle around
   // the central question. Positions are tuned so nothing overlaps the text.
-  type Block = { label: string; top: string; left: string; rot: number };
+  type Block = { label: string; desc: string; icon: string; top: string; left: string; rot: number };
   const blocks: Block[] = [
-    { label: "Too much market noise",     top: "6%",  left: "8%",  rot: -3 },
-    { label: "Return chasing",            top: "12%", left: "62%", rot: 2  },
-    { label: "Product-first advice",      top: "22%", left: "82%", rot: -2 },
-    { label: "Emotional decisions",       top: "26%", left: "4%",  rot: 3  },
-    { label: "No clear structure",        top: "74%", left: "6%",  rot: 2  },
-    { label: "Delayed reviews",           top: "80%", left: "72%", rot: -2 },
-    { label: "Finfluencer-driven choices",top: "88%", left: "30%", rot: 3  },
-    { label: "Comparison and FOMO",       top: "70%", left: "82%", rot: -3 },
+    { label: "Market noise",          desc: "Too many opinions, too little signal.",        icon: "📈", top: "2%",  left: "2%",  rot: -3 },
+    { label: "Return chasing",        desc: "Yesterday's winners rarely repeat.",           icon: "🎯", top: "4%",  left: "70%", rot: 2  },
+    { label: "Product-first advice",  desc: "Sold what pays, not what fits.",               icon: "🏷️", top: "26%", left: "84%", rot: -2 },
+    { label: "Emotional decisions",   desc: "Fear and greed override the plan.",            icon: "💭", top: "24%", left: "0%",  rot: 3  },
+    { label: "No clear structure",    desc: "Investments without a framework drift.",       icon: "🧭", top: "72%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Portfolios go years without a check-in.",      icon: "⏳", top: "78%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Tips from feeds, not from fundamentals.",      icon: "📱", top: "88%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's portfolio shapes yours.",       icon: "👀", top: "70%", left: "84%", rot: -3 },
   ];
 
   const wrapRef = useRef<HTMLDivElement>(null);
