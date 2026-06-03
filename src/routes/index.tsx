@@ -1313,8 +1313,8 @@ function RecognitionsMarquee() {
     <div className="relative z-10 mt-10 lg:mt-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-3">
-          <h3 className="text-center text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#0B1220]">
-            Awards <span className="text-[#0B1220]/60">and</span> Recognitions
+          <h3 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#0B1220]">
+            Recognition for Our Bionic Investment Platform
           </h3>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
         </div>
