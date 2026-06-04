@@ -3005,6 +3005,41 @@ function FivePsFramework() {
             </article>
           ))}
         </div>
+
+        {/* Use-case strip with rotating phrases */}
+        <div
+          className="mt-14 mx-auto max-w-5xl rounded-2xl border border-border bg-surface-2/60 px-6 py-5 sm:px-8 sm:py-6 text-center transition-all duration-700"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(16px)",
+            transitionDelay: "700ms",
+          }}
+        >
+          <p className="text-[14px] sm:text-[15.5px] leading-[1.7] text-foreground/85">
+            From{" "}
+            <span className="relative inline-flex align-baseline h-[1.4em] min-w-[10.5ch] sm:min-w-[12ch] overflow-hidden text-left">
+              {[
+                "retirement planning",
+                "child education",
+                "NRI investing",
+                "wealth creation",
+                "portfolio reviews",
+              ].map((word, i) => (
+                <span
+                  key={word}
+                  className="fivep-rotator absolute left-0 top-0 whitespace-nowrap font-semibold text-primary"
+                  style={{ animationDelay: `${i * 2}s` }}
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
+            , the <span className="font-semibold text-foreground">5P Framework</span> keeps every investing journey{" "}
+            <span className="font-semibold text-foreground">structured</span>,{" "}
+            <span className="font-semibold text-foreground">personalised</span>, and{" "}
+            <span className="font-semibold text-foreground">goal-led</span>.
+          </p>
+        </div>
       </div>
     </section>
   );
