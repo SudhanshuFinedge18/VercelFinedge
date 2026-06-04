@@ -3577,6 +3577,100 @@ function IndustryLeadersSection() {
   );
 }
 
+/* ---------------- 6. Trust & Credentials ---------------- */
+
+function TrustCredentialsSection() {
+  const cards = [
+    {
+      label: "AMFI Registered Since",
+      value: "October 2011",
+    },
+    {
+      label: "ARN Number",
+      value: "83676",
+    },
+    {
+      label: "Registered Entity",
+      value: "Financial Edge Fintech Private Ltd.",
+    },
+    {
+      label: "Registered Trademarks",
+      value: "FinEdge\u00AE & Dreams into Action (DiA)\u2122",
+    },
+  ];
+
+  return (
+    <section
+      id="trust-credentials"
+      aria-labelledby="trust-credentials-heading"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-surface-2/60 via-background to-surface/40 py-20 sm:py-24 lg:py-28"
+    >
+      {/* Soft aura accents */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 top-1/4 h-[360px] w-[360px] rounded-full opacity-40 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-mint) 0%, transparent 65%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-28 bottom-1/4 h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-lavender) 0%, transparent 65%)" }}
+      />
+
+      <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <span className="h-px w-6 bg-primary/50" />
+            Regulated &amp; Trusted
+            <span className="h-px w-6 bg-primary/50" />
+          </span>
+          <h2
+            id="trust-credentials-heading"
+            className="mt-4 text-balance font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[44px]"
+          >
+            A regulated investing partner since 2011
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd., with AMFI registration held continuously since October 2011.
+          </p>
+        </div>
+
+        {/* Cards */}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((c) => (
+            <div
+              key={c.label}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_30%,transparent)]"
+            >
+              {/* Top accent line */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                {c.label}
+              </dt>
+              <dd className="mt-3 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
+                {c.value}
+              </dd>
+            </div>
+          ))}
+        </div>
+
+        {/* Compliance line */}
+        <p className="mx-auto mt-10 max-w-4xl text-center text-[13px] leading-relaxed text-muted-foreground/80">
+          FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN 83676 (Mutual Fund validity up to 21 Oct 2026 and SIF validity up to 25 Aug 2028).
+        </p>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+
+
 
 
 
