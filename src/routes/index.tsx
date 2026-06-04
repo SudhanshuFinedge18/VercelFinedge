@@ -2914,9 +2914,25 @@ const FIVE_PS = [
   },
 ];
 
+const FIVEP_ROTATE_WORDS = [
+  "retirement planning",
+  "child education",
+  "NRI investing",
+  "wealth creation",
+  "portfolio reviews",
+];
+
 function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const [rotateIdx, setRotateIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setRotateIdx((i) => (i + 1) % FIVEP_ROTATE_WORDS.length);
+    }, 2000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -3006,35 +3022,23 @@ function FivePsFramework() {
           ))}
         </div>
 
-        {/* Use-case strip with rotating phrases — matches 5P card surface */}
+        {/* Use-case strip with rotating phrase — single line, matches 5P sentence styling */}
         <div
-          className="mt-14 mx-auto max-w-5xl rounded-2xl border border-border-strong bg-card px-8 py-7 sm:px-10 sm:py-8 text-center shadow-sm transition-all duration-700"
+          className="mt-14 mx-auto max-w-6xl rounded-2xl border border-border-strong bg-card px-6 py-6 sm:px-8 sm:py-7 shadow-sm transition-all duration-700"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0)" : "translateY(16px)",
             transitionDelay: "700ms",
           }}
         >
-          <p className="text-[16px] sm:text-[18px] leading-[1.7] text-foreground">
+          <p className="whitespace-nowrap overflow-x-auto text-center text-[15px] sm:text-[17px] leading-[1.6] text-foreground">
             From{" "}
-            <span className="relative inline-block align-baseline text-left whitespace-nowrap">
-              {/* Invisible sizer reserves baseline-correct width for the longest word */}
-              <span className="invisible font-semibold">retirement planning</span>
-              {[
-                "retirement planning",
-                "child education",
-                "NRI investing",
-                "wealth creation",
-                "portfolio reviews",
-              ].map((word, i) => (
-                <span
-                  key={word}
-                  className="fivep-rotator absolute left-0 top-0 font-semibold text-primary"
-                  style={{ animationDelay: `${i * 2}s` }}
-                >
-                  {word}
-                </span>
-              ))}
+            <span
+              key={rotateIdx}
+              className="font-semibold text-primary"
+              style={{ animation: "fivep-rotate-in 600ms ease-out both" }}
+            >
+              {FIVEP_ROTATE_WORDS[rotateIdx]}
             </span>
             , the <span className="font-semibold">5P Framework</span> keeps every investing journey{" "}
             <span className="font-semibold">structured</span>,{" "}
@@ -3042,6 +3046,7 @@ function FivePsFramework() {
             <span className="font-semibold">goal-led</span>.
           </p>
         </div>
+
       </div>
     </section>
   );
