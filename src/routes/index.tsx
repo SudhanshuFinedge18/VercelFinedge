@@ -3727,24 +3727,37 @@ function TrustCredentialsSection() {
       />
 
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <div
+          className={`text-center transition-all duration-700 ease-out ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             Regulated &amp; Trusted
           </span>
           <h2
             id="trust-credentials-heading"
-            className="mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl lg:text-[38px]"
+            className={`mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground transition-all duration-700 ease-out sm:text-2xl md:text-3xl lg:text-[38px] ${
+              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{ transitionDelay: inView ? "100ms" : "0ms" }}
           >
             A regulated investing partner{" "}
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               since 2011
             </span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p
+            className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground transition-all duration-700 ease-out sm:text-lg ${
+              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{ transitionDelay: inView ? "200ms" : "0ms" }}
+          >
             FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd., with AMFI registration held continuously since October 2011.
           </p>
         </div>
+
 
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
