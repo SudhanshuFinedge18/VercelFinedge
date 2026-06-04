@@ -107,6 +107,7 @@ function HomePage() {
         <ProblemSection />
         <OperatingModel />
         <FivePsFramework />
+        <GoogleReviewsSection />
         <OutcomePillars />
 
         <WhoFor />
@@ -3117,5 +3118,117 @@ function FivePCircle({
 }
 
 
+/* ---------------- Google Reviews ---------------- */
 
+type GoogleReview = {
+  name: string;
+  initials: string;
+  body: string;
+  accent: string; // avatar background tint
+};
+
+const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    name: "Niharika Sharma",
+    initials: "NS",
+    body:
+      "I've been managing my SIP investments through FinEdge for a while now and the experience has been excellent. A big part of that is thanks to my advisor,",
+    accent: "oklch(0.92 0.08 165)", // mint
+  },
+  {
+    name: "Vanshaj Kumar",
+    initials: "VK",
+    body:
+      "Vibhuti Jyotishi has been my advisor for over two years, and her depth of knowledge is truly commendable. She possesses a strong command",
+    accent: "oklch(0.88 0.07 290)", // lavender
+  },
+];
+
+function GoogleReviewsSection() {
+  return (
+    <section className="border-b border-border bg-surface/40">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+          {/* Left — heading + stat */}
+          <div className="flex flex-col justify-center">
+            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+              <span className="text-primary">Google Reviews</span>
+              <br />
+              from Our Clients
+            </h2>
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+              1,900+ investors rate{" "}
+              <span className="font-semibold text-foreground">
+                FinEdge 4.7
+                <span className="ml-0.5 text-[#f5b301]">★</span>
+              </span>{" "}
+              on Google for goal-based investing and disciplined wealth creation.
+            </p>
+            <a
+              href="https://www.google.com/search?q=finedge+reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex w-fit items-center gap-1 border-b border-foreground/40 pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              View all Google Reviews
+            </a>
+          </div>
+
+          {/* Right — review cards */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            {GOOGLE_REVIEWS.map((r) => (
+              <ReviewCard key={r.name} review={r} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ReviewCard({ review }: { review: GoogleReview }) {
+  return (
+    <article
+      className="relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-7"
+      style={{
+        boxShadow: `0 8px 32px -16px rgba(20,30,60,0.12), inset 0 0 60px ${review.accent}22`,
+      }}
+    >
+      <div>
+        {/* Stars */}
+        <div aria-label="5 star rating" className="flex gap-0.5 text-[#f5b301]">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span key={i} className="text-base leading-none">★</span>
+          ))}
+        </div>
+        {/* Body */}
+        <p className="mt-4 text-[15px] italic leading-relaxed text-foreground/85">
+          {review.body}…
+        </p>
+        <button
+          type="button"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
+        >
+          Read more <span aria-hidden>→</span>
+        </button>
+      </div>
+
+      {/* Author */}
+      <div className="mt-6 flex items-center justify-between">
+        <span className="text-sm font-semibold text-foreground">
+          {review.name}
+        </span>
+        <span
+          aria-hidden
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-xs font-semibold text-foreground/70"
+          style={{
+            background: `linear-gradient(135deg, ${review.accent}, color-mix(in oklab, ${review.accent} 40%, white))`,
+          }}
+        >
+          {review.initials}
+        </span>
+      </div>
+    </article>
+  );
+}
 
