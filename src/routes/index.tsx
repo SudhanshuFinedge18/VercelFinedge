@@ -3362,10 +3362,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/iamradhikagupta/",
     photo: radhikaPhoto.url,
     quote: [
-      { hl: true, text: "FinEdge's commitment to delivering elite service and their focus on putting clients first, distinguishes them in the industry." },
-      " Their consistent growth speaks about their dedication and the trust they've earned from their clients. ",
-      { hl: true, text: "Their innovative approach, which combines human expertise with advanced technology in their Bionic business model, sets a high standard for excellence." },
-      " By consistently raising the bar, FinEdge continues to shape the future of investing in India.",
+      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they've earned from clients. Their innovative approach, combining human expertise with advanced technology through the Bionic business model, sets a high standard for excellence and continues to shape the future of investing in India.",
     ],
   },
   {
@@ -3401,9 +3398,6 @@ function IndustryLeadersSection() {
       <div className="container relative mx-auto max-w-7xl px-4">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-primary">
-            <span className="h-px w-6 bg-primary/60" aria-hidden /> Industry Voices
-          </span>
           <h2
             id="industry-leaders-heading"
             className="mt-4 text-balance font-semibold leading-tight text-foreground text-3xl sm:text-4xl lg:text-[44px]"
@@ -3484,7 +3478,7 @@ function IndustryLeadersSection() {
             </span>
 
             <div className="relative animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <blockquote className="text-[20px] font-medium leading-[1.5] text-foreground sm:text-[22px] lg:text-[26px]">
+              <blockquote className="text-[16px] font-medium leading-[1.6] text-foreground sm:text-[17px] lg:text-[18px]">
                 {leader.quote.map((seg, idx) =>
                   typeof seg === "string" ? (
                     <span key={idx}>{seg}</span>
@@ -3528,14 +3522,6 @@ function IndustryLeadersSection() {
                   </p>
                 </div>
 
-                <div
-                  aria-label="5 star endorsement"
-                  className="flex shrink-0 gap-0.5 text-[#f5b301]"
-                >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <span key={i} className="text-lg leading-none" aria-hidden>★</span>
-                  ))}
-                </div>
               </div>
             </div>
           </article>
