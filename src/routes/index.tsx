@@ -3510,11 +3510,11 @@ function IndustryLeadersSection() {
               className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-primary"
             />
 
-            {/* Opening quote mark — brand lime, crisp serif */}
+            {/* Opening quote mark — fully inside the panel, brand lime */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -left-3 -top-10 select-none font-serif text-[180px] leading-none text-primary/25 sm:-left-4 sm:-top-14 sm:text-[220px] lg:text-[260px]"
-              style={{ fontFamily: "'Bricolage Grotesque', Georgia, serif" }}
+              className="pointer-events-none absolute left-4 top-2 select-none font-serif text-[120px] leading-[0.85] text-primary/40 sm:left-6 sm:top-3 sm:text-[150px] lg:left-8 lg:text-[180px]"
+              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
             >
               “
             </span>
