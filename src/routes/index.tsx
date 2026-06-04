@@ -2960,7 +2960,7 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Desktop / tablet: overlapping circles */}
+        {/* Desktop / tablet: overlapping squares */}
         <div className="mt-16 hidden md:block">
           <div className="relative flex items-stretch justify-center">
             {FIVE_PS.map((p, i) => (
@@ -3027,9 +3027,9 @@ function FivePCircle({
   const tint = CIRCLE_ACCENT[index % CIRCLE_ACCENT.length];
   return (
     <div className="relative aspect-square w-full">
-      {/* Circle */}
+      {/* Square */}
       <div
-        className="absolute inset-0 rounded-full border border-border bg-card"
+        className="absolute inset-0 rounded-2xl border border-border bg-card"
         style={{
           boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
         }}
