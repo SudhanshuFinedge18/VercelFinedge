@@ -2952,10 +2952,9 @@ function FivePsFramework() {
           <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             The 5 Ps Framework
           </h2>
-          <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-            Our bionic model, powered by the 5P investing framework, keeps every
-            investment plan goal-led, personalised, process-driven, and aligned
-            to the <span className="highlight-pulse">client's best interests</span>, with{" "}
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+            Goal-led, process-driven plans aligned to{" "}
+            <span className="highlight-pulse">client's best interests</span> — with{" "}
             <span className="highlight-pulse">no sales targets</span> and{" "}
             <span className="highlight-pulse">no product pushing</span>.
           </p>
