@@ -3683,11 +3683,52 @@ function TrustCredentialsSection() {
               />
 
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" aria-hidden />
+                {/* Premium icon medallion */}
+                <span
+                  aria-hidden
+                  className="relative inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, color-mix(in oklab, var(--primary) 95%, white) 0%, var(--secondary) 100%)",
+                    boxShadow:
+                      "0 10px 24px -10px color-mix(in oklab, var(--primary) 55%, transparent), inset 0 1px 0 color-mix(in oklab, white 35%, transparent), inset 0 -1px 0 color-mix(in oklab, black 18%, transparent)",
+                  }}
+                >
+                  {/* Inner glass ring */}
+                  <span
+                    aria-hidden
+                    className="absolute inset-[3px] rounded-[14px]"
+                    style={{
+                      background:
+                        "linear-gradient(160deg, color-mix(in oklab, white 22%, transparent) 0%, transparent 55%)",
+                    }}
+                  />
+                  {/* Specular highlight */}
+                  <span
+                    aria-hidden
+                    className="absolute left-1.5 right-1.5 top-1 h-1/2 rounded-t-[12px] opacity-70"
+                    style={{
+                      background:
+                        "linear-gradient(to bottom, color-mix(in oklab, white 45%, transparent), transparent)",
+                    }}
+                  />
+                  <Icon
+                    className="relative h-6 w-6 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+                    strokeWidth={2.25}
+                    aria-hidden
+                  />
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                {/* Premium verified pill */}
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/80 shadow-sm backdrop-blur-sm"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, color-mix(in oklab, var(--primary) 10%, transparent), color-mix(in oklab, var(--secondary) 14%, transparent))",
+                    border:
+                      "1px solid color-mix(in oklab, var(--primary) 28%, transparent)",
+                  }}
+                >
+                  <ShieldCheck className="h-3 w-3 text-primary" aria-hidden />
                   Verified
                 </span>
               </div>
