@@ -122,7 +122,7 @@ function HomePage() {
         <TrustCredentialsSection />
         <OutcomePillars />
 
-        <WhoFor />
+        
         <ProofTrust />
         <FromTheDesk />
         <FinalCTA />
