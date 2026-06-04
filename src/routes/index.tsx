@@ -3640,6 +3640,32 @@ function IndustryLeadersSection() {
 /* ---------------- 6. Trust & Credentials ---------------- */
 
 function TrustCredentialsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            obs.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const cards = [
     {
       label: "AMFI Registered Since",
@@ -3667,6 +3693,7 @@ function TrustCredentialsSection() {
       iconUrl: trademarkTmIcon.url,
     },
   ];
+
 
   return (
     <section
