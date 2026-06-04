@@ -3645,26 +3645,26 @@ function TrustCredentialsSection() {
       label: "AMFI Registered Since",
       value: "October 2011",
       hint: "14+ years of continuous registration",
-      Icon: CalendarCheck,
+      iconUrl: amfiCalendarIcon.url,
     },
     {
       label: "ARN Number",
       value: "83676",
       hint: "AMFI-issued distributor code",
-      Icon: BadgeCheck,
+      iconUrl: arnShieldIcon.url,
       mono: true,
     },
     {
       label: "Registered Entity",
       value: "Financial Edge Fintech Private Ltd.",
       hint: "Operating company",
-      Icon: Building2,
+      iconUrl: registeredDocIcon.url,
     },
     {
       label: "Registered Trademarks",
       value: "FinEdge\u00AE & Dreams into Action (DiA)\u2122",
       hint: "Protected brand marks",
-      Icon: Sparkles,
+      iconUrl: trademarkTmIcon.url,
     },
   ];
 
