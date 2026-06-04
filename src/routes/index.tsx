@@ -3120,11 +3120,17 @@ function FivePCircle({
 
 /* ---------------- Google Reviews ---------------- */
 
+import vanshajPhoto from "@/assets/reviews/vanshaj.png.asset.json";
+import niharikaPhoto from "@/assets/reviews/niharika.png.asset.json";
+import dilnawazPhoto from "@/assets/reviews/dilnawaz.png.asset.json";
+import venkatPhoto from "@/assets/reviews/venkat.png.asset.json";
+
 type GoogleReview = {
   name: string;
   initials: string;
   body: string;
   accent: string; // avatar background tint
+  photo: string;
 };
 
 const GOOGLE_REVIEWS: GoogleReview[] = [
@@ -3133,28 +3139,32 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
     initials: "NS",
     body:
       "I've been managing my SIP investments through FinEdge for a while now and the experience has been excellent. A big part of that is thanks to my advisor,",
-    accent: "oklch(0.92 0.08 165)", // mint
+    accent: "oklch(0.92 0.08 165)",
+    photo: niharikaPhoto.url,
   },
   {
     name: "Vanshaj Kumar",
     initials: "VK",
     body:
       "Vibhuti Jyotishi has been my advisor for over two years, and her depth of knowledge is truly commendable. She possesses a strong command",
-    accent: "oklch(0.88 0.07 290)", // lavender
+    accent: "oklch(0.88 0.07 290)",
+    photo: vanshajPhoto.url,
   },
   {
     name: "Dilnawaz Khan",
     initials: "DK",
     body:
       "I've been a client of FinEdge for the past 7 years, and I've consistently received professional service from every advisor I've worked with. Currently, I'm being",
-    accent: "oklch(0.90 0.09 85)", // warm amber
+    accent: "oklch(0.90 0.09 85)",
+    photo: dilnawazPhoto.url,
   },
   {
     name: "venkat kumar",
     initials: "VK",
     body:
       "I have been associated with Finedge from past 10 years. I am fully satisfied with their service as financial advisor. They help you to plan your financial goals",
-    accent: "oklch(0.90 0.08 220)", // soft blue
+    accent: "oklch(0.90 0.08 220)",
+    photo: venkatPhoto.url,
   },
 ];
 
@@ -3305,18 +3315,16 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         itemScope
         itemType="https://schema.org/Person"
       >
-        <span className="text-sm font-semibold text-foreground" itemProp="name">
+        <span className="text-sm font-semibold text-[#f5b301]" itemProp="name">
           {review.name}
         </span>
-        <span
-          aria-hidden
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-xs font-semibold text-foreground/70"
-          style={{
-            background: `linear-gradient(135deg, ${review.accent}, color-mix(in oklab, ${review.accent} 40%, white))`,
-          }}
-        >
-          {review.initials}
-        </span>
+        <img
+          src={review.photo}
+          alt={review.name}
+          loading="lazy"
+          className="h-10 w-10 rounded-full border border-border object-cover"
+          itemProp="image"
+        />
       </div>
     </article>
   );
