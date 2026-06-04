@@ -3145,8 +3145,46 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
 ];
 
 function GoogleReviewsSection() {
+  const aggregateRating = { ratingValue: "4.7", reviewCount: "1900" };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "FinEdge",
+    url: "https://finedge.in",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: aggregateRating.ratingValue,
+      reviewCount: aggregateRating.reviewCount,
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: GOOGLE_REVIEWS.map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.name },
+      reviewBody: r.body,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: "5",
+        bestRating: "5",
+        worstRating: "1",
+      },
+      publisher: { "@type": "Organization", name: "Google" },
+    })),
+  };
+
   return (
-    <section className="border-b border-border bg-surface/40">
+    <section
+      className="border-b border-border bg-surface/40"
+      itemScope
+      itemType="https://schema.org/Organization"
+      aria-label="Google Reviews from FinEdge clients"
+    >
+      <script
+        type="application/ld+json"
+        // crawlable structured data for Google rich results
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <meta itemProp="name" content="FinEdge" />
       <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
           {/* Left — heading + stat */}
@@ -3156,11 +3194,18 @@ function GoogleReviewsSection() {
               <br />
               from Our Clients
             </h2>
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              1,900+ investors rate{" "}
+            <p
+              className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+              itemProp="aggregateRating"
+              itemScope
+              itemType="https://schema.org/AggregateRating"
+            >
+              <meta itemProp="bestRating" content="5" />
+              <meta itemProp="worstRating" content="1" />
+              <span itemProp="reviewCount">1,900</span>+ investors rate{" "}
               <span className="font-semibold text-foreground">
-                FinEdge 4.7
-                <span className="ml-0.5 text-[#f5b301]">★</span>
+                FinEdge <span itemProp="ratingValue">4.7</span>
+                <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
               </span>{" "}
               on Google for goal-based investing and disciplined wealth creation.
             </p>
@@ -3193,16 +3238,32 @@ function ReviewCard({ review }: { review: GoogleReview }) {
       style={{
         boxShadow: `0 8px 32px -16px rgba(20,30,60,0.12), inset 0 0 60px ${review.accent}22`,
       }}
+      itemProp="review"
+      itemScope
+      itemType="https://schema.org/Review"
     >
+      <meta itemProp="publisher" content="Google" />
       <div>
         {/* Stars */}
-        <div aria-label="5 star rating" className="flex gap-0.5 text-[#f5b301]">
+        <div
+          aria-label="5 star rating"
+          className="flex gap-0.5 text-[#f5b301]"
+          itemProp="reviewRating"
+          itemScope
+          itemType="https://schema.org/Rating"
+        >
+          <meta itemProp="ratingValue" content="5" />
+          <meta itemProp="bestRating" content="5" />
+          <meta itemProp="worstRating" content="1" />
           {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="text-base leading-none">★</span>
+            <span key={i} className="text-base leading-none" aria-hidden>★</span>
           ))}
         </div>
         {/* Body */}
-        <p className="mt-4 text-[15px] italic leading-relaxed text-foreground/85">
+        <p
+          className="mt-4 text-[15px] italic leading-relaxed text-foreground/85"
+          itemProp="reviewBody"
+        >
           {review.body}…
         </p>
         <button
@@ -3214,8 +3275,13 @@ function ReviewCard({ review }: { review: GoogleReview }) {
       </div>
 
       {/* Author */}
-      <div className="mt-6 flex items-center justify-between">
-        <span className="text-sm font-semibold text-foreground">
+      <div
+        className="mt-6 flex items-center justify-between"
+        itemProp="author"
+        itemScope
+        itemType="https://schema.org/Person"
+      >
+        <span className="text-sm font-semibold text-foreground" itemProp="name">
           {review.name}
         </span>
         <span
@@ -3231,4 +3297,5 @@ function ReviewCard({ review }: { review: GoogleReview }) {
     </article>
   );
 }
+
 
