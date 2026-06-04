@@ -3547,9 +3547,9 @@ function IndustryLeadersSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${leader.name} on LinkedIn`}
-                        className="inline-flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#0a66c2] text-[11px] font-bold text-white transition-transform hover:scale-110"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0a66c2] text-white shadow-sm transition-all hover:scale-110 hover:shadow-md"
                       >
-                        in
+                        <Linkedin className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
                       </a>
                     )}
                   </div>
