@@ -120,10 +120,6 @@ function HomePage() {
         <GoogleReviewsSection />
         <IndustryLeadersSection />
         <TrustCredentialsSection />
-        <OutcomePillars />
-
-        
-        <ProofTrust />
         <FromTheDesk />
         <FinalCTA />
       </main>
