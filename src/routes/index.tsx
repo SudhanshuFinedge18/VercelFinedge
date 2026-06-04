@@ -108,6 +108,7 @@ function HomePage() {
         <OperatingModel />
         <FivePsFramework />
         <GoogleReviewsSection />
+        <IndustryLeadersSection />
         <OutcomePillars />
 
         <WhoFor />
@@ -3337,5 +3338,176 @@ function ReviewCard({ review }: { review: GoogleReview }) {
     </article>
   );
 }
+
+/* ---------------- Industry Leaders ---------------- */
+
+import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
+
+type LeaderQuote = {
+  name: string;
+  role: string;
+  company: string;
+  linkedin?: string;
+  photo?: string;
+  /** Array of text segments. Mark highlighted parts with { hl: true }. */
+  quote: Array<string | { hl: true; text: string }>;
+};
+
+const INDUSTRY_LEADERS: LeaderQuote[] = [
+  {
+    name: "Radhika Gupta",
+    role: "MD & CEO",
+    company: "Edelweiss Mutual Fund",
+    linkedin: "https://www.linkedin.com/in/iamradhikagupta/",
+    photo: radhikaPhoto.url,
+    quote: [
+      { hl: true, text: "FinEdge's commitment to delivering elite service and their focus on putting clients first, distinguishes them in the industry." },
+      " Their consistent growth speaks about their dedication and the trust they've earned from their clients. ",
+      { hl: true, text: "Their innovative approach, which combines human expertise with advanced technology in their Bionic business model, sets a high standard for excellence." },
+      " By consistently raising the bar, FinEdge continues to shape the future of investing in India.",
+    ],
+  },
+  {
+    name: "Coming soon",
+    role: "—",
+    company: "—",
+    quote: ["Quote details will be added shortly."],
+  },
+  {
+    name: "Coming soon",
+    role: "—",
+    company: "—",
+    quote: ["Quote details will be added shortly."],
+  },
+  {
+    name: "Coming soon",
+    role: "—",
+    company: "—",
+    quote: ["Quote details will be added shortly."],
+  },
+];
+
+function IndustryLeadersSection() {
+  return (
+    <section
+      id="industry-leaders"
+      aria-labelledby="industry-leaders-heading"
+      className="relative border-y border-border bg-[#0b1220] py-20 sm:py-24 text-white"
+    >
+      {/* subtle backdrop accents */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          backgroundImage:
+            "radial-gradient(60% 50% at 15% 0%, rgba(120,170,255,0.08) 0%, transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(190,255,140,0.06) 0%, transparent 60%)",
+        }}
+      />
+
+      <div className="container relative mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
+            Industry Voices
+          </span>
+          <h2
+            id="industry-leaders-heading"
+            className="mt-5 text-balance text-3xl font-semibold leading-tight sm:text-4xl lg:text-[44px]"
+          >
+            Industry Leaders Take on{" "}
+            <span className="text-[#c8f169]">FinEdge</span>
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-[17px]">
+            Industry leaders have recognised FinEdge for combining human expertise,
+            technology, and a client-first investing process to make goal-based
+            investing more structured, scalable, and trustworthy.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-6 sm:gap-7 md:grid-cols-2">
+          {INDUSTRY_LEADERS.map((leader, i) => (
+            <LeaderCard key={i} leader={leader} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LeaderCard({ leader }: { leader: LeaderQuote }) {
+  const isPlaceholder = leader.name === "Coming soon";
+  return (
+    <article
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.015] p-6 sm:p-8"
+      style={{ boxShadow: "0 24px 60px -30px rgba(0,0,0,0.6)" }}
+    >
+      {/* Header: photo + name/role/company */}
+      <header className="flex items-start gap-4 border-b border-white/10 pb-5">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/5">
+          {leader.photo ? (
+            <img
+              src={leader.photo}
+              alt={leader.name}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-white/30 text-xs">
+              photo
+            </div>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-semibold text-white">{leader.name}</h3>
+            {leader.linkedin && (
+              <a
+                href={leader.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${leader.name} on LinkedIn`}
+                className="inline-flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#0a66c2] text-[11px] font-bold text-white transition-transform hover:scale-110"
+              >
+                in
+              </a>
+            )}
+          </div>
+          <p className="mt-0.5 text-sm text-white/60">{leader.role}</p>
+          <p className="mt-0.5 text-sm font-medium text-white/85">{leader.company}</p>
+        </div>
+        <span
+          aria-hidden
+          className="text-5xl font-serif leading-none text-[#c8f169]/40"
+        >
+          “
+        </span>
+      </header>
+
+      {/* Quote body */}
+      <blockquote className="mt-5 space-y-3 text-[15px] leading-relaxed text-white/80">
+        <p>
+          {leader.quote.map((seg, idx) =>
+            typeof seg === "string" ? (
+              <span key={idx}>{seg}</span>
+            ) : (
+              <span
+                key={idx}
+                className="font-semibold text-[#c8f169]"
+              >
+                {seg.text}
+              </span>
+            ),
+          )}
+        </p>
+        {isPlaceholder && (
+          <p className="text-xs italic text-white/40">
+            Awaiting leader details.
+          </p>
+        )}
+      </blockquote>
+    </article>
+  );
+}
+
+
 
 
