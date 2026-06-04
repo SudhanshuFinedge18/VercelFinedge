@@ -3214,7 +3214,15 @@ function GoogleReviewsSection() {
           {/* Left — heading + stat */}
           <div className="flex flex-col justify-center">
             <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
-              <span className="text-primary">Google Reviews</span>
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%)",
+                }}
+              >
+                Google Reviews
+              </span>
               <br />
               from Our Clients
             </h2>
