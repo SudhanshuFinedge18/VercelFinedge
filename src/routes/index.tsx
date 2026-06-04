@@ -3697,6 +3697,11 @@ function TrustCredentialsSection() {
 
   return (
     <section
+      ref={sectionRef}
+      id="trust-credentials"
+      aria-labelledby="trust-credentials-heading"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-surface-2/60 via-background to-surface/40 py-20 sm:py-24 lg:py-28"
+    >
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
       className="relative overflow-hidden border-y border-border bg-gradient-to-b from-surface-2/60 via-background to-surface/40 py-20 sm:py-24 lg:py-28"
