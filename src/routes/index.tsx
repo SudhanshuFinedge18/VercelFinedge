@@ -12,6 +12,7 @@ import {
   UserCog,
   ClipboardCheck,
   MonitorSmartphone,
+  Linkedin,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -3372,6 +3373,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Kalpen Parekh",
     role: "MD & CEO",
     company: "DSP Mutual Fund",
+    linkedin: "https://www.linkedin.com/in/kalpenparekh/",
     photo: kalpenPhoto.url,
     quote: [
       "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they have earned from investors over the years. By combining human expertise with advanced technology through their Bionic business model, they have created a differentiated investing experience that continues to raise the standard for excellence in the industry.",
@@ -3381,6 +3383,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Avinash Satwalekar",
     role: "President",
     company: "Franklin Templeton",
+    linkedin: "https://www.linkedin.com/in/avinash-satwalekar-3a73331/",
     photo: avinashPhoto.url,
     quote: [
       "FinEdge's success comes from combining technology and human expertise rather than choosing one over the other. Their unique Bionic model and Dreams into Action (DiA) platform have created a scalable, conversational, and personalized goal-based investing experience. Their belief that direction is more important than speed is reflected in their disciplined, client-first approach and unbiased guidance to investors across India and beyond.",
@@ -3390,6 +3393,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Nilesh Shah",
     role: "President and MD",
     company: "Kotak Mutual Fund",
+    linkedin: "https://www.linkedin.com/in/nilesh-shah-37029a14/",
     photo: nileshPhoto.url,
     quote: [
       "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
@@ -3406,8 +3410,20 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative border-y border-border bg-gradient-to-b from-[#f7f8fb] via-white to-[#f7f8fb] py-20 sm:py-24"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-20 sm:py-24"
     >
+      {/* Brand aura accents */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-peach) 0%, transparent 65%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
+      />
+
       <div className="container relative mx-auto max-w-7xl px-4">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -3484,16 +3500,24 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={active}
-            className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 lg:p-14"
-            style={{ boxShadow: "0 24px 60px -28px rgba(20,30,60,0.18)" }}
+            className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card/95 p-8 backdrop-blur-sm sm:p-12 lg:p-14"
+            style={{ boxShadow: "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent)" }}
           >
-            {/* watermark closing-quote mark in brand lime */}
+            {/* Brand corner accent */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[160px] leading-none text-primary/15 sm:-right-3 sm:-top-8 sm:text-[200px] lg:text-[220px]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-primary"
+            />
+
+            {/* Opening quote mark — brand lime, crisp serif */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -left-3 -top-10 select-none font-serif text-[180px] leading-none text-primary/25 sm:-left-4 sm:-top-14 sm:text-[220px] lg:text-[260px]"
+              style={{ fontFamily: "'Bricolage Grotesque', Georgia, serif" }}
             >
-              ”
+              “
             </span>
+
 
 
             <div className="relative flex flex-1 flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
@@ -3523,9 +3547,9 @@ function IndustryLeadersSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${leader.name} on LinkedIn`}
-                        className="inline-flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#0a66c2] text-[11px] font-bold text-white transition-transform hover:scale-110"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0a66c2] text-white shadow-sm transition-all hover:scale-110 hover:shadow-md"
                       >
-                        in
+                        <Linkedin className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
                       </a>
                     )}
                   </div>
