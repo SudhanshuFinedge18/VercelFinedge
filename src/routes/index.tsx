@@ -3575,19 +3575,6 @@ function IndustryLeadersSection() {
 
 
             <div className="relative flex flex-1 flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
-              {/* Decorative quote mark */}
-              <span
-                aria-hidden
-                className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-6 w-6 fill-current"
-                  aria-hidden
-                >
-                  <path d="M7.5 6C5 6 3 8 3 10.5V14h4.5v-3.5H6c0-1.4 1.1-2.5 2.5-2.5V6h-1zm9 0C14 6 12 8 12 10.5V14h4.5v-3.5H15c0-1.4 1.1-2.5 2.5-2.5V6h-1z" />
-                </svg>
-              </span>
               <blockquote className="max-w-[62ch] text-[15px] font-normal leading-[1.85] tracking-[0.005em] text-foreground/85 sm:text-[16px] sm:leading-[1.9] lg:text-[17px] lg:leading-[1.95]">
                 {leader.quote.map((seg, idx) =>
                   typeof seg === "string" ? (
