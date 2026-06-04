@@ -3738,22 +3738,13 @@ function TrustCredentialsSection() {
               />
 
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 transition-colors duration-300 group-hover:bg-primary/15">
-                  <span
-                    aria-hidden
-                    className="block h-6 w-6 bg-primary transition-colors duration-300"
-                    style={{
-                      WebkitMaskImage: `url(${iconUrl})`,
-                      maskImage: `url(${iconUrl})`,
-                      WebkitMaskRepeat: "no-repeat",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskPosition: "center",
-                      maskPosition: "center",
-                      WebkitMaskSize: "contain",
-                      maskSize: "contain",
-                    }}
-                  />
-                </span>
+                <img
+                  src={iconUrl}
+                  alt=""
+                  aria-hidden
+                  className="h-11 w-11 rounded-xl object-contain"
+                />
+
                 <span className="inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary">
                   <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
                   Verified
