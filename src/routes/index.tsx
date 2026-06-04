@@ -3000,26 +3000,37 @@ function FivePsFramework() {
 
         {/* Mobile: stacked cards */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:hidden">
-          {FIVE_PS.map((p, i) => (
-            <article
-              key={p.n}
-              className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-all duration-700 ease-out"
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? "translateY(0)" : "translateY(20px)",
-                transitionDelay: `${i * 100}ms`,
-              }}
-            >
-              <div className="text-sm font-medium text-primary">{p.n}</div>
-              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-                {p.title}
-              </h3>
-              <span aria-hidden className="mx-auto mt-3 block h-px w-10 bg-border-strong" />
-              <p className="mt-3 text-[13.5px] leading-[1.6] text-muted-foreground">
-                {p.body}
-              </p>
-            </article>
-          ))}
+          {FIVE_PS.map((p, i) => {
+            const { tint, pop, soft } = CIRCLE_ACCENT[i % CIRCLE_ACCENT.length];
+            return (
+              <article
+                key={p.n}
+                className="relative overflow-hidden rounded-2xl border p-6 text-center transition-all duration-700 ease-out"
+                style={{
+                  background: `linear-gradient(160deg, ${soft} 0%, #ffffff 65%)`,
+                  borderColor: `color-mix(in oklab, ${pop} 28%, transparent)`,
+                  boxShadow: `0 10px 34px -14px color-mix(in oklab, ${pop} 38%, transparent), inset 0 0 50px ${tint}55`,
+                  opacity: inView ? 1 : 0,
+                  transform: inView ? "translateY(0)" : "translateY(20px)",
+                  transitionDelay: `${i * 100}ms`,
+                }}
+              >
+                <span
+                  aria-hidden
+                  className="absolute left-4 right-4 top-0 h-[3px] rounded-b-full"
+                  style={{ background: `linear-gradient(90deg, ${pop}, ${tint})` }}
+                />
+                <div className="text-sm font-medium" style={{ color: pop }}>{p.n}</div>
+                <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
+                  {p.title}
+                </h3>
+                <span aria-hidden className="mx-auto mt-3 block h-[2px] w-10 rounded-full" style={{ background: pop }} />
+                <p className="mt-3 text-[13.5px] leading-[1.6] text-foreground/80">
+                  {p.body}
+                </p>
+              </article>
+            );
+          })}
         </div>
 
         {/* Use-case strip with rotating phrase — single line, matches 5P sentence styling */}
