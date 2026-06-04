@@ -3346,6 +3346,7 @@ import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
 import kalpenPhoto from "@/assets/leaders/kalpen-parekh.png.asset.json";
 import avinashPhoto from "@/assets/leaders/avinash-satwalekar.png.asset.json";
 import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
+import linkedinLogo from "@/assets/linkedin.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
