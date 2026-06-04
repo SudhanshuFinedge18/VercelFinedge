@@ -2960,16 +2960,14 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Desktop / tablet: overlapping squares */}
+        {/* Desktop / tablet: square cards */}
         <div className="mt-16 hidden md:block">
-          <div className="relative flex items-stretch justify-center">
+          <div className="relative grid grid-cols-5 gap-4 lg:gap-5">
             {FIVE_PS.map((p, i) => (
               <div
                 key={p.n}
-                className="relative flex-1 transition-all duration-700 ease-out"
+                className="relative transition-all duration-700 ease-out"
                 style={{
-                  marginLeft: i === 0 ? 0 : "-3%",
-                  zIndex: 10 + i,
                   opacity: inView ? 1 : 0,
                   transform: inView ? "translateY(0)" : "translateY(24px)",
                   transitionDelay: `${i * 120}ms`,
