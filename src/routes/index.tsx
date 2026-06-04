@@ -3342,6 +3342,9 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 /* ---------------- Industry Leaders ---------------- */
 
 import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
+import kalpenPhoto from "@/assets/leaders/kalpen-parekh.png.asset.json";
+import avinashPhoto from "@/assets/leaders/avinash-satwalekar.png.asset.json";
+import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
@@ -3366,24 +3369,34 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     ],
   },
   {
-    name: "Coming soon",
-    role: "—",
-    company: "—",
-    quote: ["Quote details will be added shortly."],
+    name: "Kalpen Parekh",
+    role: "MD & CEO",
+    company: "DSP Mutual Fund",
+    photo: kalpenPhoto.url,
+    quote: [
+      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they have earned from investors over the years. By combining human expertise with advanced technology through their Bionic business model, they have created a differentiated investing experience that continues to raise the standard for excellence in the industry.",
+    ],
   },
   {
-    name: "Coming soon",
-    role: "—",
-    company: "—",
-    quote: ["Quote details will be added shortly."],
+    name: "Avinash Satwalekar",
+    role: "President",
+    company: "Franklin Templeton",
+    photo: avinashPhoto.url,
+    quote: [
+      "FinEdge's success comes from combining technology and human expertise rather than choosing one over the other. Their unique Bionic model and Dreams into Action (DiA) platform have created a scalable, conversational, and personalized goal-based investing experience. Their belief that direction is more important than speed is reflected in their disciplined, client-first approach and unbiased guidance to investors across India and beyond.",
+    ],
   },
   {
-    name: "Coming soon",
-    role: "—",
-    company: "—",
-    quote: ["Quote details will be added shortly."],
+    name: "Nilesh Shah",
+    role: "President and MD",
+    company: "Kotak Mutual Fund",
+    photo: nileshPhoto.url,
+    quote: [
+      "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
+    ],
   },
 ];
+
 
 function IndustryLeadersSection() {
   const [active, setActive] = useState(0);
