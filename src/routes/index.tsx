@@ -13,6 +13,11 @@ import {
   ClipboardCheck,
   MonitorSmartphone,
   Linkedin,
+  ShieldCheck,
+  BadgeCheck,
+  Building2,
+  Sparkles,
+  CalendarCheck,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
