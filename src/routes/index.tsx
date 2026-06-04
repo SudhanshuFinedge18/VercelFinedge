@@ -3346,6 +3346,7 @@ import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
 import kalpenPhoto from "@/assets/leaders/kalpen-parekh.png.asset.json";
 import avinashPhoto from "@/assets/leaders/avinash-satwalekar.png.asset.json";
 import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
+import linkedinLogo from "@/assets/linkedin.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
@@ -3509,11 +3510,11 @@ function IndustryLeadersSection() {
               className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-primary"
             />
 
-            {/* Opening quote mark — brand lime, crisp serif */}
+            {/* Opening quote mark — fully inside the panel, brand lime */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -left-3 -top-10 select-none font-serif text-[180px] leading-none text-primary/25 sm:-left-4 sm:-top-14 sm:text-[220px] lg:text-[260px]"
-              style={{ fontFamily: "'Bricolage Grotesque', Georgia, serif" }}
+              className="pointer-events-none absolute left-4 top-2 select-none font-serif text-[120px] leading-[0.85] text-primary/40 sm:left-6 sm:top-3 sm:text-[150px] lg:left-8 lg:text-[180px]"
+              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
             >
               “
             </span>
@@ -3547,9 +3548,17 @@ function IndustryLeadersSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${leader.name} on LinkedIn`}
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0a66c2] text-white shadow-sm transition-all hover:scale-110 hover:shadow-md"
+                        className="inline-flex shrink-0 transition-transform hover:scale-110"
                       >
-                        <Linkedin className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
+                        <img
+                          src={linkedinLogo.url}
+                          alt=""
+                          width={22}
+                          height={22}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-[22px] w-[22px]"
+                        />
                       </a>
                     )}
                   </div>
