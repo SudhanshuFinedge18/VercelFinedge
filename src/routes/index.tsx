@@ -3388,125 +3388,163 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
 ];
 
 function IndustryLeadersSection() {
+  const [active, setActive] = useState(0);
+  const leader = INDUSTRY_LEADERS[active];
+
   return (
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative border-y border-border bg-[#0b1220] py-20 sm:py-24 text-white"
+      className="relative border-y border-border bg-gradient-to-b from-[#f7f8fb] via-white to-[#f7f8fb] py-20 sm:py-24"
     >
-      {/* subtle backdrop accents */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            "radial-gradient(60% 50% at 15% 0%, rgba(120,170,255,0.08) 0%, transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(190,255,140,0.06) 0%, transparent 60%)",
-        }}
-      />
-
       <div className="container relative mx-auto max-w-7xl px-4">
+        {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
-            Industry Voices
+          <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-primary">
+            <span className="h-px w-6 bg-primary/60" aria-hidden /> Industry Voices
           </span>
           <h2
             id="industry-leaders-heading"
-            className="mt-5 text-balance text-3xl font-semibold leading-tight sm:text-4xl lg:text-[44px]"
+            className="mt-4 text-balance font-semibold leading-tight text-foreground text-3xl sm:text-4xl lg:text-[44px]"
           >
-            Industry Leaders Take on{" "}
-            <span className="text-[#c8f169]">FinEdge</span>
+            Industry Leaders Take on <span className="text-primary">FinEdge</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-[17px]">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-[17px]">
             Industry leaders have recognised FinEdge for combining human expertise,
             technology, and a client-first investing process to make goal-based
             investing more structured, scalable, and trustworthy.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:gap-7 md:grid-cols-2">
-          {INDUSTRY_LEADERS.map((leader, i) => (
-            <LeaderCard key={i} leader={leader} />
-          ))}
+        {/* Body */}
+        <div className="mt-12 grid gap-6 lg:grid-cols-[120px_1fr] lg:gap-8">
+          {/* Thumbnail rail */}
+          <div
+            role="tablist"
+            aria-label="Select an industry leader"
+            className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+          >
+            {INDUSTRY_LEADERS.map((l, i) => {
+              const isActive = i === active;
+              return (
+                <button
+                  key={i}
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="leader-quote-panel"
+                  onClick={() => setActive(i)}
+                  className={cn(
+                    "relative h-[88px] w-[88px] shrink-0 overflow-hidden rounded-2xl border transition-all duration-300 lg:h-[104px] lg:w-[104px]",
+                    isActive
+                      ? "border-primary ring-2 ring-primary/30 shadow-[0_12px_30px_-12px_rgba(20,30,60,0.25)] scale-[1.02]"
+                      : "border-border bg-surface/40 opacity-70 hover:opacity-100 hover:border-primary/40",
+                  )}
+                >
+                  {l.photo ? (
+                    <img
+                      src={l.photo}
+                      alt={l.name}
+                      loading="lazy"
+                      className={cn(
+                        "h-full w-full object-cover transition-all duration-300",
+                        isActive ? "" : "grayscale",
+                      )}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-muted to-surface text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                      Soon
+                    </div>
+                  )}
+                  {isActive && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-3 -bottom-1 hidden h-[3px] rounded-full bg-primary lg:block"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Featured quote panel */}
+          <article
+            id="leader-quote-panel"
+            role="tabpanel"
+            key={active}
+            className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-10 lg:p-12"
+            style={{ boxShadow: "0 24px 60px -28px rgba(20,30,60,0.18)" }}
+          >
+            {/* watermark quote mark */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -right-6 -top-10 select-none font-serif text-[220px] leading-none text-primary/[0.06]"
+            >
+              “
+            </span>
+
+            <div className="relative animate-in fade-in slide-in-from-bottom-2 duration-500">
+              <blockquote className="text-[20px] font-medium leading-[1.5] text-foreground sm:text-[22px] lg:text-[26px]">
+                {leader.quote.map((seg, idx) =>
+                  typeof seg === "string" ? (
+                    <span key={idx}>{seg}</span>
+                  ) : (
+                    <span key={idx} className="text-primary">
+                      {seg.text}
+                    </span>
+                  ),
+                )}
+              </blockquote>
+
+              {/* divider */}
+              <div className="mt-8 flex items-end justify-between gap-6 border-t border-dashed border-border pt-6">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <p className="text-base font-semibold text-foreground sm:text-lg">
+                      {leader.name}
+                    </p>
+                    {leader.linkedin && (
+                      <a
+                        href={leader.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${leader.name} on LinkedIn`}
+                        className="inline-flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#0a66c2] text-[11px] font-bold text-white transition-transform hover:scale-110"
+                      >
+                        in
+                      </a>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    {leader.role}
+                    {leader.company !== "—" && (
+                      <>
+                        {" · "}
+                        <span className="font-medium text-foreground/80">
+                          {leader.company}
+                        </span>
+                      </>
+                    )}
+                  </p>
+                </div>
+
+                <div
+                  aria-label="5 star endorsement"
+                  className="flex shrink-0 gap-0.5 text-[#f5b301]"
+                >
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <span key={i} className="text-lg leading-none" aria-hidden>★</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   );
 }
 
-function LeaderCard({ leader }: { leader: LeaderQuote }) {
-  const isPlaceholder = leader.name === "Coming soon";
-  return (
-    <article
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.015] p-6 sm:p-8"
-      style={{ boxShadow: "0 24px 60px -30px rgba(0,0,0,0.6)" }}
-    >
-      {/* Header: photo + name/role/company */}
-      <header className="flex items-start gap-4 border-b border-white/10 pb-5">
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/5">
-          {leader.photo ? (
-            <img
-              src={leader.photo}
-              alt={leader.name}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-white/30 text-xs">
-              photo
-            </div>
-          )}
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-semibold text-white">{leader.name}</h3>
-            {leader.linkedin && (
-              <a
-                href={leader.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${leader.name} on LinkedIn`}
-                className="inline-flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#0a66c2] text-[11px] font-bold text-white transition-transform hover:scale-110"
-              >
-                in
-              </a>
-            )}
-          </div>
-          <p className="mt-0.5 text-sm text-white/60">{leader.role}</p>
-          <p className="mt-0.5 text-sm font-medium text-white/85">{leader.company}</p>
-        </div>
-        <span
-          aria-hidden
-          className="text-5xl font-serif leading-none text-[#c8f169]/40"
-        >
-          “
-        </span>
-      </header>
 
-      {/* Quote body */}
-      <blockquote className="mt-5 space-y-3 text-[15px] leading-relaxed text-white/80">
-        <p>
-          {leader.quote.map((seg, idx) =>
-            typeof seg === "string" ? (
-              <span key={idx}>{seg}</span>
-            ) : (
-              <span
-                key={idx}
-                className="font-semibold text-[#c8f169]"
-              >
-                {seg.text}
-              </span>
-            ),
-          )}
-        </p>
-        {isPlaceholder && (
-          <p className="text-xs italic text-white/40">
-            Awaiting leader details.
-          </p>
-        )}
-      </blockquote>
-    </article>
-  );
-}
 
 
 
