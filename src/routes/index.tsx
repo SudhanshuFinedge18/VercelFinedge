@@ -3233,12 +3233,22 @@ function GoogleReviewsSection() {
             </a>
           </div>
 
-          {/* Right — review cards */}
-          <div className="grid gap-5 sm:grid-cols-2">
-            {GOOGLE_REVIEWS.map((r) => (
-              <ReviewCard key={r.name} review={r} />
-            ))}
+          {/* Right — review cards (horizontally scrollable) */}
+          <div
+            className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
+          >
+            <div className="flex gap-5 snap-x snap-mandatory">
+              {GOOGLE_REVIEWS.map((r) => (
+                <div
+                  key={r.name}
+                  className="snap-start shrink-0 w-[88%] sm:w-[360px]"
+                >
+                  <ReviewCard review={r} />
+                </div>
+              ))}
+            </div>
           </div>
+
         </div>
       </div>
     </section>
