@@ -3033,12 +3033,26 @@ function FivePsFramework() {
             transitionDelay: "700ms",
           }}
         >
-          <p className="whitespace-nowrap overflow-x-auto text-center text-[15px] sm:text-[17px] leading-[1.6] text-foreground">
+          <p
+            className="whitespace-nowrap overflow-x-auto text-center text-[15px] sm:text-[17px] leading-[1.6] text-foreground"
+            style={{ perspective: "1200px" }}
+          >
             From{" "}
             <span
               key={rotateIdx}
-              className="font-semibold text-primary"
-              style={{ animation: "fivep-rotate-in 600ms ease-out both" }}
+              className="fivep-flip-box inline-block align-middle font-semibold"
+              style={{
+                color: "var(--secondary)",
+                background:
+                  "color-mix(in oklab, var(--primary) 22%, transparent)",
+                border:
+                  "1px solid color-mix(in oklab, var(--secondary) 22%, transparent)",
+                borderRadius: "8px",
+                padding: "2px 10px",
+                animation: "fivep-flip-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both",
+                transformOrigin: "center",
+                transformStyle: "preserve-3d",
+              }}
             >
               {FIVEP_ROTATE_WORDS[rotateIdx]}
             </span>
