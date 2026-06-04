@@ -3116,42 +3116,90 @@ const CIRCLE_ACCENT = [
 function FivePCircle({
   p,
   index,
-  isLast,
 }: {
   p: { n: string; title: string; body: string };
   index: number;
   isLast?: boolean;
 }) {
   const tint = CIRCLE_ACCENT[index % CIRCLE_ACCENT.length];
-  // Non-last cards are overlapped on the right by the next square (~3%),
-  // so shift content rightward by adding extra right padding to keep text
-  // visible inside the safe area.
-  const padX = isLast ? "pl-[10%] pr-[10%]" : "pl-[8%] pr-[22%]";
+  const gradientId = `fivep-grad-${index}`;
   return (
-    <div className="relative aspect-square w-full">
-      {/* Square */}
+    <article
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:-translate-y-1"
+      style={{
+        boxShadow: `0 10px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)`,
+      }}
+    >
+      {/* Top: radial gradient header with subtle concentric pattern */}
       <div
-        className="absolute inset-0 rounded-2xl border border-border bg-card"
+        className="relative h-32 w-full overflow-hidden"
         style={{
-          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
+          background: `radial-gradient(120% 90% at 50% 100%, ${tint} 0%, color-mix(in oklab, ${tint} 35%, var(--color-card)) 45%, var(--color-card) 100%)`,
         }}
-      />
+      >
+        <svg
+          viewBox="0 0 200 100"
+          preserveAspectRatio="xMidYMax slice"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden
+        >
+          <defs>
+            <radialGradient id={gradientId} cx="50%" cy="100%" r="80%">
+              <stop offset="0%" stopColor={tint} stopOpacity="0.55" />
+              <stop offset="60%" stopColor={tint} stopOpacity="0.08" />
+              <stop offset="100%" stopColor={tint} stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="200" height="100" fill={`url(#${gradientId})`} />
+          {/* concentric rings emanating from bottom-center */}
+          {Array.from({ length: 9 }).map((_, ringIdx) => (
+            <circle
+              key={ringIdx}
+              cx="100"
+              cy="100"
+              r={20 + ringIdx * 14}
+              fill="none"
+              stroke="rgba(20,30,60,0.10)"
+              strokeWidth="0.6"
+            />
+          ))}
+          {/* faint radial spokes for subtle texture */}
+          {Array.from({ length: 12 }).map((_, spokeIdx) => {
+            const angle = (Math.PI / 12) * (spokeIdx + 1);
+            const x = 100 + Math.cos(Math.PI - angle) * 160;
+            const y = 100 - Math.sin(angle) * 160;
+            return (
+              <line
+                key={spokeIdx}
+                x1="100"
+                y1="100"
+                x2={x}
+                y2={y}
+                stroke="rgba(20,30,60,0.05)"
+                strokeWidth="0.4"
+              />
+            );
+          })}
+        </svg>
+      </div>
+
       {/* Content */}
-      <div className={`absolute inset-0 flex flex-col items-center justify-center text-center ${padX}`}>
-        <div className="text-[11px] font-semibold tracking-[0.2em] text-primary">
+      <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
+        <div className="text-[11px] font-semibold tracking-[0.22em] text-primary">
           {p.n}
         </div>
-        <h3 className="mt-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:text-lg lg:text-xl">
+        <h3 className="mt-1.5 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
           {p.title}
         </h3>
-        <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong" />
-        <p className="mt-2.5 text-[12.5px] leading-[1.55] text-foreground sm:text-[13px] lg:text-[13.5px]">
+        <span aria-hidden className="mt-3 block h-px w-8 bg-border-strong" />
+        <p className="mt-3 text-[13.5px] leading-[1.6] text-muted-foreground">
           {p.body}
         </p>
       </div>
-    </div>
+    </article>
   );
 }
+
 
 
 /* ---------------- Google Reviews ---------------- */
