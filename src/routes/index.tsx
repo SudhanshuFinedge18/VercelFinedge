@@ -3410,8 +3410,20 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative border-y border-border bg-gradient-to-b from-[#f7f8fb] via-white to-[#f7f8fb] py-20 sm:py-24"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-20 sm:py-24"
     >
+      {/* Brand aura accents */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-peach) 0%, transparent 65%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
+      />
+
       <div className="container relative mx-auto max-w-7xl px-4">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
