@@ -3640,6 +3640,32 @@ function IndustryLeadersSection() {
 /* ---------------- 6. Trust & Credentials ---------------- */
 
 function TrustCredentialsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            obs.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const cards = [
     {
       label: "AMFI Registered Since",
@@ -3668,8 +3694,10 @@ function TrustCredentialsSection() {
     },
   ];
 
+
   return (
     <section
+      ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
       className="relative overflow-hidden border-y border-border bg-gradient-to-b from-surface-2/60 via-background to-surface/40 py-20 sm:py-24 lg:py-28"
@@ -3699,32 +3727,49 @@ function TrustCredentialsSection() {
       />
 
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <div
+          className={`text-center transition-all duration-700 ease-out ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             Regulated &amp; Trusted
           </span>
           <h2
             id="trust-credentials-heading"
-            className="mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl lg:text-[38px]"
+            className={`mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground transition-all duration-700 ease-out sm:text-2xl md:text-3xl lg:text-[38px] ${
+              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{ transitionDelay: inView ? "100ms" : "0ms" }}
           >
             A regulated investing partner{" "}
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               since 2011
             </span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p
+            className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground transition-all duration-700 ease-out sm:text-lg ${
+              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{ transitionDelay: inView ? "200ms" : "0ms" }}
+          >
             FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd., with AMFI registration held continuously since October 2011.
           </p>
         </div>
 
+
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ label, value, hint, iconUrl, mono }) => (
+          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => (
             <div
               key={label}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)]"
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)] ${
+                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
+              style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
             >
+
               {/* Top accent line */}
               <span
                 aria-hidden
@@ -3769,7 +3814,12 @@ function TrustCredentialsSection() {
         </div>
 
         {/* Compliance line */}
-        <div className="mx-auto mt-12 w-full max-w-6xl">
+        <div
+          className={`mx-auto mt-12 w-full max-w-6xl transition-all duration-700 ease-out ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+          style={{ transitionDelay: inView ? `${300 + cards.length * 120}ms` : "0ms" }}
+        >
           <div className="flex items-center justify-center gap-3 overflow-x-auto rounded-xl border border-border/70 bg-card/50 px-5 py-4 backdrop-blur-sm">
             <ShieldCheck
               className="h-4 w-4 flex-shrink-0 text-primary"
