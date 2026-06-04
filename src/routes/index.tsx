@@ -3498,12 +3498,12 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-8 grid items-center gap-4 lg:grid-cols-[56px_220px_minmax(0,1fr)] lg:gap-0">
+        <div className="mt-8 grid items-center gap-4 lg:grid-cols-[64px_260px_minmax(0,1fr)] lg:gap-0">
           {/* Thumbnail rail — small, muted, close to active portrait */}
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="flex justify-center gap-3 overflow-x-auto pb-2 lg:flex-col lg:items-center lg:justify-center lg:overflow-visible lg:pb-0 lg:pr-2"
+            className="flex justify-center gap-3 overflow-x-auto pb-2 lg:flex-col lg:items-center lg:justify-center lg:gap-4 lg:overflow-visible lg:pb-0 lg:pr-2"
           >
             {INDUSTRY_LEADERS.map((l, i) => {
               const isActive = i === active;
@@ -3516,7 +3516,7 @@ function IndustryLeadersSection() {
                   aria-controls="leader-quote-panel"
                   onClick={() => setActive(i)}
                   aria-label={`Show quote from ${l.name}`}
-                  className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border/60 opacity-60 transition-all duration-300 hover:opacity-100 hover:scale-105 hover:border-primary/50"
+                  className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border/60 opacity-55 shadow-sm transition-all duration-300 hover:opacity-100 hover:scale-110 hover:border-primary/50"
                 >
                   {l.photo && (
                     <img
@@ -3534,29 +3534,45 @@ function IndustryLeadersSection() {
             })}
           </div>
 
-          {/* Active large portrait — overlaps card on desktop */}
-          <div className="relative flex justify-center lg:justify-end lg:z-20 lg:translate-x-8">
+          {/* Active large portrait — dominant, overlaps card on desktop */}
+          <div className="relative flex justify-center lg:justify-end lg:z-20 lg:translate-x-12">
+            {/* soft brand glow behind portrait */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 -z-10 mx-auto h-[260px] w-[220px] rounded-[2rem] blur-2xl opacity-60 sm:h-[300px] sm:w-[240px] lg:h-[340px] lg:w-[260px]"
+              style={{
+                background:
+                  "radial-gradient(60% 60% at 50% 40%, color-mix(in oklab, var(--primary) 35%, transparent) 0%, transparent 70%)",
+              }}
+            />
             <div
               key={`portrait-${active}`}
-              className="relative h-[260px] w-[200px] overflow-hidden rounded-3xl sm:h-[280px] sm:w-[220px] lg:h-[300px] lg:w-[220px] animate-in fade-in zoom-in-95 duration-500"
+              className="relative h-[260px] w-[210px] overflow-hidden rounded-[1.75rem] bg-white p-1.5 sm:h-[300px] sm:w-[240px] lg:h-[340px] lg:w-[260px] animate-in fade-in zoom-in-95 duration-500"
               style={{
                 boxShadow:
-                  "0 30px 70px -20px color-mix(in oklab, var(--secondary) 40%, transparent), 0 8px 24px -8px color-mix(in oklab, var(--primary) 25%, transparent)",
+                  "0 30px 80px -20px color-mix(in oklab, var(--secondary) 45%, transparent), 0 10px 30px -8px color-mix(in oklab, var(--primary) 30%, transparent)",
               }}
             >
-              {leader.photo && (
-                <img
-                  src={leader.photo}
-                  alt={leader.name}
-                  width={560}
-                  height={720}
-                  className="h-full w-full object-cover"
+              <div className="relative h-full w-full overflow-hidden rounded-[1.4rem]">
+                {leader.photo && (
+                  <img
+                    src={leader.photo}
+                    alt={leader.name}
+                    width={560}
+                    height={720}
+                    className="h-full w-full object-cover object-top"
+                  />
+                )}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 rounded-[1.4rem] ring-1 ring-inset ring-white/40"
                 />
-              )}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/30"
-              />
+                {/* subtle bottom gradient for editorial feel */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/15 to-transparent"
+                />
+              </div>
             </div>
           </div>
 
