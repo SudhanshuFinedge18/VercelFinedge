@@ -2926,15 +2926,13 @@ function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [rotateIdx, setRotateIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) return;
     const id = setInterval(() => {
       setRotateIdx((i) => (i + 1) % FIVEP_ROTATE_WORDS.length);
     }, 2000);
     return () => clearInterval(id);
-  }, [isPaused]);
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -3032,11 +3030,6 @@ function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(16px)",
             transitionDelay: "700ms",
           }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-          tabIndex={0}
         >
           <p className="whitespace-nowrap overflow-x-auto text-center text-[15px] sm:text-[17px] leading-[1.6] text-foreground">
             From{" "}
