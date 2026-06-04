@@ -107,6 +107,7 @@ function HomePage() {
         <ProblemSection />
         <OperatingModel />
         <FivePsFramework />
+        <GoogleReviewsSection />
         <OutcomePillars />
 
         <WhoFor />
