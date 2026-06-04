@@ -2955,8 +2955,9 @@ function FivePsFramework() {
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
             Our bionic model, powered by the 5P investing framework, keeps every
             investment plan goal-led, personalised, process-driven, and aligned
-            to the client's best interests, with no sales targets and no
-            product pushing.
+            to the <span className="highlight-pulse">client's best interests</span>, with{" "}
+            <span className="highlight-pulse">no sales targets</span> and{" "}
+            <span className="highlight-pulse">no product pushing</span>.
           </p>
         </div>
 
