@@ -26,6 +26,10 @@ import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
 import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+import amfiCalendarIcon from "@/assets/amfi-calendar.png.asset.json";
+import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
+import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
+import trademarkTmIcon from "@/assets/trademark-tm.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
@@ -3641,26 +3645,26 @@ function TrustCredentialsSection() {
       label: "AMFI Registered Since",
       value: "October 2011",
       hint: "14+ years of continuous registration",
-      Icon: CalendarCheck,
+      iconUrl: amfiCalendarIcon.url,
     },
     {
       label: "ARN Number",
       value: "83676",
       hint: "AMFI-issued distributor code",
-      Icon: BadgeCheck,
+      iconUrl: arnShieldIcon.url,
       mono: true,
     },
     {
       label: "Registered Entity",
       value: "Financial Edge Fintech Private Ltd.",
       hint: "Operating company",
-      Icon: Building2,
+      iconUrl: registeredDocIcon.url,
     },
     {
       label: "Registered Trademarks",
       value: "FinEdge\u00AE & Dreams into Action (DiA)\u2122",
       hint: "Protected brand marks",
-      Icon: Sparkles,
+      iconUrl: trademarkTmIcon.url,
     },
   ];
 
@@ -3716,7 +3720,7 @@ function TrustCredentialsSection() {
 
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ label, value, hint, Icon, mono }) => (
+          {cards.map(({ label, value, hint, iconUrl, mono }) => (
             <div
               key={label}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)]"
@@ -3734,8 +3738,21 @@ function TrustCredentialsSection() {
               />
 
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" aria-hidden />
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 transition-colors duration-300 group-hover:bg-primary/15">
+                  <span
+                    aria-hidden
+                    className="block h-6 w-6 bg-primary transition-colors duration-300"
+                    style={{
+                      WebkitMaskImage: `url(${iconUrl})`,
+                      maskImage: `url(${iconUrl})`,
+                      WebkitMaskRepeat: "no-repeat",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskPosition: "center",
+                      maskPosition: "center",
+                      WebkitMaskSize: "contain",
+                      maskSize: "contain",
+                    }}
+                  />
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary">
                   <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
@@ -3761,15 +3778,13 @@ function TrustCredentialsSection() {
         </div>
 
         {/* Compliance line */}
-        <div className="mx-auto mt-12 max-w-4xl">
-          <div className="flex items-start justify-center gap-3 rounded-xl border border-border/70 bg-card/50 px-5 py-4 text-left backdrop-blur-sm">
+        <div className="mx-auto mt-12 w-full max-w-6xl">
+          <div className="flex items-center justify-center gap-3 overflow-x-auto rounded-xl border border-border/70 bg-card/50 px-5 py-4 backdrop-blur-sm">
             <ShieldCheck
-              className="h-4 w-4 flex-shrink-0 translate-y-[3px] text-primary"
+              className="h-4 w-4 flex-shrink-0 text-primary"
               aria-hidden
             />
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
-
-
+            <p className="whitespace-nowrap text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">
               FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with{" "}
               <span className="font-semibold text-foreground">ARN 83676</span>{" "}
               <span className="text-muted-foreground/80">
