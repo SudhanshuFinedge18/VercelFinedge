@@ -13,6 +13,11 @@ import {
   ClipboardCheck,
   MonitorSmartphone,
   Linkedin,
+  ShieldCheck,
+  BadgeCheck,
+  Building2,
+  Sparkles,
+  CalendarCheck,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -3584,18 +3589,27 @@ function TrustCredentialsSection() {
     {
       label: "AMFI Registered Since",
       value: "October 2011",
+      hint: "14+ years of continuous registration",
+      Icon: CalendarCheck,
     },
     {
       label: "ARN Number",
       value: "83676",
+      hint: "AMFI-issued distributor code",
+      Icon: BadgeCheck,
+      mono: true,
     },
     {
       label: "Registered Entity",
       value: "Financial Edge Fintech Private Ltd.",
+      hint: "Operating company",
+      Icon: Building2,
     },
     {
       label: "Registered Trademarks",
       value: "FinEdge\u00AE & Dreams into Action (DiA)\u2122",
+      hint: "Protected brand marks",
+      Icon: Sparkles,
     },
   ];
 
@@ -3616,19 +3630,33 @@ function TrustCredentialsSection() {
         className="pointer-events-none absolute -right-28 bottom-1/4 h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-lavender) 0%, transparent 65%)" }}
       />
+      {/* Subtle grid overlay */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage:
+            "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+        }}
+      />
 
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-            <span className="h-px w-6 bg-primary/50" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             Regulated &amp; Trusted
-            <span className="h-px w-6 bg-primary/50" />
           </span>
           <h2
             id="trust-credentials-heading"
-            className="mt-4 text-balance font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[44px]"
+            className="mt-5 text-balance font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[44px]"
           >
-            A regulated investing partner since 2011
+            A regulated investing partner{" "}
+            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              since 2011
+            </span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd., with AMFI registration held continuously since October 2011.
@@ -3637,30 +3665,66 @@ function TrustCredentialsSection() {
 
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((c) => (
+          {cards.map(({ label, value, hint, Icon, mono }) => (
             <div
-              key={c.label}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_30%,transparent)]"
+              key={label}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)]"
             >
               {/* Top accent line */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary opacity-70 transition-opacity duration-300 group-hover:opacity-100"
               />
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                {c.label}
+              {/* Corner glow */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-60"
+                style={{ background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)" }}
+              />
+
+              <div className="flex items-center justify-between">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary">
+                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  Verified
+                </span>
+              </div>
+
+              <dt className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                {label}
               </dt>
-              <dd className="mt-3 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
-                {c.value}
+              <dd
+                className={`mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px] ${
+                  mono ? "font-mono tracking-wider" : ""
+                }`}
+              >
+                {value}
               </dd>
+              <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground/85">
+                {hint}
+              </p>
             </div>
           ))}
         </div>
 
         {/* Compliance line */}
-        <p className="mx-auto mt-10 max-w-4xl text-center text-[13px] leading-relaxed text-muted-foreground/80">
-          FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN 83676 (Mutual Fund validity up to 21 Oct 2026 and SIF validity up to 25 Aug 2028).
-        </p>
+        <div className="mx-auto mt-12 max-w-4xl">
+          <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-card/50 px-5 py-4 text-left backdrop-blur-sm sm:items-center sm:text-center">
+            <ShieldCheck
+              className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary sm:mt-0"
+              aria-hidden
+            />
+            <p className="text-[13px] leading-relaxed text-muted-foreground sm:mx-auto">
+              FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with{" "}
+              <span className="font-semibold text-foreground">ARN 83676</span>{" "}
+              <span className="text-muted-foreground/80">
+                (Mutual Fund validity up to 21 Oct 2026 and SIF validity up to 25 Aug 2028).
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
