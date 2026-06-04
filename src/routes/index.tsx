@@ -3468,7 +3468,7 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-20 sm:py-24"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
     >
       {/* Brand aura accents */}
       <div
@@ -3487,24 +3487,23 @@ function IndustryLeadersSection() {
         <div className="mx-auto max-w-3xl text-center">
           <h2
             id="industry-leaders-heading"
-            className="mt-4 text-balance font-semibold leading-tight text-foreground text-3xl sm:text-4xl lg:text-[44px]"
+            className="text-balance font-semibold leading-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]"
           >
             Industry Leaders Take on <span className="text-primary">FinEdge</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
             Industry leaders have recognised FinEdge for combining human expertise,
-            technology, and a client-first investing process to make goal-based
-            investing more structured, scalable, and trustworthy.
+            technology, and a client-first investing process.
           </p>
         </div>
 
         {/* Body */}
-        <div className="mt-14 grid items-center gap-8 lg:grid-cols-[72px_minmax(0,260px)_minmax(0,1fr)] lg:gap-0">
-          {/* Thumbnail rail — small, muted */}
+        <div className="mt-8 grid items-center gap-4 lg:grid-cols-[56px_220px_minmax(0,1fr)] lg:gap-0">
+          {/* Thumbnail rail — small, muted, close to active portrait */}
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="flex justify-center gap-3 overflow-x-auto pb-2 lg:flex-col lg:items-center lg:overflow-visible lg:pb-0"
+            className="flex justify-center gap-3 overflow-x-auto pb-2 lg:flex-col lg:items-center lg:justify-center lg:overflow-visible lg:pb-0 lg:pr-2"
           >
             {INDUSTRY_LEADERS.map((l, i) => {
               const isActive = i === active;
@@ -3517,7 +3516,7 @@ function IndustryLeadersSection() {
                   aria-controls="leader-quote-panel"
                   onClick={() => setActive(i)}
                   aria-label={`Show quote from ${l.name}`}
-                  className="group relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border/60 opacity-60 transition-all duration-300 hover:opacity-100 hover:scale-105 hover:border-primary/50"
+                  className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border/60 opacity-60 transition-all duration-300 hover:opacity-100 hover:scale-105 hover:border-primary/50"
                 >
                   {l.photo && (
                     <img
@@ -3536,10 +3535,10 @@ function IndustryLeadersSection() {
           </div>
 
           {/* Active large portrait — overlaps card on desktop */}
-          <div className="relative flex justify-center lg:justify-end lg:pr-0 lg:z-20 lg:translate-x-10">
+          <div className="relative flex justify-center lg:justify-end lg:z-20 lg:translate-x-8">
             <div
               key={`portrait-${active}`}
-              className="relative h-[240px] w-[200px] overflow-hidden rounded-3xl sm:h-[300px] sm:w-[240px] lg:h-[360px] lg:w-[280px] animate-in fade-in zoom-in-95 duration-500"
+              className="relative h-[260px] w-[200px] overflow-hidden rounded-3xl sm:h-[280px] sm:w-[220px] lg:h-[300px] lg:w-[220px] animate-in fade-in zoom-in-95 duration-500"
               style={{
                 boxShadow:
                   "0 30px 70px -20px color-mix(in oklab, var(--secondary) 40%, transparent), 0 8px 24px -8px color-mix(in oklab, var(--primary) 25%, transparent)",
@@ -3561,12 +3560,12 @@ function IndustryLeadersSection() {
             </div>
           </div>
 
-          {/* Featured quote card — narrower, frosted */}
+          {/* Featured quote card — wide & short, frosted editorial */}
           <article
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-xl rounded-3xl border border-white/40 bg-white/70 p-7 backdrop-blur-xl animate-in fade-in slide-in-from-right-4 duration-500 sm:p-9 lg:ml-0 lg:max-w-[560px] lg:py-10 lg:pl-24 lg:pr-10"
+            className="relative mx-auto w-full max-w-2xl rounded-3xl border border-white/40 bg-white/70 p-6 backdrop-blur-xl animate-in fade-in slide-in-from-right-4 duration-500 sm:p-7 lg:ml-0 lg:max-w-none lg:py-7 lg:pl-24 lg:pr-9"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
@@ -3575,12 +3574,12 @@ function IndustryLeadersSection() {
             <svg
               aria-hidden
               viewBox="0 0 32 32"
-              className="mb-4 h-7 w-7 text-primary/70"
+              className="mb-3 h-6 w-6 text-primary/70"
               fill="currentColor"
             >
               <path d="M9 8c-3.3 0-6 2.7-6 6v10h10V14H7c0-2.2 1.8-4 4-4V8H9zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8h-2z" />
             </svg>
-            <blockquote className="text-[15px] font-medium leading-[1.7] text-foreground/90 sm:text-[16.5px] sm:leading-[1.75]">
+            <blockquote className="line-clamp-5 text-[14.5px] font-medium leading-[1.65] text-foreground/90 sm:text-[15.5px] sm:leading-[1.7]">
               {leader.quote.map((seg, idx) =>
                 typeof seg === "string" ? (
                   <span key={idx}>{seg}</span>
@@ -3592,40 +3591,49 @@ function IndustryLeadersSection() {
               )}
             </blockquote>
 
-            <div className="mt-7 flex items-center justify-between gap-4 border-t border-border/40 pt-5">
-              <div className="min-w-0">
-                <p className="truncate text-[15px] font-semibold text-foreground">
-                  {leader.name}
-                </p>
-                <p className="mt-0.5 truncate text-[13px] text-muted-foreground">
-                  {leader.role}
-                  {leader.company !== "—" && (
-                    <>
-                      {" · "}
-                      <span className="text-foreground/70">{leader.company}</span>
-                    </>
-                  )}
-                </p>
+            <div className="mt-5 flex items-center justify-between gap-4 border-t border-border/40 pt-4">
+              <div className="min-w-0 flex items-center gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-[14.5px] font-semibold text-foreground">
+                    {leader.name}
+                  </p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">
+                    {leader.role}
+                    {leader.company !== "—" && (
+                      <>
+                        {" · "}
+                        <span className="text-foreground/70">{leader.company}</span>
+                      </>
+                    )}
+                  </p>
+                </div>
+                {leader.linkedin && (
+                  <a
+                    href={leader.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${leader.name} on LinkedIn`}
+                    className="inline-flex shrink-0 transition-transform hover:scale-110"
+                  >
+                    <img
+                      src={linkedinLogo.url}
+                      alt=""
+                      width={18}
+                      height={18}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[18px] w-[18px]"
+                    />
+                  </a>
+                )}
               </div>
-              {leader.linkedin && (
-                <a
-                  href={leader.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${leader.name} on LinkedIn`}
-                  className="inline-flex shrink-0 transition-transform hover:scale-110"
-                >
-                  <img
-                    src={linkedinLogo.url}
-                    alt=""
-                    width={22}
-                    height={22}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-[22px] w-[22px]"
-                  />
-                </a>
-              )}
+              <a
+                href="#industry-leaders"
+                className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-secondary"
+              >
+                Read Full Perspective
+                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+              </a>
             </div>
           </article>
         </div>
