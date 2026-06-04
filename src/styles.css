@@ -183,25 +183,35 @@
   .bionic-aura { animation: none; }
 }
 
-@keyframes highlight-pulse {
-  0%, 100% { background-color: color-mix(in oklab, var(--color-primary) 10%, transparent); }
-  50%      { background-color: color-mix(in oklab, var(--color-primary) 22%, transparent); }
+/* 5P framework — three highlighted phrases share the Bionic Model
+   palette (mint / lavender / sky). Subtle pulse, not tacky. */
+@keyframes highlight-pulse-mint {
+  0%, 100% { background-color: color-mix(in oklab, oklch(0.92 0.08 165) 28%, transparent); }
+  50%      { background-color: color-mix(in oklab, oklch(0.92 0.08 165) 50%, transparent); }
+}
+@keyframes highlight-pulse-lavender {
+  0%, 100% { background-color: color-mix(in oklab, oklch(0.88 0.07 290) 28%, transparent); }
+  50%      { background-color: color-mix(in oklab, oklch(0.88 0.07 290) 50%, transparent); }
+}
+@keyframes highlight-pulse-sky {
+  0%, 100% { background-color: color-mix(in oklab, oklch(0.90 0.06 230) 28%, transparent); }
+  50%      { background-color: color-mix(in oklab, oklch(0.90 0.06 230) 50%, transparent); }
 }
 
 .highlight-pulse {
   display: inline;
-  animation: highlight-pulse 3s ease-in-out infinite both;
   border-radius: 4px;
   padding: 1px 6px;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-foreground);
 }
 
-.highlight-pulse:nth-of-type(2) { animation-delay: -1s; }
-.highlight-pulse:nth-of-type(3) { animation-delay: -2s; }
+.highlight-pulse:nth-of-type(1) { animation: highlight-pulse-mint     3s ease-in-out infinite both; }
+.highlight-pulse:nth-of-type(2) { animation: highlight-pulse-lavender 3s ease-in-out -1s infinite both; }
+.highlight-pulse:nth-of-type(3) { animation: highlight-pulse-sky      3s ease-in-out -2s infinite both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .highlight-pulse { animation: none; background-color: color-mix(in oklab, var(--color-primary) 10%, transparent); }
+  .highlight-pulse { animation: none; background-color: color-mix(in oklab, oklch(0.88 0.07 290) 22%, transparent); }
 }
 
 /* 5P framework use-case strip — single word swap fade */
