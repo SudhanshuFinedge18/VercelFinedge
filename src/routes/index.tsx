@@ -3,6 +3,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Target,
   Globe2,
   Briefcase,
