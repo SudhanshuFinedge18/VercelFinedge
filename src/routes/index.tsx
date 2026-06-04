@@ -2930,7 +2930,7 @@ function FivePsFramework() {
   useEffect(() => {
     const id = setInterval(() => {
       setRotateIdx((i) => (i + 1) % FIVEP_ROTATE_WORDS.length);
-    }, 2000);
+    }, 2800);
     return () => clearInterval(id);
   }, []);
 
