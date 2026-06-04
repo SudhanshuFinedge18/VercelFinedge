@@ -3403,6 +3403,7 @@ import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
 import kalpenPhoto from "@/assets/leaders/kalpen-parekh.png.asset.json";
 import avinashPhoto from "@/assets/leaders/avinash-satwalekar.png.asset.json";
 import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
+import saurabhPhoto from "@/assets/leaders/saurabh-nanavati.png.asset.json";
 import linkedinLogo from "@/assets/linkedin.png.asset.json";
 import { cn } from "@/lib/utils";
 
@@ -3455,6 +3456,15 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     photo: nileshPhoto.url,
     quote: [
       "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
+    ],
+  },
+  {
+    name: "Saurabh Nanavati",
+    role: "Chief Executive Officer",
+    company: "Invesco Mutual Fund",
+    photo: saurabhPhoto.url,
+    quote: [
+      "We at Invesco extend our heartfelt congratulations to the FinEdge team on the momentous achievement of reaching INR 1,000 Cr of Assets Under Management. FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach has played a pivotal role in this remarkable achievement, in the process helping them to deliver superior investment experience to clients and helping them achieve their financial goals. We take this opportunity to express our sincere gratitude to everyone involved in making this milestone a reality and we are sure that Rs. 10,000 crores will be the likely next target, given the ambitious nature of this team and the great platform which has already been set-up. We wish FinEdge all the very best for years to come and thank them for their contribution to the Fund Management industry.",
     ],
   },
 ];
