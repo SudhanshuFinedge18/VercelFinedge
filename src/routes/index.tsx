@@ -119,15 +119,15 @@ function HomePage() {
         <FivePsFramework />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
-        <TrustCredentialsSection />
-        <SiteFooter />
         <OutcomePillars />
 
         
         <ProofTrust />
         <FromTheDesk />
         <FinalCTA />
+        <TrustCredentialsSection />
       </main>
+      <SiteFooter />
     </div>
   );
 }
