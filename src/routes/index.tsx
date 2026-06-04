@@ -3301,7 +3301,7 @@ function GoogleReviewsSection() {
               on Google for goal-based investing and disciplined wealth creation.
             </p>
             <a
-              href="https://www.google.com/search?q=finedge+reviews"
+              href="https://www.google.com/search?q=finedge&sourceid=chrome&ie=UTF-8#lrd=0x390d031e8cfb578b:0xd9f76ffd878d79fe,1,,,,"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 inline-flex w-fit items-center gap-1 border-b border-foreground/40 pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
@@ -3310,21 +3310,22 @@ function GoogleReviewsSection() {
             </a>
           </div>
 
-          {/* Right — review cards (horizontally scrollable) */}
+          {/* Right — review cards (auto-scrolling marquee) */}
           <div
-            className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
+            className="group relative -mx-6 overflow-hidden px-6 pb-2 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
           >
-            <div className="flex gap-5 snap-x snap-mandatory">
-              {GOOGLE_REVIEWS.map((r) => (
+            <div className="flex w-max gap-5 animate-[marquee_40s_linear_infinite] group-hover:[animation-play-state:paused]">
+              {[...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS].map((r, idx) => (
                 <div
-                  key={r.name}
-                  className="snap-start shrink-0 w-[88%] sm:w-[360px]"
+                  key={`${r.name}-${idx}`}
+                  className="shrink-0 w-[88%] sm:w-[360px]"
                 >
                   <ReviewCard review={r} />
                 </div>
               ))}
             </div>
           </div>
+
 
         </div>
       </div>
