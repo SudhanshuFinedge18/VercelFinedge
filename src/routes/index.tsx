@@ -26,6 +26,10 @@ import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
 import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+import amfiCalendarIcon from "@/assets/amfi-calendar.png.asset.json";
+import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
+import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
+import trademarkTmIcon from "@/assets/trademark-tm.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
