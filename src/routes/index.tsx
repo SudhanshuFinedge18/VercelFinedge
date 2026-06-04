@@ -2926,13 +2926,15 @@ function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [rotateIdx, setRotateIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
     const id = setInterval(() => {
       setRotateIdx((i) => (i + 1) % FIVEP_ROTATE_WORDS.length);
     }, 2000);
     return () => clearInterval(id);
-  }, []);
+  }, [isPaused]);
 
   useEffect(() => {
     const el = sectionRef.current;
