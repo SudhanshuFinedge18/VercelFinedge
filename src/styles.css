@@ -204,22 +204,13 @@
   .highlight-pulse { animation: none; background-color: color-mix(in oklab, var(--color-primary) 10%, transparent); }
 }
 
-/* 5P framework use-case strip rotator (5 phrases × 2s = 10s loop) */
-@keyframes fivep-rotate {
-  0%   { opacity: 0; transform: translateY(60%); }
-  4%   { opacity: 1; transform: translateY(0); }
-  16%  { opacity: 1; transform: translateY(0); }
-  20%  { opacity: 0; transform: translateY(-60%); }
-  100% { opacity: 0; transform: translateY(-60%); }
-}
-.fivep-rotator {
-  opacity: 0;
-  animation: fivep-rotate 10s ease-in-out infinite both;
-  will-change: opacity, transform;
+/* 5P framework use-case strip — single word swap fade */
+@keyframes fivep-rotate-in {
+  0%   { opacity: 0; transform: translateY(40%); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fivep-rotator { animation: none; }
-  .fivep-rotator:first-child { opacity: 1; }
+  [style*="fivep-rotate-in"] { animation: none !important; }
 }
 
 @keyframes atom-spin {
