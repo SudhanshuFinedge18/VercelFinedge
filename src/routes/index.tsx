@@ -3644,14 +3644,14 @@ function TrustCredentialsSection() {
       />
 
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             Regulated &amp; Trusted
           </span>
           <h2
             id="trust-credentials-heading"
-            className="mt-5 text-balance font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[44px]"
+            className="mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl lg:text-[38px]"
           >
             A regulated investing partner{" "}
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
