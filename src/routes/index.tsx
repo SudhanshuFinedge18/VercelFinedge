@@ -3142,6 +3142,20 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
       "Vibhuti Jyotishi has been my advisor for over two years, and her depth of knowledge is truly commendable. She possesses a strong command",
     accent: "oklch(0.88 0.07 290)", // lavender
   },
+  {
+    name: "Dilnawaz Khan",
+    initials: "DK",
+    body:
+      "I've been a client of FinEdge for the past 7 years, and I've consistently received professional service from every advisor I've worked with. Currently, I'm being",
+    accent: "oklch(0.90 0.09 85)", // warm amber
+  },
+  {
+    name: "venkat kumar",
+    initials: "VK",
+    body:
+      "I have been associated with Finedge from past 10 years. I am fully satisfied with their service as financial advisor. They help you to plan your financial goals",
+    accent: "oklch(0.90 0.08 220)", // soft blue
+  },
 ];
 
 function GoogleReviewsSection() {
