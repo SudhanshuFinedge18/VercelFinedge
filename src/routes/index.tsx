@@ -2992,50 +2992,23 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Desktop / tablet: overlapping squares */}
-        <div className="mt-16 hidden md:block">
-          <div className="relative flex items-stretch justify-center">
-            {FIVE_PS.map((p, i) => (
-              <div
-                key={p.n}
-                className="relative flex-1 transition-all duration-700 ease-out"
-                style={{
-                  marginLeft: i === 0 ? 0 : "-3%",
-                  zIndex: 10 + i,
-                  opacity: inView ? 1 : 0,
-                  transform: inView ? "translateY(0)" : "translateY(24px)",
-                  transitionDelay: `${i * 120}ms`,
-                }}
-              >
-                <FivePCircle p={p} index={i} isLast={i === FIVE_PS.length - 1} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile: stacked cards */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:hidden">
+        {/* 5P cards — radial gradient header + content body */}
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {FIVE_PS.map((p, i) => (
-            <article
+            <div
               key={p.n}
-              className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-all duration-700 ease-out"
+              className="transition-all duration-700 ease-out"
               style={{
                 opacity: inView ? 1 : 0,
-                transform: inView ? "translateY(0)" : "translateY(20px)",
+                transform: inView ? "translateY(0)" : "translateY(24px)",
                 transitionDelay: `${i * 100}ms`,
               }}
             >
-              <div className="text-sm font-medium text-primary">{p.n}</div>
-              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-                {p.title}
-              </h3>
-              <span aria-hidden className="mx-auto mt-3 block h-px w-10 bg-border-strong" />
-              <p className="mt-3 text-[13.5px] leading-[1.6] text-muted-foreground">
-                {p.body}
-              </p>
-            </article>
+              <FivePCircle p={p} index={i} isLast={i === FIVE_PS.length - 1} />
+            </div>
           ))}
         </div>
+
 
         {/* Use-case strip with rotating phrase — single line, matches 5P sentence styling */}
         <div
