@@ -3720,7 +3720,7 @@ function TrustCredentialsSection() {
 
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ label, value, hint, Icon, mono }) => (
+          {cards.map(({ label, value, hint, iconUrl, mono }) => (
             <div
               key={label}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)]"
@@ -3738,8 +3738,21 @@ function TrustCredentialsSection() {
               />
 
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" aria-hidden />
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 transition-colors duration-300 group-hover:bg-primary/15">
+                  <span
+                    aria-hidden
+                    className="block h-6 w-6 bg-primary transition-colors duration-300"
+                    style={{
+                      WebkitMaskImage: `url(${iconUrl})`,
+                      maskImage: `url(${iconUrl})`,
+                      WebkitMaskRepeat: "no-repeat",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskPosition: "center",
+                      maskPosition: "center",
+                      WebkitMaskSize: "contain",
+                      maskSize: "contain",
+                    }}
+                  />
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary">
                   <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
