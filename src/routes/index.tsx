@@ -2935,13 +2935,15 @@ function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [rotateIdx, setRotateIdx] = useState(0);
+  const [rotationMs, setRotationMs] = useState(4200);
+  const [flipMs, setFlipMs] = useState(1600);
 
   useEffect(() => {
     const id = setInterval(() => {
       setRotateIdx((i) => (i + 1) % FIVEP_ROTATE_WORDS.length);
-    }, 4200);
+    }, rotationMs);
     return () => clearInterval(id);
-  }, []);
+  }, [rotationMs]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -3058,7 +3060,7 @@ function FivePsFramework() {
                   "1px solid color-mix(in oklab, var(--secondary) 22%, transparent)",
                 borderRadius: "8px",
                 padding: "2px 10px",
-                animation: "fivep-flip-in 1600ms cubic-bezier(0.22, 1, 0.36, 1) both",
+                animation: `fivep-flip-in ${flipMs}ms cubic-bezier(0.22, 1, 0.36, 1) both`,
                 transformOrigin: "center",
                 transformStyle: "preserve-3d",
               }}
@@ -3070,6 +3072,55 @@ function FivePsFramework() {
             <span className="font-semibold">personalised</span>, and{" "}
             <span className="font-semibold">goal-led</span>.
           </p>
+        </div>
+
+        {/* Timing controls */}
+        <div
+          className="mt-6 mx-auto max-w-md rounded-xl border border-border bg-card/60 px-5 py-4 backdrop-blur-sm"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(12px)",
+            transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
+            transitionDelay: "900ms",
+          }}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1">
+              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                Rotation interval
+              </label>
+              <input
+                type="range"
+                min={1500}
+                max={8000}
+                step={100}
+                value={rotationMs}
+                onChange={(e) => setRotationMs(Number(e.target.value))}
+                className="mt-1.5 w-full accent-primary"
+              />
+              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
+                {(rotationMs / 1000).toFixed(1)}s
+              </div>
+            </div>
+            <span className="h-8 w-px bg-border shrink-0" />
+            <div className="flex-1">
+              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                Flip speed
+              </label>
+              <input
+                type="range"
+                min={400}
+                max={3000}
+                step={50}
+                value={flipMs}
+                onChange={(e) => setFlipMs(Number(e.target.value))}
+                className="mt-1.5 w-full accent-secondary"
+              />
+              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
+                {(flipMs / 1000).toFixed(2)}s
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
