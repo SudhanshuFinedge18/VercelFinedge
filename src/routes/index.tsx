@@ -3361,8 +3361,9 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     company: "Edelweiss Mutual Fund",
     linkedin: "https://www.linkedin.com/in/iamradhikagupta/",
     photo: radhikaPhoto.url,
-    quote:
+    quote: [
       "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they've earned from clients. Their innovative approach, combining human expertise with advanced technology through the Bionic business model, sets a high standard for excellence and continues to shape the future of investing in India.",
+    ],
   },
   {
     name: "Coming soon",
