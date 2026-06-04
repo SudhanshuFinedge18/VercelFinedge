@@ -3310,21 +3310,9 @@ function GoogleReviewsSection() {
             </a>
           </div>
 
-          {/* Right — review cards (auto-scrolling marquee) */}
-          <div
-            className="group relative -mx-6 overflow-hidden px-6 pb-2 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
-          >
-            <div className="flex w-max gap-5 animate-[marquee_40s_linear_infinite] group-hover:[animation-play-state:paused]">
-              {[...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS].map((r, idx) => (
-                <div
-                  key={`${r.name}-${idx}`}
-                  className="shrink-0 w-[88%] sm:w-[360px]"
-                >
-                  <ReviewCard review={r} />
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Right — review cards (auto-swiping pairs) */}
+          <ReviewsCarousel />
+
 
 
         </div>
