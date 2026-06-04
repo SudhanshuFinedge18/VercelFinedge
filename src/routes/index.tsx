@@ -3452,7 +3452,12 @@ function IndustryLeadersSection() {
                     <img
                       src={l.photo}
                       alt={l.name}
-                      loading="lazy"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      fetchPriority={i === 0 ? "high" : "low"}
+                      width={208}
+                      height={208}
+                      sizes="(min-width: 1024px) 104px, 88px"
                       className={cn(
                         "h-full w-full object-cover transition-all duration-300",
                         isActive ? "" : "grayscale",
@@ -3482,13 +3487,14 @@ function IndustryLeadersSection() {
             className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 lg:p-14"
             style={{ boxShadow: "0 24px 60px -28px rgba(20,30,60,0.18)" }}
           >
-            {/* watermark quote mark */}
+            {/* watermark closing-quote mark in brand lime */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-4 -top-12 select-none font-serif text-[240px] leading-none text-primary/[0.07] sm:-right-6 sm:-top-16 sm:text-[280px]"
+              className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[160px] leading-none text-primary/15 sm:-right-3 sm:-top-8 sm:text-[200px] lg:text-[220px]"
             >
-              “
+              ”
             </span>
+
 
             <div className="relative flex flex-1 flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
               <blockquote className="max-w-[62ch] text-[15px] font-normal leading-[1.85] tracking-[0.005em] text-foreground/85 sm:text-[16px] sm:leading-[1.9] lg:text-[17px] lg:leading-[1.95]">
