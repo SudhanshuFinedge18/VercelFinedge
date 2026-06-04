@@ -3513,9 +3513,9 @@ function IndustryLeadersSection() {
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="relative flex justify-center lg:z-20 lg:justify-end lg:translate-x-10"
+            className="relative flex justify-center overflow-hidden lg:z-20 lg:justify-end lg:translate-x-10 lg:h-[330px] lg:max-w-[200px]"
           >
-            <div className="flex flex-row items-center gap-3 lg:flex-col lg:gap-4">
+            <div className="flex flex-row items-center gap-3 lg:flex-col lg:justify-center lg:gap-3">
               {(() => {
                 const n = INDUSTRY_LEADERS.length;
                 const center = Math.floor(n / 2);
