@@ -120,6 +120,7 @@ function HomePage() {
         <GoogleReviewsSection />
         <IndustryLeadersSection />
         <TrustCredentialsSection />
+        <SiteFooter />
         <OutcomePillars />
 
         
@@ -127,7 +128,6 @@ function HomePage() {
         <FromTheDesk />
         <FinalCTA />
       </main>
-      <SiteFooter />
     </div>
   );
 }
