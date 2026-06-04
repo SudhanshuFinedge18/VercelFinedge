@@ -3778,15 +3778,13 @@ function TrustCredentialsSection() {
         </div>
 
         {/* Compliance line */}
-        <div className="mx-auto mt-12 max-w-4xl">
-          <div className="flex items-start justify-center gap-3 rounded-xl border border-border/70 bg-card/50 px-5 py-4 text-left backdrop-blur-sm">
+        <div className="mx-auto mt-12 w-full max-w-6xl">
+          <div className="flex items-center justify-center gap-3 overflow-x-auto rounded-xl border border-border/70 bg-card/50 px-5 py-4 backdrop-blur-sm">
             <ShieldCheck
-              className="h-4 w-4 flex-shrink-0 translate-y-[3px] text-primary"
+              className="h-4 w-4 flex-shrink-0 text-primary"
               aria-hidden
             />
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
-
-
+            <p className="whitespace-nowrap text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">
               FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with{" "}
               <span className="font-semibold text-foreground">ARN 83676</span>{" "}
               <span className="text-muted-foreground/80">
