@@ -2975,7 +2975,7 @@ function FivePsFramework() {
                   transitionDelay: `${i * 120}ms`,
                 }}
               >
-                <FivePCircle p={p} index={i} />
+                <FivePCircle p={p} index={i} isLast={i === FIVE_PS.length - 1} />
               </div>
             ))}
           </div>
@@ -3020,11 +3020,17 @@ const CIRCLE_ACCENT = [
 function FivePCircle({
   p,
   index,
+  isLast,
 }: {
   p: { n: string; title: string; body: string };
   index: number;
+  isLast?: boolean;
 }) {
   const tint = CIRCLE_ACCENT[index % CIRCLE_ACCENT.length];
+  // Non-last cards are overlapped on the right by the next square (~3%),
+  // so shift content rightward by adding extra right padding to keep text
+  // visible inside the safe area.
+  const padX = isLast ? "pl-[10%] pr-[10%]" : "pl-[8%] pr-[22%]";
   return (
     <div className="relative aspect-square w-full">
       {/* Square */}
@@ -3035,15 +3041,15 @@ function FivePCircle({
         }}
       />
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-[10%] text-center">
-        <div className="text-[11px] font-semibold tracking-[0.18em] text-primary">
+      <div className={`absolute inset-0 flex flex-col items-center justify-center text-center ${padX}`}>
+        <div className="text-[11px] font-semibold tracking-[0.2em] text-primary">
           {p.n}
         </div>
         <h3 className="mt-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:text-lg lg:text-xl">
           {p.title}
         </h3>
         <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong" />
-        <p className="mt-2.5 text-[12px] leading-[1.55] text-foreground/80 sm:text-[13px] lg:text-[14px]">
+        <p className="mt-2.5 text-[12.5px] leading-[1.55] text-foreground sm:text-[13px] lg:text-[13.5px]">
           {p.body}
         </p>
       </div>
