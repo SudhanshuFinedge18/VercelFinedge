@@ -2914,9 +2914,25 @@ const FIVE_PS = [
   },
 ];
 
+const FIVEP_ROTATE_WORDS = [
+  "retirement planning",
+  "child education",
+  "NRI investing",
+  "wealth creation",
+  "portfolio reviews",
+];
+
 function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const [rotateIdx, setRotateIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setRotateIdx((i) => (i + 1) % FIVEP_ROTATE_WORDS.length);
+    }, 2000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
