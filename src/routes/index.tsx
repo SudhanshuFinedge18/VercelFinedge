@@ -3142,6 +3142,20 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
       "Vibhuti Jyotishi has been my advisor for over two years, and her depth of knowledge is truly commendable. She possesses a strong command",
     accent: "oklch(0.88 0.07 290)", // lavender
   },
+  {
+    name: "Dilnawaz Khan",
+    initials: "DK",
+    body:
+      "I've been a client of FinEdge for the past 7 years, and I've consistently received professional service from every advisor I've worked with. Currently, I'm being",
+    accent: "oklch(0.90 0.09 85)", // warm amber
+  },
+  {
+    name: "venkat kumar",
+    initials: "VK",
+    body:
+      "I have been associated with Finedge from past 10 years. I am fully satisfied with their service as financial advisor. They help you to plan your financial goals",
+    accent: "oklch(0.90 0.08 220)", // soft blue
+  },
 ];
 
 function GoogleReviewsSection() {
@@ -3219,12 +3233,22 @@ function GoogleReviewsSection() {
             </a>
           </div>
 
-          {/* Right — review cards */}
-          <div className="grid gap-5 sm:grid-cols-2">
-            {GOOGLE_REVIEWS.map((r) => (
-              <ReviewCard key={r.name} review={r} />
-            ))}
+          {/* Right — review cards (horizontally scrollable) */}
+          <div
+            className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
+          >
+            <div className="flex gap-5 snap-x snap-mandatory">
+              {GOOGLE_REVIEWS.map((r) => (
+                <div
+                  key={r.name}
+                  className="snap-start shrink-0 w-[88%] sm:w-[360px]"
+                >
+                  <ReviewCard review={r} />
+                </div>
+              ))}
+            </div>
           </div>
+
         </div>
       </div>
     </section>
