@@ -3000,26 +3000,37 @@ function FivePsFramework() {
 
         {/* Mobile: stacked cards */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:hidden">
-          {FIVE_PS.map((p, i) => (
-            <article
-              key={p.n}
-              className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-all duration-700 ease-out"
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? "translateY(0)" : "translateY(20px)",
-                transitionDelay: `${i * 100}ms`,
-              }}
-            >
-              <div className="text-sm font-medium text-primary">{p.n}</div>
-              <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-                {p.title}
-              </h3>
-              <span aria-hidden className="mx-auto mt-3 block h-px w-10 bg-border-strong" />
-              <p className="mt-3 text-[13.5px] leading-[1.6] text-muted-foreground">
-                {p.body}
-              </p>
-            </article>
-          ))}
+          {FIVE_PS.map((p, i) => {
+            const { tint, pop, soft } = CIRCLE_ACCENT[i % CIRCLE_ACCENT.length];
+            return (
+              <article
+                key={p.n}
+                className="relative overflow-hidden rounded-2xl border p-6 text-center transition-all duration-700 ease-out"
+                style={{
+                  background: `linear-gradient(160deg, ${soft} 0%, #ffffff 65%)`,
+                  borderColor: `color-mix(in oklab, ${pop} 28%, transparent)`,
+                  boxShadow: `0 10px 34px -14px color-mix(in oklab, ${pop} 38%, transparent), inset 0 0 50px ${tint}55`,
+                  opacity: inView ? 1 : 0,
+                  transform: inView ? "translateY(0)" : "translateY(20px)",
+                  transitionDelay: `${i * 100}ms`,
+                }}
+              >
+                <span
+                  aria-hidden
+                  className="absolute left-4 right-4 top-0 h-[3px] rounded-b-full"
+                  style={{ background: `linear-gradient(90deg, ${pop}, ${tint})` }}
+                />
+                <div className="text-sm font-medium" style={{ color: pop }}>{p.n}</div>
+                <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
+                  {p.title}
+                </h3>
+                <span aria-hidden className="mx-auto mt-3 block h-[2px] w-10 rounded-full" style={{ background: pop }} />
+                <p className="mt-3 text-[13.5px] leading-[1.6] text-foreground/80">
+                  {p.body}
+                </p>
+              </article>
+            );
+          })}
         </div>
 
         {/* Use-case strip with rotating phrase — single line, matches 5P sentence styling */}
@@ -3052,12 +3063,12 @@ function FivePsFramework() {
   );
 }
 
-const CIRCLE_ACCENT = [
-  "oklch(0.88 0.07 290)",   /* lavender  */
-  "oklch(0.92 0.08 165)",   /* mint      */
-  "oklch(0.90 0.07 55)",    /* peach     */
-  "oklch(0.90 0.06 230)",   /* sky       */
-  "oklch(0.88 0.07 290)",   /* lavender  */
+const CIRCLE_ACCENT: { tint: string; pop: string; soft: string }[] = [
+  { tint: "oklch(0.92 0.08 165)", pop: "oklch(0.55 0.14 165)", soft: "oklch(0.96 0.05 165)" }, /* mint     */
+  { tint: "oklch(0.88 0.07 290)", pop: "oklch(0.58 0.18 290)", soft: "oklch(0.96 0.04 290)" }, /* lavender */
+  { tint: "oklch(0.90 0.07 55)",  pop: "oklch(0.65 0.16 50)",  soft: "oklch(0.96 0.04 55)"  }, /* peach    */
+  { tint: "oklch(0.90 0.06 230)", pop: "oklch(0.58 0.14 230)", soft: "oklch(0.96 0.04 230)" }, /* sky      */
+  { tint: "oklch(0.92 0.08 165)", pop: "oklch(0.55 0.14 165)", soft: "oklch(0.96 0.05 165)" }, /* mint     */
 ];
 
 function FivePCircle({
@@ -3069,29 +3080,41 @@ function FivePCircle({
   index: number;
   isLast?: boolean;
 }) {
-  const tint = CIRCLE_ACCENT[index % CIRCLE_ACCENT.length];
-  // Non-last cards are overlapped on the right by the next square (~3%),
-  // so shift content rightward by adding extra right padding to keep text
-  // visible inside the safe area.
+  const { tint, pop, soft } = CIRCLE_ACCENT[index % CIRCLE_ACCENT.length];
   const padX = isLast ? "pl-[10%] pr-[10%]" : "pl-[8%] pr-[22%]";
   return (
     <div className="relative aspect-square w-full">
       {/* Square */}
       <div
-        className="absolute inset-0 rounded-2xl border border-border bg-card"
+        className="absolute inset-0 rounded-2xl border"
         style={{
-          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
+          background: `linear-gradient(160deg, ${soft} 0%, #ffffff 65%)`,
+          borderColor: `color-mix(in oklab, ${pop} 28%, transparent)`,
+          boxShadow: `0 10px 34px -14px color-mix(in oklab, ${pop} 38%, transparent), 0 0 0 1px color-mix(in oklab, ${pop} 12%, transparent), inset 0 0 50px ${tint}55`,
         }}
+      />
+      {/* Top accent bar */}
+      <div
+        aria-hidden
+        className="absolute left-4 right-4 top-0 h-[3px] rounded-b-full"
+        style={{ background: `linear-gradient(90deg, ${pop}, ${tint})` }}
       />
       {/* Content */}
       <div className={`absolute inset-0 flex flex-col items-center justify-center text-center ${padX}`}>
-        <div className="text-[11px] font-semibold tracking-[0.2em] text-primary">
+        <div
+          className="text-[11px] font-semibold tracking-[0.2em]"
+          style={{ color: pop }}
+        >
           {p.n}
         </div>
         <h3 className="mt-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:text-lg lg:text-xl">
           {p.title}
         </h3>
-        <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong" />
+        <span
+          aria-hidden
+          className="mt-2 block h-[2px] w-10 rounded-full"
+          style={{ background: pop }}
+        />
         <p className="mt-2.5 text-[12.5px] leading-[1.55] text-foreground sm:text-[13px] lg:text-[13.5px]">
           {p.body}
         </p>
