@@ -3500,16 +3500,24 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={active}
-            className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 lg:p-14"
-            style={{ boxShadow: "0 24px 60px -28px rgba(20,30,60,0.18)" }}
+            className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card/95 p-8 backdrop-blur-sm sm:p-12 lg:p-14"
+            style={{ boxShadow: "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent)" }}
           >
-            {/* watermark closing-quote mark in brand lime */}
+            {/* Brand corner accent */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[160px] leading-none text-primary/15 sm:-right-3 sm:-top-8 sm:text-[200px] lg:text-[220px]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-primary"
+            />
+
+            {/* Opening quote mark — brand lime, crisp serif */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -left-3 -top-10 select-none font-serif text-[180px] leading-none text-primary/25 sm:-left-4 sm:-top-14 sm:text-[220px] lg:text-[260px]"
+              style={{ fontFamily: "'Bricolage Grotesque', Georgia, serif" }}
             >
-              ”
+              “
             </span>
+
 
 
             <div className="relative flex flex-1 flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
