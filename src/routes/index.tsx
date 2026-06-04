@@ -3032,6 +3032,11 @@ function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(16px)",
             transitionDelay: "700ms",
           }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
+          tabIndex={0}
         >
           <p className="whitespace-nowrap overflow-x-auto text-center text-[15px] sm:text-[17px] leading-[1.6] text-foreground">
             From{" "}
