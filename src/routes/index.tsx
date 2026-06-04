@@ -3472,13 +3472,26 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
 
 function IndustryLeadersSection() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const leader = INDUSTRY_LEADERS[active];
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => {
+      setActive((a) => (a + 1) % INDUSTRY_LEADERS.length);
+    }, 6000);
+    return () => clearInterval(id);
+  }, [paused]);
+
+
 
   return (
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
       className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       {/* Brand aura accents */}
       <div
