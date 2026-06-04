@@ -2960,7 +2960,7 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Desktop / tablet: overlapping circles */}
+        {/* Desktop / tablet: overlapping squares */}
         <div className="mt-16 hidden md:block">
           <div className="relative flex items-stretch justify-center">
             {FIVE_PS.map((p, i) => (
