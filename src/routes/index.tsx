@@ -399,48 +399,84 @@ function ProblemSection() {
     };
   }, [reduced]);
 
+  // Total scrollable distance: ~1 viewport for sequence + small tail.
+  // Sequence runs from progress 0..1 across N lines.
+  const N = PROBLEM_LINES.length;
+
+  if (reduced) {
+    return (
+      <section className="relative border-b border-border bg-background">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(55% 45% at 50% 40%, rgba(127,184,172,0.08), transparent 70%)",
+          }}
+        />
+        <div className="mx-auto flex max-w-[900px] flex-col gap-10 px-5 py-24 text-center sm:gap-12 sm:px-8">
+          {PROBLEM_LINES.map((line, i) => (
+            <p
+              key={i}
+              className={
+                line.emphasis
+                  ? "font-display font-semibold tracking-[-0.02em] leading-[1.2] text-foreground text-[1.6rem] sm:text-[2.2rem] lg:text-[2.6rem] text-balance"
+                  : "font-display font-medium tracking-[-0.015em] leading-[1.25] text-foreground text-[1.25rem] sm:text-[1.75rem] lg:text-[2rem] text-balance"
+              }
+            >
+              {line.text}
+            </p>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  // progress in [0, N]; active line index = floor(progress)
   return (
     <section
       ref={sectionRef}
       className="relative border-b border-border bg-background"
-      style={reduced ? undefined : { height: `${PROBLEM_LINES.length * 90}vh` }}
+      style={{ height: `${100 + N * 55}vh` }}
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 50% at 50% 40%, rgba(127,184,172,0.10), transparent 70%), radial-gradient(50% 40% at 80% 20%, rgba(63,108,181,0.07), transparent 75%)",
+            "radial-gradient(55% 45% at 50% 45%, rgba(127,184,172,0.08), transparent 70%)",
         }}
       />
-      <div
-        className={
-          reduced
-            ? "mx-auto flex max-w-3xl flex-col gap-10 px-5 py-24 text-center sm:gap-12 sm:px-8"
-            : "sticky top-0 flex h-screen items-center justify-center px-5 sm:px-8"
-        }
-      >
-        <div className="mx-auto flex max-w-3xl flex-col gap-10 text-center sm:gap-12">
+      <div className="sticky top-0 flex h-screen items-center justify-center px-5 sm:px-8">
+        <div className="relative mx-auto h-[40vh] w-full max-w-[900px]">
           {PROBLEM_LINES.map((line, i) => {
-            const d = Math.abs(progress - (i + 0.5));
-            const active = reduced || d < 0.55;
-            const passed = !reduced && progress > i + 0.5;
-            const opacity = reduced ? 1 : active ? 1 : passed ? 0.42 : 0.2;
+            // Local position of this line in the timeline: -1 (next) .. 0 (active) .. +1 (passed)
+            const t = progress - i;
+            // Active window
+            const opacity =
+              t < -1 || t > 1
+                ? 0
+                : t < 0
+                  ? Math.max(0, 0.18 + (1 + t) * 0.82) // fading in
+                  : Math.max(0, 1 - t * 0.95); // fading out
+            const translate = t * -28; // px: previous lines drift up, next lines come from below
+            const isActive = t >= -0.15 && t <= 0.85;
             const isFinal = line.emphasis;
             return (
               <p
                 key={i}
                 className={
                   isFinal
-                    ? "font-display font-semibold tracking-[-0.02em] leading-[1.2] text-foreground text-[1.6rem] sm:text-[2.2rem] lg:text-[2.6rem] text-balance"
-                    : "font-display font-medium tracking-[-0.015em] leading-[1.25] text-foreground text-[1.25rem] sm:text-[1.75rem] lg:text-[2rem] text-balance"
+                    ? "absolute inset-0 m-auto flex items-center justify-center text-center font-display font-semibold tracking-[-0.02em] leading-[1.2] text-foreground text-[1.7rem] sm:text-[2.3rem] lg:text-[2.75rem] text-balance"
+                    : "absolute inset-0 m-auto flex items-center justify-center text-center font-display font-medium tracking-[-0.015em] leading-[1.3] text-foreground text-[1.3rem] sm:text-[1.85rem] lg:text-[2.1rem] text-balance"
                 }
                 style={{
                   opacity,
-                  filter: active ? "none" : "blur(0.4px)",
+                  transform: `translateY(${translate}px)`,
+                  filter: isActive ? "none" : "blur(1px)",
                   transition:
-                    "opacity 500ms ease, filter 500ms ease, transform 500ms ease",
-                  transform: active ? "translateY(0)" : "translateY(2px)",
+                    "opacity 400ms ease, transform 500ms cubic-bezier(0.22,1,0.36,1), filter 400ms ease",
+                  pointerEvents: isActive ? "auto" : "none",
                 }}
               >
                 {line.text}
