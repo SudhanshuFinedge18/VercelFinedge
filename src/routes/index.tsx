@@ -3170,7 +3170,13 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
   },
 ];
 
+const GOOGLE_GRADIENT =
+  "linear-gradient(135deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%)";
+
 function GoogleReviewsSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const aggregateRating = { ratingValue: "4.7", reviewCount: "1900" };
   const jsonLd = {
     "@context": "https://schema.org",
@@ -3198,6 +3204,34 @@ function GoogleReviewsSection() {
     })),
   };
 
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const handleScroll = () => {
+      const cardWidth = el.firstElementChild
+        ? (el.firstElementChild as HTMLElement).offsetWidth + 20
+        : 380;
+      const idx = Math.round(el.scrollLeft / cardWidth);
+      setActiveIndex(Math.min(idx, GOOGLE_REVIEWS.length - 1));
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    return () => el.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollTo = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const child = el.children[index] as HTMLElement | undefined;
+    if (child) {
+      child.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    }
+  };
+
+  const canGoPrev = activeIndex > 0;
+  const canGoNext = activeIndex < GOOGLE_REVIEWS.length - 1;
+
   return (
     <section
       className="border-b border-border bg-surface/40"
@@ -3207,7 +3241,6 @@ function GoogleReviewsSection() {
     >
       <script
         type="application/ld+json"
-        // crawlable structured data for Google rich results
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
@@ -3218,10 +3251,7 @@ function GoogleReviewsSection() {
             <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
               <span
                 className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%)",
-                }}
+                style={{ backgroundImage: GOOGLE_GRADIENT }}
               >
                 Google Reviews
               </span>
@@ -3253,22 +3283,73 @@ function GoogleReviewsSection() {
             </a>
           </div>
 
-          {/* Right — review cards (horizontally scrollable) */}
-          <div
-            className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
-          >
-            <div className="flex gap-5 snap-x snap-mandatory">
-              {GOOGLE_REVIEWS.map((r) => (
-                <div
-                  key={r.name}
-                  className="snap-start shrink-0 w-[88%] sm:w-[360px]"
-                >
-                  <ReviewCard review={r} />
-                </div>
+          {/* Right — review cards carousel */}
+          <div className="relative">
+            {/* Arrow — prev */}
+            <button
+              type="button"
+              onClick={() => scrollTo(activeIndex - 1)}
+              disabled={!canGoPrev}
+              aria-label="Previous review"
+              className="absolute left-0 top-1/2 z-10 -translate-y-1/2 hidden sm:flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-sm backdrop-blur-sm transition-all hover:scale-105 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              style={{
+                borderImage: canGoPrev ? `${GOOGLE_GRADIENT} 1` : undefined,
+              }}
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            {/* Arrow — next */}
+            <button
+              type="button"
+              onClick={() => scrollTo(activeIndex + 1)}
+              disabled={!canGoNext}
+              aria-label="Next review"
+              className="absolute right-0 top-1/2 z-10 -translate-y-1/2 hidden sm:flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-sm backdrop-blur-sm transition-all hover:scale-105 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              style={{
+                borderImage: canGoNext ? `${GOOGLE_GRADIENT} 1` : undefined,
+              }}
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+
+            <div
+              ref={scrollRef}
+              className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
+            >
+              <div className="flex gap-5 snap-x snap-mandatory">
+                {GOOGLE_REVIEWS.map((r) => (
+                  <div
+                    key={r.name}
+                    className="snap-start shrink-0 w-[88%] sm:w-[360px]"
+                  >
+                    <ReviewCard review={r} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Dot indicators */}
+            <div className="mt-5 flex justify-center gap-2">
+              {GOOGLE_REVIEWS.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => scrollTo(i)}
+                  aria-label={`Go to review ${i + 1}`}
+                  aria-current={i === activeIndex ? "true" : undefined}
+                  className="h-2.5 rounded-full transition-all duration-300"
+                  style={{
+                    width: i === activeIndex ? "1.75rem" : "0.625rem",
+                    background:
+                      i === activeIndex
+                        ? GOOGLE_GRADIENT
+                        : "oklch(0.20 0.02 260 / 18%)",
+                  }}
+                />
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>
