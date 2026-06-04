@@ -3024,8 +3024,10 @@ function FivePsFramework() {
 
         {/* Use-case strip with rotating phrase — single line, matches 5P sentence styling */}
         <div
-          className="mt-14 mx-auto max-w-6xl rounded-2xl border border-border-strong bg-card px-6 py-6 sm:px-8 sm:py-7 shadow-sm transition-all duration-700"
+          className="mt-14 mx-auto max-w-6xl rounded-2xl border border-border-strong px-6 py-6 sm:px-8 sm:py-7 shadow-sm transition-all duration-700"
           style={{
+            background:
+              "linear-gradient(90deg, color-mix(in oklab, oklch(0.92 0.08 165) 22%, var(--color-card)) 0%, color-mix(in oklab, oklch(0.88 0.07 290) 18%, var(--color-card)) 50%, color-mix(in oklab, oklch(0.90 0.06 230) 22%, var(--color-card)) 100%)",
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0)" : "translateY(16px)",
             transitionDelay: "700ms",
@@ -3053,11 +3055,11 @@ function FivePsFramework() {
 }
 
 const CIRCLE_ACCENT = [
-  "oklch(0.88 0.07 290)",   /* lavender  */
-  "oklch(0.92 0.08 165)",   /* mint      */
-  "oklch(0.90 0.07 55)",    /* peach     */
-  "oklch(0.90 0.06 230)",   /* sky       */
-  "oklch(0.88 0.07 290)",   /* lavender  */
+  "oklch(0.92 0.08 165)",   /* mint     — Bionic 01 */
+  "oklch(0.88 0.07 290)",   /* lavender — Bionic 02 */
+  "oklch(0.90 0.06 230)",   /* sky      — Bionic 03 */
+  "oklch(0.92 0.08 165)",   /* mint     */
+  "oklch(0.88 0.07 290)",   /* lavender */
 ];
 
 function FivePCircle({
