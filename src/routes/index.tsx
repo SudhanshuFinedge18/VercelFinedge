@@ -3321,6 +3321,68 @@ function GoogleReviewsSection() {
   );
 }
 
+function ReviewsCarousel() {
+  const pairs = [];
+  for (let i = 0; i < GOOGLE_REVIEWS.length; i += 2) {
+    pairs.push(GOOGLE_REVIEWS.slice(i, i + 2));
+  }
+  const slides = [...pairs, pairs[0]];
+  const [idx, setIdx] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => {
+      setAnimate(true);
+      setIdx((i) => i + 1);
+    }, 2200);
+    return () => clearTimeout(t);
+  }, [idx, paused]);
+
+  const onTransitionEnd = () => {
+    if (idx === pairs.length) {
+      setAnimate(false);
+      setIdx(0);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => setAnimate(true)),
+      );
+    }
+  };
+
+  return (
+    <div
+      className="relative -mx-2 overflow-hidden px-2 pb-2"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div
+        className="flex"
+        style={{
+          width: `${slides.length * 100}%`,
+          transform: `translateX(-${(idx * 100) / slides.length}%)`,
+          transition: animate ? "transform 700ms ease-in-out" : "none",
+        }}
+        onTransitionEnd={onTransitionEnd}
+      >
+        {slides.map((pair, si) => (
+          <div
+            key={si}
+            className="grid shrink-0 grid-cols-1 gap-5 sm:grid-cols-2"
+            style={{ width: `${100 / slides.length}%` }}
+          >
+            {pair.map((r) => (
+              <ReviewCard key={`${si}-${r.name}`} review={r} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+
 function ReviewCard({ review }: { review: GoogleReview }) {
   return (
     <article
