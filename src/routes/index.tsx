@@ -3342,6 +3342,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 /* ---------------- Industry Leaders ---------------- */
 
 import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
+import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
   name: string;
