@@ -3499,53 +3499,35 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-[120px_1fr] lg:gap-8">
-          {/* Thumbnail rail */}
+        <div className="mt-14 grid items-center gap-8 lg:grid-cols-[72px_minmax(0,260px)_minmax(0,1fr)] lg:gap-0">
+          {/* Thumbnail rail — small, muted */}
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+            className="flex justify-center gap-3 overflow-x-auto pb-2 lg:flex-col lg:items-center lg:overflow-visible lg:pb-0"
           >
             {INDUSTRY_LEADERS.map((l, i) => {
               const isActive = i === active;
+              if (isActive) return null;
               return (
                 <button
                   key={i}
                   role="tab"
-                  aria-selected={isActive}
+                  aria-selected={false}
                   aria-controls="leader-quote-panel"
                   onClick={() => setActive(i)}
-                  className={cn(
-                    "relative h-[88px] w-[88px] shrink-0 overflow-hidden rounded-2xl border transition-all duration-300 lg:h-[104px] lg:w-[104px]",
-                    isActive
-                      ? "border-primary ring-2 ring-primary/30 shadow-[0_12px_30px_-12px_rgba(20,30,60,0.25)] scale-[1.02]"
-                      : "border-border bg-surface/40 opacity-70 hover:opacity-100 hover:border-primary/40",
-                  )}
+                  aria-label={`Show quote from ${l.name}`}
+                  className="group relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border/60 opacity-60 transition-all duration-300 hover:opacity-100 hover:scale-105 hover:border-primary/50"
                 >
-                  {l.photo ? (
+                  {l.photo && (
                     <img
                       src={l.photo}
                       alt={l.name}
-                      loading={i === 0 ? "eager" : "lazy"}
+                      loading="lazy"
                       decoding="async"
-                      fetchPriority={i === 0 ? "high" : "low"}
-                      width={208}
-                      height={208}
-                      sizes="(min-width: 1024px) 104px, 88px"
-                      className={cn(
-                        "h-full w-full object-cover transition-all duration-300",
-                        isActive ? "" : "grayscale",
-                      )}
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-muted to-surface text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                      Soon
-                    </div>
-                  )}
-                  {isActive && (
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-3 -bottom-1 hidden h-[3px] rounded-full bg-primary lg:block"
+                      width={120}
+                      height={120}
+                      className="h-full w-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
                     />
                   )}
                 </button>
@@ -3553,78 +3535,97 @@ function IndustryLeadersSection() {
             })}
           </div>
 
-          {/* Featured quote panel */}
+          {/* Active large portrait — overlaps card on desktop */}
+          <div className="relative flex justify-center lg:justify-end lg:pr-0 lg:z-20 lg:translate-x-10">
+            <div
+              key={`portrait-${active}`}
+              className="relative h-[240px] w-[200px] overflow-hidden rounded-3xl sm:h-[300px] sm:w-[240px] lg:h-[360px] lg:w-[280px] animate-in fade-in zoom-in-95 duration-500"
+              style={{
+                boxShadow:
+                  "0 30px 70px -20px color-mix(in oklab, var(--secondary) 40%, transparent), 0 8px 24px -8px color-mix(in oklab, var(--primary) 25%, transparent)",
+              }}
+            >
+              {leader.photo && (
+                <img
+                  src={leader.photo}
+                  alt={leader.name}
+                  width={560}
+                  height={720}
+                  className="h-full w-full object-cover"
+                />
+              )}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/30"
+              />
+            </div>
+          </div>
+
+          {/* Featured quote card — narrower, frosted */}
           <article
             id="leader-quote-panel"
             role="tabpanel"
-            key={active}
-            className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card/95 p-8 backdrop-blur-sm sm:p-12 lg:p-14"
-            style={{ boxShadow: "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent)" }}
+            key={`card-${active}`}
+            className="relative mx-auto w-full max-w-xl rounded-3xl border border-white/40 bg-white/70 p-7 backdrop-blur-xl animate-in fade-in slide-in-from-right-4 duration-500 sm:p-9 lg:ml-0 lg:max-w-[560px] lg:py-10 lg:pl-24 lg:pr-10"
+            style={{
+              boxShadow:
+                "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
+            }}
           >
-            {/* Brand corner accent */}
-            <span
+            <svg
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-primary"
-            />
+              viewBox="0 0 32 32"
+              className="mb-4 h-7 w-7 text-primary/70"
+              fill="currentColor"
+            >
+              <path d="M9 8c-3.3 0-6 2.7-6 6v10h10V14H7c0-2.2 1.8-4 4-4V8H9zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8h-2z" />
+            </svg>
+            <blockquote className="text-[15px] font-medium leading-[1.7] text-foreground/90 sm:text-[16.5px] sm:leading-[1.75]">
+              {leader.quote.map((seg, idx) =>
+                typeof seg === "string" ? (
+                  <span key={idx}>{seg}</span>
+                ) : (
+                  <span key={idx} className="text-primary">
+                    {seg.text}
+                  </span>
+                ),
+              )}
+            </blockquote>
 
-
-
-
-            <div className="relative flex flex-1 flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <blockquote className="max-w-[62ch] text-[15px] font-normal leading-[1.85] tracking-[0.005em] text-foreground/85 sm:text-[16px] sm:leading-[1.9] lg:text-[17px] lg:leading-[1.95]">
-                {leader.quote.map((seg, idx) =>
-                  typeof seg === "string" ? (
-                    <span key={idx}>{seg}</span>
-                  ) : (
-                    <span key={idx} className="text-primary">
-                      {seg.text}
-                    </span>
-                  ),
-                )}
-              </blockquote>
-
-              {/* divider */}
-              <div className="mt-10 flex items-end justify-between gap-6 border-t border-dashed border-border pt-6 sm:mt-12">
-
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="text-base font-semibold text-foreground sm:text-lg">
-                      {leader.name}
-                    </p>
-                    {leader.linkedin && (
-                      <a
-                        href={leader.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${leader.name} on LinkedIn`}
-                        className="inline-flex shrink-0 transition-transform hover:scale-110"
-                      >
-                        <img
-                          src={linkedinLogo.url}
-                          alt=""
-                          width={22}
-                          height={22}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-[22px] w-[22px]"
-                        />
-                      </a>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
-                    {leader.role}
-                    {leader.company !== "—" && (
-                      <>
-                        {" · "}
-                        <span className="font-medium text-foreground/80">
-                          {leader.company}
-                        </span>
-                      </>
-                    )}
-                  </p>
-                </div>
-
+            <div className="mt-7 flex items-center justify-between gap-4 border-t border-border/40 pt-5">
+              <div className="min-w-0">
+                <p className="truncate text-[15px] font-semibold text-foreground">
+                  {leader.name}
+                </p>
+                <p className="mt-0.5 truncate text-[13px] text-muted-foreground">
+                  {leader.role}
+                  {leader.company !== "—" && (
+                    <>
+                      {" · "}
+                      <span className="text-foreground/70">{leader.company}</span>
+                    </>
+                  )}
+                </p>
               </div>
+              {leader.linkedin && (
+                <a
+                  href={leader.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${leader.name} on LinkedIn`}
+                  className="inline-flex shrink-0 transition-transform hover:scale-110"
+                >
+                  <img
+                    src={linkedinLogo.url}
+                    alt=""
+                    width={22}
+                    height={22}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[22px] w-[22px]"
+                  />
+                </a>
+              )}
             </div>
           </article>
         </div>
