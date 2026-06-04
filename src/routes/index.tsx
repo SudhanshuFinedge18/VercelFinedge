@@ -3814,7 +3814,12 @@ function TrustCredentialsSection() {
         </div>
 
         {/* Compliance line */}
-        <div className="mx-auto mt-12 w-full max-w-6xl">
+        <div
+          className={`mx-auto mt-12 w-full max-w-6xl transition-all duration-700 ease-out ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+          style={{ transitionDelay: inView ? `${300 + cards.length * 120}ms` : "0ms" }}
+        >
           <div className="flex items-center justify-center gap-3 overflow-x-auto rounded-xl border border-border/70 bg-card/50 px-5 py-4 backdrop-blur-sm">
             <ShieldCheck
               className="h-4 w-4 flex-shrink-0 text-primary"
