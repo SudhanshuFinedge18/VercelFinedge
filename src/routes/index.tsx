@@ -3466,19 +3466,19 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={active}
-            className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-10 lg:p-12"
+            className="relative flex min-h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 lg:p-14"
             style={{ boxShadow: "0 24px 60px -28px rgba(20,30,60,0.18)" }}
           >
             {/* watermark quote mark */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-6 -top-10 select-none font-serif text-[220px] leading-none text-primary/[0.06]"
+              className="pointer-events-none absolute -right-4 -top-12 select-none font-serif text-[240px] leading-none text-primary/[0.07] sm:-right-6 sm:-top-16 sm:text-[280px]"
             >
               “
             </span>
 
-            <div className="relative animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <blockquote className="text-[16px] font-medium leading-[1.6] text-foreground sm:text-[17px] lg:text-[18px]">
+            <div className="relative flex flex-1 flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
+              <blockquote className="max-w-[62ch] text-[15px] font-normal leading-[1.85] tracking-[0.005em] text-foreground/85 sm:text-[16px] sm:leading-[1.9] lg:text-[17px] lg:leading-[1.95]">
                 {leader.quote.map((seg, idx) =>
                   typeof seg === "string" ? (
                     <span key={idx}>{seg}</span>
@@ -3491,7 +3491,8 @@ function IndustryLeadersSection() {
               </blockquote>
 
               {/* divider */}
-              <div className="mt-8 flex items-end justify-between gap-6 border-t border-dashed border-border pt-6">
+              <div className="mt-10 flex items-end justify-between gap-6 border-t border-dashed border-border pt-6 sm:mt-12">
+
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="text-base font-semibold text-foreground sm:text-lg">
