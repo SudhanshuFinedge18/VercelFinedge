@@ -183,6 +183,27 @@
   .bionic-aura { animation: none; }
 }
 
+@keyframes highlight-pulse {
+  0%, 100% { background-color: color-mix(in oklab, var(--color-primary) 10%, transparent); }
+  50%      { background-color: color-mix(in oklab, var(--color-primary) 22%, transparent); }
+}
+
+.highlight-pulse {
+  display: inline;
+  animation: highlight-pulse 3s ease-in-out infinite both;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.highlight-pulse:nth-of-type(2) { animation-delay: -1s; }
+.highlight-pulse:nth-of-type(3) { animation-delay: -2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-pulse { animation: none; background-color: color-mix(in oklab, var(--color-primary) 10%, transparent); }
+}
+
 @keyframes atom-spin {
   from { transform: rotateZ(0deg); }
   to   { transform: rotateZ(360deg); }
