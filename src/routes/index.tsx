@@ -110,6 +110,7 @@ function HomePage() {
         <FivePsFramework />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
+        <TrustCredentialsSection />
         <OutcomePillars />
 
         <WhoFor />
