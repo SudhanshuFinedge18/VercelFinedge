@@ -347,142 +347,98 @@ function HeroAura() {
 
 
 
-/* ---------------- 2. Problem (scroll-highlight narrative) ---------------- */
-
-const PROBLEM_LINES: { text: string; emphasis?: boolean }[] = [
-  { text: "Investing has never been easier." },
-  { text: "Information, tools, and access are everywhere." },
-  { text: "Yet creating wealth still feels difficult." },
-  {
-    text:
-      "In an industry where advice compromises investor interest and technology often lacks human judgement, investors are left navigating noise, complexity, and conflicting opinions on their own.",
-  },
-  { text: "We believe they should never have to make that trade-off." },
-  {
-    text:
-      "That is why we built India's first AI-enabled bionic investing model to deliver better investor outcomes.",
-    emphasis: true,
-  },
-];
+/* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [reduced, setReduced] = useState(false);
+  // Problem blocks drift in from above like slow raindrops and settle around
+  // the central question. Positions are tuned so nothing overlaps the text.
+  type Block = { label: string; desc: string; top: string; left: string; rot: number };
+  const blocks: Block[] = [
+    { label: "Market noise",          desc: "Too many opinions. Too little context.",        top: "2%",  left: "2%",  rot: -3 },
+    { label: "Return chasing",        desc: "Yesterday's winners rarely build tomorrow's plan.", top: "4%",  left: "70%", rot: 2  },
+    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "30%", left: "0%",  rot: 3  },
+    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "32%", left: "84%", rot: -2 },
+    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "70%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "76%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "86%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "68%", left: "84%", rot: -3 },
+  ];
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setActive(true);
+            io.disconnect();
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (reduced) return;
-    const el = sectionRef.current;
-    if (!el) return;
-    const onScroll = () => {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const total = el.offsetHeight - vh;
-      const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const p = total > 0 ? scrolled / total : 0;
-      setProgress(p * PROBLEM_LINES.length);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [reduced]);
-
-  // Total scrollable distance: ~1 viewport for sequence + small tail.
-  // Sequence runs from progress 0..1 across N lines.
-  const N = PROBLEM_LINES.length;
-
-  if (reduced) {
-    return (
-      <section className="relative border-b border-border bg-background">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(55% 45% at 50% 40%, rgba(127,184,172,0.08), transparent 70%)",
-          }}
-        />
-        <div className="mx-auto flex max-w-[900px] flex-col gap-10 px-5 py-24 text-center sm:gap-12 sm:px-8">
-          {PROBLEM_LINES.map((line, i) => (
-            <p
-              key={i}
-              className={
-                line.emphasis
-                  ? "font-display font-semibold tracking-[-0.02em] leading-[1.2] text-foreground text-[1.6rem] sm:text-[2.2rem] lg:text-[2.6rem] text-balance"
-                  : "font-display font-medium tracking-[-0.015em] leading-[1.25] text-foreground text-[1.25rem] sm:text-[1.75rem] lg:text-[2rem] text-balance"
-              }
-            >
-              {line.text}
-            </p>
-          ))}
-        </div>
-      </section>
-    );
-  }
-
-  // progress in [0, N]; active line index = floor(progress)
   return (
-    <section
-      ref={sectionRef}
-      className="relative border-b border-border bg-background"
-      style={{ height: `${100 + N * 55}vh` }}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(55% 45% at 50% 45%, rgba(127,184,172,0.08), transparent 70%)",
-        }}
-      />
-      <div className="sticky top-0 flex h-screen items-center justify-center px-5 sm:px-8">
-        <div className="relative mx-auto h-[40vh] w-full max-w-[900px]">
-          {PROBLEM_LINES.map((line, i) => {
-            // Local position of this line in the timeline: -1 (next) .. 0 (active) .. +1 (passed)
-            const t = progress - i;
-            // Active window
-            const opacity =
-              t < -1 || t > 1
-                ? 0
-                : t < 0
-                  ? Math.max(0, 0.18 + (1 + t) * 0.82) // fading in
-                  : Math.max(0, 1 - t * 0.95); // fading out
-            const translate = t * -28; // px: previous lines drift up, next lines come from below
-            const isActive = t >= -0.15 && t <= 0.85;
-            const isFinal = line.emphasis;
-            return (
-              <p
-                key={i}
-                className={
-                  isFinal
-                    ? "absolute inset-0 m-auto flex items-center justify-center text-center font-display font-semibold tracking-[-0.02em] leading-[1.2] text-foreground text-[1.7rem] sm:text-[2.3rem] lg:text-[2.75rem] text-balance"
-                    : "absolute inset-0 m-auto flex items-center justify-center text-center font-display font-medium tracking-[-0.015em] leading-[1.3] text-foreground text-[1.3rem] sm:text-[1.85rem] lg:text-[2.1rem] text-balance"
-                }
-                style={{
-                  opacity,
-                  transform: `translateY(${translate}px)`,
-                  filter: isActive ? "none" : "blur(1px)",
-                  transition:
-                    "opacity 400ms ease, transform 500ms cubic-bezier(0.22,1,0.36,1), filter 400ms ease",
-                  pointerEvents: isActive ? "auto" : "none",
-                }}
-              >
-                {line.text}
-              </p>
-            );
-          })}
+    <section className="border-b border-border bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div
+          ref={wrapRef}
+          data-active={active ? "true" : "false"}
+          className="fold2-stage relative mx-auto min-h-[460px] w-full"
+        >
+          {/* Soft ambient backdrop */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(60% 50% at 50% 50%, rgba(127,184,172,0.10), transparent 70%), radial-gradient(50% 40% at 80% 20%, rgba(63,108,181,0.08), transparent 75%)",
+            }}
+          />
+
+          {/* Falling problem blocks */}
+          {blocks.map((b, i) => (
+            <div
+              key={b.label}
+              className="fold2-drop absolute w-[180px] rounded-2xl border border-border bg-white/95 p-3.5 text-left shadow-[0_18px_36px_-20px_rgba(30,50,90,0.35),0_2px_6px_-2px_rgba(30,50,90,0.08)] backdrop-blur-md sm:w-[200px]"
+              style={{
+                top: b.top,
+                left: b.left,
+                ["--blk-rot" as string]: `${b.rot}deg`,
+                animationDelay: `${3200 + i * 180}ms`,
+              }}
+            >
+              <div className="mb-1.5">
+                <span className="font-display text-[0.88rem] font-semibold tracking-tight text-foreground">
+                  {b.label}
+                </span>
+              </div>
+              <p className="text-[0.72rem] leading-snug text-muted-foreground">{b.desc}</p>
+            </div>
+          ))}
+
+          {/* Centered narrative */}
+          <div className="relative z-10 mx-auto flex min-h-[460px] max-w-3xl flex-col items-center justify-center px-2 text-center">
+            <p
+              className="fold2-beat fold2-beat-slow text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
+              style={{ animationDelay: `0ms` }}
+            >
+              Information, tools, and investment access are everywhere. Investing has never been easier.
+            </p>
+            <p
+              className="fold2-beat fold2-beat-slow mt-8 text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
+              style={{ animationDelay: `2400ms` }}
+            >
+              Then why does creating wealth{" "}
+              <span className="text-[color:var(--pop-mint)]">feel so difficult</span>?
+            </p>
+          </div>
         </div>
       </div>
     </section>
