@@ -3006,18 +3006,20 @@ function FivePsFramework() {
           ))}
         </div>
 
-        {/* Use-case strip with rotating phrases */}
+        {/* Use-case strip with rotating phrases — matches 5P card surface */}
         <div
-          className="mt-14 mx-auto max-w-5xl rounded-2xl border border-border bg-surface-2/60 px-6 py-5 sm:px-8 sm:py-6 text-center transition-all duration-700"
+          className="mt-14 mx-auto max-w-5xl rounded-2xl border border-border-strong bg-card px-8 py-7 sm:px-10 sm:py-8 text-center shadow-sm transition-all duration-700"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0)" : "translateY(16px)",
             transitionDelay: "700ms",
           }}
         >
-          <p className="text-[14px] sm:text-[15.5px] leading-[1.7] text-foreground/85">
+          <p className="text-[16px] sm:text-[18px] leading-[1.7] text-foreground">
             From{" "}
-            <span className="relative inline-flex align-baseline h-[1.4em] min-w-[10.5ch] sm:min-w-[12ch] overflow-hidden text-left">
+            <span className="relative inline-block align-baseline text-left whitespace-nowrap">
+              {/* Invisible sizer reserves baseline-correct width for the longest word */}
+              <span className="invisible font-semibold">retirement planning</span>
               {[
                 "retirement planning",
                 "child education",
@@ -3027,17 +3029,17 @@ function FivePsFramework() {
               ].map((word, i) => (
                 <span
                   key={word}
-                  className="fivep-rotator absolute left-0 top-0 whitespace-nowrap font-semibold text-primary"
+                  className="fivep-rotator absolute left-0 top-0 font-semibold text-primary"
                   style={{ animationDelay: `${i * 2}s` }}
                 >
                   {word}
                 </span>
               ))}
             </span>
-            , the <span className="font-semibold text-foreground">5P Framework</span> keeps every investing journey{" "}
-            <span className="font-semibold text-foreground">structured</span>,{" "}
-            <span className="font-semibold text-foreground">personalised</span>, and{" "}
-            <span className="font-semibold text-foreground">goal-led</span>.
+            , the <span className="font-semibold">5P Framework</span> keeps every investing journey{" "}
+            <span className="font-semibold">structured</span>,{" "}
+            <span className="font-semibold">personalised</span>, and{" "}
+            <span className="font-semibold">goal-led</span>.
           </p>
         </div>
       </div>
