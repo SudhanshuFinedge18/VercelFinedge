@@ -222,7 +222,7 @@
 
 /* 5P rotating word — soft 3D card flip */
 @keyframes fivep-flip-in {
-  0%   { opacity: 0; transform: rotateX(-80deg) translateY(-2px); }
+  0%   { opacity: 0; transform: rotateX(80deg) translateY(2px); }
   50%  { opacity: 1; }
   100% { opacity: 1; transform: rotateX(0deg) translateY(0); }
 }
