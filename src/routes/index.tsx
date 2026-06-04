@@ -3058,7 +3058,7 @@ function FivePsFramework() {
                   "1px solid color-mix(in oklab, var(--secondary) 22%, transparent)",
                 borderRadius: "8px",
                 padding: "2px 10px",
-                animation: "fivep-flip-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both",
+                animation: "fivep-flip-in 1600ms cubic-bezier(0.22, 1, 0.36, 1) both",
                 transformOrigin: "center",
                 transformStyle: "preserve-3d",
               }}
