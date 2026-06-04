@@ -3498,83 +3498,64 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-8 grid items-center gap-4 lg:grid-cols-[64px_260px_minmax(0,1fr)] lg:gap-0">
-          {/* Thumbnail rail — small, muted, close to active portrait */}
+        <div className="mt-8 grid items-center gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-0">
+          {/* Unified portrait stack — active sits inline, expanded ~2x */}
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="flex justify-center gap-3 overflow-x-auto pb-2 lg:flex-col lg:items-center lg:justify-center lg:gap-4 lg:overflow-visible lg:pb-0 lg:pr-2"
+            className="relative flex justify-center lg:z-20 lg:justify-end lg:translate-x-10"
           >
-            {INDUSTRY_LEADERS.map((l, i) => {
-              const isActive = i === active;
-              if (isActive) return null;
-              return (
-                <button
-                  key={i}
-                  role="tab"
-                  aria-selected={false}
-                  aria-controls="leader-quote-panel"
-                  onClick={() => setActive(i)}
-                  aria-label={`Show quote from ${l.name}`}
-                  className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border/60 opacity-55 shadow-sm transition-all duration-300 hover:opacity-100 hover:scale-110 hover:border-primary/50"
-                >
-                  {l.photo && (
-                    <img
-                      src={l.photo}
-                      alt={l.name}
-                      loading="lazy"
-                      decoding="async"
-                      width={120}
-                      height={120}
-                      className="h-full w-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active large portrait — dominant, overlaps card on desktop */}
-          <div className="relative flex justify-center lg:justify-end lg:z-20 lg:translate-x-12">
-            {/* soft brand glow behind portrait */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -z-10 mx-auto h-[260px] w-[220px] rounded-[2rem] blur-2xl opacity-60 sm:h-[300px] sm:w-[240px] lg:h-[340px] lg:w-[260px]"
-              style={{
-                background:
-                  "radial-gradient(60% 60% at 50% 40%, color-mix(in oklab, var(--primary) 35%, transparent) 0%, transparent 70%)",
-              }}
-            />
-            <div
-              key={`portrait-${active}`}
-              className="relative h-[260px] w-[210px] overflow-hidden rounded-[1.75rem] bg-white p-1.5 sm:h-[300px] sm:w-[240px] lg:h-[340px] lg:w-[260px] animate-in fade-in zoom-in-95 duration-500"
-              style={{
-                boxShadow:
-                  "0 30px 80px -20px color-mix(in oklab, var(--secondary) 45%, transparent), 0 10px 30px -8px color-mix(in oklab, var(--primary) 30%, transparent)",
-              }}
-            >
-              <div className="relative h-full w-full overflow-hidden rounded-[1.4rem]">
-                {leader.photo && (
-                  <img
-                    src={leader.photo}
-                    alt={leader.name}
-                    width={560}
-                    height={720}
-                    className="h-full w-full object-cover object-top"
-                  />
-                )}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 rounded-[1.4rem] ring-1 ring-inset ring-white/40"
-                />
-                {/* subtle bottom gradient for editorial feel */}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/15 to-transparent"
-                />
-              </div>
+            <div className="flex flex-row items-center gap-3 lg:flex-col lg:gap-4">
+              {INDUSTRY_LEADERS.map((l, i) => {
+                const isActive = i === active;
+                return (
+                  <button
+                    key={i}
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="leader-quote-panel"
+                    onClick={() => setActive(i)}
+                    aria-label={`Show quote from ${l.name}`}
+                    className={[
+                      "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
+                      isActive
+                        ? "h-[150px] w-[120px] rounded-[1.4rem] p-1.5 ring-2 ring-primary/70 sm:h-[180px] sm:w-[150px] lg:h-[220px] lg:w-[180px]"
+                        : "h-[68px] w-[68px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[84px] lg:w-[84px]",
+                    ].join(" ")}
+                    style={
+                      isActive
+                        ? {
+                            boxShadow:
+                              "0 24px 60px -18px color-mix(in oklab, var(--secondary) 45%, transparent), 0 8px 24px -8px color-mix(in oklab, var(--primary) 30%, transparent)",
+                          }
+                        : {
+                            boxShadow:
+                              "0 4px 12px -4px color-mix(in oklab, var(--secondary) 25%, transparent)",
+                          }
+                    }
+                  >
+                    {l.photo && (
+                      <img
+                        src={l.photo}
+                        alt={l.name}
+                        loading="lazy"
+                        decoding="async"
+                        width={400}
+                        height={500}
+                        className={[
+                          "h-full w-full object-cover object-top transition-all duration-500",
+                          isActive
+                            ? "rounded-[1.1rem]"
+                            : "rounded-xl grayscale group-hover:grayscale-0",
+                        ].join(" ")}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
+
 
           {/* Featured quote card — wide & short, frosted editorial */}
           <article
