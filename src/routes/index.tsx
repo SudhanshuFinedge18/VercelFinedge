@@ -187,12 +187,22 @@ function Hero() {
   );
 }
 
+import media1 from "@/assets/media/media-1.svg.asset.json";
+import media2 from "@/assets/media/media-2.svg.asset.json";
+import media3 from "@/assets/media/media-3.svg.asset.json";
+import media4 from "@/assets/media/media-4.svg.asset.json";
+import media5 from "@/assets/media/media-5.svg.asset.json";
+import media6 from "@/assets/media/media-6.svg.asset.json";
+import media7 from "@/assets/media/media-7.svg.asset.json";
+
 const FEATURED_OUTLETS = [
-  { name: "News18" },
-  { name: "Khaleej Times" },
-  { name: "Business Standard" },
-  { name: "CNBC TV18" },
-  { name: "Moneycontrol" },
+  { name: "News18", src: media1.url },
+  { name: "Khaleej Times", src: media2.url },
+  { name: "Business Standard", src: media3.url },
+  { name: "CNBC TV18", src: media4.url },
+  { name: "Moneycontrol", src: media5.url },
+  { name: "Featured media 6", src: media6.url },
+  { name: "Featured media 7", src: media7.url },
 ];
 
 function FeaturedInStrip() {
@@ -206,12 +216,13 @@ function FeaturedInStrip() {
         <div className="recognitions-mask relative flex-1 overflow-hidden">
           <div className="recognitions-track flex w-max items-center gap-10 sm:gap-14">
             {items.map((item, i) => (
-              <div
+              <img
                 key={`${item.name}-${i}`}
-                className="flex h-8 shrink-0 items-center font-display text-base font-semibold tracking-tight text-foreground/70 transition-colors hover:text-foreground sm:text-lg"
-              >
-                {item.name}
-              </div>
+                src={item.src}
+                alt={item.name}
+                loading="lazy"
+                className="h-10 w-auto shrink-0 object-contain opacity-80 transition-opacity hover:opacity-100 sm:h-12"
+              />
             ))}
           </div>
         </div>
