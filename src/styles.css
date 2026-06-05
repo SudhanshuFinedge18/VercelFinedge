@@ -563,3 +563,17 @@
 @media (prefers-reduced-motion: reduce) {
   .review-carousel-track { animation: none !important; }
 }
+
+@keyframes featured-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.featured-marquee-track {
+  animation: featured-marquee 30s linear infinite;
+}
+.featured-marquee:hover .featured-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-marquee-track { animation: none !important; }
+}
