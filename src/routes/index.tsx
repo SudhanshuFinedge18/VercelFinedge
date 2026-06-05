@@ -565,55 +565,58 @@ function BionicArcTransition() {
     <div
       ref={wrapRef}
       aria-hidden
-      className="relative w-full overflow-hidden bg-background"
-      style={{ height: "clamp(140px, 18vw, 240px)" }}
+      className="pointer-events-none absolute inset-x-0 z-[1]"
+      style={{
+        top: "calc(-1 * clamp(120px, 16vw, 200px))",
+        height: "clamp(240px, 32vw, 380px)",
+      }}
     >
       {/* Soft radial glow behind the curve */}
       <div
         ref={glowRef}
-        className="pointer-events-none absolute left-1/2 bottom-0 -z-0 will-change-transform"
+        className="pointer-events-none absolute left-1/2 will-change-transform"
         style={{
+          bottom: "30%",
           width: "min(1200px, 110%)",
-          height: "320px",
+          height: "360px",
           transform: "translate(-50%, 0)",
           background:
             "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 72%)",
-          filter: "blur(8px)",
+          filter: "blur(10px)",
           opacity: 0.55,
           transition: "opacity 400ms ease-out",
         }}
       />
 
-      {/* The horizon arc — fills with Fold 3's top color so Fold 3 visually emerges from behind it */}
+      {/* The horizon arc — Fold 3's surface curves up into Fold 2 */}
       <div
         ref={arcRef}
-        className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
-        style={{ height: "100%" }}
+        className="pointer-events-none absolute inset-0 will-change-transform"
       >
         <svg
-          viewBox="0 0 1440 240"
+          viewBox="0 0 1440 380"
           preserveAspectRatio="none"
           className="absolute inset-0 h-full w-full"
         >
           <defs>
             <linearGradient id="arc-fill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#fafbfc" />
-              <stop offset="100%" stopColor="#f3f5f8" />
+              <stop offset="100%" stopColor="#fafbfc" />
             </linearGradient>
             <linearGradient id="arc-stroke" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="rgba(46,140,90,0)" />
-              <stop offset="50%" stopColor="rgba(46,140,90,0.35)" />
+              <stop offset="50%" stopColor="rgba(46,140,90,0.32)" />
               <stop offset="100%" stopColor="rgba(46,140,90,0)" />
             </linearGradient>
           </defs>
-          {/* Large rising arc — concave-up horizon */}
+          {/* Fold 3's surface rising up — concave arc */}
           <path
-            d="M 0 240 L 0 150 Q 720 -40 1440 150 L 1440 240 Z"
+            d="M 0 380 L 0 220 Q 720 30 1440 220 L 1440 380 Z"
             fill="url(#arc-fill)"
           />
           {/* Crisp 1px highlight along the arc edge */}
           <path
-            d="M 0 150 Q 720 -40 1440 150"
+            d="M 0 220 Q 720 30 1440 220"
             fill="none"
             stroke="url(#arc-stroke)"
             strokeWidth="1"
