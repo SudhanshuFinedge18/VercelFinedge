@@ -180,56 +180,13 @@ function Hero() {
           ))}
         </dl>
 
-        <FeaturedInStrip />
+        
 
       </div>
     </section>
   );
 }
 
-import media1 from "@/assets/media/media-1.svg.asset.json";
-import media2 from "@/assets/media/media-2.svg.asset.json";
-import media3 from "@/assets/media/media-3.svg.asset.json";
-import media4 from "@/assets/media/media-4.svg.asset.json";
-import media5 from "@/assets/media/media-5.svg.asset.json";
-import media6 from "@/assets/media/media-6.svg.asset.json";
-import media7 from "@/assets/media/media-7.svg.asset.json";
-
-const FEATURED_OUTLETS = [
-  { name: "News18", src: media1.url },
-  { name: "Khaleej Times", src: media2.url },
-  { name: "Business Standard", src: media3.url },
-  { name: "CNBC TV18", src: media4.url },
-  { name: "Moneycontrol", src: media5.url },
-  { name: "Featured media 6", src: media6.url },
-  { name: "Featured media 7", src: media7.url },
-];
-
-function FeaturedInStrip() {
-  const items = [...FEATURED_OUTLETS, ...FEATURED_OUTLETS, ...FEATURED_OUTLETS];
-  return (
-    <div className="mt-16 border-y border-border py-12 sm:py-16">
-      <div className="flex items-center gap-8 sm:gap-14">
-        <span className="shrink-0 font-display text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
-          Featured In
-        </span>
-        <div className="recognitions-mask relative flex-1 overflow-hidden">
-          <div className="recognitions-track flex w-max items-center gap-14 sm:gap-20">
-            {items.map((item, i) => (
-              <img
-                key={`${item.name}-${i}`}
-                src={item.src}
-                alt={item.name}
-                className="h-auto w-32 shrink-0 object-contain sm:w-44"
-                style={{ transform: 'scale(3)', transformOrigin: 'center center' }}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 
 function AnimatedCounter({
