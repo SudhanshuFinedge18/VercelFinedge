@@ -181,20 +181,12 @@ function Hero() {
         </dl>
 
         <div className="mt-14 border-t border-border pt-8">
-          <div className="featured-marquee group relative overflow-hidden">
-            <div className="featured-marquee-track flex w-max gap-16 pr-16">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <img
-                  key={i}
-                  src={featuredInImage.url}
-                  alt={i === 0 ? "Featured in News18, Khaleej Times, Business Standard, CNBC TV18, and Moneycontrol" : ""}
-                  aria-hidden={i === 0 ? undefined : true}
-                  className="h-10 max-w-none flex-shrink-0 object-contain opacity-90 sm:h-12"
-                  loading="lazy"
-                />
-              ))}
-            </div>
-          </div>
+          <img
+            src={featuredInImage.url}
+            alt="Featured in News18, Khaleej Times, Business Standard, CNBC TV18, and Moneycontrol"
+            className="mx-auto h-10 w-full max-w-5xl object-contain opacity-90 sm:h-12"
+            loading="lazy"
+          />
         </div>
 
       </div>
