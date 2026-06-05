@@ -31,6 +31,7 @@ import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
 import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
 import trademarkTmIcon from "@/assets/trademark-tm.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
+import featuredInImage from "@/assets/featured-in.png.asset.json";
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
@@ -178,6 +179,15 @@ function Hero() {
             </div>
           ))}
         </dl>
+
+        <div className="mt-14 border-t border-border pt-8">
+          <img
+            src={featuredInImage.url}
+            alt="Featured in News18, Khaleej Times, Business Standard, CNBC TV18, and Moneycontrol"
+            className="mx-auto h-10 w-full max-w-5xl object-contain opacity-90 sm:h-12"
+            loading="lazy"
+          />
+        </div>
 
       </div>
     </section>
