@@ -457,7 +457,7 @@ function ProblemSection() {
   }, []);
 
   return (
-    <section className="border-b border-border bg-background">
+    <section className="bg-background">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <div
           ref={wrapRef}
