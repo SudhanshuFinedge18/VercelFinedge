@@ -208,7 +208,7 @@ const FEATURED_OUTLETS = [
 function FeaturedInStrip() {
   const items = [...FEATURED_OUTLETS, ...FEATURED_OUTLETS, ...FEATURED_OUTLETS];
   return (
-    <div className="mt-16 border-y border-border py-8">
+    <div className="mt-16 border-y border-border py-12 sm:py-16">
       <div className="flex items-center gap-8 sm:gap-14">
         <span className="shrink-0 font-display text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
           Featured In
