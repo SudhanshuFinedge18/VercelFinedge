@@ -209,8 +209,9 @@ function FeaturedInStrip() {
       aria-label="Featured in"
       className="relative z-10 border-y border-border/70 bg-white"
     >
-      <div className="mx-auto flex min-h-[140px] max-w-7xl flex-col items-stretch gap-4 px-5 py-6 sm:min-h-[170px] sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-7 lg:min-h-[190px]">
-        <h2 className="flex-none font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+      <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3 px-5 py-3 sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-4">
+        <h2 className="flex-none font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
+
           Featured In
         </h2>
         <div
@@ -230,7 +231,7 @@ function FeaturedInStrip() {
                 <img
                   src={logo.src}
                   alt={i >= FEATURED_IN.length ? "" : logo.name}
-                  className="h-20 w-auto max-w-[260px] object-contain sm:h-24 lg:h-28"
+                  className="h-10 w-auto max-w-[160px] object-contain sm:h-12 lg:h-14"
                   loading="lazy"
                   draggable={false}
                 />
@@ -3335,15 +3336,7 @@ function GoogleReviewsSection() {
           {/* Left — heading + stat */}
           <div className="flex flex-col justify-center">
             <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%)",
-                }}
-              >
-                Google Reviews
-              </span>
+              Google Reviews
               <br />
               from Our Clients
             </h2>
