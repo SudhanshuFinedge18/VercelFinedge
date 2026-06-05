@@ -219,13 +219,17 @@ function FeaturedInStrip() {
             style={{ animation: "marquee 32s linear infinite" }}
           >
             {loop.map((logo, i) => (
-              <img
+              <div
                 key={`${logo.name}-${i}`}
-                src={logo.src}
-                alt={logo.name}
-                className="h-16 w-auto flex-none object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0 sm:h-20 lg:h-24"
-                loading="lazy"
-              />
+                className="flex h-16 w-[140px] flex-none items-center justify-center sm:h-20 sm:w-[180px] lg:h-24 lg:w-[220px]"
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  className="max-h-full max-w-full object-contain opacity-95 transition hover:opacity-100"
+                  loading="lazy"
+                />
+              </div>
             ))}
           </div>
         </div>
