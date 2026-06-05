@@ -180,7 +180,7 @@ function Hero() {
           ))}
         </dl>
 
-        <FeaturedInStrip />
+        
 
       </div>
     </section>
