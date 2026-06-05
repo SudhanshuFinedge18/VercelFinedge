@@ -216,12 +216,12 @@ function FeaturedInStrip() {
         <div className="recognitions-mask relative flex-1 overflow-hidden">
           <div className="recognitions-track flex w-max items-center gap-14 sm:gap-20">
             {items.map((item, i) => (
-              <img
+              <span
                 key={`${item.name}-${i}`}
-                src={item.src}
-                alt={item.name}
-                className="h-auto w-52 shrink-0 object-contain transition-opacity hover:opacity-80 sm:w-72"
-              />
+                className="shrink-0 text-2xl font-bold text-foreground sm:text-3xl"
+              >
+                {item.name}
+              </span>
             ))}
           </div>
         </div>
