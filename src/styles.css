@@ -545,3 +545,21 @@
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
+
+@keyframes review-pair-swipe {
+  0%, 31%    { transform: translateX(0); }
+  43%, 74%   { transform: translateX(-33.333333%); }
+  86%, 100%  { transform: translateX(-66.666667%); }
+}
+
+.review-carousel-track {
+  animation: review-pair-swipe 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+.review-carousel-mask:hover .review-carousel-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-carousel-track { animation: none !important; }
+}
