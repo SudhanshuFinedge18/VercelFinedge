@@ -220,7 +220,7 @@ function FeaturedInStrip() {
                 key={`${item.name}-${i}`}
                 src={item.src}
                 alt={item.name}
-                className="h-32 w-auto shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-40"
+                className="h-auto w-40 shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:w-52"
               />
             ))}
           </div>
