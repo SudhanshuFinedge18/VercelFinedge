@@ -180,11 +180,46 @@ function Hero() {
           ))}
         </dl>
 
+        <FeaturedInStrip />
 
       </div>
     </section>
   );
 }
+
+const FEATURED_OUTLETS = [
+  { name: "News18" },
+  { name: "Khaleej Times" },
+  { name: "Business Standard" },
+  { name: "CNBC TV18" },
+  { name: "Moneycontrol" },
+];
+
+function FeaturedInStrip() {
+  const items = [...FEATURED_OUTLETS, ...FEATURED_OUTLETS, ...FEATURED_OUTLETS];
+  return (
+    <div className="mt-14 border-t border-border pt-6">
+      <div className="flex items-center gap-5 sm:gap-7">
+        <span className="shrink-0 font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">
+          Featured In
+        </span>
+        <div className="recognitions-mask relative flex-1 overflow-hidden">
+          <div className="recognitions-track flex w-max items-center gap-10 sm:gap-14">
+            {items.map((item, i) => (
+              <div
+                key={`${item.name}-${i}`}
+                className="flex h-8 shrink-0 items-center font-display text-base font-semibold tracking-tight text-foreground/70 transition-colors hover:text-foreground sm:text-lg"
+              >
+                {item.name}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 function AnimatedCounter({
   to,
