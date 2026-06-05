@@ -225,13 +225,13 @@ function FeaturedInStrip() {
             {loop.map((logo, i) => (
               <li
                 key={`${logo.name}-${i}`}
-                className="flex flex-none items-center justify-center"
+                className="flex flex-none items-center justify-center transition-transform duration-300 ease-out hover:-translate-y-0.5"
                 aria-hidden={i >= FEATURED_IN.length ? true : undefined}
               >
                 <img
                   src={logo.src}
                   alt={i >= FEATURED_IN.length ? "" : logo.name}
-                  className="h-16 w-auto max-w-[260px] object-contain sm:h-20 lg:h-24"
+                  className="h-20 w-auto max-w-[300px] object-contain opacity-95 saturate-[1.15] contrast-[1.05] transition-all duration-300 ease-out hover:scale-[1.06] hover:opacity-100 hover:saturate-150 sm:h-24 lg:h-28"
                   loading="lazy"
                   draggable={false}
                 />
