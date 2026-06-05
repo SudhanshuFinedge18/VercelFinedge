@@ -517,7 +517,116 @@ function ProblemSection() {
   );
 }
 
+/* ---- 2 → 3 curved scroll transition (Dezerv-style horizon arc) ---- */
+
+function BionicArcTransition() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const arcRef = useRef<HTMLDivElement | null>(null);
+  const glowRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const arc = arcRef.current;
+    const glow = glowRef.current;
+    if (!wrap || !arc || !glow) return;
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // progress: 0 when wrap bottom hits viewport bottom, 1 when wrap top reaches viewport top
+      const total = rect.height + vh;
+      const passed = vh - rect.top;
+      let p = passed / total;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - p, 3);
+      const lift = eased * 90; // px lift
+      arc.style.transform = `translate3d(0, ${-lift}px, 0)`;
+      glow.style.transform = `translate3d(-50%, ${-lift * 0.6}px, 0)`;
+      glow.style.opacity = String(0.55 + eased * 0.35);
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={wrapRef}
+      aria-hidden
+      className="relative w-full overflow-hidden bg-background"
+      style={{ height: "clamp(140px, 18vw, 240px)" }}
+    >
+      {/* Soft radial glow behind the curve */}
+      <div
+        ref={glowRef}
+        className="pointer-events-none absolute left-1/2 bottom-0 -z-0 will-change-transform"
+        style={{
+          width: "min(1200px, 110%)",
+          height: "320px",
+          transform: "translate(-50%, 0)",
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 72%)",
+          filter: "blur(8px)",
+          opacity: 0.55,
+          transition: "opacity 400ms ease-out",
+        }}
+      />
+
+      {/* The horizon arc — fills with Fold 3's top color so Fold 3 visually emerges from behind it */}
+      <div
+        ref={arcRef}
+        className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
+        style={{ height: "100%" }}
+      >
+        <svg
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="arc-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fafbfc" />
+              <stop offset="100%" stopColor="#f3f5f8" />
+            </linearGradient>
+            <linearGradient id="arc-stroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="rgba(46,140,90,0)" />
+              <stop offset="50%" stopColor="rgba(46,140,90,0.35)" />
+              <stop offset="100%" stopColor="rgba(46,140,90,0)" />
+            </linearGradient>
+          </defs>
+          {/* Large rising arc — concave-up horizon */}
+          <path
+            d="M 0 240 L 0 150 Q 720 -40 1440 150 L 1440 240 Z"
+            fill="url(#arc-fill)"
+          />
+          {/* Crisp 1px highlight along the arc edge */}
+          <path
+            d="M 0 150 Q 720 -40 1440 150"
+            fill="none"
+            stroke="url(#arc-stroke)"
+            strokeWidth="1"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- 3. Bionic Model ---------------- */
+
 
 const BIONIC_LAYERS = [
   {
