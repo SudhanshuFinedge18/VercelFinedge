@@ -3257,6 +3257,7 @@ function GoogleReviewsSection() {
 
   return (
     <section
+      id="google-reviews"
       className="border-b border-border bg-surface/40"
       itemScope
       itemType="https://schema.org/Organization"
