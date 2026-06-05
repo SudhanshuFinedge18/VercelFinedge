@@ -221,7 +221,7 @@ function FeaturedInStrip() {
                 src={item.src}
                 alt={item.name}
                 loading="lazy"
-                className="h-9 w-auto shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-10"
+                className="h-14 w-auto shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-20"
               />
             ))}
           </div>
