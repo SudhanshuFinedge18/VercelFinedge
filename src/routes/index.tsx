@@ -3034,7 +3034,13 @@ function FivePsFramework() {
     <section ref={sectionRef} className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div
+          className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(20px)",
+          }}
+        >
           <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">
             Our Investing Philosophy
           </div>
@@ -3049,6 +3055,7 @@ function FivePsFramework() {
             <span className="highlight-pulse">no product pushing</span>.
           </p>
         </div>
+
 
         {/* Desktop / tablet: overlapping squares */}
         <div className="mt-16 hidden md:block">
