@@ -31,7 +31,7 @@ import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
 import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
 import trademarkTmIcon from "@/assets/trademark-tm.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
-import featuredInImage from "@/assets/featured-in.png.asset.json";
+
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
