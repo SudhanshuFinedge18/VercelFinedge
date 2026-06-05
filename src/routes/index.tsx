@@ -208,20 +208,20 @@ const FEATURED_OUTLETS = [
 function FeaturedInStrip() {
   const items = [...FEATURED_OUTLETS, ...FEATURED_OUTLETS, ...FEATURED_OUTLETS];
   return (
-    <div className="mt-14 border-t border-border pt-6">
-      <div className="flex items-center gap-5 sm:gap-7">
-        <span className="shrink-0 font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">
+    <div className="mt-16 border-t border-border pt-8">
+      <div className="flex items-center gap-5 sm:gap-8">
+        <span className="shrink-0 font-display text-sm uppercase tracking-[0.22em] text-muted-foreground">
           Featured In
         </span>
         <div className="recognitions-mask relative flex-1 overflow-hidden">
-          <div className="recognitions-track flex w-max items-center gap-10 sm:gap-14">
+          <div className="recognitions-track flex w-max items-center gap-12 sm:gap-16">
             {items.map((item, i) => (
               <img
                 key={`${item.name}-${i}`}
                 src={item.src}
                 alt={item.name}
                 loading="lazy"
-                className="h-10 w-auto shrink-0 object-contain opacity-80 transition-opacity hover:opacity-100 sm:h-12"
+                className="h-14 w-auto shrink-0 object-contain opacity-80 transition-opacity hover:opacity-100 sm:h-16"
               />
             ))}
           </div>
