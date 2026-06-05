@@ -215,7 +215,7 @@ function FeaturedInStrip() {
         </p>
         <div className="recognitions-mask overflow-hidden">
           <div
-            className="recognitions-track flex w-max items-center gap-12 sm:gap-16"
+            className="recognitions-track flex w-max items-center gap-16 sm:gap-20 lg:gap-24"
             style={{ animation: "marquee 32s linear infinite" }}
           >
             {loop.map((logo, i) => (
@@ -223,7 +223,7 @@ function FeaturedInStrip() {
                 key={`${logo.name}-${i}`}
                 src={logo.src}
                 alt={logo.name}
-                className="h-12 w-auto flex-none object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0 sm:h-14"
+                className="h-16 w-auto flex-none object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0 sm:h-20 lg:h-24"
                 loading="lazy"
               />
             ))}
