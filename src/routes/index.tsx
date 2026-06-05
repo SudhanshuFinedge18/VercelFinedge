@@ -180,6 +180,15 @@ function Hero() {
           ))}
         </dl>
 
+        <div className="mt-14 border-t border-border pt-8">
+          <img
+            src={featuredInImage.url}
+            alt="Featured in News18, Khaleej Times, Business Standard, CNBC TV18, and Moneycontrol"
+            className="mx-auto h-10 w-full max-w-5xl object-contain opacity-90 sm:h-12"
+            loading="lazy"
+          />
+        </div>
+
       </div>
     </section>
   );
