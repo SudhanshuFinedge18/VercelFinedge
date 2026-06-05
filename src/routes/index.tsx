@@ -231,7 +231,7 @@ function FeaturedInStrip() {
                 <img
                   src={logo.src}
                   alt={i >= FEATURED_IN.length ? "" : logo.name}
-                  className="h-10 w-auto max-w-[160px] object-contain sm:h-12 lg:h-14"
+                  className="h-14 w-auto max-w-[220px] object-contain sm:h-16 lg:h-20"
                   loading="lazy"
                   draggable={false}
                 />
