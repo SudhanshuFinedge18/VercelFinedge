@@ -203,35 +203,28 @@ const FEATURED_IN = [
 ];
 
 function FeaturedInStrip() {
-  const loop = [...FEATURED_IN, ...FEATURED_IN];
   return (
     <section
       aria-label="Featured in"
-      className="relative z-10 border-y border-border/70 bg-white/60 backdrop-blur-sm"
+      className="relative z-10 border-y border-border/70 bg-white"
     >
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
-        <p className="mb-5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-          Featured in
-        </p>
-        <div className="recognitions-mask overflow-hidden">
-          <div
-            className="recognitions-track flex w-max items-center gap-16 sm:gap-20 lg:gap-24"
-            style={{ animation: "marquee 32s linear infinite" }}
-          >
-            {loop.map((logo, i) => (
-              <div
-                key={`${logo.name}-${i}`}
-                className="flex h-16 w-[140px] flex-none items-center justify-center sm:h-20 sm:w-[180px] lg:h-24 lg:w-[220px]"
-              >
+      <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-4 sm:gap-10 sm:px-8 sm:py-5">
+        <h2 className="flex-none font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          Featured In
+        </h2>
+        <div className="flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex min-w-max items-center justify-between gap-8 sm:gap-12 lg:gap-16">
+            {FEATURED_IN.map((logo) => (
+              <li key={logo.name} className="flex flex-none items-center justify-center">
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className="max-h-full max-w-full object-contain opacity-95 transition hover:opacity-100"
+                  className="h-8 w-auto max-w-[140px] object-contain sm:h-10 lg:h-11"
                   loading="lazy"
                 />
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
