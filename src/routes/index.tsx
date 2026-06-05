@@ -180,8 +180,55 @@ function Hero() {
           ))}
         </dl>
 
-        
+      </div>
+      <FeaturedInStrip />
+    </section>
+  );
+}
 
+import khaleejTimes from "@/assets/press/khaleej-times.png.asset.json";
+import businessStandard from "@/assets/press/business-standard.png.asset.json";
+import cnbcTv18 from "@/assets/press/cnbc-tv18.png.asset.json";
+import moneycontrol from "@/assets/press/moneycontrol.png.asset.json";
+import bwBusinessworld from "@/assets/press/bw-businessworld.png.asset.json";
+import news18 from "@/assets/press/news18.png.asset.json";
+
+const FEATURED_IN = [
+  { name: "Khaleej Times", src: khaleejTimes.url },
+  { name: "Business Standard", src: businessStandard.url },
+  { name: "CNBC TV18", src: cnbcTv18.url },
+  { name: "Moneycontrol", src: moneycontrol.url },
+  { name: "BW Businessworld", src: bwBusinessworld.url },
+  { name: "News18", src: news18.url },
+];
+
+function FeaturedInStrip() {
+  const loop = [...FEATURED_IN, ...FEATURED_IN];
+  return (
+    <section
+      aria-label="Featured in"
+      className="relative z-10 border-y border-border/70 bg-white/60 backdrop-blur-sm"
+    >
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+        <p className="mb-5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+          Featured in
+        </p>
+        <div className="recognitions-mask overflow-hidden">
+          <div
+            className="recognitions-track flex w-max items-center gap-12 sm:gap-16"
+            style={{ animation: "marquee 32s linear infinite" }}
+          >
+            {loop.map((logo, i) => (
+              <img
+                key={`${logo.name}-${i}`}
+                src={logo.src}
+                alt={logo.name}
+                className="h-12 w-auto flex-none object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0 sm:h-14"
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
