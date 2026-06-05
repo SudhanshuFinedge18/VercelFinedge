@@ -116,6 +116,7 @@ function HomePage() {
       <main id="main">
         <Hero />
         <ProblemSection />
+        <BionicArcTransition />
         <OperatingModel />
         <FivePsFramework />
         <GoogleReviewsSection />
