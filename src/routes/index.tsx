@@ -3034,7 +3034,13 @@ function FivePsFramework() {
     <section ref={sectionRef} className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div
+          className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(20px)",
+          }}
+        >
           <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">
             Our Investing Philosophy
           </div>
@@ -3049,6 +3055,7 @@ function FivePsFramework() {
             <span className="highlight-pulse">no product pushing</span>.
           </p>
         </div>
+
 
         {/* Desktop / tablet: overlapping squares */}
         <div className="mt-16 hidden md:block">
@@ -3213,28 +3220,37 @@ function FivePCircle({
   // visible inside the safe area.
   const padX = isLast ? "pl-[10%] pr-[10%]" : "pl-[8%] pr-[22%]";
   return (
-    <div className="relative aspect-square w-full">
+    <div className="group relative aspect-square w-full cursor-default">
       {/* Square */}
       <div
-        className="absolute inset-0 rounded-2xl border border-border bg-card"
+        className="absolute inset-0 rounded-2xl border border-border bg-card transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent"
         style={{
           boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
         }}
       />
+      {/* Glow on hover */}
+      <div
+        aria-hidden
+        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          boxShadow: `0 24px 60px -18px ${tint}cc, 0 0 0 1.5px ${tint}99 inset, inset 0 0 80px ${tint}55`,
+        }}
+      />
       {/* Content */}
-      <div className={`absolute inset-0 flex flex-col items-center justify-center text-center ${padX}`}>
-        <div className="text-[11px] font-semibold tracking-[0.2em] text-primary">
+      <div className={`absolute inset-0 flex flex-col items-center justify-center text-center transition-transform duration-500 ease-out group-hover:-translate-y-1 ${padX}`}>
+        <div className="text-[11px] font-semibold tracking-[0.2em] text-primary transition-transform duration-500 group-hover:scale-110">
           {p.n}
         </div>
         <h3 className="mt-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:text-lg lg:text-xl">
           {p.title}
         </h3>
-        <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong" />
+        <span aria-hidden className="mt-2 block h-px w-8 bg-border-strong transition-all duration-500 group-hover:w-14 group-hover:bg-primary" />
         <p className="mt-2.5 text-[12.5px] leading-[1.55] text-foreground sm:text-[13px] lg:text-[13.5px]">
           {p.body}
         </p>
       </div>
     </div>
+
   );
 }
 
