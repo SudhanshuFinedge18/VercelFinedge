@@ -563,3 +563,23 @@
 @media (prefers-reduced-motion: reduce) {
   .review-carousel-track { animation: none !important; }
 }
+
+@keyframes featured-in-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.featured-in-track {
+  animation: featured-in-scroll 40s linear infinite;
+  will-change: transform;
+}
+.featured-in-mask:hover .featured-in-track,
+.featured-in-track:hover {
+  animation-play-state: paused;
+}
+.featured-in-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-in-track { animation: none !important; }
+}

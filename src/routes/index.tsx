@@ -203,24 +203,36 @@ const FEATURED_IN = [
 ];
 
 function FeaturedInStrip() {
+  const loop = [...FEATURED_IN, ...FEATURED_IN];
   return (
     <section
       aria-label="Featured in"
       className="relative z-10 border-y border-border/70 bg-white"
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-4 sm:gap-10 sm:px-8 sm:py-5">
-        <h2 className="flex-none font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+      <div className="mx-auto flex min-h-[140px] max-w-7xl flex-col items-stretch gap-4 px-5 py-6 sm:min-h-[170px] sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-7 lg:min-h-[190px]">
+        <h2 className="flex-none font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           Featured In
         </h2>
-        <div className="flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <ul className="flex min-w-max items-center justify-between gap-8 sm:gap-12 lg:gap-16">
-            {FEATURED_IN.map((logo) => (
-              <li key={logo.name} className="flex flex-none items-center justify-center">
+        <div
+          className="featured-in-mask group relative flex-1 overflow-hidden"
+          aria-hidden="false"
+        >
+          <ul
+            className="featured-in-track flex w-max items-center gap-16 sm:gap-20 lg:gap-24"
+            role="list"
+          >
+            {loop.map((logo, i) => (
+              <li
+                key={`${logo.name}-${i}`}
+                className="flex flex-none items-center justify-center"
+                aria-hidden={i >= FEATURED_IN.length ? true : undefined}
+              >
                 <img
                   src={logo.src}
-                  alt={logo.name}
-                  className="h-8 w-auto max-w-[140px] object-contain sm:h-10 lg:h-11"
+                  alt={i >= FEATURED_IN.length ? "" : logo.name}
+                  className="h-20 w-auto max-w-[260px] object-contain sm:h-24 lg:h-28"
                   loading="lazy"
+                  draggable={false}
                 />
               </li>
             ))}
