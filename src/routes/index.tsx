@@ -1216,7 +1216,9 @@ function OperatingModel() {
   const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+    <section className="relative border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb] [overflow:clip_visible] [clip-path:inset(-200px_0_0_0)]">
+      {/* Curved top — Fold 3 reaches up into Fold 2 */}
+      <BionicArcTransition />
       {/* Subtle flowing wave-grid background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <svg
