@@ -208,7 +208,7 @@ const FEATURED_OUTLETS = [
 function FeaturedInStrip() {
   const items = [...FEATURED_OUTLETS, ...FEATURED_OUTLETS, ...FEATURED_OUTLETS];
   return (
-    <div className="mt-16 border-y border-border py-8">
+    <div className="mt-16 border-y border-border py-12 sm:py-16">
       <div className="flex items-center gap-8 sm:gap-14">
         <span className="shrink-0 font-display text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
           Featured In
@@ -220,8 +220,8 @@ function FeaturedInStrip() {
                 key={`${item.name}-${i}`}
                 src={item.src}
                 alt={item.name}
-                loading="lazy"
-                className="h-14 w-auto shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-20"
+                className="h-auto w-32 shrink-0 object-contain sm:w-44"
+                style={{ transform: 'scale(3)', transformOrigin: 'center center' }}
               />
             ))}
           </div>
