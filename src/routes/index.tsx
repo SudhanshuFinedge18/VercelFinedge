@@ -3900,12 +3900,8 @@ function TrustCredentialsSection() {
                   aria-hidden
                   className="h-11 w-11 rounded-xl object-contain"
                 />
-
-                <span className="inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-                  Verified
-                </span>
               </div>
+
 
               <dt className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
