@@ -1217,7 +1217,7 @@ function OperatingModel() {
   const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
 
   return (
-    <section className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
       {/* Subtle flowing wave-grid background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <svg
