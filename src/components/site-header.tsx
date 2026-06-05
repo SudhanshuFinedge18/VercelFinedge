@@ -5,10 +5,12 @@ import logoUrl from "@/assets/finedge-logo.png";
 
 const NAV = [
   { label: "Why FinEdge", href: "https://www.finedge.in/why-finedge" },
-  { label: "DiA", href: "https://www.finedge.in/dreams-into-action" },
   { label: "Services", href: "https://www.finedge.in/services" },
   { label: "Success Stories", href: "https://www.finedge.in/success-stories" },
-  { label: "About", href: "https://www.finedge.in/about-us" },
+  { label: "About Us", href: "https://www.finedge.in/about-us" },
+  { label: "Blogs", href: "https://www.finedge.in/blogs" },
+  { label: "Careers", href: "https://www.finedge.in/careers" },
+  { label: "Contact Us", href: "https://www.finedge.in/contact-us" },
 ];
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
