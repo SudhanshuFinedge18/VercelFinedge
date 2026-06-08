@@ -604,9 +604,10 @@ function BionicArcTransition() {
         className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
         style={{
           height: "100%",
-          transform: "translate3d(0, 140px, 0)",
+          transform: "translate3d(0, 200px, 0) scale(0.96)",
+          transformOrigin: "50% 100%",
           opacity: 0,
-          transition: "opacity 600ms ease-out",
+          transition: "opacity 900ms ease-out",
         }}
       >
         <svg
