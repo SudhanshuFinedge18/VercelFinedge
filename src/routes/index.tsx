@@ -2824,8 +2824,19 @@ function WhoFor() {
   ];
 
   return (
-    <section className="border-b border-border bg-surface/40">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Soft ambient FinEdge aura — mint → lavender wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 55%, transparent), transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 55%, transparent), transparent 70%)" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionLead
           eyebrow="Who FinEdge is for"
           title="Built for serious, long-term wealth creators."
@@ -2837,9 +2848,9 @@ function WhoFor() {
             <a
               key={title}
               href={href}
-              className="group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-primary"
+              className="group flex flex-col rounded-2xl border border-border bg-white/70 p-6 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_12px_32px_-20px_rgba(30,50,90,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_2px_4px_rgba(30,50,90,0.05),0_18px_40px_-18px_rgba(30,50,90,0.25)]"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/20">
                 <Icon size={20} />
               </span>
               <h3 className="mt-5 font-display text-lg font-semibold text-foreground">{title}</h3>
