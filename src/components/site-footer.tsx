@@ -21,21 +21,29 @@ const RECOGNITION: LinkItem[] = [
   { label: "Milestones and Achievements", href: "https://finedge.in/milestones-and-achievements" },
 ];
 
-const EXPLORE: LinkItem[] = [
+// Explore items are split into 4 columns so they vertically align with the
+// Legal / Company / Recognition / Contact columns above.
+const EXPLORE_COL_1: LinkItem[] = [
   { label: "NRI Investing", href: "https://www.finedge.in/how-should-an-nri-invest-in-india" },
-  { label: "Investing for Defence Personnel", href: "https://www.finedge.in/best-investment-plan-armed-forces" },
+  { label: "SIPs", href: "https://www.finedge.in/sip-advantages" },
+  { label: "Best Investment Strategy 2026", href: "https://www.finedge.in/blog/mutual-funds/best-investment-strategy" },
+  { label: "Retirement Planning", href: "https://www.finedge.in/retirement-planning" },
+];
+
+const EXPLORE_COL_2: LinkItem[] = [
+  { label: "Investing for Armed Forces", href: "https://www.finedge.in/best-investment-plan-armed-forces" },
+  { label: "Mutual Funds", href: "https://www.finedge.in/mutual-funds-kyu-sahi-hai" },
+  { label: "SIP Calculator", href: "https://www.finedge.in/mutual-fund-sip-calculator" },
+  { label: "Portfolio Review", href: "https://www.finedge.in/review-my-investment-portfolio" },
+];
+
+const EXPLORE_COL_3: LinkItem[] = [
   {
     label: "Investing for Merchant Navy",
     href: "https://www.finedge.in/blog/correct-investing-practices/investment-planning-for-indian-seafarers-in-the-merchant-navy",
   },
-  { label: "SIP Investing", href: "https://www.finedge.in/sip-advantages" },
-  { label: "Mutual Funds", href: "https://www.finedge.in/mutual-funds-kyu-sahi-hai" },
   { label: "SIFs", href: "https://www.finedge.in/blog/markets/should-you-invest-in-specialised-investment-funds-sifs" },
-  { label: "Best Investment Strategy 2026", href: "https://www.finedge.in/blog/mutual-funds/best-investment-strategy" },
-  { label: "SIP Calculator", href: "https://www.finedge.in/mutual-fund-sip-calculator" },
   { label: "Step Up SIP Calculator", href: "https://www.finedge.in/mutual-fund-step-up-sip-calculator" },
-  { label: "Retirement Planning", href: "https://www.finedge.in/retirement-planning" },
-  { label: "Portfolio Review", href: "https://www.finedge.in/review-my-investment-portfolio" },
 ];
 
 type Social = { label: string; href: string; bg: string; icon: React.ReactNode };
@@ -232,23 +240,21 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Explore full-width */}
+        {/* Explore — aligned to columns above */}
         <div className="mt-12">
           <ColumnHeading>Explore</ColumnHeading>
-          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {EXPLORE.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <LinkList items={EXPLORE_COL_1} />
+            </div>
+            <div>
+              <LinkList items={EXPLORE_COL_2} />
+            </div>
+            <div>
+              <LinkList items={EXPLORE_COL_3} />
+            </div>
+            <div aria-hidden="true" />
+          </div>
         </div>
 
         {/* Compliance */}
