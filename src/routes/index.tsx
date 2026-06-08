@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -530,23 +530,37 @@ function BionicArcTransition() {
     const glow = glowRef.current;
     if (!wrap || !arc || !glow) return;
 
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      arc.style.transform = "translate3d(0,0,0)";
+      arc.style.opacity = "1";
+      glow.style.opacity = "0.9";
+      glow.style.transform = "translate3d(-50%, 0, 0)";
+      return;
+    }
+
     let raf = 0;
     const update = () => {
       raf = 0;
       const rect = wrap.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // progress: 0 when wrap bottom hits viewport bottom, 1 when wrap top reaches viewport top
-      const total = rect.height + vh;
-      const passed = vh - rect.top;
-      let p = passed / total;
-      if (p < 0) p = 0;
-      if (p > 1) p = 1;
-      // ease-out cubic
+      // Dome stays hidden until the user scrolls Fold 2 nearly out — start at
+      // 85% of viewport and finish revealing by 35%.
+      const start = vh * 0.85;
+      const end = vh * 0.35;
+      const raw = (start - rect.top) / (start - end);
+      const p = Math.max(0, Math.min(1, raw));
       const eased = 1 - Math.pow(1 - p, 3);
-      const lift = eased * 90; // px lift
-      arc.style.transform = `translate3d(0, ${-lift}px, 0)`;
-      glow.style.transform = `translate3d(-50%, ${-lift * 0.6}px, 0)`;
-      glow.style.opacity = String(0.55 + eased * 0.35);
+      const hidden = 140;
+      const y = (1 - eased) * hidden;
+      arc.style.transform = `translate3d(0, ${y}px, 0)`;
+      arc.style.opacity = String(eased);
+      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 80}px, 0)`;
+      glow.style.opacity = String(eased * 0.9);
     };
     const onScroll = () => {
       if (raf) return;
@@ -567,29 +581,31 @@ function BionicArcTransition() {
       ref={wrapRef}
       aria-hidden
       className="relative w-full overflow-hidden bg-background"
-      style={{ height: "clamp(140px, 18vw, 240px)" }}
+      style={{ height: "clamp(160px, 20vw, 260px)" }}
     >
-      {/* Soft radial glow behind the curve */}
       <div
         ref={glowRef}
         className="pointer-events-none absolute left-1/2 bottom-0 -z-0 will-change-transform"
         style={{
           width: "min(1200px, 110%)",
-          height: "320px",
-          transform: "translate(-50%, 0)",
+          height: "340px",
+          transform: "translate(-50%, 80px)",
+          opacity: 0,
           background:
             "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 72%)",
           filter: "blur(8px)",
-          opacity: 0.55,
-          transition: "opacity 400ms ease-out",
+          transition: "opacity 600ms ease-out",
         }}
       />
-
-      {/* The horizon arc — fills with Fold 3's top color so Fold 3 visually emerges from behind it */}
       <div
         ref={arcRef}
         className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
-        style={{ height: "100%" }}
+        style={{
+          height: "100%",
+          transform: "translate3d(0, 140px, 0)",
+          opacity: 0,
+          transition: "opacity 600ms ease-out",
+        }}
       >
         <svg
           viewBox="0 0 1440 240"
@@ -607,12 +623,10 @@ function BionicArcTransition() {
               <stop offset="100%" stopColor="rgba(46,140,90,0)" />
             </linearGradient>
           </defs>
-          {/* Large rising arc — concave-up horizon */}
           <path
             d="M 0 240 L 0 150 Q 720 -40 1440 150 L 1440 240 Z"
             fill="url(#arc-fill)"
           />
-          {/* Crisp 1px highlight along the arc edge */}
           <path
             d="M 0 150 Q 720 -40 1440 150"
             fill="none"
@@ -626,6 +640,62 @@ function BionicArcTransition() {
 }
 
 /* ---------------- 3. Bionic Model ---------------- */
+
+function Reveal({
+  children,
+  delay = 0,
+  className,
+  style,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const t = window.setTimeout(() => setShown(true), delay);
+            io.disconnect();
+            return () => window.clearTimeout(t);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [delay]);
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "translateY(0)" : "translateY(14px)",
+        transition:
+          "opacity 700ms cubic-bezier(0.22,1,0.36,1), transform 700ms cubic-bezier(0.22,1,0.36,1)",
+        ...(style || {}),
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 
 const BIONIC_LAYERS = [
@@ -1276,12 +1346,16 @@ function OperatingModel() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
-          <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
-            How Our Bionic Model Helps You Become a Better Investor
-          </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
-            Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
-          </p>
+          <Reveal delay={100}>
+            <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+              How Our Bionic Model Helps You Become a Better Investor
+            </h2>
+          </Reveal>
+          <Reveal delay={280}>
+            <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
+              Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
+            </p>
+          </Reveal>
         </div>
 
         {/* Desktop semi-circle composition */}
@@ -1347,49 +1421,61 @@ function OperatingModel() {
             </circle>
           </svg>
 
-          {/* Top-centre card (Structured Technology) — highest */}
-          <div
-            className="absolute"
-            style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
-          >
-            <BionicCard {...cards[1]} />
-          </div>
-          {/* Bottom-left card (Human Expertise) — lower on the arc */}
+          {/* Bottom-left card (Human Expertise) — appears first */}
           <div
             className="absolute"
             style={{ left: 40, top: 120, width: CARD_W }}
           >
-            <BionicCard {...cards[0]} />
+            <Reveal delay={500}>
+              <BionicCard {...cards[0]} />
+            </Reveal>
           </div>
-          {/* Bottom-right card (Intelligence Layer) — lower on the arc */}
+          {/* Top-centre card (Structured Technology) — appears second */}
+          <div
+            className="absolute"
+            style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
+          >
+            <Reveal delay={700}>
+              <BionicCard {...cards[1]} />
+            </Reveal>
+          </div>
+          {/* Bottom-right card (Intelligence Layer) — appears third */}
           <div
             className="absolute"
             style={{ right: 40, top: 120, width: CARD_W }}
           >
-            <BionicCard {...cards[2]} />
+            <Reveal delay={900}>
+              <BionicCard {...cards[2]} />
+            </Reveal>
           </div>
 
-          {/* Central Bionic Core — beneath the cards, sitting on the arc base */}
+          {/* Central Bionic Core — appears after the three cards */}
           <div
             className="absolute"
             style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
           >
-            <BionicCoreOrb />
+            <Reveal delay={1150}>
+              <BionicCoreOrb />
+            </Reveal>
           </div>
         </div>
 
         {/* Mobile/tablet stacked */}
         <div className="mt-8 grid gap-4 lg:hidden sm:grid-cols-2">
-          {cards.map((c) => (
-            <BionicCard key={c.num} {...c} />
+          {cards.map((c, i) => (
+            <Reveal key={c.num} delay={500 + i * 200}>
+              <BionicCard {...c} />
+            </Reveal>
           ))}
           <div className="flex items-center justify-center py-4 sm:col-span-2">
-            <BionicCoreOrb />
+            <Reveal delay={1150}>
+              <BionicCoreOrb />
+            </Reveal>
           </div>
         </div>
 
         {/* Better Investor Outcomes strip */}
-        <div className="relative z-10 mt-16 lg:mt-14">
+        <Reveal delay={1400} className="relative z-10 mt-16 lg:mt-14">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
@@ -1443,7 +1529,7 @@ function OperatingModel() {
               </ul>
             </div>
           </div>
-        </div>
+        </Reveal>
 
       </div>
 
