@@ -196,16 +196,6 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <ColumnHeading>Company</ColumnHeading>
-            <LinkList items={COMPANY} />
-          </div>
-
-          <div>
-            <ColumnHeading>Recognition</ColumnHeading>
-            <LinkList items={RECOGNITION} />
-          </div>
-
-          <div>
             <ColumnHeading>Contact</ColumnHeading>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
@@ -237,6 +227,16 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
+          </div>
+
+          <div>
+            <ColumnHeading>Company</ColumnHeading>
+            <LinkList items={COMPANY} />
+          </div>
+
+          <div>
+            <ColumnHeading>Recognition</ColumnHeading>
+            <LinkList items={RECOGNITION} />
           </div>
         </div>
 
