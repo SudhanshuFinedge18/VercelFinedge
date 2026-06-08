@@ -4000,25 +4000,47 @@ function TrustCredentialsSection() {
 
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => (
+          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => {
+            const accents = [
+              "oklch(0.92 0.08 165)", // mint (green family)
+              "oklch(0.88 0.07 290)", // lavender
+              "oklch(0.90 0.06 230)", // sky
+              "oklch(0.90 0.09 85)",  // peach
+            ];
+            const accent = accents[idx % accents.length];
+            return (
             <div
               key={label}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)] ${
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
-              style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
+              style={{
+                transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms",
+                ["--card-accent" as string]: accent,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = `color-mix(in oklab, ${accent} 55%, transparent)`;
+                e.currentTarget.style.boxShadow = `0 24px 60px -28px color-mix(in oklab, ${accent} 60%, transparent)`;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "";
+                e.currentTarget.style.boxShadow = "";
+              }}
             >
 
-              {/* Top accent line */}
+              {/* Top accent line — uses per-card accent blending into site palette */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                style={{
+                  background: `linear-gradient(90deg, transparent 0%, ${accent} 50%, transparent 100%)`,
+                }}
               />
-              {/* Corner glow */}
+              {/* Corner glow — per-card tint */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-60"
-                style={{ background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)" }}
+                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
+                style={{ background: `radial-gradient(circle, ${accent} 0%, transparent 70%)` }}
               />
 
               <div className="flex items-center justify-between">
