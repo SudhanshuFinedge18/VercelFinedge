@@ -1346,12 +1346,16 @@ function OperatingModel() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
-          <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
-            How Our Bionic Model Helps You Become a Better Investor
-          </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
-            Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
-          </p>
+          <Reveal delay={100}>
+            <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+              How Our Bionic Model Helps You Become a Better Investor
+            </h2>
+          </Reveal>
+          <Reveal delay={280}>
+            <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
+              Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
+            </p>
+          </Reveal>
         </div>
 
         {/* Desktop semi-circle composition */}
