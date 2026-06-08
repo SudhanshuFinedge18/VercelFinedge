@@ -1,4 +1,4 @@
-const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
+import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
   {
     heading: "Disclosure",
     links: [
