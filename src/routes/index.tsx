@@ -3718,7 +3718,7 @@ function IndustryLeadersSection() {
             id="industry-leaders-heading"
             className="text-balance font-semibold leading-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]"
           >
-            Industry Leaders Take on <span className="text-primary">FinEdge</span>
+            Industry Leaders Take on <span className="text-foreground">FinEdge</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
             Industry leaders have recognised FinEdge for combining human expertise,
