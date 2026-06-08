@@ -3160,8 +3160,8 @@ function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [rotateIdx, setRotateIdx] = useState(0);
-  const [rotationMs, setRotationMs] = useState(4200);
-  const [flipMs, setFlipMs] = useState(1600);
+  const rotationMs = 4200;
+  const flipMs = 1600;
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -3204,11 +3204,8 @@ function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(20px)",
           }}
         >
-          <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">
-            Our Investing Philosophy
-          </div>
-          <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            The 5 Ps Framework
+          <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            Our 5P Investing Framework
           </h2>
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
             Our bionic model, powered by the 5P investing framework, keeps every
@@ -3306,55 +3303,6 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Timing controls */}
-        <div
-          className="mt-6 mx-auto max-w-md rounded-xl border border-border bg-card/60 px-5 py-4 backdrop-blur-sm"
-          style={{
-            opacity: inView ? 1 : 0,
-            transform: inView ? "translateY(0)" : "translateY(12px)",
-            transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
-            transitionDelay: "900ms",
-          }}
-        >
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex-1">
-              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Rotation interval
-              </label>
-              <input
-                type="range"
-                min={1500}
-                max={8000}
-                step={100}
-                value={rotationMs}
-                onChange={(e) => setRotationMs(Number(e.target.value))}
-                className="mt-1.5 w-full accent-primary"
-              />
-              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
-                {(rotationMs / 1000).toFixed(1)}s
-              </div>
-            </div>
-            <span className="h-8 w-px bg-border shrink-0" />
-            <div className="flex-1">
-              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Flip speed
-              </label>
-              <input
-                type="range"
-                min={400}
-                max={3000}
-                step={50}
-                value={flipMs}
-                onChange={(e) => setFlipMs(Number(e.target.value))}
-                className="mt-1.5 w-full accent-secondary"
-              />
-              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
-                {(flipMs / 1000).toFixed(2)}s
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );
@@ -3388,15 +3336,23 @@ function FivePCircle({
       <div
         className="absolute inset-0 rounded-2xl border border-border bg-card transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent"
         style={{
-          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
+          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06)`,
         }}
       />
-      {/* Glow on hover */}
+      {/* Subtle gradient wash on hover */}
       <div
         aria-hidden
-        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          boxShadow: `0 24px 60px -18px ${tint}cc, 0 0 0 1.5px ${tint}99 inset, inset 0 0 80px ${tint}55`,
+          background: `linear-gradient(160deg, color-mix(in oklab, ${tint} 55%, transparent) 0%, color-mix(in oklab, ${tint} 18%, transparent) 45%, transparent 100%)`,
+        }}
+      />
+      {/* Soft outer glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${tint} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${tint} 65%, transparent)`,
         }}
       />
       {/* Content */}
@@ -4044,25 +4000,47 @@ function TrustCredentialsSection() {
 
         {/* Cards */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => (
+          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => {
+            const accents = [
+              "oklch(0.92 0.08 165)", // mint (green family)
+              "oklch(0.88 0.07 290)", // lavender
+              "oklch(0.90 0.06 230)", // sky
+              "oklch(0.90 0.09 85)",  // peach
+            ];
+            const accent = accents[idx % accents.length];
+            return (
             <div
               key={label}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)] ${
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
-              style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
+              style={{
+                transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms",
+                ["--card-accent" as string]: accent,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = `color-mix(in oklab, ${accent} 55%, transparent)`;
+                e.currentTarget.style.boxShadow = `0 24px 60px -28px color-mix(in oklab, ${accent} 60%, transparent)`;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "";
+                e.currentTarget.style.boxShadow = "";
+              }}
             >
 
-              {/* Top accent line */}
+              {/* Top accent line — uses per-card accent blending into site palette */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                style={{
+                  background: `linear-gradient(90deg, transparent 0%, ${accent} 50%, transparent 100%)`,
+                }}
               />
-              {/* Corner glow */}
+              {/* Corner glow — per-card tint */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-60"
-                style={{ background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)" }}
+                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
+                style={{ background: `radial-gradient(circle, ${accent} 0%, transparent 70%)` }}
               />
 
               <div className="flex items-center justify-between">
@@ -4089,7 +4067,8 @@ function TrustCredentialsSection() {
                 {hint}
               </p>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Compliance line */}
