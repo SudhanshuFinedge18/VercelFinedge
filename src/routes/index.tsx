@@ -530,23 +530,37 @@ function BionicArcTransition() {
     const glow = glowRef.current;
     if (!wrap || !arc || !glow) return;
 
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      arc.style.transform = "translate3d(0,0,0)";
+      arc.style.opacity = "1";
+      glow.style.opacity = "0.9";
+      glow.style.transform = "translate3d(-50%, 0, 0)";
+      return;
+    }
+
     let raf = 0;
     const update = () => {
       raf = 0;
       const rect = wrap.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // progress: 0 when wrap bottom hits viewport bottom, 1 when wrap top reaches viewport top
-      const total = rect.height + vh;
-      const passed = vh - rect.top;
-      let p = passed / total;
-      if (p < 0) p = 0;
-      if (p > 1) p = 1;
-      // ease-out cubic
+      // Dome stays hidden until the user scrolls Fold 2 nearly out — start at
+      // 85% of viewport and finish revealing by 35%.
+      const start = vh * 0.85;
+      const end = vh * 0.35;
+      const raw = (start - rect.top) / (start - end);
+      const p = Math.max(0, Math.min(1, raw));
       const eased = 1 - Math.pow(1 - p, 3);
-      const lift = eased * 90; // px lift
-      arc.style.transform = `translate3d(0, ${-lift}px, 0)`;
-      glow.style.transform = `translate3d(-50%, ${-lift * 0.6}px, 0)`;
-      glow.style.opacity = String(0.55 + eased * 0.35);
+      const hidden = 140;
+      const y = (1 - eased) * hidden;
+      arc.style.transform = `translate3d(0, ${y}px, 0)`;
+      arc.style.opacity = String(eased);
+      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 80}px, 0)`;
+      glow.style.opacity = String(eased * 0.9);
     };
     const onScroll = () => {
       if (raf) return;
@@ -567,29 +581,31 @@ function BionicArcTransition() {
       ref={wrapRef}
       aria-hidden
       className="relative w-full overflow-hidden bg-background"
-      style={{ height: "clamp(140px, 18vw, 240px)" }}
+      style={{ height: "clamp(160px, 20vw, 260px)" }}
     >
-      {/* Soft radial glow behind the curve */}
       <div
         ref={glowRef}
         className="pointer-events-none absolute left-1/2 bottom-0 -z-0 will-change-transform"
         style={{
           width: "min(1200px, 110%)",
-          height: "320px",
-          transform: "translate(-50%, 0)",
+          height: "340px",
+          transform: "translate(-50%, 80px)",
+          opacity: 0,
           background:
             "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 72%)",
           filter: "blur(8px)",
-          opacity: 0.55,
-          transition: "opacity 400ms ease-out",
+          transition: "opacity 600ms ease-out",
         }}
       />
-
-      {/* The horizon arc — fills with Fold 3's top color so Fold 3 visually emerges from behind it */}
       <div
         ref={arcRef}
         className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
-        style={{ height: "100%" }}
+        style={{
+          height: "100%",
+          transform: "translate3d(0, 140px, 0)",
+          opacity: 0,
+          transition: "opacity 600ms ease-out",
+        }}
       >
         <svg
           viewBox="0 0 1440 240"
@@ -607,12 +623,10 @@ function BionicArcTransition() {
               <stop offset="100%" stopColor="rgba(46,140,90,0)" />
             </linearGradient>
           </defs>
-          {/* Large rising arc — concave-up horizon */}
           <path
             d="M 0 240 L 0 150 Q 720 -40 1440 150 L 1440 240 Z"
             fill="url(#arc-fill)"
           />
-          {/* Crisp 1px highlight along the arc edge */}
           <path
             d="M 0 150 Q 720 -40 1440 150"
             fill="none"
