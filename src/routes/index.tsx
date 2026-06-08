@@ -1572,7 +1572,9 @@ function OperatingModel() {
 
       <div className="h-8 lg:h-10" />
 
-      <RecognitionsMarquee />
+      <Reveal delay={3200}>
+        <RecognitionsMarquee />
+      </Reveal>
     </section>
   );
 }
