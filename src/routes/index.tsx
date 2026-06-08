@@ -1166,7 +1166,10 @@ function EcosystemBackground() {
 
 function OrbitalCore() {
   return (
-    <div className="relative flex h-[280px] w-[280px] items-center justify-center">
+    <a
+      href="https://www.finedge.in/why-finedge"
+      className="relative flex h-[280px] w-[280px] items-center justify-center transition-transform duration-300 ease-out hover:scale-[1.03]"
+    >
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
@@ -1232,7 +1235,7 @@ function OrbitalCore() {
           Human + Tech + AI
         </div>
       </div>
-    </div>
+    </a>
   );
 }
 
