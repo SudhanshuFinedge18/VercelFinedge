@@ -1462,16 +1462,20 @@ function OperatingModel() {
 
         {/* Mobile/tablet stacked */}
         <div className="mt-8 grid gap-4 lg:hidden sm:grid-cols-2">
-          {cards.map((c) => (
-            <BionicCard key={c.num} {...c} />
+          {cards.map((c, i) => (
+            <Reveal key={c.num} delay={500 + i * 200}>
+              <BionicCard {...c} />
+            </Reveal>
           ))}
           <div className="flex items-center justify-center py-4 sm:col-span-2">
-            <BionicCoreOrb />
+            <Reveal delay={1150}>
+              <BionicCoreOrb />
+            </Reveal>
           </div>
         </div>
 
         {/* Better Investor Outcomes strip */}
-        <div className="relative z-10 mt-16 lg:mt-14">
+        <Reveal delay={1400} className="relative z-10 mt-16 lg:mt-14">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
