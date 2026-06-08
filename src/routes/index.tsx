@@ -3160,8 +3160,8 @@ function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [rotateIdx, setRotateIdx] = useState(0);
-  const [rotationMs, setRotationMs] = useState(4200);
-  const [flipMs, setFlipMs] = useState(1600);
+  const rotationMs = 4200;
+  const flipMs = 1600;
 
   useEffect(() => {
     const id = setInterval(() => {
