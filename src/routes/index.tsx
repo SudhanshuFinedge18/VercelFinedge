@@ -548,18 +548,20 @@ function BionicArcTransition() {
       raf = 0;
       const rect = wrap.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // Dome stays hidden until the user scrolls Fold 2 nearly out — start at
-      // 85% of viewport and finish revealing by 35%.
-      const start = vh * 0.85;
-      const end = vh * 0.35;
+      // Slow, elegant swipe-up: begin as Fold 2 leaves view (vh*1.05) and
+      // finish well before the Bionic section heading shows (vh*0.15).
+      const start = vh * 1.05;
+      const end = vh * 0.15;
       const raw = (start - rect.top) / (start - end);
       const p = Math.max(0, Math.min(1, raw));
-      const eased = 1 - Math.pow(1 - p, 3);
-      const hidden = 140;
+      // Quintic ease-out for a slower, more graceful rise.
+      const eased = 1 - Math.pow(1 - p, 5);
+      const hidden = 200;
       const y = (1 - eased) * hidden;
-      arc.style.transform = `translate3d(0, ${y}px, 0)`;
+      const scale = 0.96 + eased * 0.04;
+      arc.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
       arc.style.opacity = String(eased);
-      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 80}px, 0)`;
+      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 120}px, 0)`;
       glow.style.opacity = String(eased * 0.9);
     };
     const onScroll = () => {
@@ -602,9 +604,10 @@ function BionicArcTransition() {
         className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
         style={{
           height: "100%",
-          transform: "translate3d(0, 140px, 0)",
+          transform: "translate3d(0, 200px, 0) scale(0.96)",
+          transformOrigin: "50% 100%",
           opacity: 0,
-          transition: "opacity 600ms ease-out",
+          transition: "opacity 900ms ease-out",
         }}
       >
         <svg
@@ -1234,6 +1237,33 @@ function OrbitalCore() {
 }
 
 function OperatingModel() {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setActive(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setActive(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const cards = [
     {
       num: "01",
@@ -1344,14 +1374,18 @@ function OperatingModel() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
+      <div
+        ref={stageRef}
+        className="bionic-stage relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14"
+        data-active={active ? "true" : "false"}
+      >
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
-          <Reveal delay={100}>
+          <Reveal delay={0}>
             <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
               How Our Bionic Model Helps You Become a Better Investor
             </h2>
           </Reveal>
-          <Reveal delay={280}>
+          <Reveal delay={250}>
             <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
               Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
             </p>
@@ -1382,6 +1416,7 @@ function OperatingModel() {
             {/* Subtle arc highlights aligned with each card's orbit */}
             <path
               id="om-arc-left"
+              className="bionic-arc bionic-arc-left"
               d="M 270 380 A 320 320 0 0 1 590 60"
               fill="none"
               stroke="rgba(63,169,114,0.28)"
@@ -1389,6 +1424,7 @@ function OperatingModel() {
             />
             <path
               id="om-arc-right"
+              className="bionic-arc bionic-arc-right"
               d="M 590 60 A 320 320 0 0 1 910 380"
               fill="none"
               stroke="rgba(43,182,166,0.28)"
@@ -1397,6 +1433,7 @@ function OperatingModel() {
             {/* small accent at top crown */}
             <path
               id="om-arc-top"
+              className="bionic-arc bionic-arc-top"
               d="M 490 80 A 320 320 0 0 1 690 80"
               fill="none"
               stroke="rgba(109,116,216,0.30)"
@@ -1426,7 +1463,7 @@ function OperatingModel() {
             className="absolute"
             style={{ left: 40, top: 120, width: CARD_W }}
           >
-            <Reveal delay={500}>
+            <Reveal delay={700}>
               <BionicCard {...cards[0]} />
             </Reveal>
           </div>
@@ -1435,7 +1472,7 @@ function OperatingModel() {
             className="absolute"
             style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
           >
-            <Reveal delay={700}>
+            <Reveal delay={1100}>
               <BionicCard {...cards[1]} />
             </Reveal>
           </div>
@@ -1444,7 +1481,7 @@ function OperatingModel() {
             className="absolute"
             style={{ right: 40, top: 120, width: CARD_W }}
           >
-            <Reveal delay={900}>
+            <Reveal delay={1500}>
               <BionicCard {...cards[2]} />
             </Reveal>
           </div>
@@ -1454,7 +1491,7 @@ function OperatingModel() {
             className="absolute"
             style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
           >
-            <Reveal delay={1150}>
+            <Reveal delay={1950}>
               <BionicCoreOrb />
             </Reveal>
           </div>
@@ -1463,19 +1500,19 @@ function OperatingModel() {
         {/* Mobile/tablet stacked */}
         <div className="mt-8 grid gap-4 lg:hidden sm:grid-cols-2">
           {cards.map((c, i) => (
-            <Reveal key={c.num} delay={500 + i * 200}>
+            <Reveal key={c.num} delay={700 + i * 400}>
               <BionicCard {...c} />
             </Reveal>
           ))}
           <div className="flex items-center justify-center py-4 sm:col-span-2">
-            <Reveal delay={1150}>
+            <Reveal delay={1950}>
               <BionicCoreOrb />
             </Reveal>
           </div>
         </div>
 
         {/* Better Investor Outcomes strip */}
-        <Reveal delay={1400} className="relative z-10 mt-16 lg:mt-14">
+        <Reveal delay={2400} className="relative z-10 mt-16 lg:mt-14">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
