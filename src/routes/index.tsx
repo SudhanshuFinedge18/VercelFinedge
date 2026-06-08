@@ -3149,24 +3149,17 @@ function FinalCTA() {
           />
           <div className="relative max-w-3xl">
             <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Start investing inside a system built for the next thirty years.
+              Every good investment journey starts with a conversation.
             </h2>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Human Expertise. AI Intelligence. Technology Infrastructure. One
-              disciplined ecosystem, orchestrated around your goals.
+              Speak with us about your goals, priorities, and the investing decisions you want to make with greater clarity.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
-                href={SIGNUP_URL}
+                href={CONTACT_URL}
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_rgba(30,50,90,0.4)] transition-transform hover:-translate-y-0.5"
               >
-                Get an Investment Plan <ArrowRight size={16} />
-              </a>
-              <a
-                href={CONTACT_URL}
-                className="text-sm font-medium text-foreground underline-offset-4 hover:text-secondary hover:underline"
-              >
-                Or talk to an advisor →
+                Connect With Us <ArrowRight size={16} />
               </a>
             </div>
           </div>
