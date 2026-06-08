@@ -3204,11 +3204,8 @@ function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(20px)",
           }}
         >
-          <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">
-            Our Investing Philosophy
-          </div>
-          <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            The 5 Ps Framework
+          <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            Our 5P Investing Framework
           </h2>
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
             Our bionic model, powered by the 5P investing framework, keeps every
