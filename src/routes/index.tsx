@@ -3746,7 +3746,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Radhika Gupta",
     role: "MD & CEO",
     company: "Edelweiss Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/iamradhikagupta/",
+    linkedin: "https://www.linkedin.com/in/radhikagupta2/",
     photo: radhikaPhoto.url,
     quote: [
       "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they've earned from clients. Their innovative approach, combining human expertise with advanced technology through the Bionic business model, sets a high standard for excellence and continues to shape the future of investing in India.",
@@ -3756,7 +3756,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Kalpen Parekh",
     role: "MD & CEO",
     company: "DSP Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/kalpenparekh/",
+    linkedin: "https://www.linkedin.com/in/kalpen-parekh-3a9a047/",
     photo: kalpenPhoto.url,
     quote: [
       "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they have earned from investors over the years. By combining human expertise with advanced technology through their Bionic business model, they have created a differentiated investing experience that continues to raise the standard for excellence in the industry.",
@@ -3766,7 +3766,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Avinash Satwalekar",
     role: "President",
     company: "Franklin Templeton",
-    linkedin: "https://www.linkedin.com/in/avinash-satwalekar-3a73331/",
+    linkedin: "https://www.linkedin.com/in/avinash-satwalekar-7732292/",
     photo: avinashPhoto.url,
     quote: [
       "FinEdge's success comes from combining technology and human expertise rather than choosing one over the other. Their unique Bionic model and Dreams into Action (DiA) platform have created a scalable, conversational, and personalized goal-based investing experience. Their belief that direction is more important than speed is reflected in their disciplined, client-first approach and unbiased guidance to investors across India and beyond.",
@@ -3776,7 +3776,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Nilesh Shah",
     role: "President and MD",
     company: "Kotak Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/nilesh-shah-37029a14/",
+    linkedin: "https://www.linkedin.com/in/nilesh-shah-8831191b/",
     photo: nileshPhoto.url,
     quote: [
       "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
@@ -3786,6 +3786,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Saurabh Nanavati",
     role: "Chief Executive Officer",
     company: "Invesco Mutual Fund",
+    linkedin: "https://www.linkedin.com/in/saurabh-nanavati-11a91a/",
     photo: saurabhPhoto.url,
     quote: [
       "We at Invesco extend our heartfelt congratulations to the FinEdge team on the momentous achievement of reaching INR 1,000 Cr of Assets Under Management. FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach has played a pivotal role in this remarkable achievement, in the process helping them to deliver superior investment experience to clients and helping them achieve their financial goals. We take this opportunity to express our sincere gratitude to everyone involved in making this milestone a reality and we are sure that Rs. 10,000 crores will be the likely next target, given the ambitious nature of this team and the great platform which has already been set-up. We wish FinEdge all the very best for years to come and thank them for their contribution to the Fund Management industry.",
