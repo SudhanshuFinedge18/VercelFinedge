@@ -1168,8 +1168,18 @@ function OrbitalCore() {
   return (
     <a
       href="https://www.finedge.in/why-finedge"
-      className="relative flex h-[280px] w-[280px] items-center justify-center transition-transform duration-300 ease-out hover:scale-[1.03]"
+      className="group relative flex h-[280px] w-[280px] items-center justify-center transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.98]"
     >
+      {/* Hover glow ring */}
+      <span
+        aria-hidden
+        className="absolute inset-[-4px] rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: "conic-gradient(from 0deg, rgba(46,140,90,0.35), rgba(43,182,166,0.35), rgba(63,143,203,0.35), rgba(109,88,168,0.35), rgba(46,140,90,0.35))",
+          WebkitMask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
+          mask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
+        }}
+      />
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
