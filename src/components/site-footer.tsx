@@ -55,12 +55,21 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="font-display text-2xl font-bold tracking-tight text-foreground">
-              Fin<span className="text-primary">Edge</span>
-              <span className="ml-1 align-top text-[0.55rem] text-muted-foreground" aria-hidden>
-                ™
-              </span>
-            </div>
+            <a
+              href="https://www.finedge.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="FinEdge home"
+              className="inline-block transition-opacity hover:opacity-80"
+            >
+              <img
+                src={finedgeLogo.url}
+                alt="FinEdge"
+                className="h-10 w-auto sm:h-11"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
               A modern intelligent investing ecosystem built on Human Expertise,
               AI Intelligence, and Technology Infrastructure.
