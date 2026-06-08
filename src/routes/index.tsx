@@ -3336,15 +3336,23 @@ function FivePCircle({
       <div
         className="absolute inset-0 rounded-2xl border border-border bg-card transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent"
         style={{
-          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
+          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06)`,
         }}
       />
-      {/* Glow on hover */}
+      {/* Subtle gradient wash on hover */}
       <div
         aria-hidden
-        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          boxShadow: `0 24px 60px -18px ${tint}cc, 0 0 0 1.5px ${tint}99 inset, inset 0 0 80px ${tint}55`,
+          background: `linear-gradient(160deg, color-mix(in oklab, ${tint} 55%, transparent) 0%, color-mix(in oklab, ${tint} 18%, transparent) 45%, transparent 100%)`,
+        }}
+      />
+      {/* Soft outer glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${tint} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${tint} 65%, transparent)`,
         }}
       />
       {/* Content */}
