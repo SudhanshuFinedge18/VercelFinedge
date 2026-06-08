@@ -3853,8 +3853,7 @@ function IndustryLeadersSection() {
             Industry Leaders Take on <span className="text-foreground">FinEdge</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-            Industry leaders have recognised FinEdge for combining human expertise,
-            technology, and a client-first investing process.
+            Industry leaders have recognised FinEdge for combining human expertise, technology, and a client-first investing process to make goal-based investing more structured, scalable, and trustworthy.
           </p>
         </div>
 
