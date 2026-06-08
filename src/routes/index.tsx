@@ -1421,34 +1421,42 @@ function OperatingModel() {
             </circle>
           </svg>
 
-          {/* Top-centre card (Structured Technology) — highest */}
-          <div
-            className="absolute"
-            style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
-          >
-            <BionicCard {...cards[1]} />
-          </div>
-          {/* Bottom-left card (Human Expertise) — lower on the arc */}
+          {/* Bottom-left card (Human Expertise) — appears first */}
           <div
             className="absolute"
             style={{ left: 40, top: 120, width: CARD_W }}
           >
-            <BionicCard {...cards[0]} />
+            <Reveal delay={500}>
+              <BionicCard {...cards[0]} />
+            </Reveal>
           </div>
-          {/* Bottom-right card (Intelligence Layer) — lower on the arc */}
+          {/* Top-centre card (Structured Technology) — appears second */}
+          <div
+            className="absolute"
+            style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
+          >
+            <Reveal delay={700}>
+              <BionicCard {...cards[1]} />
+            </Reveal>
+          </div>
+          {/* Bottom-right card (Intelligence Layer) — appears third */}
           <div
             className="absolute"
             style={{ right: 40, top: 120, width: CARD_W }}
           >
-            <BionicCard {...cards[2]} />
+            <Reveal delay={900}>
+              <BionicCard {...cards[2]} />
+            </Reveal>
           </div>
 
-          {/* Central Bionic Core — beneath the cards, sitting on the arc base */}
+          {/* Central Bionic Core — appears after the three cards */}
           <div
             className="absolute"
             style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
           >
-            <BionicCoreOrb />
+            <Reveal delay={1150}>
+              <BionicCoreOrb />
+            </Reveal>
           </div>
         </div>
 
