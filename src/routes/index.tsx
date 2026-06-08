@@ -2898,17 +2898,28 @@ function ProofTrust() {
   ];
 
   return (
-    <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Soft ambient aura — sky glow centered behind credentials */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-sky) 45%, transparent), transparent 72%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full opacity-45 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionLead
           eyebrow="Proof & trust"
           title="A regulated, long-tenured investing partner."
           intro="In a YMYL category, credibility is non-negotiable. Our regulatory posture, tenure, and client voices are how we earn the right to manage your goals."
         />
 
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_20px_50px_-30px_rgba(30,50,90,0.25)] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((c) => (
-            <div key={c.label} className="bg-surface p-6">
+            <div key={c.label} className="bg-white/85 p-6 backdrop-blur-md">
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {c.label}
               </dt>
@@ -2921,7 +2932,7 @@ function ProofTrust() {
           {voices.map((v, i) => (
             <figure
               key={i}
-              className="flex flex-col rounded-2xl border border-border bg-surface p-7"
+              className="flex flex-col rounded-2xl border border-border bg-white/75 p-7 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_14px_36px_-22px_rgba(30,50,90,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
             >
               <svg
                 className="h-6 w-6 text-primary"
