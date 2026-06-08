@@ -15,7 +15,6 @@ const NAV = [
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const LOGIN_URL = "https://www.finedge.in/login";
-const CTA_LABEL = "Sign up";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -30,9 +29,10 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20">
-        <Link to="/" aria-label="FinEdge home" className="flex items-center">
+    <header className="sticky top-0 z-50 bg-background/70 backdrop-blur supports-[backdrop-filter]:bg-background/50">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-24">
+        {/* Bare logo */}
+        <Link to="/" aria-label="FinEdge home" className="flex shrink-0 items-center">
           <img
             src={logoUrl}
             alt="FinEdge"
@@ -42,40 +42,46 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        {/* Floating dark nav pill */}
+        <nav
+          aria-label="Primary"
+          className="hidden items-center rounded-full bg-foreground px-2 py-1.5 shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.35)] lg:flex"
+        >
           {NAV.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="text-sm text-foreground/70 transition-colors hover:text-foreground"
+              className="rounded-full px-4 py-2 text-sm font-medium text-background/80 transition-all duration-200 hover:bg-background/10 hover:text-background"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* CTAs */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <a
             href={LOGIN_URL}
-            className="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 rounded-full bg-background px-5 py-2.5 text-sm font-semibold text-foreground shadow-[0_6px_20px_-10px_oklch(0.20_0.02_260/0.35)] ring-1 ring-border transition-transform hover:-translate-y-0.5"
           >
-            Log in
+            Log in <span aria-hidden>→</span>
           </a>
           <a
             href={SIGNUP_URL}
-            className="inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_-10px_color-mix(in_oklab,var(--primary)_60%,transparent)] transition-transform hover:-translate-y-0.5"
           >
-            {CTA_LABEL}
+            Sign Up <span aria-hidden>→</span>
           </a>
         </div>
 
+        {/* Mobile toggle */}
         <button
           type="button"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-foreground lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background lg:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -97,15 +103,15 @@ export function SiteHeader() {
             <div className="mt-3 flex flex-col gap-2 px-1">
               <a
                 href={SIGNUP_URL}
-                className="rounded-full bg-foreground px-4 py-2.5 text-center text-sm font-semibold text-background"
+                className="rounded-full bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground"
               >
-                {CTA_LABEL}
+                Sign Up →
               </a>
               <a
                 href={LOGIN_URL}
                 className="rounded-full border border-border-strong px-4 py-2.5 text-center text-sm font-medium text-foreground"
               >
-                Log in
+                Log in →
               </a>
             </div>
           </nav>
