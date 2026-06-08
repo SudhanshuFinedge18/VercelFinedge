@@ -3303,55 +3303,6 @@ function FivePsFramework() {
           </p>
         </div>
 
-        {/* Timing controls */}
-        <div
-          className="mt-6 mx-auto max-w-md rounded-xl border border-border bg-card/60 px-5 py-4 backdrop-blur-sm"
-          style={{
-            opacity: inView ? 1 : 0,
-            transform: inView ? "translateY(0)" : "translateY(12px)",
-            transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
-            transitionDelay: "900ms",
-          }}
-        >
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex-1">
-              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Rotation interval
-              </label>
-              <input
-                type="range"
-                min={1500}
-                max={8000}
-                step={100}
-                value={rotationMs}
-                onChange={(e) => setRotationMs(Number(e.target.value))}
-                className="mt-1.5 w-full accent-primary"
-              />
-              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
-                {(rotationMs / 1000).toFixed(1)}s
-              </div>
-            </div>
-            <span className="h-8 w-px bg-border shrink-0" />
-            <div className="flex-1">
-              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Flip speed
-              </label>
-              <input
-                type="range"
-                min={400}
-                max={3000}
-                step={50}
-                value={flipMs}
-                onChange={(e) => setFlipMs(Number(e.target.value))}
-                className="mt-1.5 w-full accent-secondary"
-              />
-              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
-                {(flipMs / 1000).toFixed(2)}s
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );
