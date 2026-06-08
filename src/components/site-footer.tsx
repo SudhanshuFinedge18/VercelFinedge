@@ -240,23 +240,21 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Explore full-width */}
+        {/* Explore — aligned to columns above */}
         <div className="mt-12">
           <ColumnHeading>Explore</ColumnHeading>
-          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {EXPLORE.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <LinkList items={EXPLORE_COL_1} />
+            </div>
+            <div>
+              <LinkList items={EXPLORE_COL_2} />
+            </div>
+            <div>
+              <LinkList items={EXPLORE_COL_3} />
+            </div>
+            <div aria-hidden="true" />
+          </div>
         </div>
 
         {/* Compliance */}
