@@ -1529,7 +1529,7 @@ function OperatingModel() {
               </ul>
             </div>
           </div>
-        </div>
+        </Reveal>
 
       </div>
 
