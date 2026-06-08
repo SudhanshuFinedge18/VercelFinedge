@@ -1,4 +1,6 @@
 import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
+
+const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
   {
     heading: "Disclosure",
     links: [
