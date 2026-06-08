@@ -1168,8 +1168,18 @@ function OrbitalCore() {
   return (
     <a
       href="https://www.finedge.in/why-finedge"
-      className="relative flex h-[280px] w-[280px] items-center justify-center transition-transform duration-300 ease-out hover:scale-[1.03]"
+      className="group relative flex h-[280px] w-[280px] items-center justify-center transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.98]"
     >
+      {/* Hover glow ring */}
+      <span
+        aria-hidden
+        className="absolute inset-[-4px] rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: "conic-gradient(from 0deg, rgba(46,140,90,0.35), rgba(43,182,166,0.35), rgba(63,143,203,0.35), rgba(109,88,168,0.35), rgba(46,140,90,0.35))",
+          WebkitMask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
+          mask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
+        }}
+      />
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
@@ -1217,7 +1227,7 @@ function OrbitalCore() {
       />
       {/* Label */}
       <div className="relative z-10 text-center">
-        <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full"
+        <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
           style={{
             background: "linear-gradient(135deg, #2E8C5A 0%, #2BB6A6 50%, #3F8FCB 100%)",
             boxShadow: "0 6px 14px -2px rgba(43,182,166,0.55)",
@@ -1228,10 +1238,10 @@ function OrbitalCore() {
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
           </svg>
         </div>
-        <div className="font-display text-[1.22rem] font-bold tracking-[0.02em] text-[#1a2347]">
+        <div className="font-display text-[1.22rem] font-bold tracking-[0.02em] text-[#1a2347] transition-colors duration-300 group-hover:text-[#2E8C5A]">
           BIONIC CORE
         </div>
-        <div className="mt-1.5 text-[0.78rem] font-medium leading-tight text-[#1a2347]/65">
+        <div className="mt-1.5 text-[0.78rem] font-medium leading-tight text-[#1a2347]/65 transition-colors duration-300 group-hover:text-[#1a2347]/85">
           Human + Tech + AI
         </div>
       </div>
