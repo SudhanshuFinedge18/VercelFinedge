@@ -2971,8 +2971,19 @@ function FromTheDesk() {
   ];
 
   return (
-    <section className="border-b border-border bg-surface/40">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Soft ambient aura — peach + lavender wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 -top-10 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-peach) 45%, transparent), transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLead
             eyebrow="From the FinEdge desk"
@@ -2982,7 +2993,7 @@ function FromTheDesk() {
           />
           <a
             href="https://www.finedge.in/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white/70 px-5 py-2.5 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:border-primary/40 hover:bg-white"
           >
             All Investing Insights <ArrowUpRight size={14} />
           </a>
@@ -2993,7 +3004,7 @@ function FromTheDesk() {
             <a
               key={p.title}
               href={p.href}
-              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-primary"
+              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white/75 p-7 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_14px_36px_-22px_rgba(30,50,90,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
             >
               <div>
                 <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-primary">
