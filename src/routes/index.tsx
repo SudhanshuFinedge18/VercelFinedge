@@ -2824,8 +2824,19 @@ function WhoFor() {
   ];
 
   return (
-    <section className="border-b border-border bg-surface/40">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Soft ambient FinEdge aura — mint → lavender wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 55%, transparent), transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 55%, transparent), transparent 70%)" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionLead
           eyebrow="Who FinEdge is for"
           title="Built for serious, long-term wealth creators."
@@ -2837,9 +2848,9 @@ function WhoFor() {
             <a
               key={title}
               href={href}
-              className="group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-primary"
+              className="group flex flex-col rounded-2xl border border-border bg-white/70 p-6 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_12px_32px_-20px_rgba(30,50,90,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_2px_4px_rgba(30,50,90,0.05),0_18px_40px_-18px_rgba(30,50,90,0.25)]"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/20">
                 <Icon size={20} />
               </span>
               <h3 className="mt-5 font-display text-lg font-semibold text-foreground">{title}</h3>
@@ -2887,17 +2898,28 @@ function ProofTrust() {
   ];
 
   return (
-    <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Soft ambient aura — sky glow centered behind credentials */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-sky) 45%, transparent), transparent 72%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full opacity-45 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionLead
           eyebrow="Proof & trust"
           title="A regulated, long-tenured investing partner."
           intro="In a YMYL category, credibility is non-negotiable. Our regulatory posture, tenure, and client voices are how we earn the right to manage your goals."
         />
 
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_20px_50px_-30px_rgba(30,50,90,0.25)] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((c) => (
-            <div key={c.label} className="bg-surface p-6">
+            <div key={c.label} className="bg-white/85 p-6 backdrop-blur-md">
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {c.label}
               </dt>
@@ -2910,7 +2932,7 @@ function ProofTrust() {
           {voices.map((v, i) => (
             <figure
               key={i}
-              className="flex flex-col rounded-2xl border border-border bg-surface p-7"
+              className="flex flex-col rounded-2xl border border-border bg-white/75 p-7 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_14px_36px_-22px_rgba(30,50,90,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
             >
               <svg
                 className="h-6 w-6 text-primary"
@@ -2949,8 +2971,19 @@ function FromTheDesk() {
   ];
 
   return (
-    <section className="border-b border-border bg-surface/40">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      {/* Soft ambient aura — peach + lavender wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 -top-10 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-peach) 45%, transparent), transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLead
             eyebrow="From the FinEdge desk"
@@ -2960,7 +2993,7 @@ function FromTheDesk() {
           />
           <a
             href="https://www.finedge.in/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white/70 px-5 py-2.5 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:border-primary/40 hover:bg-white"
           >
             All Investing Insights <ArrowUpRight size={14} />
           </a>
@@ -2971,7 +3004,7 @@ function FromTheDesk() {
             <a
               key={p.title}
               href={p.href}
-              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-primary"
+              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white/75 p-7 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_14px_36px_-22px_rgba(30,50,90,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
             >
               <div>
                 <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-primary">
@@ -3000,12 +3033,32 @@ function FromTheDesk() {
 
 function FinalCTA() {
   return (
-    <section className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="relative overflow-hidden rounded-3xl border border-border-strong bg-surface p-10 sm:p-14 lg:p-20">
+    <section className="relative overflow-hidden bg-background">
+      {/* Section-wide soft gradient wash so CTA feels connected to the sections above */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-full"
+        style={{
+          background:
+            "linear-gradient(180deg, color-mix(in oklab, var(--aura-mint) 22%, transparent) 0%, transparent 55%), linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--aura-lavender) 18%, transparent) 100%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-white/75 p-10 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_30px_80px_-40px_rgba(30,50,90,0.3)] backdrop-blur-md sm:p-14 lg:p-20">
+          {/* Faint radial glow behind the headline area */}
           <div
-            className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full opacity-30 blur-3xl"
-            style={{ background: "radial-gradient(circle, oklch(0.92 0.18 122 / 0.45), transparent 60%)" }}
+            className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[680px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-60 blur-3xl"
+            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full opacity-50 blur-3xl"
+            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 28%, transparent), transparent 70%)" }}
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full opacity-45 blur-3xl"
+            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
             aria-hidden
           />
           <div className="relative max-w-3xl">
@@ -3019,7 +3072,7 @@ function FinalCTA() {
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 href={SIGNUP_URL}
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_rgba(30,50,90,0.4)] transition-transform hover:-translate-y-0.5"
               >
                 Get an Investment Plan <ArrowRight size={16} />
               </a>
