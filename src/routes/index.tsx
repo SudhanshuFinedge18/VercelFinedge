@@ -548,18 +548,20 @@ function BionicArcTransition() {
       raf = 0;
       const rect = wrap.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // Dome stays hidden until the user scrolls Fold 2 nearly out — start at
-      // 85% of viewport and finish revealing by 35%.
-      const start = vh * 0.85;
-      const end = vh * 0.35;
+      // Slow, elegant swipe-up: begin as Fold 2 leaves view (vh*1.05) and
+      // finish well before the Bionic section heading shows (vh*0.15).
+      const start = vh * 1.05;
+      const end = vh * 0.15;
       const raw = (start - rect.top) / (start - end);
       const p = Math.max(0, Math.min(1, raw));
-      const eased = 1 - Math.pow(1 - p, 3);
-      const hidden = 140;
+      // Quintic ease-out for a slower, more graceful rise.
+      const eased = 1 - Math.pow(1 - p, 5);
+      const hidden = 200;
       const y = (1 - eased) * hidden;
-      arc.style.transform = `translate3d(0, ${y}px, 0)`;
+      const scale = 0.96 + eased * 0.04;
+      arc.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
       arc.style.opacity = String(eased);
-      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 80}px, 0)`;
+      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 120}px, 0)`;
       glow.style.opacity = String(eased * 0.9);
     };
     const onScroll = () => {
