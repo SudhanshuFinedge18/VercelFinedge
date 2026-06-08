@@ -4067,7 +4067,8 @@ function TrustCredentialsSection() {
                 {hint}
               </p>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Compliance line */}
