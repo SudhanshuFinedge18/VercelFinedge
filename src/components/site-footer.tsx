@@ -142,52 +142,42 @@ export function SiteFooter() {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        {/* Brand */}
-        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <a
-              href="https://www.finedge.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="FinEdge home"
-              className="inline-block transition-opacity hover:opacity-80"
-            >
-              <img
-                src={finedgeLogo.url}
-                alt="FinEdge"
-                className="h-10 w-auto sm:h-11"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-              A modern intelligent investing ecosystem built on Human Expertise,
-              AI Intelligence, and Technology Infrastructure.
-            </p>
-          </div>
+        {/* Brand + Socials */}
+        <div className="mb-12 flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href="https://www.finedge.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="FinEdge home"
+            className="inline-block transition-opacity hover:opacity-80"
+          >
+            <img
+              src={finedgeLogo.url}
+              alt="FinEdge"
+              className="h-10 w-auto sm:h-11"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
 
-          {/* Socials */}
-          <div>
-            <ColumnHeading>Follow Us</ColumnHeading>
-            <ul className="mt-4 flex flex-wrap items-center gap-3">
-              {SOCIALS.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`FinEdge on ${s.label}`}
-                    title={s.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
-                    style={{ background: s.bg }}
-                  >
-                    {s.icon}
-                    <span className="sr-only">{s.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="flex flex-wrap items-center gap-3">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`FinEdge on ${s.label}`}
+                  title={s.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
+                  style={{ background: s.bg }}
+                >
+                  {s.icon}
+                  <span className="sr-only">{s.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Columns */}
