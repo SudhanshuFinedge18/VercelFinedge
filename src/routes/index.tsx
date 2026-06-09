@@ -3875,7 +3875,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/kalpen-parekh-3a9a047/",
     photo: kalpenPhoto.url,
     quote: [
-      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they have earned from investors over the years. By combining human expertise with advanced technology through their Bionic business model, they have created a differentiated investing experience that continues to raise the standard for excellence in the industry.",
+      "Being digital is easy, building trust in digital is not. FinEdge has achieved this by bringing human touch in their interactions with investors around things that matter to consumers – their objectives & life purpose, their dreams, their anxieties and how money and right investing can help them achieve their goals.",
     ],
   },
   {
