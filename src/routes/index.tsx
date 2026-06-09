@@ -4143,7 +4143,6 @@ function TrustCredentialsSection() {
     { label: "AMFI Registered Since", value: "October 2011" },
     { label: "ARN Number", value: "83676" },
     { label: "Registered Entity", value: "Financial Edge Fintech Private Ltd." },
-    { label: "Operating Brand", value: "FinEdge" },
   ];
 
   return (
