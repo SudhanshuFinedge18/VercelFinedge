@@ -35,7 +35,7 @@ import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
 import gptwLogo from "@/assets/awards/gptw.png.asset.json";
 import journeyIcon01 from "@/assets/journey/journey-19.png.asset.json";
 import journeyIcon02 from "@/assets/journey/journey-20.png.asset.json";
-import journeyIcon03 from "@/assets/journey/journey-21.png.asset.json";
+import journeyIcon03 from "@/assets/journey/journey-21-new.png.asset.json";
 import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
 import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
 import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
