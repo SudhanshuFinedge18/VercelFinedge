@@ -1270,9 +1270,9 @@ function OperatingModel() {
 
             {/* Base rail track (always visible) */}
             <line
-              x1="48"
+              x1="156"
               y1="260"
-              x2="1152"
+              x2="1044"
               y2="260"
               stroke="rgba(20,30,60,0.12)"
               strokeWidth="2"
@@ -1280,9 +1280,9 @@ function OperatingModel() {
             />
             {/* Animated coloured rail drawn on top */}
             <line
-              x1="48"
+              x1="156"
               y1="260"
-              x2="1152"
+              x2="1044"
               y2="260"
               stroke="url(#journey-rail)"
               strokeWidth="2.5"
