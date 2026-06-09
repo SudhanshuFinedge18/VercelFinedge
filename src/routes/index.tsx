@@ -1229,24 +1229,24 @@ function OperatingModel() {
 
       <div
         ref={stageRef}
-        className="journey-stage relative z-10 mx-auto max-w-7xl px-5 pt-12 sm:px-8 sm:pt-14 lg:pt-16"
+        className="journey-stage relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-10"
         data-active={active ? "true" : "false"}
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
           <Reveal delay={0}>
-            <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+            <h2 className="text-balance font-display text-[1.45rem] font-semibold leading-[1.15] tracking-[-0.025em] text-foreground sm:text-[1.7rem] lg:text-[1.85rem]">
               How Our Bionic Model Helps You Become a Better Investor
             </h2>
           </Reveal>
           <Reveal delay={250}>
-            <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-2 max-w-2xl text-pretty text-[0.85rem] font-light leading-snug text-muted-foreground sm:text-[0.9rem]">
               FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
             </p>
           </Reveal>
         </div>
 
         {/* Desktop journey rail */}
-        <div className="relative mx-auto mt-12 hidden lg:block" style={{ height: 520 }}>
+        <div className="relative mx-auto mt-6 hidden lg:block" style={{ height: 380 }}>
           {/* Rail SVG */}
           <svg
             aria-hidden
@@ -1324,9 +1324,9 @@ function OperatingModel() {
                   style={{
                     position: "absolute",
                     left: 0,
-                    top: isAbove ? "calc(50% - 92px)" : "50%",
+                    top: isAbove ? "calc(50% - 50px)" : "50%",
                     width: 1,
-                    height: 92,
+                    height: 50,
                     transform: "translateX(-0.5px)",
                     background: `linear-gradient(${isAbove ? "0deg" : "180deg"}, ${m.accent}66, ${m.accent}00)`,
                     opacity: isHover ? 1 : 0.7,
@@ -1342,17 +1342,17 @@ function OperatingModel() {
                   style={{
                     position: "absolute",
                     left: 0,
-                    top: isAbove ? "calc(50% - 240px)" : "calc(50% + 92px)",
+                    top: isAbove ? "calc(50% - 178px)" : "calc(50% + 50px)",
                     transform: "translateX(-50%)",
-                    width: 220,
+                    width: 184,
                     animationDelay: `${900 + i * 160}ms`,
                   }}
                 >
                   <div
                     className="journey-card-inner"
                     style={{
-                      borderRadius: 16,
-                      padding: "14px 14px 14px 14px",
+                      borderRadius: 14,
+                      padding: "10px 12px",
                       background: "rgba(255,255,255,0.78)",
                       backdropFilter: "blur(10px)",
                       WebkitBackdropFilter: "blur(10px)",
@@ -1360,31 +1360,31 @@ function OperatingModel() {
                       boxShadow: isHover
                         ? `0 18px 40px -20px ${m.accent}66, 0 1px 0 rgba(255,255,255,0.7) inset`
                         : "0 8px 24px -16px rgba(20,30,60,0.18), 0 1px 0 rgba(255,255,255,0.7) inset",
-                      transform: isHover ? "translateY(-4px)" : "translateY(0)",
+                      transform: isHover ? "translateY(-3px)" : "translateY(0)",
                       transition: "transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease",
                     }}
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg"
                         style={{
                           background: `linear-gradient(135deg, ${m.accent}26, ${m.accent}10)`,
                           color: m.accent,
                         }}
                       >
-                        <m.Icon className="h-4 w-4" />
+                        <m.Icon className="h-3.5 w-3.5" />
                       </span>
                       <span
-                        className="text-[11px] font-semibold tracking-[0.12em]"
+                        className="text-[10px] font-semibold tracking-[0.12em]"
                         style={{ color: m.accent }}
                       >
                         {m.num}
                       </span>
                     </div>
-                    <div className="mt-2 font-display text-[0.98rem] font-semibold tracking-tight text-[#0B1220]">
+                    <div className="mt-1.5 font-display text-[0.88rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
                       {m.title}
                     </div>
-                    <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
                       {m.desc}
                     </p>
                   </div>
@@ -1464,8 +1464,8 @@ function OperatingModel() {
           ))}
         </div>
 
-        {/* Outcomes strip */}
-        <Reveal delay={2400} className="relative z-10 mt-12">
+        {/* Outcomes strip — mobile/tablet only (desktop has the destination pill) */}
+        <Reveal delay={2400} className="relative z-10 mt-8 lg:hidden">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
@@ -1522,7 +1522,7 @@ function OperatingModel() {
         </Reveal>
       </div>
 
-      <div className="h-8 lg:h-10" />
+      <div className="h-4 lg:h-6" />
 
       <Reveal delay={3200}>
         <RecognitionsMarquee />
