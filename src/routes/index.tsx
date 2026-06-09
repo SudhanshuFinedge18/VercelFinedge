@@ -1199,7 +1199,7 @@ function OperatingModel() {
     {
       num: "05",
       title: "Review and Realign",
-      desc: "Time-bound reviews to track your progress and keep your investments aligned as markets evolve.",
+      desc: "Timebound reviews to track your progress and keep your investments aligned as markets evolve.",
       Icon: RefreshCw,
       accent: "#8B6CD8",
       position: "above" as const,
