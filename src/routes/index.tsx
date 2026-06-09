@@ -1476,7 +1476,7 @@ function OperatingModel() {
                   }}
                 >
                   <div
-                    className={`flex items-center justify-center rounded-full bg-white transition-all duration-500 ${i === 2 ? 'h-14 w-14' : 'h-12 w-12'}`}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white transition-all duration-500"
                     style={{
                       border: `1.5px solid ${m.accent}`,
                       boxShadow: isHighlighted
@@ -1488,9 +1488,8 @@ function OperatingModel() {
                       src={m.iconSrc}
                       alt=""
                       aria-hidden
-                      className={`object-contain transition-transform duration-300 ${i === 2 ? 'h-10 w-10' : 'h-7 w-7'}`}
+                      className="block h-7 w-7 object-contain object-center transition-transform duration-300"
                     />
-
                   </div>
                 </div>
 
