@@ -1540,56 +1540,62 @@ function OperatingModel() {
 }
 
 function ValuePropositionStrip() {
-  const blocks = [
-    {
-      label: "ZERO SALES TARGETS",
-      Icon: ShieldCheck,
-      accent: "#3FA972",
-    },
-    {
-      label: "CONFLICT FREE ADVICE",
-      Icon: BadgeCheck,
-      accent: "#4FA8E0",
-    },
-    {
-      label: "COLLABORATIVE DIGITAL ENVIRONMENT FOR LONG TERM WEALTH CREATION",
-      Icon: Users,
-      accent: "#8B6CD8",
-    },
+  const bullets = [
+    { label: "Zero Sales Targets", color: "#3FA972" },
+    { label: "Conflict Free Advice", color: "#4FA8E0" },
+    { label: "Collaborative Digital Environment for Long Term Wealth Creation", color: "#8B6CD8" },
   ];
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-white">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {blocks.map((b) => (
-            <div
-              key={b.label}
-              className="group relative flex flex-col items-start rounded-2xl border bg-white/80 px-6 py-6 backdrop-blur-sm transition-shadow duration-300 hover:shadow-lg sm:px-8 sm:py-8"
+        <div
+          className="relative flex flex-col items-start gap-5 rounded-[28px] border bg-white/80 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-center lg:gap-10 lg:px-10 lg:py-7"
+          style={{
+            borderColor: "rgba(63,169,114,0.18)",
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 40px -28px rgba(20,30,60,0.18)",
+          }}
+        >
+          {/* Leading badge + title */}
+          <div className="flex shrink-0 items-center gap-4">
+            <span
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full"
               style={{
-                borderColor: `${b.accent}22`,
-                boxShadow: `0 1px 0 rgba(255,255,255,0.8) inset, 0 8px 24px -16px rgba(20,30,60,0.12)`,
+                background: "linear-gradient(135deg, #3FA97233, #3FA97211)",
+                color: "#2F8A5C",
               }}
             >
-              {/* top accent bar */}
-              <div
-                className="absolute left-0 top-0 h-1 w-full rounded-t-2xl"
-                style={{ background: b.accent }}
-              />
-              <span
-                className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl"
-                style={{
-                  background: `linear-gradient(135deg, ${b.accent}18, ${b.accent}08)`,
-                  color: b.accent,
-                }}
+              <Sparkles className="h-5 w-5" />
+            </span>
+            <span className="font-display text-base font-semibold tracking-tight text-[#0B1220] sm:text-lg">
+              The FinEdge Promise
+            </span>
+          </div>
+
+          {/* Divider on desktop */}
+          <span
+            aria-hidden
+            className="hidden h-8 w-px shrink-0 lg:block"
+            style={{ background: "linear-gradient(to bottom, transparent, rgba(11,18,32,0.12), transparent)" }}
+          />
+
+          {/* Bullets */}
+          <ul className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:flex-1">
+            {bullets.map((b) => (
+              <li
+                key={b.label}
+                className="flex items-center gap-2 text-[0.92rem] text-[#3a4456]"
               >
-                <b.Icon className="h-5 w-5" />
-              </span>
-              <p className="font-display text-[0.82rem] font-semibold uppercase leading-snug tracking-[0.08em] text-[#0B1220]">
-                {b.label}
-              </p>
-            </div>
-          ))}
+                <span
+                  aria-hidden
+                  className="inline-block h-2 w-2 shrink-0 rounded-full"
+                  style={{ background: b.color, boxShadow: `0 0 0 3px ${b.color}1F` }}
+                />
+                <span className="font-medium text-[#0B1220]">{b.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
