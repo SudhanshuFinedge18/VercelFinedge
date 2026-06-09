@@ -1237,7 +1237,7 @@ function OperatingModel() {
           <Reveal delay={0} className="lg:col-span-7">
             <h2 className="text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]">
               How Our Bionic Model Helps You Become a{" "}
-              <span className="italic font-normal text-[#2f6b56]">Better Investor</span>
+              <span className="font-semibold text-[#2f6b56]">Better Investor</span>
             </h2>
           </Reveal>
           <Reveal delay={220} className="lg:col-span-5">
@@ -1285,32 +1285,37 @@ function OperatingModel() {
           </svg>
 
           {/* Steps row */}
-          <div className="mt-6 grid grid-cols-6 gap-4 xl:gap-6">
+          <div className="mt-8 grid grid-cols-6 gap-4 xl:gap-5">
             {milestones.map((m, i) => (
               <div
                 key={m.num}
-                className="journey-step group relative"
-                style={{ animationDelay: `${550 + i * 130}ms` }}
+                className="journey-step group relative rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white/70 p-4 xl:p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_40px_-22px_rgba(20,30,60,0.25)]"
+                style={{
+                  animationDelay: `${550 + i * 130}ms`,
+                  ['--accent' as never]: m.accent,
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = `${m.accent}55`;
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = '';
+                }}
               >
-                {/* dot anchored to wave */}
+                {/* Top accent bar */}
                 <div
                   aria-hidden
-                  className="journey-dot mx-auto -mt-[46px] mb-4 h-[9px] w-[9px] rounded-full"
-                  style={{
-                    background: m.accent,
-                    boxShadow: `0 0 0 4px #fff, 0 0 0 5px ${m.accent}33`,
-                    animationDelay: `${500 + i * 120}ms`,
-                  }}
+                  className="journey-bar absolute left-4 right-4 top-0 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-500 group-hover:scale-x-100"
+                  style={{ background: `linear-gradient(90deg, ${m.accent}, ${m.accent}00)` }}
                 />
-                <div className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground/70">
+                <div className="text-[11px] font-medium tracking-[0.18em]" style={{ color: m.accent }}>
                   {m.num}
                 </div>
-                <h3 className="mt-2 font-display text-[1.05rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+                <h3 className="mt-2 font-display text-[1.02rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
                   {m.title}
                 </h3>
                 <div
                   className="mt-2 h-px w-8 transition-all duration-300 group-hover:w-14"
-                  style={{ background: m.accent, opacity: 0.65 }}
+                  style={{ background: m.accent, opacity: 0.6 }}
                 />
                 <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
                   {m.desc}
@@ -1318,6 +1323,7 @@ function OperatingModel() {
               </div>
             ))}
           </div>
+
         </div>
 
 
