@@ -1305,7 +1305,7 @@ function OperatingModel() {
 
           {/* Milestone dots + cards */}
           {milestones.map((m, i) => {
-            const leftPct = 8 + i * 16.8; // 8, 24.8, 41.6, 58.4, 75.2, 92 (%)
+            const leftPct = 13 + i * 14.8; // 13, 27.8, 42.6, 57.4, 72.2, 87 (%)
             const isAbove = m.position === "above";
             const isHover = hovered === i;
             return (
