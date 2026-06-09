@@ -18,6 +18,13 @@ import {
   Building2,
   Sparkles,
   CalendarCheck,
+  Compass,
+  Flag,
+  Lightbulb,
+  Layers,
+  RefreshCw,
+  Cpu,
+  Trophy,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -1128,6 +1135,8 @@ function OrbitalCore() {
 function OperatingModel() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
+
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -1153,119 +1162,74 @@ function OperatingModel() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const cards = [
+
+  const milestones = [
     {
       num: "01",
-      title: "Human Expertise",
-      kicker: "DEDICATED INVESTMENT MANAGERS",
-      points: [
-        "Personalised guidance",
-        "Goal understanding",
-        "Behavioural insight",
-        "Collaborative decision-making",
-      ],
+      title: "Understanding You",
+      desc: "We start by understanding your goals, responsibilities, cash flows, and aspirations so every recommendation is grounded in your reality, not generic assumptions.",
+      Icon: Compass,
       accent: "#3FA972",
-      accentSoft: "rgba(63,169,114,0.10)",
-      ring: "rgba(63,169,114,0.35)",
+      position: "above" as const,
     },
     {
       num: "02",
-      title: "Structured Technology",
-      kicker: "PROPRIETARY TECH STACK",
-      points: [
-        "Goal planning",
-        "Portfolio reviews",
-        "Process discipline",
-        "Visibility & continuity",
-      ],
-      accent: "#6D74D8",
-      accentSoft: "rgba(109,116,216,0.10)",
-      ring: "rgba(109,116,216,0.35)",
+      title: "Defining Your Goals",
+      desc: "We help you define what matters most: retirement, children's education, financial independence, wealth creation. Your goals drive our plan.",
+      Icon: Flag,
+      accent: "#2BB6A6",
+      position: "below" as const,
     },
     {
       num: "03",
-      title: "Intelligence Layer",
-      kicker: "ENTERPRISE-WIDE AI DEPLOYMENT",
-      points: [
-        "AI-assisted review quality",
-        "Pattern detection",
-        "Contextual nudges",
-        "Prioritised engagement",
-      ],
-      accent: "#2BB6A6",
-      accentSoft: "rgba(43,182,166,0.10)",
-      ring: "rgba(43,182,166,0.35)",
+      title: "Planning with DiA",
+      desc: "Collaborate with investing experts, visualise future outcomes, and explore scenarios through Dreams into Action (DiA), our award-winning planning platform.",
+      Icon: Lightbulb,
+      accent: "#4FA8E0",
+      position: "above" as const,
+    },
+    {
+      num: "04",
+      title: "Aligning Portfolio",
+      desc: "We align the right investment products to your goals and risk profile and build a diversified portfolio designed for success.",
+      Icon: Layers,
+      accent: "#6D74D8",
+      position: "below" as const,
+    },
+    {
+      num: "05",
+      title: "Review and Realign",
+      desc: "Time-bound reviews and goal discussions help track your progress and keep your investments aligned as markets evolve.",
+      Icon: RefreshCw,
+      accent: "#8B6CD8",
+      position: "above" as const,
+    },
+    {
+      num: "06",
+      title: "AI Enabled Processes",
+      desc: "Enterprise-wide AI deployment helps identify patterns, strengthen review quality, improve continuity, and support more timely engagement throughout your journey.",
+      Icon: Cpu,
+      accent: "#E08A4F",
+      position: "below" as const,
     },
   ];
 
-  // Semi-circle geometry (desktop)
-  // viewBox 1180 x 540, arc center at (590, 470), radius 360
-  // angles: left 135°, top 90°, right 45° (measured from +x axis, going up)
-  // → top card center (590, 110); left (335, 215); right (845, 215)
-  const CARD_W = 236;
-  const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
-
   return (
     <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
-      {/* Subtle flowing wave-grid background */}
+      {/* Soft background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <svg
-          className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1440 800"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <defs>
-            <linearGradient id="om-bg-wave-a" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3FA972" stopOpacity="0" />
-              <stop offset="35%" stopColor="#2BB6A6" stopOpacity="0.55" />
-              <stop offset="70%" stopColor="#4FA8E0" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#6D74D8" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="om-bg-wave-b" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#4FA8E0" stopOpacity="0" />
-              <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#3FA972" stopOpacity="0" />
-            </linearGradient>
-            <radialGradient id="om-bg-soft" cx="50%" cy="55%" r="60%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.6" />
-            </radialGradient>
-          </defs>
-
-          {/* Flowing horizontal wave-grid lines */}
-          <g opacity="0.22" fill="none" strokeWidth="1.2">
-            {Array.from({ length: 14 }).map((_, i) => {
-              const offset = i * 10;
-              return (
-                <path
-                  key={`wa-${i}`}
-                  d={`M -50 ${360 + offset} C 280 ${260 + offset}, 520 ${480 + offset}, 780 ${380 + offset} S 1240 ${280 + offset}, 1500 ${360 + offset}`}
-                  stroke="url(#om-bg-wave-a)"
-                />
-              );
-            })}
-          </g>
-          <g opacity="0.18" fill="none" strokeWidth="1.1">
-            {Array.from({ length: 10 }).map((_, i) => {
-              const offset = i * 12;
-              return (
-                <path
-                  key={`wb-${i}`}
-                  d={`M -50 ${500 + offset} C 320 ${420 + offset}, 600 ${600 + offset}, 880 ${500 + offset} S 1260 ${440 + offset}, 1500 ${500 + offset}`}
-                  stroke="url(#om-bg-wave-b)"
-                />
-              );
-            })}
-          </g>
-
-          {/* Soft white vignette to keep cards/text crisp */}
-          <rect width="1440" height="800" fill="url(#om-bg-soft)" />
-        </svg>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 50% at 50% 60%, rgba(109,116,216,0.06) 0%, rgba(255,255,255,0) 70%)",
+          }}
+        />
       </div>
 
       <div
         ref={stageRef}
-        className="bionic-stage relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14"
+        className="journey-stage relative z-10 mx-auto max-w-7xl px-5 pt-12 sm:px-8 sm:pt-14 lg:pt-16"
         data-active={active ? "true" : "false"}
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
@@ -1276,132 +1240,232 @@ function OperatingModel() {
           </Reveal>
           <Reveal delay={250}>
             <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
-              Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
+              FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
             </p>
           </Reveal>
         </div>
 
-        {/* Desktop semi-circle composition */}
-        <div className="relative mx-auto mt-4 hidden lg:block" style={{ height: 440, maxWidth: 1100 }}>
+        {/* Desktop journey rail */}
+        <div className="relative mx-auto mt-12 hidden lg:block" style={{ height: 520 }}>
+          {/* Rail SVG */}
           <svg
             aria-hidden
-            viewBox="0 0 1180 440"
+            viewBox="0 0 1200 520"
             className="pointer-events-none absolute inset-0 h-full w-full"
-            preserveAspectRatio="xMidYMid meet"
+            preserveAspectRatio="none"
           >
             <defs>
-              <radialGradient id="om-ring-fade" cx="50%" cy="100%" r="65%">
-                <stop offset="0%" stopColor="#6D74D8" stopOpacity="0.0" />
-                <stop offset="60%" stopColor="#6D74D8" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#6D74D8" stopOpacity="0.0" />
-              </radialGradient>
+              <linearGradient id="journey-rail" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#3FA972" />
+                <stop offset="33%" stopColor="#2BB6A6" />
+                <stop offset="66%" stopColor="#6D74D8" />
+                <stop offset="100%" stopColor="#E08A4F" />
+              </linearGradient>
+              <linearGradient id="journey-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
             </defs>
 
-            {/* Orbital semi-circle rings around the core (cx=590, cy=380) */}
-            <path d="M 270 380 A 320 320 0 0 1 910 380" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 340 380 A 250 250 0 0 1 840 380" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
-            <path d="M 410 380 A 170 170 0 0 1 770 380" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
-
-            {/* Subtle arc highlights aligned with each card's orbit */}
-            <path
-              id="om-arc-left"
-              className="bionic-arc bionic-arc-left"
-              d="M 270 380 A 320 320 0 0 1 590 60"
-              fill="none"
-              stroke="rgba(63,169,114,0.28)"
-              strokeWidth="1.1"
-            />
-            <path
-              id="om-arc-right"
-              className="bionic-arc bionic-arc-right"
-              d="M 590 60 A 320 320 0 0 1 910 380"
-              fill="none"
-              stroke="rgba(43,182,166,0.28)"
-              strokeWidth="1.1"
-            />
-            {/* small accent at top crown */}
-            <path
-              id="om-arc-top"
-              className="bionic-arc bionic-arc-top"
-              d="M 490 80 A 320 320 0 0 1 690 80"
-              fill="none"
-              stroke="rgba(109,116,216,0.30)"
-              strokeWidth="1.1"
+            {/* Base rail */}
+            <line
+              x1="60"
+              y1="260"
+              x2="1050"
+              y2="260"
+              stroke="url(#journey-rail)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="journey-rail-line"
+              pathLength={1}
             />
 
-            {/* Slow travelling dots along the outer arc */}
-            <circle r="3" fill="#3FA972">
-              <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#om-arc-left" />
-              </animateMotion>
-            </circle>
-            <circle r="3" fill="#2BB6A6">
-              <animateMotion dur="14s" begin="2s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#om-arc-right" />
-              </animateMotion>
-            </circle>
-            <circle r="2.5" fill="#6D74D8">
-              <animateMotion dur="10s" begin="1s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#om-arc-top" />
-              </animateMotion>
-            </circle>
+            {/* Light pulse */}
+            <rect
+              x="0"
+              y="258"
+              width="160"
+              height="4"
+              rx="2"
+              fill="url(#journey-pulse)"
+              className="journey-pulse"
+            />
           </svg>
 
-          {/* Bottom-left card (Human Expertise) — appears first */}
-          <div
-            className="absolute"
-            style={{ left: 40, top: 120, width: CARD_W }}
-          >
-            <Reveal delay={700}>
-              <BionicCard {...cards[0]} />
-            </Reveal>
-          </div>
-          {/* Top-centre card (Structured Technology) — appears second */}
-          <div
-            className="absolute"
-            style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
-          >
-            <Reveal delay={1100}>
-              <BionicCard {...cards[1]} />
-            </Reveal>
-          </div>
-          {/* Bottom-right card (Intelligence Layer) — appears third */}
-          <div
-            className="absolute"
-            style={{ right: 40, top: 120, width: CARD_W }}
-          >
-            <Reveal delay={1500}>
-              <BionicCard {...cards[2]} />
-            </Reveal>
-          </div>
+          {/* Milestone dots + cards */}
+          {milestones.map((m, i) => {
+            const leftPct = 6 + i * 14; // 6, 20, 34, 48, 62, 76 (%)
+            const isAbove = m.position === "above";
+            const isHover = hovered === i;
+            return (
+              <div key={m.num} style={{ position: "absolute", left: `${leftPct}%`, top: 0, height: "100%" }}>
+                {/* Dot */}
+                <div
+                  className="journey-dot"
+                  style={{
+                    position: "absolute",
+                    top: "50%",
+                    left: 0,
+                    transform: "translate(-50%, -50%)",
+                    width: 14,
+                    height: 14,
+                    borderRadius: "50%",
+                    background: m.accent,
+                    boxShadow: `0 0 0 4px rgba(255,255,255,1), 0 0 0 5px ${m.accent}33, 0 0 16px ${isHover ? m.accent : "transparent"}`,
+                    transition: "box-shadow 280ms ease",
+                    animationDelay: `${700 + i * 140}ms`,
+                    zIndex: 3,
+                  }}
+                  aria-hidden
+                />
+                {/* Connector */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: isAbove ? "calc(50% - 92px)" : "50%",
+                    width: 1,
+                    height: 92,
+                    transform: "translateX(-0.5px)",
+                    background: `linear-gradient(${isAbove ? "0deg" : "180deg"}, ${m.accent}66, ${m.accent}00)`,
+                    opacity: isHover ? 1 : 0.7,
+                    transition: "opacity 240ms ease",
+                  }}
+                  aria-hidden
+                />
+                {/* Card */}
+                <div
+                  className="journey-card"
+                  onMouseEnter={() => setHovered(i)}
+                  onMouseLeave={() => setHovered((h) => (h === i ? null : h))}
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: isAbove ? "calc(50% - 240px)" : "calc(50% + 92px)",
+                    transform: "translateX(-50%)",
+                    width: 220,
+                    animationDelay: `${900 + i * 160}ms`,
+                  }}
+                >
+                  <div
+                    className="journey-card-inner"
+                    style={{
+                      borderRadius: 16,
+                      padding: "14px 14px 14px 14px",
+                      background: "rgba(255,255,255,0.78)",
+                      backdropFilter: "blur(10px)",
+                      WebkitBackdropFilter: "blur(10px)",
+                      border: `1px solid ${isHover ? m.accent + "66" : "rgba(20,30,60,0.08)"}`,
+                      boxShadow: isHover
+                        ? `0 18px 40px -20px ${m.accent}66, 0 1px 0 rgba(255,255,255,0.7) inset`
+                        : "0 8px 24px -16px rgba(20,30,60,0.18), 0 1px 0 rgba(255,255,255,0.7) inset",
+                      transform: isHover ? "translateY(-4px)" : "translateY(0)",
+                      transition: "transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease",
+                    }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                        style={{
+                          background: `linear-gradient(135deg, ${m.accent}26, ${m.accent}10)`,
+                          color: m.accent,
+                        }}
+                      >
+                        <m.Icon className="h-4 w-4" />
+                      </span>
+                      <span
+                        className="text-[11px] font-semibold tracking-[0.12em]"
+                        style={{ color: m.accent }}
+                      >
+                        {m.num}
+                      </span>
+                    </div>
+                    <div className="mt-2 font-display text-[0.98rem] font-semibold tracking-tight text-[#0B1220]">
+                      {m.title}
+                    </div>
+                    <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
+                      {m.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
 
-          {/* Central Bionic Core — appears after the three cards */}
+          {/* Final destination node */}
           <div
-            className="absolute"
-            style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
+            style={{
+              position: "absolute",
+              left: "90%",
+              top: "50%",
+              transform: "translate(-50%, -50%)",
+              zIndex: 4,
+            }}
           >
-            <Reveal delay={1950}>
-              <BionicCoreOrb />
+            <Reveal delay={900 + milestones.length * 160}>
+              <div
+                className="journey-destination"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "10px 16px",
+                  borderRadius: 999,
+                  background:
+                    "linear-gradient(135deg, rgba(168,230,207,0.55), rgba(127,209,185,0.45))",
+                  border: "1px solid rgba(63,169,114,0.45)",
+                  boxShadow:
+                    "0 10px 30px -14px rgba(63,169,114,0.45), 0 1px 0 rgba(255,255,255,0.7) inset",
+                  color: "#0f3d2e",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <Trophy className="h-4 w-4" />
+                <span className="text-[13px] font-semibold tracking-tight">
+                  Better Investor Outcomes
+                </span>
+              </div>
             </Reveal>
           </div>
         </div>
 
-        {/* Mobile/tablet stacked */}
-        <div className="mt-8 grid gap-4 lg:hidden sm:grid-cols-2">
-          {cards.map((c, i) => (
-            <Reveal key={c.num} delay={700 + i * 400}>
-              <BionicCard {...c} />
+        {/* Mobile/tablet vertical stack */}
+        <div className="mt-10 grid gap-3 lg:hidden">
+          {milestones.map((m, i) => (
+            <Reveal key={m.num} delay={400 + i * 120}>
+              <div
+                className="rounded-2xl border bg-white/80 p-4 backdrop-blur-sm"
+                style={{
+                  borderColor: "rgba(20,30,60,0.08)",
+                  boxShadow: "0 8px 24px -18px rgba(20,30,60,0.18)",
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <span
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                    style={{
+                      background: `linear-gradient(135deg, ${m.accent}26, ${m.accent}10)`,
+                      color: m.accent,
+                    }}
+                  >
+                    <m.Icon className="h-4 w-4" />
+                  </span>
+                  <span className="text-[11px] font-semibold tracking-[0.12em]" style={{ color: m.accent }}>
+                    {m.num}
+                  </span>
+                  <span className="font-display text-[0.98rem] font-semibold tracking-tight text-[#0B1220]">
+                    {m.title}
+                  </span>
+                </div>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{m.desc}</p>
+              </div>
             </Reveal>
           ))}
-          <div className="flex items-center justify-center py-4 sm:col-span-2">
-            <Reveal delay={1950}>
-              <BionicCoreOrb />
-            </Reveal>
-          </div>
         </div>
 
-        {/* Better Investor Outcomes strip */}
-        <Reveal delay={2400} className="relative z-10 mt-16 lg:mt-14">
+        {/* Outcomes strip */}
+        <Reveal delay={2400} className="relative z-10 mt-12">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
@@ -1456,7 +1520,6 @@ function OperatingModel() {
             </div>
           </div>
         </Reveal>
-
       </div>
 
       <div className="h-8 lg:h-10" />
@@ -1464,6 +1527,47 @@ function OperatingModel() {
       <Reveal delay={3200}>
         <RecognitionsMarquee />
       </Reveal>
+
+      <style>{`
+        .journey-stage[data-active="true"] .journey-rail-line {
+          stroke-dasharray: 1;
+          stroke-dashoffset: 1;
+          animation: journeyDraw 1600ms ease-out forwards;
+        }
+        @keyframes journeyDraw {
+          to { stroke-dashoffset: 0; }
+        }
+        .journey-stage[data-active="true"] .journey-pulse {
+          animation: journeyPulse 5.5s ease-in-out 1.4s infinite;
+          opacity: 0;
+        }
+        @keyframes journeyPulse {
+          0% { transform: translateX(40px); opacity: 0; }
+          15% { opacity: 1; }
+          85% { opacity: 1; }
+          100% { transform: translateX(900px); opacity: 0; }
+        }
+        .journey-stage .journey-dot {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.4);
+        }
+        .journey-stage[data-active="true"] .journey-dot {
+          animation: journeyDotIn 480ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+        }
+        @keyframes journeyDotIn {
+          to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .journey-stage .journey-card {
+          opacity: 0;
+          transform: translateX(-50%) translateY(8px);
+        }
+        .journey-stage[data-active="true"] .journey-card {
+          animation: journeyCardIn 600ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+        }
+        @keyframes journeyCardIn {
+          to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+      `}</style>
     </section>
   );
 }
