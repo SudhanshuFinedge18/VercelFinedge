@@ -1361,53 +1361,30 @@ function OperatingModel() {
                 style={{
                   animationDelay: `${550 + i * 130}ms`,
                   ['--accent' as never]: m.accent,
-                  transform: isHighlighted ? 'translateY(-11px)' : 'translateY(0)',
-                  borderColor: isHighlighted ? `${m.accent}80` : 'rgba(20,30,60,0.08)',
-                  background: isHighlighted
-                    ? `linear-gradient(180deg, ${m.accent}10 0%, #ffffff 55%)`
-                    : 'rgba(255,255,255,0.7)',
+                  transform: isHighlighted ? 'translateY(-7px)' : 'translateY(0)',
+                  borderColor: isHighlighted ? `${m.accent}66` : 'rgba(20,30,60,0.08)',
+                  background: isHighlighted ? '#ffffff' : 'rgba(255,255,255,0.7)',
                   boxShadow: isHighlighted
-                    ? `0 28px 56px -22px ${m.accent}66, 0 0 0 1px ${m.accent}33, 0 0 38px -6px ${m.accent}44, 0 10px 28px -16px rgba(20,30,60,0.22)`
+                    ? `0 20px 44px -22px ${m.accent}55, 0 0 0 1px ${m.accent}22, 0 8px 24px -16px rgba(20,30,60,0.18)`
                     : '0 0 0 0 transparent',
                 }}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
               >
-                {/* Top accent glow line */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute left-4 right-4 top-0 h-[2px] rounded-full transition-all duration-500"
-                  style={{
-                    background: m.accent,
-                    opacity: isHighlighted ? 1 : 0,
-                    boxShadow: isHighlighted ? `0 0 12px ${m.accent}, 0 0 4px ${m.accent}` : 'none',
-                  }}
-                />
                 {/* Floating circular icon badge */}
                 <div
                   aria-hidden
                   className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 transition-all duration-500"
                   style={{
-                    transform: `translate(-50%, -50%) ${isHighlighted ? 'scale(1.05)' : 'scale(1)'}`,
+                    transform: `translate(-50%, -50%) ${isHighlighted ? 'scale(1.08)' : 'scale(1)'}`,
                   }}
                 >
-                  {/* One-shot pulse ring */}
-                  {isHighlighted && (
-                    <span
-                      key={`pulse-${i}-${autoIdx}-${hovered ?? 'a'}`}
-                      aria-hidden
-                      className="journey-icon-pulse absolute inset-0 rounded-full"
-                      style={{
-                        ['--accent-rgba' as never]: `${m.accent}66`,
-                      }}
-                    />
-                  )}
                   <div
-                    className={`relative flex items-center justify-center rounded-full bg-white transition-all duration-500 ${i === 2 ? 'h-14 w-14' : 'h-12 w-12'}`}
+                    className={`flex items-center justify-center rounded-full bg-white transition-all duration-500 ${i === 2 ? 'h-14 w-14' : 'h-12 w-12'}`}
                     style={{
                       border: `1.5px solid ${m.accent}`,
                       boxShadow: isHighlighted
-                        ? `0 8px 22px -8px ${m.accent}80, 0 0 0 4px ${m.accent}1f`
+                        ? `0 8px 22px -8px ${m.accent}80, 0 0 0 4px ${m.accent}14`
                         : `0 4px 12px -6px ${m.accent}55`,
                     }}
                   >
@@ -1425,36 +1402,26 @@ function OperatingModel() {
                   className="text-[11px] font-medium tracking-[0.18em] transition-all duration-300"
                   style={{
                     color: m.accent,
-                    textShadow: isHighlighted ? `0 0 12px ${m.accent}66` : 'none',
-                    transform: isHighlighted ? 'scale(1.05)' : 'scale(1)',
-                    transformOrigin: 'left center',
+                    textShadow: isHighlighted ? `0 0 12px ${m.accent}55` : 'none',
                   }}
                 >
                   {m.num}
                 </div>
-                <h3
-                  className="mt-2 font-display text-[1.02rem] leading-snug tracking-tight text-[#0B1220] transition-all duration-300"
-                  style={{
-                    fontWeight: isHighlighted ? 700 : 600,
-                    color: isHighlighted ? '#05080F' : '#0B1220',
-                  }}
-                >
+                <h3 className="mt-2 font-display text-[1.02rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
                   {m.title}
                 </h3>
                 <div
                   className="mt-2 h-px transition-all duration-500"
                   style={{
                     background: m.accent,
-                    opacity: isHighlighted ? 0.9 : 0.6,
+                    opacity: isHighlighted ? 0.85 : 0.6,
                     width: isHighlighted ? '3.5rem' : '2rem',
-                    boxShadow: isHighlighted ? `0 0 8px ${m.accent}80` : 'none',
                   }}
                 />
                 <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
                   {m.desc}
                 </p>
               </div>
-
               );
             })}
           </div>
