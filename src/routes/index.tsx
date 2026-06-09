@@ -1167,7 +1167,7 @@ function OperatingModel() {
     {
       num: "01",
       title: "Understanding You",
-      desc: "We start by understanding your goals, responsibilities, cash flows, and aspirations so every recommendation is grounded in your reality, not generic assumptions.",
+      desc: "We start by understanding your goals, responsibilities, cash flows, and aspirations so every recommendation is grounded in your reality.",
       Icon: Compass,
       accent: "#3FA972",
       position: "above" as const,
@@ -1183,7 +1183,7 @@ function OperatingModel() {
     {
       num: "03",
       title: "Planning with DiA",
-      desc: "Collaborate with investing experts, visualise future outcomes, and explore scenarios through Dreams into Action (DiA), our award-winning planning platform.",
+      desc: "Collaborate with investing experts, visualise outcomes, and analyze scenarios through DiA, our award-winning investment platform.",
       Icon: Lightbulb,
       accent: "#4FA8E0",
       position: "above" as const,
@@ -1191,7 +1191,7 @@ function OperatingModel() {
     {
       num: "04",
       title: "Aligning Portfolio",
-      desc: "We align the right investment products to your goals and risk profile and build a diversified portfolio designed for success.",
+      desc: "We align the right investment products to your goals and risk appetite and build a portfolio designed for success.",
       Icon: Layers,
       accent: "#6D74D8",
       position: "below" as const,
@@ -1199,7 +1199,7 @@ function OperatingModel() {
     {
       num: "05",
       title: "Review and Realign",
-      desc: "Time-bound reviews and goal discussions help track your progress and keep your investments aligned as markets evolve.",
+      desc: "Time-bound reviews to track your progress and keep your investments aligned as markets evolve.",
       Icon: RefreshCw,
       accent: "#8B6CD8",
       position: "above" as const,
@@ -1207,7 +1207,7 @@ function OperatingModel() {
     {
       num: "06",
       title: "AI Enabled Processes",
-      desc: "Enterprise-wide AI deployment helps identify patterns, strengthen review quality, improve continuity, and support more timely engagement throughout your journey.",
+      desc: "Enterprise-wide AI deployment identifies patterns, strengthens review quality, continuity, and supports timely engagement.",
       Icon: Cpu,
       accent: "#E08A4F",
       position: "below" as const,
