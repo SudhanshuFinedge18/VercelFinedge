@@ -471,24 +471,24 @@
   }
 }
 
-/* Typewriter wipe reveal for the storytelling fold. Text exists in the DOM
-   and is visually unveiled left-to-right via clip-path. A subtle caret
-   trails the wipe edge. */
-@keyframes fold2-type-wipe {
-  0%   { clip-path: inset(0 100% 0 0); }
-  100% { clip-path: inset(0 0 0 0); }
+/* Word-by-word typewriter reveal for the storytelling fold. Each word
+   fades in sequentially; lines complete before the next starts. */
+@keyframes fold2-word-in {
+  0%   { opacity: 0; transform: translateY(4px); filter: blur(2px); }
+  100% { opacity: 1; transform: translateY(0);   filter: blur(0);   }
 }
-.fold2-type {
-  clip-path: inset(0 100% 0 0);
-  animation: fold2-type-wipe 1.8s steps(40, end) both;
-  border-right: 2px solid currentColor;
-  padding-right: 2px;
+.fold2-word {
+  display: inline-block;
+  opacity: 0;
+  animation: fold2-word-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform, filter;
 }
 @media (prefers-reduced-motion: reduce) {
-  .fold2-type {
+  .fold2-word {
     animation: none !important;
-    clip-path: none !important;
-    border-right: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
 
