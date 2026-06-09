@@ -538,7 +538,7 @@ function ProblemSection() {
             return (
               <div
                 key={gi}
-                className="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-all duration-700 ease-out sm:gap-6"
+                className="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-all duration-[520ms] ease-out sm:gap-6"
                 style={{
                   opacity: reduceMotion ? 1 : isActive ? 1 : 0,
                   transform: reduceMotion
