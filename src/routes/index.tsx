@@ -1346,7 +1346,7 @@ function OperatingModel() {
                 />
                 {/* Card */}
                 <div
-                  className="journey-card"
+                  className="journey-card w-[156px] xl:w-[180px] 2xl:w-[196px]"
                   onMouseEnter={() => setHovered(i)}
                   onMouseLeave={() => setHovered((h) => (h === i ? null : h))}
                   style={{
@@ -1354,15 +1354,13 @@ function OperatingModel() {
                     left: 0,
                     top: isAbove ? "calc(50% - 178px)" : "calc(50% + 50px)",
                     transform: "translateX(-50%)",
-                    width: 184,
                     animationDelay: `${600 + i * 100}ms`,
                   }}
                 >
                   <div
-                    className="journey-card-inner"
+                    className="journey-card-inner px-3 py-2.5"
                     style={{
                       borderRadius: 14,
-                      padding: "10px 12px",
                       background: "rgba(255,255,255,0.78)",
                       backdropFilter: "blur(10px)",
                       WebkitBackdropFilter: "blur(10px)",
