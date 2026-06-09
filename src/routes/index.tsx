@@ -3895,7 +3895,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/nilesh-shah-8831191b/",
     photo: nileshPhoto.url,
     quote: [
-      "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
+      "The company's 'Dreams into Action' platform revolutionizes the investment process, making it accessible and interactive. Coupled with their top-notch team that provides hyper-customized financial solutions, they set an example for others in the industry.",
     ],
   },
   {
