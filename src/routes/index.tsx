@@ -1270,9 +1270,9 @@ function OperatingModel() {
 
             {/* Base rail */}
             <line
-              x1="60"
+              x1="48"
               y1="260"
-              x2="1050"
+              x2="1152"
               y2="260"
               stroke="url(#journey-rail)"
               strokeWidth="2"
@@ -1295,7 +1295,7 @@ function OperatingModel() {
 
           {/* Milestone dots + cards */}
           {milestones.map((m, i) => {
-            const leftPct = 6 + i * 14; // 6, 20, 34, 48, 62, 76 (%)
+            const leftPct = 8 + i * 16.8; // 8, 24.8, 41.6, 58.4, 75.2, 92 (%)
             const isAbove = m.position === "above";
             const isHover = hovered === i;
             return (
@@ -1314,7 +1314,7 @@ function OperatingModel() {
                     background: m.accent,
                     boxShadow: `0 0 0 4px rgba(255,255,255,1), 0 0 0 5px ${m.accent}33, 0 0 16px ${isHover ? m.accent : "transparent"}`,
                     transition: "box-shadow 280ms ease",
-                    animationDelay: `${700 + i * 140}ms`,
+                    animationDelay: `${450 + i * 90}ms`,
                     zIndex: 3,
                   }}
                   aria-hidden
@@ -1345,7 +1345,7 @@ function OperatingModel() {
                     top: isAbove ? "calc(50% - 178px)" : "calc(50% + 50px)",
                     transform: "translateX(-50%)",
                     width: 184,
-                    animationDelay: `${900 + i * 160}ms`,
+                    animationDelay: `${600 + i * 100}ms`,
                   }}
                 >
                   <div
@@ -1393,41 +1393,6 @@ function OperatingModel() {
             );
           })}
 
-          {/* Final destination node */}
-          <div
-            style={{
-              position: "absolute",
-              left: "90%",
-              top: "50%",
-              transform: "translate(-50%, -50%)",
-              zIndex: 4,
-            }}
-          >
-            <Reveal delay={900 + milestones.length * 160}>
-              <div
-                className="journey-destination"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "10px 16px",
-                  borderRadius: 999,
-                  background:
-                    "linear-gradient(135deg, rgba(168,230,207,0.55), rgba(127,209,185,0.45))",
-                  border: "1px solid rgba(63,169,114,0.45)",
-                  boxShadow:
-                    "0 10px 30px -14px rgba(63,169,114,0.45), 0 1px 0 rgba(255,255,255,0.7) inset",
-                  color: "#0f3d2e",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                <Trophy className="h-4 w-4" />
-                <span className="text-[13px] font-semibold tracking-tight">
-                  Better Investor Outcomes
-                </span>
-              </div>
-            </Reveal>
-          </div>
         </div>
 
         {/* Mobile/tablet vertical stack */}
@@ -1532,27 +1497,27 @@ function OperatingModel() {
         .journey-stage[data-active="true"] .journey-rail-line {
           stroke-dasharray: 1;
           stroke-dashoffset: 1;
-          animation: journeyDraw 1600ms ease-out forwards;
+          animation: journeyDraw 1100ms ease-out forwards;
         }
         @keyframes journeyDraw {
           to { stroke-dashoffset: 0; }
         }
         .journey-stage[data-active="true"] .journey-pulse {
-          animation: journeyPulse 5.5s ease-in-out 1.4s infinite;
+          animation: journeyPulse 3.8s ease-in-out 1.1s infinite;
           opacity: 0;
         }
         @keyframes journeyPulse {
           0% { transform: translateX(40px); opacity: 0; }
           15% { opacity: 1; }
           85% { opacity: 1; }
-          100% { transform: translateX(900px); opacity: 0; }
+          100% { transform: translateX(1050px); opacity: 0; }
         }
         .journey-stage .journey-dot {
           opacity: 0;
           transform: translate(-50%, -50%) scale(0.4);
         }
         .journey-stage[data-active="true"] .journey-dot {
-          animation: journeyDotIn 480ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+          animation: journeyDotIn 360ms cubic-bezier(0.2,0.8,0.2,1) forwards;
         }
         @keyframes journeyDotIn {
           to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
@@ -1562,7 +1527,7 @@ function OperatingModel() {
           transform: translateX(-50%) translateY(8px);
         }
         .journey-stage[data-active="true"] .journey-card {
-          animation: journeyCardIn 600ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+          animation: journeyCardIn 460ms cubic-bezier(0.2,0.8,0.2,1) forwards;
         }
         @keyframes journeyCardIn {
           to { opacity: 1; transform: translateX(-50%) translateY(0); }
