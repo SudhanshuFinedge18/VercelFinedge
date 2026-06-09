@@ -1497,20 +1497,20 @@ function OperatingModel() {
         .journey-stage[data-active="true"] .journey-rail-line {
           stroke-dasharray: 1;
           stroke-dashoffset: 1;
-          animation: journeyDraw 1600ms ease-out forwards;
+          animation: journeyDraw 1100ms ease-out forwards;
         }
         @keyframes journeyDraw {
           to { stroke-dashoffset: 0; }
         }
         .journey-stage[data-active="true"] .journey-pulse {
-          animation: journeyPulse 5.5s ease-in-out 1.4s infinite;
+          animation: journeyPulse 3.8s ease-in-out 1.1s infinite;
           opacity: 0;
         }
         @keyframes journeyPulse {
           0% { transform: translateX(40px); opacity: 0; }
           15% { opacity: 1; }
           85% { opacity: 1; }
-          100% { transform: translateX(900px); opacity: 0; }
+          100% { transform: translateX(1050px); opacity: 0; }
         }
         .journey-stage .journey-dot {
           opacity: 0;
