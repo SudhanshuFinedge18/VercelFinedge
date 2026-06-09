@@ -1560,7 +1560,7 @@ function ValuePropositionStrip() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {blocks.map((b) => (
             <div
