@@ -1393,41 +1393,6 @@ function OperatingModel() {
             );
           })}
 
-          {/* Final destination node */}
-          <div
-            style={{
-              position: "absolute",
-              left: "90%",
-              top: "50%",
-              transform: "translate(-50%, -50%)",
-              zIndex: 4,
-            }}
-          >
-            <Reveal delay={900 + milestones.length * 160}>
-              <div
-                className="journey-destination"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "10px 16px",
-                  borderRadius: 999,
-                  background:
-                    "linear-gradient(135deg, rgba(168,230,207,0.55), rgba(127,209,185,0.45))",
-                  border: "1px solid rgba(63,169,114,0.45)",
-                  boxShadow:
-                    "0 10px 30px -14px rgba(63,169,114,0.45), 0 1px 0 rgba(255,255,255,0.7) inset",
-                  color: "#0f3d2e",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                <Trophy className="h-4 w-4" />
-                <span className="text-[13px] font-semibold tracking-tight">
-                  Better Investor Outcomes
-                </span>
-              </div>
-            </Reveal>
-          </div>
         </div>
 
         {/* Mobile/tablet vertical stack */}
