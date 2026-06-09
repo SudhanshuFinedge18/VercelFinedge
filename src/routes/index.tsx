@@ -580,14 +580,15 @@ function ProblemSection() {
                               if (isSpace) return <span key={ti}>{tok}</span>;
                               const delay = lineStart + wordIdx * WORD_MS;
                               wordIdx += 1;
+                              const play = isActive && (started || reduceMotion);
                               return (
                                 <span
-                                  key={`${activeGroup === gi ? "on" : "off"}-${ti}`}
+                                  key={`${gi}-${started ? "s" : "ns"}-${activeGroup === gi ? "on" : "off"}-${ti}`}
                                   className="fold2-word"
                                   style={{
-                                    animationDelay: isActive ? `${delay}ms` : "0ms",
-                                    animationPlayState: isActive ? "running" : "paused",
-                                    opacity: isActive ? undefined : 0,
+                                    animationDelay: play ? `${delay}ms` : "0ms",
+                                    animationPlayState: play ? "running" : "paused",
+                                    opacity: play ? undefined : 0,
                                   }}
                                 >
                                   {tok}
