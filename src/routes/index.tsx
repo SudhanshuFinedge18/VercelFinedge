@@ -1285,7 +1285,7 @@ function OperatingModel() {
           </svg>
 
           {/* Steps row */}
-          <div className="mt-8 grid grid-cols-6 gap-4 xl:gap-5">
+          <div className="-mt-2 grid grid-cols-6 gap-4 xl:gap-5">
             {milestones.map((m, i) => (
               <div
                 key={m.num}
