@@ -1560,7 +1560,7 @@ function ValuePropositionStrip() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {blocks.map((b) => (
             <div
@@ -1632,7 +1632,7 @@ const RECOGNITIONS = [
 function RecognitionsMarquee() {
   const items = [...RECOGNITIONS, ...RECOGNITIONS];
   return (
-    <div className="relative z-10 mt-10 lg:mt-14">
+    <div className="relative z-10 mt-6 lg:mt-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-3">
           <h3 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#0B1220]">
