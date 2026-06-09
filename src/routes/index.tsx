@@ -461,14 +461,15 @@ function ProblemSection() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+          if (e.isIntersecting) {
             setStarted(true);
             io.disconnect();
             break;
           }
         }
       },
-      { threshold: [0, 0.5, 1] }
+      { threshold: [0, 0.15, 0.5] }
+
     );
     io.observe(el);
     return () => io.disconnect();
@@ -488,9 +489,10 @@ function ProblemSection() {
     ],
   ];
 
-  const WORD_MS = 140;
-  const LINE_PAUSE_MS = 900;
-  const INTER_GROUP_PAUSE_MS = 1400;
+  const WORD_MS = 130;
+  const LINE_PAUSE_MS = 700;
+  const INTER_GROUP_PAUSE_MS = 950;
+
 
   // Compute total typing time per group (sum of words*WORD_MS + LINE_PAUSE_MS per line)
   const groupDurations = groups.map((lines) =>
@@ -536,7 +538,7 @@ function ProblemSection() {
             return (
               <div
                 key={gi}
-                className="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-all duration-700 ease-out sm:gap-6"
+                className="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-all duration-[520ms] ease-out sm:gap-6"
                 style={{
                   opacity: reduceMotion ? 1 : isActive ? 1 : 0,
                   transform: reduceMotion
@@ -551,8 +553,8 @@ function ProblemSection() {
                 }}
               >
                 {(() => {
-                  const WORD_MS = 140;
-                  const LINE_PAUSE_MS = 900;
+                  const WORD_MS = 130;
+                  const LINE_PAUSE_MS = 700;
                   let cursor = 0;
                   return lines.map((line, li) => {
                     const words = line.split(/(\s+)/); // keep spaces
