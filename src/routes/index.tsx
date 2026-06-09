@@ -126,6 +126,7 @@ function HomePage() {
         
         <OperatingModel />
         <ValuePropositionStrip />
+        <RecognitionsMarquee />
         <FivePsFramework />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
