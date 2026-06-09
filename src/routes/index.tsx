@@ -1314,7 +1314,7 @@ function OperatingModel() {
                     background: m.accent,
                     boxShadow: `0 0 0 4px rgba(255,255,255,1), 0 0 0 5px ${m.accent}33, 0 0 16px ${isHover ? m.accent : "transparent"}`,
                     transition: "box-shadow 280ms ease",
-                    animationDelay: `${700 + i * 140}ms`,
+                    animationDelay: `${450 + i * 90}ms`,
                     zIndex: 3,
                   }}
                   aria-hidden
