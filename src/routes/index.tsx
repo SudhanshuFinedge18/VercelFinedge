@@ -461,14 +461,15 @@ function ProblemSection() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+          if (e.isIntersecting) {
             setStarted(true);
             io.disconnect();
             break;
           }
         }
       },
-      { threshold: [0, 0.5, 1] }
+      { threshold: [0, 0.15, 0.5] }
+
     );
     io.observe(el);
     return () => io.disconnect();
