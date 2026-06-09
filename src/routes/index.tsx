@@ -489,9 +489,10 @@ function ProblemSection() {
     ],
   ];
 
-  const WORD_MS = 140;
-  const LINE_PAUSE_MS = 900;
-  const INTER_GROUP_PAUSE_MS = 1400;
+  const WORD_MS = 130;
+  const LINE_PAUSE_MS = 700;
+  const INTER_GROUP_PAUSE_MS = 950;
+
 
   // Compute total typing time per group (sum of words*WORD_MS + LINE_PAUSE_MS per line)
   const groupDurations = groups.map((lines) =>
