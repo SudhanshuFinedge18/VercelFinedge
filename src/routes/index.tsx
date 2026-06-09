@@ -488,12 +488,35 @@ function ProblemSection() {
     ],
   ];
 
+  const WORD_MS = 140;
+  const LINE_PAUSE_MS = 900;
+  const INTER_GROUP_PAUSE_MS = 1400;
+
+  // Compute total typing time per group (sum of words*WORD_MS + LINE_PAUSE_MS per line)
+  const groupDurations = groups.map((lines) =>
+    lines.reduce((sum, line) => {
+      const n = line.trim().split(/\s+/).length;
+      return sum + n * WORD_MS + LINE_PAUSE_MS;
+    }, 0)
+  );
+
+  // Auto-advance through groups once the section is in view.
+  useEffect(() => {
+    if (!started || reduceMotion) return;
+    if (activeGroup >= groups.length - 1) return;
+    const delay = groupDurations[activeGroup] + INTER_GROUP_PAUSE_MS;
+    const id = window.setTimeout(() => {
+      setActiveGroup((g) => Math.min(g + 1, groups.length - 1));
+    }, delay);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [started, activeGroup, reduceMotion]);
+
   return (
     <section
       ref={sectionRef}
       aria-label="Why investing still feels difficult"
       className="relative bg-white"
-      style={{ height: "300vh" }}
     >
       {/* SEO: full narrative present in DOM from page load */}
       <div className="sr-only">
@@ -504,7 +527,8 @@ function ProblemSection() {
         <p>That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
       </div>
 
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
+      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
+
         <div className="relative mx-auto w-full max-w-4xl text-center" aria-hidden="true">
           {groups.map((lines, gi) => {
             const isActive = reduceMotion ? true : activeGroup === gi;
