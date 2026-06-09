@@ -529,33 +529,52 @@ function ProblemSection() {
                   position: reduceMotion ? "relative" : "absolute",
                 }}
               >
-                {lines.map((line, li) => (
-                  <p
-                    key={li}
-                    className={
-                      "font-display text-balance font-medium leading-[1.18] tracking-[-0.02em] text-foreground " +
-                      (gi === 2
-                        ? "text-2xl sm:text-4xl lg:text-5xl"
-                        : "text-2xl sm:text-3xl lg:text-[2.6rem]")
-                    }
-                  >
-                    {reduceMotion ? (
-                      line
-                    ) : (
-                      <span
-                        key={`${gi}-${li}-${activeGroup === gi ? "on" : "off"}`}
-                        className="fold2-type inline-block"
-                        style={{
-                          animationDelay: isActive ? `${li * 700}ms` : "0ms",
-                          animationPlayState: isActive ? "running" : "paused",
-                          opacity: isActive ? undefined : 0,
-                        }}
+                {(() => {
+                  const WORD_MS = 140;
+                  const LINE_PAUSE_MS = 900;
+                  let cursor = 0;
+                  return lines.map((line, li) => {
+                    const words = line.split(/(\s+)/); // keep spaces
+                    const lineStart = cursor;
+                    const wordTokens = words.filter((w) => w.trim().length > 0);
+                    const lineDuration = wordTokens.length * WORD_MS;
+                    cursor = lineStart + lineDuration + LINE_PAUSE_MS;
+                    let wordIdx = 0;
+                    return (
+                      <p
+                        key={li}
+                        className={
+                          "font-display text-balance font-medium leading-[1.18] tracking-[-0.02em] text-foreground " +
+                          (gi === 2
+                            ? "text-2xl sm:text-4xl lg:text-5xl"
+                            : "text-2xl sm:text-3xl lg:text-[2.6rem]")
+                        }
                       >
-                        {line}
-                      </span>
-                    )}
-                  </p>
-                ))}
+                        {reduceMotion
+                          ? line
+                          : words.map((tok, ti) => {
+                              const isSpace = tok.trim().length === 0;
+                              if (isSpace) return <span key={ti}>{tok}</span>;
+                              const delay = lineStart + wordIdx * WORD_MS;
+                              wordIdx += 1;
+                              return (
+                                <span
+                                  key={`${activeGroup === gi ? "on" : "off"}-${ti}`}
+                                  className="fold2-word"
+                                  style={{
+                                    animationDelay: isActive ? `${delay}ms` : "0ms",
+                                    animationPlayState: isActive ? "running" : "paused",
+                                    opacity: isActive ? undefined : 0,
+                                  }}
+                                >
+                                  {tok}
+                                </span>
+                              );
+                            })}
+                      </p>
+                    );
+                  });
+                })()}
               </div>
             );
           })}
