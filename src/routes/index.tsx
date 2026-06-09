@@ -1222,10 +1222,48 @@ function OperatingModel() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 50% at 50% 60%, rgba(109,116,216,0.06) 0%, rgba(255,255,255,0) 70%)",
+              "radial-gradient(60% 50% at 50% 60%, rgba(109,116,216,0.05) 0%, rgba(255,255,255,0) 70%)",
           }}
         />
+        {/* Subtle flowing lines — premium, calm background texture */}
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="none"
+          style={{ filter: "blur(0.6px)" }}
+        >
+          <defs>
+            <linearGradient id="bg-line-mint" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3FA972" stopOpacity="0" />
+              <stop offset="50%" stopColor="#3FA972" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#3FA972" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="bg-line-aqua" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0" />
+              <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.20" />
+              <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="bg-line-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#4FA8E0" stopOpacity="0" />
+              <stop offset="50%" stopColor="#4FA8E0" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#4FA8E0" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="bg-line-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#8B6CD8" stopOpacity="0" />
+              <stop offset="50%" stopColor="#8B6CD8" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#8B6CD8" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M -50 120 C 350 60, 700 200, 1100 130 S 1700 80, 1700 80" fill="none" stroke="url(#bg-line-mint)" strokeWidth="0.7" />
+          <path d="M -50 220 C 300 160, 750 300, 1150 220 S 1700 180, 1700 180" fill="none" stroke="url(#bg-line-aqua)" strokeWidth="0.7" />
+          <path d="M -50 340 C 380 270, 720 420, 1120 340 S 1700 300, 1700 300" fill="none" stroke="url(#bg-line-blue)" strokeWidth="0.7" />
+          <path d="M -50 460 C 320 400, 780 540, 1180 460 S 1700 420, 1700 420" fill="none" stroke="url(#bg-line-purple)" strokeWidth="0.7" />
+          <path d="M -50 580 C 360 520, 740 660, 1140 580 S 1700 540, 1700 540" fill="none" stroke="url(#bg-line-mint)" strokeWidth="0.7" />
+          <path d="M -50 700 C 340 640, 760 780, 1160 700 S 1700 660, 1700 660" fill="none" stroke="url(#bg-line-aqua)" strokeWidth="0.7" />
+          <path d="M -50 820 C 380 760, 720 880, 1120 800 S 1700 760, 1700 760" fill="none" stroke="url(#bg-line-blue)" strokeWidth="0.7" />
+        </svg>
       </div>
+
 
       <div
         ref={stageRef}
