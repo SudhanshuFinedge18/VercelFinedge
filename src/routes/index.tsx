@@ -1517,10 +1517,10 @@ function OperatingModel() {
           opacity: 0;
         }
         @keyframes journeyPulse {
-          0% { transform: translateX(40px); opacity: 0; }
+          0% { transform: translateX(130px); opacity: 0; }
           15% { opacity: 1; }
           85% { opacity: 1; }
-          100% { transform: translateX(1050px); opacity: 0; }
+          100% { transform: translateX(940px); opacity: 0; }
         }
         .journey-stage .journey-dot {
           opacity: 0;
