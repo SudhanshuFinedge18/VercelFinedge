@@ -125,6 +125,7 @@ function HomePage() {
         <ProblemSection />
         
         <OperatingModel />
+        <ValuePropositionStrip />
         <FivePsFramework />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
