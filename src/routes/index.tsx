@@ -116,7 +116,7 @@ function HomePage() {
       <main id="main">
         <Hero />
         <ProblemSection />
-        <BionicArcTransition />
+        
         <OperatingModel />
         <FivePsFramework />
         <GoogleReviewsSection />
@@ -517,130 +517,6 @@ function ProblemSection() {
   );
 }
 
-/* ---- 2 → 3 curved scroll transition (Dezerv-style horizon arc) ---- */
-
-function BionicArcTransition() {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const arcRef = useRef<HTMLDivElement | null>(null);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const arc = arcRef.current;
-    const glow = glowRef.current;
-    if (!wrap || !arc || !glow) return;
-
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      arc.style.transform = "translate3d(0,0,0)";
-      arc.style.opacity = "1";
-      glow.style.opacity = "0.9";
-      glow.style.transform = "translate3d(-50%, 0, 0)";
-      return;
-    }
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const rect = wrap.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      // Slow, elegant swipe-up: begin as Fold 2 leaves view (vh*1.05) and
-      // finish well before the Bionic section heading shows (vh*0.15).
-      const start = vh * 1.05;
-      const end = vh * 0.15;
-      const raw = (start - rect.top) / (start - end);
-      const p = Math.max(0, Math.min(1, raw));
-      // Quintic ease-out for a slower, more graceful rise.
-      const eased = 1 - Math.pow(1 - p, 5);
-      const hidden = 200;
-      const y = (1 - eased) * hidden;
-      const scale = 0.96 + eased * 0.04;
-      arc.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
-      arc.style.opacity = String(eased);
-      glow.style.transform = `translate3d(-50%, ${(1 - eased) * 120}px, 0)`;
-      glow.style.opacity = String(eased * 0.9);
-    };
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={wrapRef}
-      aria-hidden
-      className="relative w-full overflow-hidden bg-background"
-      style={{ height: "clamp(160px, 20vw, 260px)" }}
-    >
-      <div
-        ref={glowRef}
-        className="pointer-events-none absolute left-1/2 bottom-0 -z-0 will-change-transform"
-        style={{
-          width: "min(1200px, 110%)",
-          height: "340px",
-          transform: "translate(-50%, 80px)",
-          opacity: 0,
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 72%)",
-          filter: "blur(8px)",
-          transition: "opacity 600ms ease-out",
-        }}
-      />
-      <div
-        ref={arcRef}
-        className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
-        style={{
-          height: "100%",
-          transform: "translate3d(0, 200px, 0) scale(0.96)",
-          transformOrigin: "50% 100%",
-          opacity: 0,
-          transition: "opacity 900ms ease-out",
-        }}
-      >
-        <svg
-          viewBox="0 0 1440 240"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full"
-        >
-          <defs>
-            <linearGradient id="arc-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fafbfc" />
-              <stop offset="100%" stopColor="#f3f5f8" />
-            </linearGradient>
-            <linearGradient id="arc-stroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="rgba(46,140,90,0)" />
-              <stop offset="50%" stopColor="rgba(46,140,90,0.35)" />
-              <stop offset="100%" stopColor="rgba(46,140,90,0)" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 0 240 L 0 150 Q 720 -40 1440 150 L 1440 240 Z"
-            fill="url(#arc-fill)"
-          />
-          <path
-            d="M 0 150 Q 720 -40 1440 150"
-            fill="none"
-            stroke="url(#arc-stroke)"
-            strokeWidth="1"
-          />
-        </svg>
-      </div>
-    </div>
-  );
-}
 
 /* ---------------- 3. Bionic Model ---------------- */
 
