@@ -492,6 +492,17 @@
   }
 }
 
+@keyframes fold2-scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50%      { transform: translateY(6px); opacity: 1; }
+}
+.fold2-scroll-cue {
+  animation: fold2-scroll-bounce 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold2-scroll-cue { animation: none !important; }
+}
+
 /* Outcomes strip — entrance + subtle shimmer + dot pulse */
 @keyframes outcomes-rise {
   0%   { opacity: 0; transform: translateY(14px); }

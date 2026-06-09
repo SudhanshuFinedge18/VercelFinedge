@@ -25,6 +25,7 @@ import {
   RefreshCw,
   Cpu,
   Trophy,
+  ChevronDown,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -487,7 +488,7 @@ function ProblemSection() {
       "Investors are left navigating noise, complexity and conflict of interest on their own.",
     ],
     [
-      "See India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
+      "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
     ],
   ];
 
@@ -504,7 +505,7 @@ function ProblemSection() {
         <p>Information, tools, and access are everywhere.</p>
         <p>Yet creating wealth still feels difficult.</p>
         <p>Investors are left navigating noise, complexity and conflict of interest on their own.</p>
-        <p>See India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
+        <p>That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
       </div>
 
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
@@ -578,6 +579,19 @@ function ProblemSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* Scroll cue — appears once the final line has finished typing */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
+          style={{
+            opacity: reduceMotion ? 1 : activeGroup === 2 ? 1 : 0,
+            transitionDelay: activeGroup === 2 && !reduceMotion ? "2200ms" : "0ms",
+          }}
+        >
+          <span className="text-xs font-medium uppercase tracking-[0.18em]">Scroll</span>
+          <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
         </div>
       </div>
     </section>
