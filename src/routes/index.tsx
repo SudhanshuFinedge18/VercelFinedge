@@ -4143,7 +4143,6 @@ function TrustCredentialsSection() {
     { label: "AMFI Registered Since", value: "October 2011" },
     { label: "ARN Number", value: "83676" },
     { label: "Registered Entity", value: "Financial Edge Fintech Private Ltd." },
-    { label: "Operating Brand", value: "FinEdge" },
   ];
 
   return (
@@ -4174,11 +4173,13 @@ function TrustCredentialsSection() {
             }`}
             style={{ transitionDelay: inView ? "200ms" : "0ms" }}
           >
-            We are an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd. since October 2011. Our Mutual Fund registration is valid until 21 Oct 2026 and our SIF registration until 25 Aug 2028.
+            We are an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd.
+            <br className="hidden sm:block" />
+            Our Mutual Fund registration is valid until 21 Oct 2029 and our SIF registration until 25 Aug 2028.
           </p>
         </div>
 
-        <dl className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ label, value }, idx) => (
             <div
               key={label}
