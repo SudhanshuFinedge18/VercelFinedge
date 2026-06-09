@@ -3775,9 +3775,9 @@ function GoogleReviewsSection() {
 function ReviewCard({ review }: { review: GoogleReview }) {
   return (
     <article
-      className="relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-7"
+      className="group relative flex h-full flex-col justify-between rounded-2xl border border-border/70 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-[0_20px_50px_-24px_rgba(20,30,60,0.18)] sm:p-8"
       style={{
-        boxShadow: `0 8px 32px -16px rgba(20,30,60,0.12), inset 0 0 60px ${review.accent}22`,
+        boxShadow: "0 4px 18px -10px rgba(20,30,60,0.10)",
       }}
       itemProp="review"
       itemScope
@@ -3797,19 +3797,19 @@ function ReviewCard({ review }: { review: GoogleReview }) {
           <meta itemProp="bestRating" content="5" />
           <meta itemProp="worstRating" content="1" />
           {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="text-base leading-none" aria-hidden>★</span>
+            <span key={i} className="text-[15px] leading-none" aria-hidden>★</span>
           ))}
         </div>
         {/* Body */}
         <p
-          className="mt-4 text-[15px] italic leading-relaxed text-foreground/85"
+          className="mt-4 text-[14.5px] leading-relaxed text-foreground/80"
           itemProp="reviewBody"
         >
           {review.body}…
         </p>
         <button
           type="button"
-          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
+          className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
         >
           Read more <span aria-hidden>→</span>
         </button>
@@ -3817,21 +3817,21 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 
       {/* Author */}
       <div
-        className="mt-6 flex items-center justify-between"
+        className="mt-6 flex items-center gap-3 border-t border-border/60 pt-5"
         itemProp="author"
         itemScope
         itemType="https://schema.org/Person"
       >
-        <span className="text-sm font-semibold text-[#f5b301]" itemProp="name">
-          {review.name}
-        </span>
         <img
           src={review.photo}
           alt={review.name}
           loading="lazy"
-          className="h-10 w-10 rounded-full border border-border object-cover"
+          className="h-9 w-9 rounded-full border border-border object-cover"
           itemProp="image"
         />
+        <span className="text-[13.5px] font-semibold text-foreground" itemProp="name">
+          {review.name}
+        </span>
       </div>
     </article>
   );
