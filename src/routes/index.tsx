@@ -1423,42 +1423,43 @@ function OperatingModel() {
         .journey-stage[data-active="true"] .journey-rail-line {
           stroke-dasharray: 1;
           stroke-dashoffset: 1;
-          animation: journeyDraw 1100ms ease-out forwards;
+          animation: journeyDraw 1600ms cubic-bezier(0.4, 0, 0.2, 1) 350ms forwards;
         }
         @keyframes journeyDraw {
           to { stroke-dashoffset: 0; }
         }
-        .journey-stage[data-active="true"] .journey-pulse {
-          animation: journeyPulse 3.8s ease-in-out 1.1s infinite;
-          opacity: 0;
-        }
-        @keyframes journeyPulse {
-          0% { transform: translateX(130px); opacity: 0; }
-          15% { opacity: 1; }
-          85% { opacity: 1; }
-          100% { transform: translateX(940px); opacity: 0; }
-        }
         .journey-stage .journey-dot {
           opacity: 0;
-          transform: translate(-50%, -50%) scale(0.4);
+          transform: scale(0.4);
         }
         .journey-stage[data-active="true"] .journey-dot {
-          animation: journeyDotIn 360ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+          animation: journeyDotIn 420ms cubic-bezier(0.2,0.8,0.2,1) forwards;
         }
         @keyframes journeyDotIn {
-          to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+          to { opacity: 1; transform: scale(1); }
         }
-        .journey-stage .journey-card {
+        .journey-stage .journey-step {
           opacity: 0;
-          transform: translateX(-50%) translateY(8px);
+          transform: translateY(10px);
         }
-        .journey-stage[data-active="true"] .journey-card {
-          animation: journeyCardIn 460ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+        .journey-stage[data-active="true"] .journey-step {
+          animation: journeyStepIn 560ms cubic-bezier(0.2,0.8,0.2,1) forwards;
         }
-        @keyframes journeyCardIn {
-          to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        @keyframes journeyStepIn {
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .journey-stage .journey-rail-line,
+          .journey-stage .journey-dot,
+          .journey-stage .journey-step {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+            stroke-dashoffset: 0 !important;
+          }
         }
       `}</style>
+
     </section>
   );
 }
