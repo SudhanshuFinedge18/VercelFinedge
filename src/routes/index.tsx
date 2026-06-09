@@ -1270,9 +1270,9 @@ function OperatingModel() {
 
             {/* Base rail */}
             <line
-              x1="60"
+              x1="48"
               y1="260"
-              x2="1050"
+              x2="1152"
               y2="260"
               stroke="url(#journey-rail)"
               strokeWidth="2"
