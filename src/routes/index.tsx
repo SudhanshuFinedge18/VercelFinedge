@@ -1388,11 +1388,13 @@ function OperatingModel() {
                         : `0 4px 12px -6px ${m.accent}55`,
                     }}
                   >
-                    <m.Icon
-                      className="h-5 w-5 transition-colors duration-300"
-                      style={{ color: m.accent }}
-                      strokeWidth={2}
+                    <img
+                      src={m.iconSrc}
+                      alt=""
+                      aria-hidden
+                      className="h-7 w-7 object-contain transition-transform duration-300"
                     />
+
                   </div>
                 </div>
 
