@@ -433,95 +433,132 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  // Problem blocks drift in from above like slow raindrops and settle around
-  // the central question. Positions are tuned so nothing overlaps the text.
-  type Block = { label: string; desc: string; top: string; left: string; rot: number };
-  const blocks: Block[] = [
-    { label: "Market noise",          desc: "Too many opinions. Too little context.",        top: "2%",  left: "2%",  rot: -3 },
-    { label: "Return chasing",        desc: "Yesterday's winners rarely build tomorrow's plan.", top: "4%",  left: "70%", rot: 2  },
-    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "30%", left: "0%",  rot: 3  },
-    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "32%", left: "84%", rot: -2 },
-    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "70%", left: "1%",  rot: 2  },
-    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "76%", left: "72%", rot: -2 },
-    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "86%", left: "26%", rot: 3  },
-    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "68%", left: "84%", rot: -3 },
-  ];
+  // Clean typewriter storytelling fold. All text exists in the DOM from
+  // first paint (SEO-friendly); the animation only visually reveals it via
+  // a CSS clip-path wipe. Sticky scroll moves through three text groups.
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [activeGroup, setActiveGroup] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(false);
   useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setActive(true);
-            io.disconnect();
-          }
-        }
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const el = sectionRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        if (total <= 0) return;
+        const progress = Math.min(1, Math.max(0, -rect.top / total));
+        // 3 groups across progress 0..1
+        const idx = progress < 0.34 ? 0 : progress < 0.7 ? 1 : 2;
+        setActiveGroup((prev) => (prev === idx ? prev : idx));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const groups: string[][] = [
+    [
+      "Investing has never been easier.",
+      "Information, tools, and access are everywhere.",
+      "Yet creating wealth still feels difficult.",
+    ],
+    [
+      "Investors are left navigating noise, complexity and conflict of interest on their own.",
+    ],
+    [
+      "See India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
+    ],
+  ];
+
   return (
-    <section className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div
-          ref={wrapRef}
-          data-active={active ? "true" : "false"}
-          className="fold2-stage relative mx-auto min-h-[460px] w-full"
-        >
-          {/* Soft ambient backdrop */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              background:
-                "radial-gradient(60% 50% at 50% 50%, rgba(127,184,172,0.10), transparent 70%), radial-gradient(50% 40% at 80% 20%, rgba(63,108,181,0.08), transparent 75%)",
-            }}
-          />
+    <section
+      ref={sectionRef}
+      aria-label="Why investing still feels difficult"
+      className="relative bg-white"
+      style={{ height: "300vh" }}
+    >
+      {/* SEO: full narrative present in DOM from page load */}
+      <div className="sr-only">
+        <p>Investing has never been easier.</p>
+        <p>Information, tools, and access are everywhere.</p>
+        <p>Yet creating wealth still feels difficult.</p>
+        <p>Investors are left navigating noise, complexity and conflict of interest on their own.</p>
+        <p>See India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
+      </div>
 
-          {/* Falling problem blocks */}
-          {blocks.map((b, i) => (
-            <div
-              key={b.label}
-              className="fold2-drop absolute w-[180px] rounded-2xl border border-border bg-white/95 p-3.5 text-left shadow-[0_18px_36px_-20px_rgba(30,50,90,0.35),0_2px_6px_-2px_rgba(30,50,90,0.08)] backdrop-blur-md sm:w-[200px]"
-              style={{
-                top: b.top,
-                left: b.left,
-                ["--blk-rot" as string]: `${b.rot}deg`,
-                animationDelay: `${3200 + i * 180}ms`,
-              }}
-            >
-              <div className="mb-1.5">
-                <span className="font-display text-[0.88rem] font-semibold tracking-tight text-foreground">
-                  {b.label}
-                </span>
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
+        <div className="relative mx-auto w-full max-w-4xl text-center" aria-hidden="true">
+          {groups.map((lines, gi) => {
+            const isActive = reduceMotion ? true : activeGroup === gi;
+            const isPast = !reduceMotion && activeGroup > gi;
+            return (
+              <div
+                key={gi}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-all duration-700 ease-out sm:gap-6"
+                style={{
+                  opacity: reduceMotion ? 1 : isActive ? 1 : 0,
+                  transform: reduceMotion
+                    ? "none"
+                    : isActive
+                    ? "translateY(0)"
+                    : isPast
+                    ? "translateY(-24px)"
+                    : "translateY(24px)",
+                  pointerEvents: isActive ? "auto" : "none",
+                  position: reduceMotion ? "relative" : "absolute",
+                }}
+              >
+                {lines.map((line, li) => (
+                  <p
+                    key={li}
+                    className={
+                      "font-display text-balance font-medium leading-[1.18] tracking-[-0.02em] text-foreground " +
+                      (gi === 2
+                        ? "text-2xl sm:text-4xl lg:text-5xl"
+                        : "text-2xl sm:text-3xl lg:text-[2.6rem]")
+                    }
+                  >
+                    {reduceMotion ? (
+                      line
+                    ) : (
+                      <span
+                        key={`${gi}-${li}-${activeGroup === gi ? "on" : "off"}`}
+                        className="fold2-type inline-block"
+                        style={{
+                          animationDelay: isActive ? `${li * 700}ms` : "0ms",
+                          animationPlayState: isActive ? "running" : "paused",
+                          opacity: isActive ? undefined : 0,
+                        }}
+                      >
+                        {line}
+                      </span>
+                    )}
+                  </p>
+                ))}
               </div>
-              <p className="text-[0.72rem] leading-snug text-muted-foreground">{b.desc}</p>
-            </div>
-          ))}
-
-          {/* Centered narrative */}
-          <div className="relative z-10 mx-auto flex min-h-[460px] max-w-3xl flex-col items-center justify-center px-2 text-center">
-            <p
-              className="fold2-beat fold2-beat-slow text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
-              style={{ animationDelay: `0ms` }}
-            >
-              Information, tools, and investment access are everywhere. Investing has never been easier.
-            </p>
-            <p
-              className="fold2-beat fold2-beat-slow mt-8 text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
-              style={{ animationDelay: `2400ms` }}
-            >
-              Then why does creating wealth{" "}
-              <span className="text-[color:var(--pop-mint)]">feel so difficult</span>?
-            </p>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>
