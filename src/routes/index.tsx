@@ -13,7 +13,7 @@ import {
   ClipboardCheck,
   MonitorSmartphone,
   Linkedin,
-  ShieldCheck,
+  
   BadgeCheck,
   Building2,
   Sparkles,
@@ -39,10 +39,6 @@ import journeyIcon03 from "@/assets/journey/journey-21-new.png.asset.json";
 import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
 import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
 import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
-import amfiCalendarIcon from "@/assets/amfi-calendar.png.asset.json";
-import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
-import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
-import trademarkTmIcon from "@/assets/trademark-tm.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 
 
@@ -4045,7 +4041,7 @@ function IndustryLeadersSection() {
   );
 }
 
-/* ---------------- 6. Trust & Credentials ---------------- */
+/* ---------------- 6. Regulatory Information ---------------- */
 
 function TrustCredentialsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -4074,193 +4070,63 @@ function TrustCredentialsSection() {
     return () => obs.disconnect();
   }, []);
 
-  const cards = [
-    {
-      label: "AMFI Registered Since",
-      value: "October 2011",
-      hint: "14+ years of continuous registration",
-      iconUrl: amfiCalendarIcon.url,
-    },
-    {
-      label: "ARN Number",
-      value: "83676",
-      hint: "AMFI-issued distributor code",
-      iconUrl: arnShieldIcon.url,
-      mono: true,
-    },
-    {
-      label: "Registered Entity",
-      value: "Financial Edge Fintech Private Ltd.",
-      hint: "Operating company",
-      iconUrl: registeredDocIcon.url,
-    },
-    {
-      label: "Registered Trademarks",
-      value: "FinEdge\u00AE & Dreams into Action (DiA)\u2122",
-      hint: "Protected brand marks",
-      iconUrl: trademarkTmIcon.url,
-    },
+  const items = [
+    { label: "AMFI Registered Since", value: "October 2011" },
+    { label: "ARN Number", value: "83676" },
+    { label: "Registered Entity", value: "Financial Edge Fintech Private Ltd." },
+    { label: "Operating Brand", value: "FinEdge" },
   ];
-
 
   return (
     <section
       ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
-      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-surface-2/60 via-background to-surface/40 py-20 sm:py-24 lg:py-28"
+      className="border-y border-border bg-background py-20 sm:py-24 lg:py-28"
     >
-      {/* Soft aura accents */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-24 top-1/4 h-[360px] w-[360px] rounded-full opacity-40 blur-3xl"
-        style={{ background: "radial-gradient(circle, var(--aura-mint) 0%, transparent 65%)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-28 bottom-1/4 h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
-        style={{ background: "radial-gradient(circle, var(--aura-lavender) 0%, transparent 65%)" }}
-      />
-      {/* Subtle grid overlay */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.18]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 40%, transparent 80%)",
-        }}
-      />
-
-      <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className={`text-center transition-all duration-700 ease-out ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-            Regulated &amp; Trusted
-          </span>
           <h2
             id="trust-credentials-heading"
-            className={`mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground transition-all duration-700 ease-out sm:text-2xl md:text-3xl lg:text-[38px] ${
+            className={`font-display text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl lg:text-[38px] transition-all duration-700 ease-out ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: inView ? "100ms" : "0ms" }}
           >
-            A regulated investing partner{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              since 2011
-            </span>
+            Regulatory Information
           </h2>
           <p
-            className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground transition-all duration-700 ease-out sm:text-lg ${
+            className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg transition-all duration-700 ease-out ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: inView ? "200ms" : "0ms" }}
           >
-            FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd., with AMFI registration held continuously since October 2011.
+            We are an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd. since October 2011. Our Mutual Fund registration is valid until 21 Oct 2026 and our SIF registration until 25 Aug 2028.
           </p>
         </div>
 
-
-        {/* Cards */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => {
-            const accents = [
-              "oklch(0.92 0.08 165)", // mint (green family)
-              "oklch(0.88 0.07 290)", // lavender
-              "oklch(0.90 0.06 230)", // sky
-              "oklch(0.90 0.09 85)",  // peach
-            ];
-            const accent = accents[idx % accents.length];
-            return (
+        <dl className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(({ label, value }, idx) => (
             <div
               key={label}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 ${
+              className={`rounded-xl border border-border bg-card p-6 transition-all duration-700 ease-out ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
-              style={{
-                transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms",
-                ["--card-accent" as string]: accent,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `color-mix(in oklab, ${accent} 55%, transparent)`;
-                e.currentTarget.style.boxShadow = `0 24px 60px -28px color-mix(in oklab, ${accent} 60%, transparent)`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "";
-                e.currentTarget.style.boxShadow = "";
-              }}
+              style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
             >
-
-              {/* Top accent line — uses per-card accent blending into site palette */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-                style={{
-                  background: `linear-gradient(90deg, transparent 0%, ${accent} 50%, transparent 100%)`,
-                }}
-              />
-              {/* Corner glow — per-card tint */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
-                style={{ background: `radial-gradient(circle, ${accent} 0%, transparent 70%)` }}
-              />
-
-              <div className="flex items-center justify-between">
-                <img
-                  src={iconUrl}
-                  alt=""
-                  aria-hidden
-                  className="h-11 w-11 rounded-xl object-contain"
-                />
-              </div>
-
-
-              <dt className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
               </dt>
-              <dd
-                className={`mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px] ${
-                  mono ? "font-mono tracking-wider" : ""
-                }`}
-              >
+              <dd className="mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
                 {value}
               </dd>
-              <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground/85">
-                {hint}
-              </p>
             </div>
-            );
-          })}
-        </div>
-
-        {/* Compliance line */}
-        <div
-          className={`mx-auto mt-12 w-full max-w-6xl transition-all duration-700 ease-out ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-          style={{ transitionDelay: inView ? `${300 + cards.length * 120}ms` : "0ms" }}
-        >
-          <div className="flex items-center justify-center gap-3 overflow-x-auto rounded-xl border border-border/70 bg-card/50 px-5 py-4 backdrop-blur-sm">
-            <ShieldCheck
-              className="h-4 w-4 flex-shrink-0 text-primary"
-              aria-hidden
-            />
-            <p className="whitespace-nowrap text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">
-              FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with{" "}
-              <span className="font-semibold text-foreground">ARN 83676</span>{" "}
-              <span className="text-muted-foreground/80">
-                (Mutual Fund validity up to 21 Oct 2026 and SIF validity up to 25 Aug 2028).
-              </span>
-            </p>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
