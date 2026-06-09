@@ -1237,7 +1237,7 @@ function OperatingModel() {
           <Reveal delay={0} className="lg:col-span-7">
             <h2 className="text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]">
               How Our Bionic Model Helps You Become a{" "}
-              <span className="italic font-normal text-[#2f6b56]">Better Investor</span>
+              <span className="font-semibold text-[#2f6b56]">Better Investor</span>
             </h2>
           </Reveal>
           <Reveal delay={220} className="lg:col-span-5">
