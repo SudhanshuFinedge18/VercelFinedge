@@ -126,8 +126,8 @@ function HomePage() {
         
         <OperatingModel />
         <ValuePropositionStrip />
-        <RecognitionsMarquee />
         <FivePsFramework />
+        <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
         <TrustCredentialsSection />
@@ -1556,8 +1556,8 @@ function OperatingModel() {
 function ValuePropositionStrip() {
   const bullets = [
     { label: "Zero Sales Targets", color: "#3FA972" },
-    { label: "Conflict Free Advice", color: "#4FA8E0" },
-    { label: "Collaborative Digital Environment for Long Term Wealth Creation", color: "#8B6CD8" },
+    { label: "Conflict Free", color: "#4FA8E0" },
+    { label: "Collaborative Digital Environment", color: "#8B6CD8" },
   ];
 
   return (
@@ -1583,7 +1583,7 @@ function ValuePropositionStrip() {
               <Sparkles className="h-5 w-5" />
             </span>
             <span className="font-display text-base font-semibold tracking-tight text-[#0B1220] sm:text-lg">
-              The FinEdge Promise
+              A Client-First Model for Long-Term Wealth Creation
             </span>
           </div>
 
@@ -1656,7 +1656,7 @@ function RecognitionsMarquee() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-3">
           <h3 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#0B1220]">
-            Recognition for Our Bionic Investment Platform
+            Awards Won by Our Bionic Investment Platform
           </h3>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
         </div>
