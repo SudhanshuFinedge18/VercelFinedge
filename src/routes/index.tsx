@@ -1345,7 +1345,7 @@ function OperatingModel() {
                     top: isAbove ? "calc(50% - 178px)" : "calc(50% + 50px)",
                     transform: "translateX(-50%)",
                     width: 184,
-                    animationDelay: `${900 + i * 160}ms`,
+                    animationDelay: `${600 + i * 100}ms`,
                   }}
                 >
                   <div
