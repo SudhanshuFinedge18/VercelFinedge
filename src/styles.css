@@ -471,6 +471,27 @@
   }
 }
 
+/* Typewriter wipe reveal for the storytelling fold. Text exists in the DOM
+   and is visually unveiled left-to-right via clip-path. A subtle caret
+   trails the wipe edge. */
+@keyframes fold2-type-wipe {
+  0%   { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.fold2-type {
+  clip-path: inset(0 100% 0 0);
+  animation: fold2-type-wipe 1.8s steps(40, end) both;
+  border-right: 2px solid currentColor;
+  padding-right: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold2-type {
+    animation: none !important;
+    clip-path: none !important;
+    border-right: 0 !important;
+  }
+}
+
 /* Outcomes strip — entrance + subtle shimmer + dot pulse */
 @keyframes outcomes-rise {
   0%   { opacity: 0; transform: translateY(14px); }
