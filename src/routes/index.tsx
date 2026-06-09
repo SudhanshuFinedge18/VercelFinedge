@@ -1517,7 +1517,7 @@ function OperatingModel() {
           transform: translate(-50%, -50%) scale(0.4);
         }
         .journey-stage[data-active="true"] .journey-dot {
-          animation: journeyDotIn 480ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+          animation: journeyDotIn 360ms cubic-bezier(0.2,0.8,0.2,1) forwards;
         }
         @keyframes journeyDotIn {
           to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
