@@ -18,6 +18,13 @@ import {
   Building2,
   Sparkles,
   CalendarCheck,
+  Compass,
+  Flag,
+  Lightbulb,
+  Layers,
+  RefreshCw,
+  Cpu,
+  Trophy,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
