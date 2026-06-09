@@ -1448,7 +1448,7 @@ function OperatingModel() {
                       color: m.accent,
                     }}
                   >
-                    <m.Icon className="h-4 w-4" />
+                    <img src={m.iconSrc} alt="" aria-hidden className="h-5 w-5 object-contain" />
                   </span>
                   <span className="text-[11px] font-semibold tracking-[0.12em]" style={{ color: m.accent }}>
                     {m.num}
