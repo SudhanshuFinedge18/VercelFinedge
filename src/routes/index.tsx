@@ -1494,10 +1494,6 @@ function OperatingModel() {
 
       <div className="h-4 lg:h-6" />
 
-      <Reveal delay={3200}>
-        <RecognitionsMarquee />
-      </Reveal>
-
       <style>{`
         .journey-stage[data-active="true"] .journey-rail-line {
           stroke-dasharray: 1;
