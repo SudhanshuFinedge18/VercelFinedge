@@ -3865,7 +3865,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/radhikagupta2/",
     photo: radhikaPhoto.url,
     quote: [
-      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they've earned from clients. Their innovative approach, combining human expertise with advanced technology through the Bionic business model, sets a high standard for excellence and continues to shape the future of investing in India.",
+      "FinEdge's commitment to delivering elite service and their focus on putting clients first, distinguishes them in the industry. By consistently prioritizing their clients and providing investment platforms that cater to individual financial goals, FinEdge empowers people to achieve their aspirations.",
     ],
   },
   {
@@ -3875,7 +3875,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/kalpen-parekh-3a9a047/",
     photo: kalpenPhoto.url,
     quote: [
-      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they have earned from investors over the years. By combining human expertise with advanced technology through their Bionic business model, they have created a differentiated investing experience that continues to raise the standard for excellence in the industry.",
+      "Being digital is easy, building trust in digital is not. FinEdge has achieved this by bringing human touch in their interactions with investors around things that matter to consumers – their objectives & life purpose, their dreams, their anxieties and how money and right investing can help them achieve their goals.",
     ],
   },
   {
@@ -3885,7 +3885,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/avinash-satwalekar-7732292/",
     photo: avinashPhoto.url,
     quote: [
-      "FinEdge's success comes from combining technology and human expertise rather than choosing one over the other. Their unique Bionic model and Dreams into Action (DiA) platform have created a scalable, conversational, and personalized goal-based investing experience. Their belief that direction is more important than speed is reflected in their disciplined, client-first approach and unbiased guidance to investors across India and beyond.",
+      "The choice for FinEdge was never about 'Technology or Humans' but always 'Technology and Humans' or Hutech. This unique 'Bionic' business model christened as 'Dreams into Action (DiA)' investing platform, was a perfect answer for building a scalable, conversational, and personalized goal based financial planning culture in the country.",
     ],
   },
   {
@@ -3895,7 +3895,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/nilesh-shah-8831191b/",
     photo: nileshPhoto.url,
     quote: [
-      "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
+      "The company's 'Dreams into Action' platform revolutionizes the investment process, making it accessible and interactive. Coupled with their top-notch team that provides hyper-customized financial solutions, they set an example for others in the industry.",
     ],
   },
   {
@@ -3905,7 +3905,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/saurabh-nanavati-11a91a/",
     photo: saurabhPhoto.url,
     quote: [
-      "We at Invesco extend our heartfelt congratulations to the FinEdge team on the momentous achievement of reaching INR 1,000 Cr of Assets Under Management. FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach has played a pivotal role in this remarkable achievement, in the process helping them to deliver superior investment experience to clients and helping them achieve their financial goals. We take this opportunity to express our sincere gratitude to everyone involved in making this milestone a reality and we are sure that Rs. 10,000 crores will be the likely next target, given the ambitious nature of this team and the great platform which has already been set-up. We wish FinEdge all the very best for years to come and thank them for their contribution to the Fund Management industry.",
+      "FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach is helping them to deliver superior investment experience to clients and helping them achieve their financial goals.",
     ],
   },
 ];
