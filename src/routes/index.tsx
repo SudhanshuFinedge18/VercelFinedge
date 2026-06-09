@@ -435,10 +435,12 @@ function HeroAura() {
 
 function ProblemSection() {
   // Clean typewriter storytelling fold. All text exists in the DOM from
-  // first paint (SEO-friendly); the animation only visually reveals it via
-  // a CSS clip-path wipe. Sticky scroll moves through three text groups.
+  // first paint (SEO-friendly); the animation only visually reveals it
+  // word-by-word. Groups auto-advance on a timer after typing completes —
+  // no scroll-jacking. After the final group the user can scroll on.
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeGroup, setActiveGroup] = useState(0);
+  const [started, setStarted] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -450,33 +452,27 @@ function ProblemSection() {
     return () => mq.removeEventListener?.("change", update);
   }, []);
 
+  // Start the sequence once the section is sufficiently visible.
   useEffect(() => {
     if (typeof window === "undefined") return;
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const el = sectionRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const total = rect.height - window.innerHeight;
-        if (total <= 0) return;
-        const progress = Math.min(1, Math.max(0, -rect.top / total));
-        // 3 groups across progress 0..1
-        const idx = progress < 0.34 ? 0 : progress < 0.7 ? 1 : 2;
-        setActiveGroup((prev) => (prev === idx ? prev : idx));
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+    if (started) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+            setStarted(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: [0, 0.5, 1] }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [started]);
 
   const groups: string[][] = [
     [
