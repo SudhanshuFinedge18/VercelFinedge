@@ -1464,8 +1464,8 @@ function OperatingModel() {
           ))}
         </div>
 
-        {/* Outcomes strip */}
-        <Reveal delay={2400} className="relative z-10 mt-12">
+        {/* Outcomes strip — mobile/tablet only (desktop has the destination pill) */}
+        <Reveal delay={2400} className="relative z-10 mt-8 lg:hidden">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
@@ -1522,7 +1522,7 @@ function OperatingModel() {
         </Reveal>
       </div>
 
-      <div className="h-8 lg:h-10" />
+      <div className="h-4 lg:h-6" />
 
       <Reveal delay={3200}>
         <RecognitionsMarquee />
