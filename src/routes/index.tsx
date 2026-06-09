@@ -3710,87 +3710,63 @@ function GoogleReviewsSection() {
     })),
   };
 
+  const reviews = GOOGLE_REVIEWS.slice(0, 3);
   return (
     <section
       id="google-reviews"
-      className="border-b border-border bg-surface/40"
+      className="relative flex min-h-screen flex-col justify-center border-b border-border bg-gradient-to-b from-white via-[#fafbfc] to-white"
       itemScope
       itemType="https://schema.org/Organization"
       aria-label="Google Reviews from FinEdge clients"
     >
       <script
         type="application/ld+json"
-        // crawlable structured data for Google rich results
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
-      <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
-          {/* Left — heading + stat */}
-          <div className="flex flex-col justify-center">
-            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
-              Google Reviews
-              <br />
-              from Our Clients
-            </h2>
-            <p
-              className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base"
-              itemProp="aggregateRating"
-              itemScope
-              itemType="https://schema.org/AggregateRating"
-            >
-              <meta itemProp="bestRating" content="5" />
-              <meta itemProp="worstRating" content="1" />
-              <span itemProp="reviewCount">1,900</span>+ investors rate{" "}
-              <span className="font-semibold text-foreground">
-                FinEdge <span itemProp="ratingValue">4.7</span>
-                <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
-              </span>{" "}
-              on Google for goal-based investing and disciplined wealth creation.
-            </p>
-            <a
-              href="https://www.google.com/search?q=finedge&sourceid=chrome&ie=UTF-8#lrd=0x390d031e8cfb578b:0xd9f76ffd878d79fe,1,,,,"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex w-fit items-center gap-1 border-b border-foreground/40 pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              View all Google Reviews
-            </a>
-          </div>
+      <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+        {/* Heading + subheading — centered */}
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
+            Google Reviews from Our Clients
+          </h2>
+          <p
+            className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+            itemProp="aggregateRating"
+            itemScope
+            itemType="https://schema.org/AggregateRating"
+          >
+            <meta itemProp="bestRating" content="5" />
+            <meta itemProp="worstRating" content="1" />
+            <span itemProp="reviewCount">1,900</span>+ investors rate{" "}
+            <span className="font-semibold text-foreground">
+              FinEdge <span itemProp="ratingValue">4.7</span>
+              <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
+            </span>{" "}
+            on Google for goal-based investing and disciplined wealth creation.
+          </p>
+        </div>
 
-          {/* Right — review cards (auto-swiping pairs) */}
-          <ReviewsCarousel />
+        {/* 3 review cards in a clean horizontal row */}
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
+          {reviews.map((r) => (
+            <ReviewCard key={r.name} review={r} />
+          ))}
+        </div>
 
-
-
+        {/* CTA */}
+        <div className="mt-12 flex justify-center sm:mt-14">
+          <a
+            href="https://www.google.com/search?q=finedge&sourceid=chrome&ie=UTF-8#lrd=0x390d031e8cfb578b:0xd9f76ffd878d79fe,1,,,,"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 border-b border-foreground/40 pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            View all Google Reviews <span aria-hidden>→</span>
+          </a>
         </div>
       </div>
     </section>
-  );
-}
-
-function ReviewsCarousel() {
-  const pairs: GoogleReview[][] = [];
-  for (let i = 0; i < GOOGLE_REVIEWS.length; i += 2) {
-    pairs.push(GOOGLE_REVIEWS.slice(i, i + 2));
-  }
-  const slides = [...pairs, pairs[0]];
-
-  return (
-    <div className="review-carousel-mask relative overflow-hidden pb-2">
-      <div className="review-carousel-track flex w-[300%]">
-        {slides.map((pair, si) => (
-          <div
-            key={si}
-            className="grid w-1/3 shrink-0 grid-cols-1 gap-5 px-1 sm:grid-cols-2"
-          >
-            {pair.map((r) => (
-              <ReviewCard key={`${si}-${r.name}`} review={r} />
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -3799,9 +3775,9 @@ function ReviewsCarousel() {
 function ReviewCard({ review }: { review: GoogleReview }) {
   return (
     <article
-      className="relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-7"
+      className="group relative flex h-full flex-col justify-between rounded-2xl border border-border/70 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-[0_20px_50px_-24px_rgba(20,30,60,0.18)] sm:p-8"
       style={{
-        boxShadow: `0 8px 32px -16px rgba(20,30,60,0.12), inset 0 0 60px ${review.accent}22`,
+        boxShadow: "0 4px 18px -10px rgba(20,30,60,0.10)",
       }}
       itemProp="review"
       itemScope
@@ -3821,19 +3797,19 @@ function ReviewCard({ review }: { review: GoogleReview }) {
           <meta itemProp="bestRating" content="5" />
           <meta itemProp="worstRating" content="1" />
           {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="text-base leading-none" aria-hidden>★</span>
+            <span key={i} className="text-[15px] leading-none" aria-hidden>★</span>
           ))}
         </div>
         {/* Body */}
         <p
-          className="mt-4 text-[15px] italic leading-relaxed text-foreground/85"
+          className="mt-4 text-[14.5px] leading-relaxed text-foreground/80"
           itemProp="reviewBody"
         >
           {review.body}…
         </p>
         <button
           type="button"
-          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
+          className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
         >
           Read more <span aria-hidden>→</span>
         </button>
@@ -3841,21 +3817,21 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 
       {/* Author */}
       <div
-        className="mt-6 flex items-center justify-between"
+        className="mt-6 flex items-center gap-3 border-t border-border/60 pt-5"
         itemProp="author"
         itemScope
         itemType="https://schema.org/Person"
       >
-        <span className="text-sm font-semibold text-[#f5b301]" itemProp="name">
-          {review.name}
-        </span>
         <img
           src={review.photo}
           alt={review.name}
           loading="lazy"
-          className="h-10 w-10 rounded-full border border-border object-cover"
+          className="h-9 w-9 rounded-full border border-border object-cover"
           itemProp="image"
         />
+        <span className="text-[13.5px] font-semibold text-foreground" itemProp="name">
+          {review.name}
+        </span>
       </div>
     </article>
   );
