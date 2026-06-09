@@ -1246,7 +1246,7 @@ function OperatingModel() {
         </div>
 
         {/* Desktop journey rail */}
-        <div className="relative mx-auto mt-6 hidden lg:block" style={{ height: 380 }}>
+        <div className="relative mx-auto mt-6 hidden lg:block w-full max-w-6xl px-[110px]" style={{ height: 380 }}>
           {/* Rail SVG */}
           <svg
             aria-hidden
