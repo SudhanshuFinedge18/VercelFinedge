@@ -1270,9 +1270,9 @@ function OperatingModel() {
 
             {/* Base rail track (always visible) */}
             <line
-              x1="48"
+              x1="156"
               y1="260"
-              x2="1152"
+              x2="1044"
               y2="260"
               stroke="rgba(20,30,60,0.12)"
               strokeWidth="2"
@@ -1280,9 +1280,9 @@ function OperatingModel() {
             />
             {/* Animated coloured rail drawn on top */}
             <line
-              x1="48"
+              x1="156"
               y1="260"
-              x2="1152"
+              x2="1044"
               y2="260"
               stroke="url(#journey-rail)"
               strokeWidth="2.5"
@@ -1305,7 +1305,7 @@ function OperatingModel() {
 
           {/* Milestone dots + cards */}
           {milestones.map((m, i) => {
-            const leftPct = 8 + i * 16.8; // 8, 24.8, 41.6, 58.4, 75.2, 92 (%)
+            const leftPct = 13 + i * 14.8; // 13, 27.8, 42.6, 57.4, 72.2, 87 (%)
             const isAbove = m.position === "above";
             const isHover = hovered === i;
             return (
@@ -1517,10 +1517,10 @@ function OperatingModel() {
           opacity: 0;
         }
         @keyframes journeyPulse {
-          0% { transform: translateX(40px); opacity: 0; }
+          0% { transform: translateX(130px); opacity: 0; }
           15% { opacity: 1; }
           85% { opacity: 1; }
-          100% { transform: translateX(1050px); opacity: 0; }
+          100% { transform: translateX(940px); opacity: 0; }
         }
         .journey-stage .journey-dot {
           opacity: 0;
