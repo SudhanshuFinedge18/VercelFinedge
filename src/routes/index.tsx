@@ -1232,14 +1232,14 @@ function OperatingModel() {
         className="journey-stage relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-10"
         data-active={active ? "true" : "false"}
       >
-        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center text-center">
           <Reveal delay={0}>
-            <h2 className="text-balance font-display text-[1.45rem] font-semibold leading-[1.15] tracking-[-0.025em] text-foreground sm:text-[1.7rem] lg:text-[1.85rem]">
+            <h2 className="text-balance font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
               How Our Bionic Model Helps You Become a Better Investor
             </h2>
           </Reveal>
           <Reveal delay={250}>
-            <p className="mt-2 max-w-2xl text-pretty text-[0.85rem] font-light leading-snug text-muted-foreground sm:text-[0.9rem]">
+            <p className="mt-3 max-w-4xl text-pretty text-[0.9rem] font-light leading-snug text-muted-foreground sm:text-[0.95rem]">
               FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
             </p>
           </Reveal>
