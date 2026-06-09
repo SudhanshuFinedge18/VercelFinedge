@@ -1337,42 +1337,62 @@ function OperatingModel() {
 
           {/* Steps row */}
           <div className="-mt-2 grid grid-cols-6 gap-4 xl:gap-5">
-            {milestones.map((m, i) => (
+            {milestones.map((m, i) => {
+              const isHighlighted = hovered === i || (hovered === null && autoIdx === i);
+              return (
               <div
                 key={m.num}
-                className="journey-step group relative rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white/70 p-4 xl:p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_40px_-22px_rgba(20,30,60,0.25)]"
+                className="journey-step group relative rounded-2xl border bg-white/70 p-4 xl:p-5 backdrop-blur-sm transition-all duration-500"
                 style={{
                   animationDelay: `${550 + i * 130}ms`,
                   ['--accent' as never]: m.accent,
+                  transform: isHighlighted ? 'translateY(-7px)' : 'translateY(0)',
+                  borderColor: isHighlighted ? `${m.accent}66` : 'rgba(20,30,60,0.08)',
+                  background: isHighlighted ? '#ffffff' : 'rgba(255,255,255,0.7)',
+                  boxShadow: isHighlighted
+                    ? `0 20px 44px -22px ${m.accent}55, 0 0 0 1px ${m.accent}22, 0 8px 24px -16px rgba(20,30,60,0.18)`
+                    : '0 0 0 0 transparent',
                 }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = `${m.accent}55`;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = '';
-                }}
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
               >
                 {/* Top accent bar */}
                 <div
                   aria-hidden
-                  className="journey-bar absolute left-4 right-4 top-0 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-500 group-hover:scale-x-100"
-                  style={{ background: `linear-gradient(90deg, ${m.accent}, ${m.accent}00)` }}
+                  className="journey-bar absolute left-4 right-4 top-0 h-[2px] origin-left rounded-full transition-transform duration-500"
+                  style={{
+                    background: `linear-gradient(90deg, ${m.accent}, ${m.accent}00)`,
+                    transform: isHighlighted ? 'scaleX(1)' : 'scaleX(0)',
+                  }}
                 />
-                <div className="text-[11px] font-medium tracking-[0.18em]" style={{ color: m.accent }}>
+                <div
+                  className="text-[11px] font-medium tracking-[0.18em] transition-all duration-300"
+                  style={{
+                    color: m.accent,
+                    transform: isHighlighted ? 'scale(1.08)' : 'scale(1)',
+                    transformOrigin: 'left center',
+                    textShadow: isHighlighted ? `0 0 12px ${m.accent}55` : 'none',
+                  }}
+                >
                   {m.num}
                 </div>
                 <h3 className="mt-2 font-display text-[1.02rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
                   {m.title}
                 </h3>
                 <div
-                  className="mt-2 h-px w-8 transition-all duration-300 group-hover:w-14"
-                  style={{ background: m.accent, opacity: 0.6 }}
+                  className="mt-2 h-px transition-all duration-500"
+                  style={{
+                    background: m.accent,
+                    opacity: isHighlighted ? 0.85 : 0.6,
+                    width: isHighlighted ? '3.5rem' : '2rem',
+                  }}
                 />
                 <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
                   {m.desc}
                 </p>
               </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
