@@ -33,6 +33,12 @@ import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
 import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+import journeyIcon01 from "@/assets/journey/journey-19.png.asset.json";
+import journeyIcon02 from "@/assets/journey/journey-20.png.asset.json";
+import journeyIcon03 from "@/assets/journey/journey-21.png.asset.json";
+import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
+import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
+import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
 import amfiCalendarIcon from "@/assets/amfi-calendar.png.asset.json";
 import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
 import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
@@ -1184,6 +1190,7 @@ function OperatingModel() {
       title: "Understanding You",
       desc: "We start by understanding your goals, responsibilities, cash flows, and aspirations so every recommendation is grounded in your reality.",
       Icon: Compass,
+      iconSrc: journeyIcon01.url,
       accent: "#3FA972",
       position: "above" as const,
     },
@@ -1192,6 +1199,7 @@ function OperatingModel() {
       title: "Defining Your Goals",
       desc: "We help you define what matters most: retirement, children's education, financial independence, wealth creation. Your goals drive our plan.",
       Icon: Flag,
+      iconSrc: journeyIcon02.url,
       accent: "#2BB6A6",
       position: "below" as const,
     },
@@ -1200,6 +1208,7 @@ function OperatingModel() {
       title: "Planning with DiA",
       desc: "Collaborate with investing experts, visualise outcomes, and analyze scenarios through DiA, our award-winning investment platform.",
       Icon: Lightbulb,
+      iconSrc: journeyIcon03.url,
       accent: "#4FA8E0",
       position: "above" as const,
     },
@@ -1208,6 +1217,7 @@ function OperatingModel() {
       title: "Aligning Portfolio",
       desc: "We align the right investment products to your goals and risk appetite and build a portfolio designed for success.",
       Icon: Layers,
+      iconSrc: journeyIcon04.url,
       accent: "#6D74D8",
       position: "below" as const,
     },
@@ -1216,6 +1226,7 @@ function OperatingModel() {
       title: "Review and Realign",
       desc: "Timebound reviews to track your progress and keep your investments aligned as markets evolve.",
       Icon: RefreshCw,
+      iconSrc: journeyIcon05.url,
       accent: "#8B6CD8",
       position: "above" as const,
     },
@@ -1224,10 +1235,12 @@ function OperatingModel() {
       title: "AI Enabled Processes",
       desc: "Enterprise-wide AI deployment identifies patterns, strengthens review quality, continuity, and supports timely engagement.",
       Icon: Cpu,
+      iconSrc: journeyIcon06.url,
       accent: "#E08A4F",
       position: "below" as const,
     },
   ];
+
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
@@ -1375,11 +1388,13 @@ function OperatingModel() {
                         : `0 4px 12px -6px ${m.accent}55`,
                     }}
                   >
-                    <m.Icon
-                      className="h-5 w-5 transition-colors duration-300"
-                      style={{ color: m.accent }}
-                      strokeWidth={2}
+                    <img
+                      src={m.iconSrc}
+                      alt=""
+                      aria-hidden
+                      className="h-7 w-7 object-contain transition-transform duration-300"
                     />
+
                   </div>
                 </div>
 
@@ -1433,7 +1448,7 @@ function OperatingModel() {
                       color: m.accent,
                     }}
                   >
-                    <m.Icon className="h-4 w-4" />
+                    <img src={m.iconSrc} alt="" aria-hidden className="h-5 w-5 object-contain" />
                   </span>
                   <span className="text-[11px] font-semibold tracking-[0.12em]" style={{ color: m.accent }}>
                     {m.num}
