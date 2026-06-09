@@ -1527,7 +1527,7 @@ function OperatingModel() {
           transform: translateX(-50%) translateY(8px);
         }
         .journey-stage[data-active="true"] .journey-card {
-          animation: journeyCardIn 600ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+          animation: journeyCardIn 460ms cubic-bezier(0.2,0.8,0.2,1) forwards;
         }
         @keyframes journeyCardIn {
           to { opacity: 1; transform: translateX(-50%) translateY(0); }
