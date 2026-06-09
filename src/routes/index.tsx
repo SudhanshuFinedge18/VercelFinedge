@@ -504,7 +504,7 @@ function ProblemSection() {
         <p>Information, tools, and access are everywhere.</p>
         <p>Yet creating wealth still feels difficult.</p>
         <p>Investors are left navigating noise, complexity and conflict of interest on their own.</p>
-        <p>See India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
+        <p>That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
       </div>
 
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
