@@ -3885,7 +3885,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/avinash-satwalekar-7732292/",
     photo: avinashPhoto.url,
     quote: [
-      "FinEdge's success comes from combining technology and human expertise rather than choosing one over the other. Their unique Bionic model and Dreams into Action (DiA) platform have created a scalable, conversational, and personalized goal-based investing experience. Their belief that direction is more important than speed is reflected in their disciplined, client-first approach and unbiased guidance to investors across India and beyond.",
+      "The choice for FinEdge was never about 'Technology or Humans' but always 'Technology and Humans' or Hutech. This unique 'Bionic' business model christened as 'Dreams into Action (DiA)' investing platform, was a perfect answer for building a scalable, conversational, and personalized goal based financial planning culture in the country.",
     ],
   },
   {
