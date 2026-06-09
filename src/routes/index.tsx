@@ -3905,7 +3905,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     linkedin: "https://www.linkedin.com/in/saurabh-nanavati-11a91a/",
     photo: saurabhPhoto.url,
     quote: [
-      "We at Invesco extend our heartfelt congratulations to the FinEdge team on the momentous achievement of reaching INR 1,000 Cr of Assets Under Management. FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach has played a pivotal role in this remarkable achievement, in the process helping them to deliver superior investment experience to clients and helping them achieve their financial goals. We take this opportunity to express our sincere gratitude to everyone involved in making this milestone a reality and we are sure that Rs. 10,000 crores will be the likely next target, given the ambitious nature of this team and the great platform which has already been set-up. We wish FinEdge all the very best for years to come and thank them for their contribution to the Fund Management industry.",
+      "FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach is helping them to deliver superior investment experience to clients and helping them achieve their financial goals.",
     ],
   },
 ];
