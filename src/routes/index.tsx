@@ -1232,176 +1232,94 @@ function OperatingModel() {
         className="journey-stage relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-10"
         data-active={active ? "true" : "false"}
       >
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center text-center">
-          <Reveal delay={0}>
-            <h2 className="text-balance font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
-              How Our Bionic Model Helps You Become a Better Investor
+        {/* Editorial header — heading left, subheading right */}
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 lg:items-end">
+          <Reveal delay={0} className="lg:col-span-7">
+            <h2 className="text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]">
+              How Our Bionic Model Helps You Become a{" "}
+              <span className="italic font-normal text-[#2f6b56]">Better Investor</span>
             </h2>
           </Reveal>
-          <Reveal delay={250}>
-            <p className="mt-3 max-w-4xl text-pretty text-[0.9rem] font-light leading-snug text-muted-foreground sm:text-[0.95rem]">
-              FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
+          <Reveal delay={220} className="lg:col-span-5">
+            <p className="max-w-md text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground lg:text-[1rem]">
+              FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment — bringing better context, stronger structure, deeper insights, and more consistent portfolio guidance.
             </p>
           </Reveal>
         </div>
 
-        {/* Desktop journey rail */}
-        <div className="relative mx-auto mt-6 hidden lg:block w-full max-w-5xl" style={{ height: 380 }}>
-          {/* Rail SVG */}
+        {/* Desktop journey: wave + editorial steps */}
+        <div className="relative mx-auto mt-14 hidden lg:block w-full max-w-6xl">
+          {/* Soft wave path */}
           <svg
             aria-hidden
-            viewBox="0 0 1200 520"
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 1200 140"
             preserveAspectRatio="none"
+            className="block h-[120px] w-full"
           >
             <defs>
               <linearGradient id="journey-rail" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#3FA972" />
-                <stop offset="33%" stopColor="#2BB6A6" />
-                <stop offset="66%" stopColor="#6D74D8" />
-                <stop offset="100%" stopColor="#E08A4F" />
-              </linearGradient>
-              <linearGradient id="journey-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="0%" stopColor="#3FA972" stopOpacity="0.55" />
+                <stop offset="35%" stopColor="#2BB6A6" stopOpacity="0.6" />
+                <stop offset="70%" stopColor="#6D74D8" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#E08A4F" stopOpacity="0.5" />
               </linearGradient>
             </defs>
-
-            {/* Base rail track (always visible) */}
-            <line
-              x1="156"
-              y1="260"
-              x2="1044"
-              y2="260"
-              stroke="rgba(20,30,60,0.12)"
-              strokeWidth="2"
+            {/* Base ghost wave */}
+            <path
+              d="M 40 80 C 240 20, 440 130, 600 75 S 960 20, 1160 80"
+              fill="none"
+              stroke="rgba(20,30,60,0.10)"
+              strokeWidth="1.25"
               strokeLinecap="round"
             />
-            {/* Animated coloured rail drawn on top */}
-            <line
-              x1="156"
-              y1="260"
-              x2="1044"
-              y2="260"
+            {/* Animated wave on top */}
+            <path
+              d="M 40 80 C 240 20, 440 130, 600 75 S 960 20, 1160 80"
+              fill="none"
               stroke="url(#journey-rail)"
-              strokeWidth="2.5"
+              strokeWidth="1.5"
               strokeLinecap="round"
               className="journey-rail-line"
               pathLength={1}
             />
-
-            {/* Light pulse */}
-            <rect
-              x="0"
-              y="257"
-              width="180"
-              height="6"
-              rx="3"
-              fill="url(#journey-pulse)"
-              className="journey-pulse"
-            />
           </svg>
 
-          {/* Milestone dots + cards */}
-          {milestones.map((m, i) => {
-            const leftPct = 13 + i * 14.8; // 13, 27.8, 42.6, 57.4, 72.2, 87 (%)
-            const isAbove = m.position === "above";
-            const isHover = hovered === i;
-            return (
-              <div key={m.num} style={{ position: "absolute", left: `${leftPct}%`, top: 0, height: "100%" }}>
-                {/* Dot */}
+          {/* Steps row */}
+          <div className="mt-6 grid grid-cols-6 gap-4 xl:gap-6">
+            {milestones.map((m, i) => (
+              <div
+                key={m.num}
+                className="journey-step group relative"
+                style={{ animationDelay: `${550 + i * 130}ms` }}
+              >
+                {/* dot anchored to wave */}
                 <div
-                  className="journey-dot"
+                  aria-hidden
+                  className="journey-dot mx-auto -mt-[46px] mb-4 h-[9px] w-[9px] rounded-full"
                   style={{
-                    position: "absolute",
-                    top: "50%",
-                    left: 0,
-                    transform: "translate(-50%, -50%)",
-                    width: 14,
-                    height: 14,
-                    borderRadius: "50%",
                     background: m.accent,
-                    boxShadow: `0 0 0 4px rgba(255,255,255,1), 0 0 0 5px ${m.accent}33, 0 0 16px ${isHover ? m.accent : "transparent"}`,
-                    transition: "box-shadow 280ms ease",
-                    animationDelay: `${450 + i * 90}ms`,
-                    zIndex: 3,
+                    boxShadow: `0 0 0 4px #fff, 0 0 0 5px ${m.accent}33`,
+                    animationDelay: `${500 + i * 120}ms`,
                   }}
-                  aria-hidden
                 />
-                {/* Connector */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: isAbove ? "calc(50% - 50px)" : "50%",
-                    width: 1,
-                    height: 50,
-                    transform: "translateX(-0.5px)",
-                    background: `linear-gradient(${isAbove ? "0deg" : "180deg"}, ${m.accent}66, ${m.accent}00)`,
-                    opacity: isHover ? 1 : 0.7,
-                    transition: "opacity 240ms ease",
-                  }}
-                  aria-hidden
-                />
-                {/* Card */}
-                <div
-                  className="journey-card w-[156px] xl:w-[180px] 2xl:w-[196px]"
-                  onMouseEnter={() => setHovered(i)}
-                  onMouseLeave={() => setHovered((h) => (h === i ? null : h))}
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: isAbove ? "calc(50% - 178px)" : "calc(50% + 50px)",
-                    transform: "translateX(-50%)",
-                    animationDelay: `${600 + i * 100}ms`,
-                  }}
-                >
-                  <div
-                    className="journey-card-inner px-3 py-2.5"
-                    style={{
-                      borderRadius: 14,
-                      background: "rgba(255,255,255,0.78)",
-                      backdropFilter: "blur(10px)",
-                      WebkitBackdropFilter: "blur(10px)",
-                      border: `1px solid ${isHover ? m.accent + "66" : "rgba(20,30,60,0.08)"}`,
-                      boxShadow: isHover
-                        ? `0 18px 40px -20px ${m.accent}66, 0 1px 0 rgba(255,255,255,0.7) inset`
-                        : "0 8px 24px -16px rgba(20,30,60,0.18), 0 1px 0 rgba(255,255,255,0.7) inset",
-                      transform: isHover ? "translateY(-3px)" : "translateY(0)",
-                      transition: "transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease",
-                    }}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg"
-                        style={{
-                          background: `linear-gradient(135deg, ${m.accent}26, ${m.accent}10)`,
-                          color: m.accent,
-                        }}
-                      >
-                        <m.Icon className="h-3.5 w-3.5" />
-                      </span>
-                      <span
-                        className="text-[10px] font-semibold tracking-[0.12em]"
-                        style={{ color: m.accent }}
-                      >
-                        {m.num}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 font-display text-[0.88rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
-                      {m.title}
-                    </div>
-                    <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                      {m.desc}
-                    </p>
-                  </div>
+                <div className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground/70">
+                  {m.num}
                 </div>
+                <h3 className="mt-2 font-display text-[1.05rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+                  {m.title}
+                </h3>
+                <div
+                  className="mt-2 h-px w-8 transition-all duration-300 group-hover:w-14"
+                  style={{ background: m.accent, opacity: 0.65 }}
+                />
+                <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
+                  {m.desc}
+                </p>
               </div>
-            );
-          })}
-
+            ))}
+          </div>
         </div>
+
 
         {/* Mobile/tablet vertical stack */}
         <div className="mt-10 grid gap-3 lg:hidden">
