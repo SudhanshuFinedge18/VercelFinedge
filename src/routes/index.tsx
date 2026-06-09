@@ -1184,6 +1184,7 @@ function OperatingModel() {
       title: "Understanding You",
       desc: "We start by understanding your goals, responsibilities, cash flows, and aspirations so every recommendation is grounded in your reality.",
       Icon: Compass,
+      iconSrc: journeyIcon01.url,
       accent: "#3FA972",
       position: "above" as const,
     },
@@ -1192,6 +1193,7 @@ function OperatingModel() {
       title: "Defining Your Goals",
       desc: "We help you define what matters most: retirement, children's education, financial independence, wealth creation. Your goals drive our plan.",
       Icon: Flag,
+      iconSrc: journeyIcon02.url,
       accent: "#2BB6A6",
       position: "below" as const,
     },
@@ -1200,6 +1202,7 @@ function OperatingModel() {
       title: "Planning with DiA",
       desc: "Collaborate with investing experts, visualise outcomes, and analyze scenarios through DiA, our award-winning investment platform.",
       Icon: Lightbulb,
+      iconSrc: journeyIcon03.url,
       accent: "#4FA8E0",
       position: "above" as const,
     },
@@ -1208,6 +1211,7 @@ function OperatingModel() {
       title: "Aligning Portfolio",
       desc: "We align the right investment products to your goals and risk appetite and build a portfolio designed for success.",
       Icon: Layers,
+      iconSrc: journeyIcon04.url,
       accent: "#6D74D8",
       position: "below" as const,
     },
@@ -1216,6 +1220,7 @@ function OperatingModel() {
       title: "Review and Realign",
       desc: "Timebound reviews to track your progress and keep your investments aligned as markets evolve.",
       Icon: RefreshCw,
+      iconSrc: journeyIcon05.url,
       accent: "#8B6CD8",
       position: "above" as const,
     },
@@ -1224,10 +1229,12 @@ function OperatingModel() {
       title: "AI Enabled Processes",
       desc: "Enterprise-wide AI deployment identifies patterns, strengthens review quality, continuity, and supports timely engagement.",
       Icon: Cpu,
+      iconSrc: journeyIcon06.url,
       accent: "#E08A4F",
       position: "below" as const,
     },
   ];
+
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
