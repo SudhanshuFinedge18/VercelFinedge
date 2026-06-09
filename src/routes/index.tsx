@@ -1470,29 +1470,21 @@ function OperatingModel() {
                 {/* Floating circular icon badge */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute transition-all duration-500"
+                  className="pointer-events-none mx-auto -mt-15 mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white transition-all duration-500"
                   style={{
-                    left: '50%',
-                    top: 0,
-                    transform: `translate(-50%, -50%) ${isHighlighted ? 'scale(1.08)' : 'scale(1)'}`,
+                    border: `1.5px solid ${m.accent}`,
+                    transform: isHighlighted ? 'scale(1.08)' : 'scale(1)',
+                    boxShadow: isHighlighted
+                      ? `0 8px 22px -8px ${m.accent}80, 0 0 0 4px ${m.accent}14`
+                      : `0 4px 12px -6px ${m.accent}55`,
                   }}
                 >
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white transition-all duration-500"
-                    style={{
-                      border: `1.5px solid ${m.accent}`,
-                      boxShadow: isHighlighted
-                        ? `0 8px 22px -8px ${m.accent}80, 0 0 0 4px ${m.accent}14`
-                        : `0 4px 12px -6px ${m.accent}55`,
-                    }}
-                  >
-                    <img
-                      src={m.iconSrc}
-                      alt=""
-                      aria-hidden
-                      className="block h-7 w-7 object-contain object-center transition-transform duration-300"
-                    />
-                  </div>
+                  <img
+                    src={m.iconSrc}
+                    alt=""
+                    aria-hidden
+                    className="block h-7 w-7 object-contain object-center transition-transform duration-300"
+                  />
                 </div>
 
                 <div
