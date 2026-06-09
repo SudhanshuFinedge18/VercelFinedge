@@ -487,7 +487,7 @@ function ProblemSection() {
       "Investors are left navigating noise, complexity and conflict of interest on their own.",
     ],
     [
-      "See India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
+      "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
     ],
   ];
 
