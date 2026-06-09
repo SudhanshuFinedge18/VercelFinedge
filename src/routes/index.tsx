@@ -1542,6 +1542,62 @@ function OperatingModel() {
   );
 }
 
+function ValuePropositionStrip() {
+  const blocks = [
+    {
+      label: "ZERO SALES TARGETS",
+      Icon: ShieldCheck,
+      accent: "#3FA972",
+    },
+    {
+      label: "CONFLICT FREE ADVICE",
+      Icon: BadgeCheck,
+      accent: "#4FA8E0",
+    },
+    {
+      label: "COLLABORATIVE DIGITAL ENVIRONMENT FOR LONG TERM WEALTH CREATION",
+      Icon: Users,
+      accent: "#8B6CD8",
+    },
+  ];
+
+  return (
+    <section className="relative overflow-hidden border-b border-border bg-white">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {blocks.map((b) => (
+            <div
+              key={b.label}
+              className="group relative flex flex-col items-start rounded-2xl border bg-white/80 px-6 py-6 backdrop-blur-sm transition-shadow duration-300 hover:shadow-lg sm:px-8 sm:py-8"
+              style={{
+                borderColor: `${b.accent}22`,
+                boxShadow: `0 1px 0 rgba(255,255,255,0.8) inset, 0 8px 24px -16px rgba(20,30,60,0.12)`,
+              }}
+            >
+              {/* top accent bar */}
+              <div
+                className="absolute left-0 top-0 h-1 w-full rounded-t-2xl"
+                style={{ background: b.accent }}
+              />
+              <span
+                className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl"
+                style={{
+                  background: `linear-gradient(135deg, ${b.accent}18, ${b.accent}08)`,
+                  color: b.accent,
+                }}
+              >
+                <b.Icon className="h-5 w-5" />
+              </span>
+              <p className="font-display text-[0.82rem] font-semibold uppercase leading-snug tracking-[0.08em] text-[#0B1220]">
+                {b.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const RECOGNITIONS = [
   {
