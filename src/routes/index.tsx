@@ -1470,7 +1470,7 @@ function OperatingModel() {
                 {/* Floating circular icon badge */}
                 <div
                   aria-hidden
-                  className="pointer-events-none mx-auto -mt-15 mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white transition-all duration-500"
+                  className="pointer-events-none mx-auto -mt-[60px] mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white transition-all duration-500"
                   style={{
                     border: `1.5px solid ${m.accent}`,
                     transform: isHighlighted ? 'scale(1.08)' : 'scale(1)',
