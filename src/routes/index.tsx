@@ -607,14 +607,21 @@ function ProblemSection() {
         {/* Scroll cue — appears once the final line has finished typing */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
+          className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
           style={{
             opacity: reduceMotion ? 1 : activeGroup === 2 ? 1 : 0,
             transitionDelay: activeGroup === 2 && !reduceMotion ? "2200ms" : "0ms",
           }}
         >
-          <span className="text-xs font-medium uppercase tracking-[0.18em]">Scroll</span>
-          <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
+          <button
+            onClick={() => {
+              document.getElementById("bionic-model")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span className="text-xs font-medium uppercase tracking-[0.18em]">Scroll</span>
+            <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
+          </button>
         </div>
       </div>
     </section>
@@ -1332,7 +1339,7 @@ function OperatingModel() {
 
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+    <section id="bionic-model" className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
       {/* Soft background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
