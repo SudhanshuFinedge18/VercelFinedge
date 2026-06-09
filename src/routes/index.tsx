@@ -1136,6 +1136,19 @@ function OperatingModel() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
+  const [autoIdx, setAutoIdx] = useState(0);
+
+  useEffect(() => {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !active || hovered !== null) return;
+    const id = window.setInterval(() => {
+      setAutoIdx((i) => (i + 1) % 6);
+    }, 1400);
+    return () => window.clearInterval(id);
+  }, [active, hovered]);
 
   useEffect(() => {
     const el = stageRef.current;
