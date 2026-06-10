@@ -2513,7 +2513,7 @@ const RECOGNITIONS = [
 function RecognitionsMarquee() {
   const items = [...RECOGNITIONS, ...RECOGNITIONS];
   return (
-    <div className="relative z-10 mt-6 lg:mt-10">
+    <div id="recognitions" className="relative z-10 mt-6 scroll-mt-24 lg:mt-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-3">
           <h3 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
