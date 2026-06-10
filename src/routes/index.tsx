@@ -1357,7 +1357,7 @@ function BionicAIModelSection() {
             </div>
 
             {/* Shared Collaborative Environment — the Hub */}
-            <div className="bionic-eco-fade relative z-20 w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
+            <div className="bionic-eco-fade relative z-20 w-[400px] xl:w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
               <div
                 className="relative overflow-hidden rounded-[32px] border p-7"
                 style={{
