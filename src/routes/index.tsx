@@ -1333,9 +1333,9 @@ function BionicAIModelSection() {
         {/* ── TOP CONNECTED SYSTEM — Ecosystem Hub ── */}
         <div className="relative mx-auto mt-14 max-w-6xl">
           {/* Desktop: Client ── Hub ── Investment Manager */}
-          <div className="hidden md:flex items-stretch justify-between gap-0 relative">
+          <div className="hidden lg:flex items-stretch justify-between gap-0 relative">
             {/* Client */}
-            <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
+            <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Client"
@@ -1357,7 +1357,7 @@ function BionicAIModelSection() {
             </div>
 
             {/* Shared Collaborative Environment — the Hub */}
-            <div className="bionic-eco-fade relative z-20 w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
+            <div className="bionic-eco-fade relative z-20 w-[400px] xl:w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
               <div
                 className="relative overflow-hidden rounded-[32px] border p-7"
                 style={{
@@ -1428,7 +1428,7 @@ function BionicAIModelSection() {
             </div>
 
             {/* Investment Manager */}
-            <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
+            <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Investment Manager"
@@ -1440,7 +1440,7 @@ function BionicAIModelSection() {
           </div>
 
           {/* Mobile: stacked Client → Hub → Investment Manager */}
-          <div className="flex flex-col gap-5 md:hidden">
+          <div className="flex flex-col gap-5 lg:hidden max-w-xl mx-auto">
             <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
