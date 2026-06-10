@@ -1414,104 +1414,70 @@ function BionicAIModelSection() {
           />
         </div>
 
-        {/* ── AI INTELLIGENCE LAYER HUB (arc layout) ── */}
+        {/* ── AI INTELLIGENCE LAYER HUB (compact diamond) ── */}
         <div className="relative mx-auto mt-2 max-w-5xl">
-          {/* AI core at top centre */}
-          <div className="bionic-eco-fade relative z-10 flex flex-col items-center" style={{ animationDelay: "860ms" }}>
-            <div className="relative">
-              <div
-                aria-hidden
-                className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(closest-side, rgba(63,169,114,0.28), rgba(63,169,114,0) 70%)",
-                }}
-              />
-              <div
-                className="relative flex h-[132px] w-[132px] items-center justify-center rounded-full bg-white"
-                style={{
-                  boxShadow:
-                    "0 0 0 1px rgba(47,107,86,0.20), 0 0 0 8px rgba(63,169,114,0.06), 0 0 0 16px rgba(63,169,114,0.04), 0 26px 56px -24px rgba(47,107,86,0.40)",
-                }}
-              >
-                <div className="flex flex-col items-center text-center">
-                  <span
-                    aria-hidden
-                    className="flex h-9 w-9 items-center justify-center rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
-                      boxShadow:
-                        "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.18), 0 8px 18px -8px rgba(47,107,86,0.5)",
-                    }}
-                  >
-                    <Brain className="h-4 w-4 text-white" />
-                  </span>
-                  <div className="mt-2 font-display text-[0.85rem] font-semibold tracking-tight text-[#0B1220]">
-                    AI Intelligence
-                  </div>
-                  <div className="text-[0.7rem] font-medium tracking-tight text-muted-foreground">
-                    Layer
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Arc orbit: 4 cards on a semi-circle around the AI core */}
-          <div className="relative mt-6 sm:mt-4">
-            {/* Mobile stacked fallback */}
-            <div className="flex flex-col gap-4 sm:hidden">
+          {/* Mobile: stacked core + cards */}
+          <div className="sm:hidden">
+            <BionicAICore />
+            <div className="mt-6 flex flex-col gap-4">
               {intel.map((n, i) => (
                 <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
               ))}
             </div>
+          </div>
 
-            {/* Desktop arc */}
-            <div className="relative hidden sm:block" style={{ height: 460 }}>
-              <svg
-                aria-hidden
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                viewBox="0 0 1000 460"
-                preserveAspectRatio="none"
-              >
-                <defs>
-                  <linearGradient id="bionicArcLine" x1="0.5" y1="0" x2="0.5" y2="1">
-                    <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
-                    <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-                  </linearGradient>
-                </defs>
-                {/* Faint guide arc (semi-circle) */}
-                <path
-                  d="M 120 40 A 380 380 0 0 0 880 40"
-                  fill="none"
-                  stroke="rgba(47,107,86,0.18)"
-                  strokeWidth="1"
-                  strokeDasharray="2 8"
-                  className="bionic-sys-line"
-                />
-                {/* Subtle connectors from orb (500,0) to each card */}
-                <path d="M 500 0 C 400 30 280 60 200 90"   fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-                <path d="M 500 0 C 600 30 720 60 800 90"   fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-                <path d="M 500 0 C 460 120 400 220 340 320" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-                <path d="M 500 0 C 540 120 600 220 660 320" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-              </svg>
+          {/* Desktop: AI core centred with cards flanking + below */}
+          <div className="relative hidden sm:block" style={{ height: 340 }}>
+            <svg
+              aria-hidden
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 1000 340"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <radialGradient id="bionicArcLine" cx="0.5" cy="0.3" r="0.7">
+                  <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
+                  <stop offset="100%" stopColor="rgba(47,107,86,0)" />
+                </radialGradient>
+              </defs>
+              {/* Subtle connectors from orb centre (500, 90) to each card */}
+              <path d="M 410 90 C 360 90 320 90 280 90" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 590 90 C 640 90 680 90 720 90" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 150 C 460 200 400 230 340 250" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 150 C 540 200 600 230 660 250" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+            </svg>
 
-              {/* Cards positioned on the arc */}
-              {[
-                { pos: { left:  "1%",  top: "4%"  }, i: 0 },
-                { pos: { right: "1%",  top: "4%"  }, i: 1 },
-                { pos: { left:  "16%", top: "54%" }, i: 2 },
-                { pos: { right: "16%", top: "54%" }, i: 3 },
-              ].map(({ pos, i }) => (
-                <div
-                  key={intel[i].key}
-                  className="absolute w-[240px] lg:w-[270px]"
-                  style={pos as React.CSSProperties}
-                >
-                  <BionicIntelCard n={intel[i]} delay={1040 + i * 110} />
-                </div>
-              ))}
+            {/* AI core — absolutely centred */}
+            <div
+              className="bionic-eco-fade absolute left-1/2 top-[90px] z-10 -translate-x-1/2 -translate-y-1/2"
+              style={{ animationDelay: "860ms" }}
+            >
+              <BionicAICore />
+            </div>
+
+            {/* Left of core: Analytics */}
+            <div
+              className="absolute left-[1%] top-[90px] w-[220px] -translate-y-1/2 lg:w-[240px]"
+            >
+              <BionicIntelCard n={intel[0]} delay={1040} compact />
+            </div>
+            {/* Right of core: Conversation */}
+            <div
+              className="absolute right-[1%] top-[90px] w-[220px] -translate-y-1/2 lg:w-[240px]"
+            >
+              <BionicIntelCard n={intel[1]} delay={1150} compact />
+            </div>
+            {/* Bottom-left: Operating Brain */}
+            <div
+              className="absolute left-[10%] bottom-0 w-[220px] lg:w-[240px]"
+            >
+              <BionicIntelCard n={intel[2]} delay={1260} compact />
+            </div>
+            {/* Bottom-right: Communication */}
+            <div
+              className="absolute right-[10%] bottom-0 w-[220px] lg:w-[240px]"
+            >
+              <BionicIntelCard n={intel[3]} delay={1370} compact />
             </div>
           </div>
         </div>
