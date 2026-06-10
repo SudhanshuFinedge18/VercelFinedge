@@ -1438,45 +1438,6 @@ function BionicAIModelSection() {
             </div>
           </div>
 
-          {/* Better Investor Outcomes bar */}
-          <div
-            className="bionic-eco-fade mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border bg-white/75 px-5 py-4 backdrop-blur-md sm:justify-between sm:px-7"
-            style={{
-              animationDelay: "900ms",
-              borderColor: "rgba(47,107,86,0.18)",
-              boxShadow: "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden
-                className="flex h-9 w-9 items-center justify-center rounded-full"
-                style={{
-                  background: "linear-gradient(140deg, rgba(63,169,114,0.20), rgba(255,255,255,0))",
-                  boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
-                  color: "#2f6b56",
-                }}
-              >
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <span className="font-display text-[0.95rem] font-semibold text-[#0B1220]">
-                Better Investor Outcomes
-              </span>
-            </div>
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.84rem] text-muted-foreground">
-              {[
-                { label: "Better Context", dot: "#3fa972" },
-                { label: "Stronger Structure", dot: "#8b7fd6" },
-                { label: "Deeper Insights", dot: "#5fb6a8" },
-                { label: "More Consistent Portfolio Guidance", dot: "#e0a458" },
-              ].map((o) => (
-                <li key={o.label} className="flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: o.dot }} />
-                  {o.label}
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {/* Vertical thread down to AI layer */}
           <div
