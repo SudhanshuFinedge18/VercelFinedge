@@ -1611,28 +1611,51 @@ function BionicSysCard({
   desc,
   accent,
   align = "left",
+  variant = "platform",
 }: {
   eyebrow: string;
   title: string;
   desc: string;
   accent: string;
   align?: "left" | "right";
+  variant?: "platform" | "human";
 }) {
+  const isHuman = variant === "human";
+  // Warmer accent for the human layer: green → warm gold
+  const topAccent = isHuman
+    ? `linear-gradient(90deg, rgba(47,107,86,0), ${accent} 35%, #c9a96a 65%, rgba(201,169,106,0))`
+    : `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`;
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""}`}
+      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
       style={{
-        borderColor: "rgba(11,18,32,0.08)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+        borderColor: isHuman ? "rgba(124,107,46,0.18)" : "rgba(11,18,32,0.08)",
+        background: isHuman
+          ? "linear-gradient(155deg, #fbf6ec 0%, #fdfaf2 45%, #f4f7ee 100%)"
+          : undefined,
+        boxShadow: isHuman
+          ? "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(63,169,114,0.10), 0 8px 22px -14px rgba(201,169,106,0.45), 0 30px 60px -28px rgba(47,107,86,0.32), 0 50px 90px -50px rgba(11,30,24,0.30)"
+          : "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+        transform: isHuman ? "translateZ(0)" : undefined,
       }}
     >
+      {isHuman && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-px rounded-2xl bionic-human-glow"
+          style={{
+            background:
+              "conic-gradient(from 140deg at 50% 50%, rgba(63,169,114,0) 0deg, rgba(63,169,114,0.18) 70deg, rgba(201,169,106,0.22) 180deg, rgba(63,169,114,0.18) 290deg, rgba(63,169,114,0) 360deg)",
+            filter: "blur(10px)",
+            opacity: 0.55,
+            zIndex: -1,
+          }}
+        />
+      )}
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
-        }}
+        style={{ background: topAccent }}
       />
       <div className={`flex items-center gap-2 ${align === "right" ? "sm:justify-end" : ""}`}>
         <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
