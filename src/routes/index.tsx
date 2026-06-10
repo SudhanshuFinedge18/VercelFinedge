@@ -1326,7 +1326,7 @@ function BionicAIModelSection() {
       <div
         ref={stageRef}
         data-active={active ? "true" : "false"}
-        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:pt-24"
+        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:pt-16"
       >
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
