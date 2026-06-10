@@ -247,7 +247,7 @@ function FeaturedInStrip() {
       aria-label="Featured in"
       className="relative z-10 bg-white"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 lg:py-10">
         <div className="flex flex-col items-center gap-3">
           <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Featured In
@@ -552,7 +552,7 @@ function ProblemSection() {
 
       <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
 
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-24 text-center sm:gap-12" aria-hidden="true">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-14 text-center sm:gap-12" aria-hidden="true">
           {groups.map((lines, gi) => {
             const isRevealed = reduceMotion ? true : activeGroup >= gi;
             const hasStartedTyping = reduceMotion ? true : activeGroup >= gi;
@@ -1326,7 +1326,7 @@ function BionicAIModelSection() {
       <div
         ref={stageRef}
         data-active={active ? "true" : "false"}
-        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:pt-24"
+        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:pt-16"
       >
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -3570,7 +3570,7 @@ function OutcomePillars() {
 
   return (
     <section className="relative bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             <span className="h-px w-6 bg-foreground/30" /> What this means for you
@@ -3858,7 +3858,7 @@ function WhoFor() {
         className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
         style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 55%, transparent), transparent 70%)" }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <SectionLead
           eyebrow="Who FinEdge is for"
           title="Built for serious, long-term wealth creators."
@@ -3932,7 +3932,7 @@ function ProofTrust() {
         className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full opacity-45 blur-3xl"
         style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <SectionLead
           eyebrow="Proof & trust"
           title="A regulated, long-tenured investing partner."
@@ -4005,7 +4005,7 @@ function FromTheDesk() {
         className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
         style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLead
             eyebrow="From the FinEdge desk"
@@ -4065,7 +4065,7 @@ function FinalCTA() {
             "linear-gradient(180deg, color-mix(in oklab, var(--aura-mint) 22%, transparent) 0%, transparent 55%), linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--aura-lavender) 18%, transparent) 100%)",
         }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:py-16">
         <div className="relative overflow-hidden rounded-3xl border border-border bg-white/75 p-10 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_30px_80px_-40px_rgba(30,50,90,0.3)] backdrop-blur-md sm:p-14 lg:p-20">
           {/* Faint radial glow behind the headline area */}
           <div
@@ -4231,7 +4231,7 @@ function FivePsFramework() {
 
   return (
     <section ref={sectionRef} id="five-ps" className="scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 py-10 sm:py-14 lg:px-8 lg:py-16">
         {/* Header */}
         <div
           className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
@@ -4462,7 +4462,7 @@ function GoogleReviewsSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
-      <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-6 py-10 sm:py-14 lg:px-8 lg:py-16">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
@@ -4668,7 +4668,7 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
+      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-8 sm:py-12"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -4888,7 +4888,7 @@ function TrustCredentialsSection() {
       ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
-      className="bg-background py-12 sm:py-14 lg:py-16"
+      className="bg-background py-8 sm:py-10 lg:py-12"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
