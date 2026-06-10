@@ -1258,7 +1258,9 @@ function BionicAIModelSection() {
     return () => io.disconnect();
   }, []);
 
-  const pillars = [
+  // Polar node positions, anchored to the centre of the stage.
+  // x / y are percentages relative to the diagram container.
+  const human = [
     {
       key: "client",
       tag: "Client",
@@ -1266,72 +1268,99 @@ function BionicAIModelSection() {
       desc: "Goals, values, and aspirations.",
       Icon: Users,
       accent: "green" as const,
-    },
-    {
-      key: "dia",
-      tag: "Dreams into Action",
-      title: "DiA",
-      desc: "Structured goal planning, visualisation, and collaborative decisions.",
-      Icon: Sparkles,
-      accent: "teal" as const,
-    },
-    {
-      key: "central",
-      tag: "Advisor Central",
-      title: "Engagement OS",
-      desc: "Client context, review workflows, and relationship continuity.",
-      Icon: MonitorSmartphone,
-      accent: "blue" as const,
+      pos: { x: 8, y: 50 },
+      side: "left" as const,
+      delay: 600,
     },
     {
       key: "im",
       tag: "Investment Manager",
-      title: "Your Dedicated IM",
-      desc: "Expertise, judgement, behavioural guidance, and stewardship.",
+      title: "Dedicated IM",
+      desc: "Expertise, judgement & stewardship.",
       Icon: UserCheck,
       accent: "forest" as const,
+      pos: { x: 92, y: 50 },
+      side: "right" as const,
+      delay: 720,
     },
   ];
 
-  const capabilities = [
+  const platform = [
     {
-      title: "Analytics & Predictive Intelligence",
-      desc: "Detects patterns, trends, business signals, and portfolio-level insights.",
-      Icon: BarChart3,
-      accent: "green" as const,
+      key: "dia",
+      tag: "Dreams into Action",
+      title: "DiA",
+      desc: "Structured planning & visualisation.",
+      Icon: Sparkles,
+      accent: "teal" as const,
+      pos: { x: 50, y: 8 },
+      side: "top" as const,
+      delay: 900,
     },
     {
-      title: "Conversation & Behaviour Intelligence",
-      desc: "Analyses transcripts, sentiment, keywords, and engagement quality.",
+      key: "ac",
+      tag: "Advisor Central",
+      title: "Engagement OS",
+      desc: "Context, reviews, continuity.",
+      Icon: MonitorSmartphone,
+      accent: "blue" as const,
+      pos: { x: 50, y: 92 },
+      side: "bottom" as const,
+      delay: 1020,
+    },
+  ];
+
+  const intel = [
+    {
+      key: "review",
+      title: "Review Intelligence",
+      Icon: ClipboardCheck,
+      accent: "green" as const,
+      pos: { x: 18, y: 14 },
+      side: "left" as const,
+      delay: 1280,
+    },
+    {
+      key: "conversation",
+      title: "Conversation Intelligence",
       Icon: MessageSquare,
       accent: "teal" as const,
+      pos: { x: 82, y: 14 },
+      side: "right" as const,
+      delay: 1360,
     },
     {
-      title: "Operating Brain & Review Intelligence",
-      desc: "Strengthens portfolio reviews, process adherence, and recommendation logic.",
-      Icon: ClipboardCheck,
+      key: "pattern",
+      title: "Pattern Intelligence",
+      Icon: BarChart3,
       accent: "blue" as const,
+      pos: { x: 18, y: 86 },
+      side: "left" as const,
+      delay: 1440,
     },
     {
-      title: "Communication & Content Intelligence",
-      desc: "Improves clarity, consistency, and contextual quality of every output.",
+      key: "communication",
+      title: "Communication Intelligence",
       Icon: Send,
-      accent: "forest" as const,
+      accent: "lavender" as const,
+      pos: { x: 82, y: 86 },
+      side: "right" as const,
+      delay: 1520,
     },
   ];
 
   return (
     <section
       id="bionic-ai-model"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f6fbf8] to-white"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7fbf9] to-white"
     >
-      {/* Soft ambient wash */}
+      {/* Ambient ecosystem wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
-          className="absolute left-1/2 top-1/2 h-[780px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl"
+          className="absolute left-1/2 top-1/2 h-[900px] w-[1200px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90 blur-3xl"
           style={{
             background:
-              "radial-gradient(40% 50% at 50% 50%, rgba(63,169,114,0.12) 0%, rgba(63,169,114,0) 70%), radial-gradient(30% 40% at 20% 30%, rgba(79,143,160,0.10) 0%, rgba(79,143,160,0) 70%), radial-gradient(30% 40% at 80% 70%, rgba(120,170,200,0.10) 0%, rgba(120,170,200,0) 70%)",
+              "radial-gradient(38% 46% at 50% 50%, rgba(63,169,114,0.16) 0%, rgba(63,169,114,0) 70%), radial-gradient(32% 42% at 22% 30%, rgba(79,143,170,0.13) 0%, rgba(79,143,170,0) 70%), radial-gradient(32% 42% at 78% 72%, rgba(139,127,184,0.14) 0%, rgba(139,127,184,0) 70%)",
           }}
         />
       </div>
@@ -1339,294 +1368,422 @@ function BionicAIModelSection() {
       <div
         ref={stageRef}
         data-active={active ? "true" : "false"}
-        className="bionic-clean-stage relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24"
+        className="bionic-eco-stage relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24"
       >
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <div
-            className="bionic-clean-fade mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#2f6b56]/20 bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2f6b56] backdrop-blur"
+            className="bionic-eco-fade mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#2f6b56]/20 bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2f6b56] backdrop-blur"
             style={{ animationDelay: "20ms" }}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#3FA972]" />
             The FinEdge Bionic AI Model
           </div>
           <h2
-            className="bionic-clean-fade text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]"
+            className="bionic-eco-fade text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]"
             style={{ animationDelay: "80ms" }}
           >
-            The FinEdge <span className="text-[#2f6b56]">Bionic AI Model</span>
+            One <span className="text-[#2f6b56]">intelligent ecosystem</span>, working as one.
           </h2>
           <p
-            className="bionic-clean-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
+            className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
             style={{ animationDelay: "220ms" }}
           >
-            How human expertise, proprietary platforms, and multi-layered AI work
-            together to improve investor outcomes.
+            Human relationship, proprietary platforms, and multi-layered AI orbiting a
+            single goal — better investor outcomes, every quarter, every cycle.
           </p>
         </div>
 
-        {/* Diagram */}
-        <div className="relative mx-auto mt-14 max-w-[1080px]">
-          {/* Top row — 4 pillars */}
-          <div className="relative z-20 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-            {pillars.map(({ key, ...p }, i) => (
-              <BionicCleanPillar key={key} {...p} delay={320 + i * 110} />
-            ))}
-          </div>
+        {/* Ecosystem stage */}
+        <div className="relative mx-auto mt-12 aspect-[16/11] w-full max-w-[1080px] sm:mt-14 sm:aspect-[16/10]">
+          {/* SVG: orbits + connection lines */}
+          <svg
+            aria-hidden
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 1000 620"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <defs>
+              <radialGradient id="bionic-eco-orbit-fade" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#2f6b56" stopOpacity="0.0" />
+                <stop offset="65%" stopColor="#2f6b56" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#2f6b56" stopOpacity="0.04" />
+              </radialGradient>
+              <linearGradient id="bionic-eco-flow-1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#3FA972" stopOpacity="0.0" />
+                <stop offset="50%" stopColor="#3FA972" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#3FA972" stopOpacity="0.0" />
+              </linearGradient>
+              <linearGradient id="bionic-eco-flow-2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#4F8FA0" stopOpacity="0.0" />
+                <stop offset="50%" stopColor="#4F8FA0" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#4F8FA0" stopOpacity="0.0" />
+              </linearGradient>
+              <linearGradient id="bionic-eco-flow-3" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#8B7FB8" stopOpacity="0.0" />
+                <stop offset="50%" stopColor="#8B7FB8" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#8B7FB8" stopOpacity="0.0" />
+              </linearGradient>
+            </defs>
 
-          {/* Connectors + AI hub */}
-          <div className="relative mt-8 sm:mt-10">
-            {/* SVG curved lines from each pillar down to hub (desktop) */}
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 hidden h-[260px] w-full lg:block"
-              viewBox="0 0 1080 260"
-              preserveAspectRatio="none"
+            {/* Three concentric orbits */}
+            <ellipse
+              cx="500" cy="310" rx="160" ry="110"
+              fill="none"
+              stroke="rgba(47,107,86,0.22)"
+              strokeWidth="1"
+              strokeDasharray="3 6"
+              className="bionic-eco-orbit bionic-eco-orbit-1"
+            />
+            <ellipse
+              cx="500" cy="310" rx="280" ry="180"
+              fill="none"
+              stroke="rgba(79,143,170,0.18)"
+              strokeWidth="1"
+              strokeDasharray="3 7"
+              className="bionic-eco-orbit bionic-eco-orbit-2"
+            />
+            <ellipse
+              cx="500" cy="310" rx="420" ry="265"
+              fill="none"
+              stroke="rgba(139,127,184,0.16)"
+              strokeWidth="1"
+              strokeDasharray="3 8"
+              className="bionic-eco-orbit bionic-eco-orbit-3"
+            />
+
+            {/* Shared relationship arc between Client ↔ IM, bowing over the core */}
+            <path
+              d="M 110 310 C 280 130, 720 130, 890 310"
+              fill="none"
+              stroke="url(#bionic-eco-flow-1)"
+              strokeWidth="1.25"
+              className="bionic-eco-arc"
+            />
+            {/* Travelling glow on the arc */}
+            <path
+              d="M 110 310 C 280 130, 720 130, 890 310"
+              fill="none"
+              stroke="#3FA972"
+              strokeOpacity="0.75"
+              strokeWidth="1.5"
+              strokeDasharray="3 14"
+              className="bionic-eco-flow"
+            />
+
+            {/* Human → core (left & right) */}
+            <path d="M 130 310 Q 300 310 340 310" stroke="url(#bionic-eco-flow-1)" strokeWidth="1.25" fill="none" className="bionic-eco-line bionic-eco-line-a" />
+            <path d="M 870 310 Q 700 310 660 310" stroke="url(#bionic-eco-flow-1)" strokeWidth="1.25" fill="none" className="bionic-eco-line bionic-eco-line-a" />
+
+            {/* Platform → core (top & bottom) */}
+            <path d="M 500 110 C 500 200, 500 220, 500 230" stroke="url(#bionic-eco-flow-2)" strokeWidth="1.25" fill="none" className="bionic-eco-line bionic-eco-line-b" />
+            <path d="M 500 510 C 500 420, 500 400, 500 390" stroke="url(#bionic-eco-flow-2)" strokeWidth="1.25" fill="none" className="bionic-eco-line bionic-eco-line-b" />
+
+            {/* Travelling glow on platform spokes */}
+            <path d="M 500 110 L 500 230" stroke="#4F8FA0" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="2 12" fill="none" className="bionic-eco-flow" style={{ animationDelay: "-1.2s" }} />
+            <path d="M 500 510 L 500 390" stroke="#4F8FA0" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="2 12" fill="none" className="bionic-eco-flow" style={{ animationDelay: "-2s" }} />
+
+            {/* Intelligence nodes → core (curves) */}
+            <path d="M 200 90 C 320 180, 420 230, 460 260" stroke="url(#bionic-eco-flow-3)" strokeWidth="1.2" fill="none" className="bionic-eco-line bionic-eco-line-c" />
+            <path d="M 800 90 C 680 180, 580 230, 540 260" stroke="url(#bionic-eco-flow-3)" strokeWidth="1.2" fill="none" className="bionic-eco-line bionic-eco-line-c" />
+            <path d="M 200 530 C 320 440, 420 390, 460 360" stroke="url(#bionic-eco-flow-3)" strokeWidth="1.2" fill="none" className="bionic-eco-line bionic-eco-line-c" />
+            <path d="M 800 530 C 680 440, 580 390, 540 360" stroke="url(#bionic-eco-flow-3)" strokeWidth="1.2" fill="none" className="bionic-eco-line bionic-eco-line-c" />
+          </svg>
+
+          {/* Central core */}
+          <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+            <div
+              className="bionic-eco-core relative flex h-44 w-44 items-center justify-center rounded-full sm:h-52 sm:w-52"
             >
-              <defs>
-                <linearGradient id="bionic-clean-line" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3FA972" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#4F8FA0" stopOpacity="0.55" />
-                </linearGradient>
-              </defs>
-              {[135, 405, 675, 945].map((x, i) => (
-                <path
-                  key={i}
-                  d={`M ${x} 0 C ${x} 110, 540 130, 540 230`}
-                  stroke="url(#bionic-clean-line)"
-                  strokeWidth="1.25"
-                  fill="none"
-                  className="bionic-clean-line"
-                  style={{ animationDelay: `${700 + i * 180}ms` }}
-                />
-              ))}
-            </svg>
-
-            {/* AI hub */}
-            <div className="relative flex items-center justify-center py-4 sm:py-6">
+              {/* Outer luminous halo */}
               <div
-                className="bionic-clean-hub relative flex h-56 w-56 items-center justify-center rounded-full sm:h-64 sm:w-64"
-                style={{ animationDelay: "900ms" }}
+                aria-hidden
+                className="absolute -inset-8 rounded-full opacity-90 blur-2xl"
+                style={{
+                  background:
+                    "conic-gradient(from 90deg, rgba(63,169,114,0.32), rgba(79,143,170,0.28), rgba(139,127,184,0.3), rgba(63,169,114,0.32))",
+                }}
+              />
+              {/* Rotating conic ring */}
+              <div
+                aria-hidden
+                className="bionic-eco-ring absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, rgba(63,169,114,0.65), rgba(79,143,170,0.55), rgba(139,127,184,0.6), rgba(63,169,114,0.65))",
+                  WebkitMask:
+                    "radial-gradient(circle, transparent 60%, #000 62%, #000 70%, transparent 72%)",
+                  mask: "radial-gradient(circle, transparent 60%, #000 62%, #000 70%, transparent 72%)",
+                }}
+              />
+              {/* Disc */}
+              <div
+                className="bionic-eco-pulse relative z-10 flex h-[80%] w-[80%] flex-col items-center justify-center rounded-full text-center"
+                style={{
+                  boxShadow:
+                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.2), 0 28px 60px -22px rgba(47,107,86,0.35)",
+                  background:
+                    "radial-gradient(circle at 50% 30%, #ffffff 0%, #f3faf6 70%)",
+                }}
               >
-                {/* Soft halo */}
-                <div
+                <span
                   aria-hidden
-                  className="absolute -inset-8 rounded-full opacity-90 blur-2xl"
+                  className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full text-[#2f6b56]"
                   style={{
                     background:
-                      "conic-gradient(from 90deg, rgba(63,169,114,0.28), rgba(79,143,160,0.24), rgba(120,170,200,0.24), rgba(63,169,114,0.28))",
-                  }}
-                />
-                {/* Pulsing rings */}
-                <span aria-hidden className="bionic-clean-ring absolute inset-0 rounded-full border border-[#2f6b56]/20" />
-                <span aria-hidden className="bionic-clean-ring-2 absolute inset-2 rounded-full border border-[#2f6b56]/15" />
-                {/* Disc */}
-                <div
-                  className="bionic-clean-pulse relative z-10 flex h-[78%] w-[78%] flex-col items-center justify-center rounded-full bg-white text-center"
-                  style={{
-                    boxShadow:
-                      "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.18), 0 30px 60px -28px rgba(11,30,24,0.4)",
-                    background:
-                      "radial-gradient(circle at 50% 30%, #ffffff 0%, #f5fbf8 70%)",
+                      "radial-gradient(circle at 30% 30%, rgba(63,169,114,0.22), rgba(63,169,114,0.04) 70%)",
+                    boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
                   }}
                 >
-                  <span
-                    aria-hidden
-                    className="mb-2 flex h-9 w-9 items-center justify-center rounded-full text-[#2f6b56]"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 30% 30%, rgba(63,169,114,0.22), rgba(63,169,114,0.04) 70%)",
-                      boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
-                    }}
-                  >
-                    <Brain className="h-4 w-4" />
-                  </span>
-                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]">
-                    AI Intelligence Layer
-                  </span>
-                  <div className="mt-1.5 px-5 text-[11.5px] font-medium leading-snug text-[#0B1220]/70">
-                    Pattern recognition, review support, engagement and communication intelligence
-                  </div>
+                  <Brain className="h-4 w-4" />
+                </span>
+                <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]">
+                  FinEdge
+                </span>
+                <div className="mt-0.5 font-display text-[0.95rem] font-semibold leading-none tracking-tight text-[#0B1220]">
+                  Bionic Model
+                </div>
+                <div className="mt-1.5 px-3 text-[10px] font-medium leading-snug text-[#0B1220]/65">
+                  People · Platform · Intelligence
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Bottom — 4 capability cards */}
-          <div className="relative mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-12 lg:grid-cols-4">
-            {capabilities.map((c, i) => (
-              <BionicCleanCapability key={c.title} {...c} delay={1180 + i * 120} />
-            ))}
-          </div>
+          {/* Human layer */}
+          {human.map(({ key, ...n }) => (
+            <BionicEcoNode key={key} {...n} size="lg" />
+          ))}
+
+          {/* Platform layer */}
+          {platform.map(({ key, ...n }) => (
+            <BionicEcoNode key={key} {...n} size="md" />
+          ))}
+
+          {/* Intelligence layer */}
+          {intel.map(({ key, ...n }) => (
+            <BionicEcoIntelNode key={key} {...n} />
+          ))}
+        </div>
+
+        {/* Legend */}
+        <div
+          className="bionic-eco-fade mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#0B1220]/60"
+          style={{ animationDelay: "1700ms" }}
+        >
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3FA972]" /> Human Layer
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4F8FA0]" /> Platform Layer
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#8B7FB8]" /> Intelligence Layer
+          </span>
         </div>
       </div>
 
       <style>{`
-        .bionic-clean-fade { opacity: 0; transform: translateY(10px); }
-        .bionic-clean-stage[data-active="true"] .bionic-clean-fade {
-          animation: bionicCleanFade 720ms cubic-bezier(0.22,1,0.36,1) forwards;
+        .bionic-eco-fade { opacity: 0; transform: translateY(10px); }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-fade {
+          animation: bionicEcoFade 720ms cubic-bezier(0.22,1,0.36,1) forwards;
         }
-        @keyframes bionicCleanFade { to { opacity: 1; transform: translateY(0); } }
+        @keyframes bionicEcoFade { to { opacity: 1; transform: translateY(0); } }
 
-        .bionic-clean-card { opacity: 0; transform: translateY(12px); }
-        .bionic-clean-stage[data-active="true"] .bionic-clean-card {
-          animation: bionicCleanFade 700ms cubic-bezier(0.22,1,0.36,1) forwards;
+        .bionic-eco-core { opacity: 0; transform: translate(0,0) scale(0.85); }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-core {
+          animation: bionicEcoCoreIn 900ms cubic-bezier(0.22,1,0.36,1) 200ms forwards;
         }
+        @keyframes bionicEcoCoreIn { to { opacity: 1; transform: scale(1); } }
 
-        .bionic-clean-hub { opacity: 0; transform: scale(0.9); }
-        .bionic-clean-stage[data-active="true"] .bionic-clean-hub {
-          animation: bionicCleanHubIn 900ms cubic-bezier(0.22,1,0.36,1) forwards;
+        .bionic-eco-node { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-node {
+          animation: bionicEcoNodeIn 720ms cubic-bezier(0.22,1,0.36,1) forwards;
         }
-        @keyframes bionicCleanHubIn { to { opacity: 1; transform: scale(1); } }
+        @keyframes bionicEcoNodeIn { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 
-        .bionic-clean-pulse { animation: bionicCleanPulse 4.5s ease-in-out infinite; }
-        @keyframes bionicCleanPulse {
-          0%, 100% { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.18), 0 30px 60px -28px rgba(11,30,24,0.4); }
-          50% { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.32), 0 30px 70px -22px rgba(47,107,86,0.35); }
-        }
+        .bionic-eco-orbit { stroke-dasharray: 3 6; opacity: 0; transform-origin: 500px 310px; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-orbit-1 { animation: bionicEcoOrbitIn 800ms ease-out 380ms forwards, bionicEcoSpinSlow 60s linear 1.2s infinite; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-orbit-2 { animation: bionicEcoOrbitIn 800ms ease-out 560ms forwards, bionicEcoSpinSlow 90s linear 1.4s infinite reverse; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-orbit-3 { animation: bionicEcoOrbitIn 800ms ease-out 740ms forwards, bionicEcoSpinSlow 120s linear 1.6s infinite; }
+        @keyframes bionicEcoOrbitIn { to { opacity: 1; } }
+        @keyframes bionicEcoSpinSlow { to { transform: rotate(360deg); } }
 
-        .bionic-clean-ring { animation: bionicCleanRing 6s ease-in-out infinite; }
-        .bionic-clean-ring-2 { animation: bionicCleanRing 6s ease-in-out 1.5s infinite; }
-        @keyframes bionicCleanRing {
-          0%, 100% { transform: scale(1); opacity: 0.6; }
-          50% { transform: scale(1.06); opacity: 1; }
-        }
-
-        .bionic-clean-line {
-          stroke-dasharray: 320;
-          stroke-dashoffset: 320;
-          opacity: 0;
-        }
-        .bionic-clean-stage[data-active="true"] .bionic-clean-line {
-          animation: bionicCleanDraw 1100ms cubic-bezier(0.22,1,0.36,1) forwards,
-                     bionicCleanGlow 4.5s ease-in-out infinite;
-        }
-        @keyframes bionicCleanDraw {
-          0% { stroke-dashoffset: 320; opacity: 0; }
+        .bionic-eco-arc, .bionic-eco-line { stroke-dasharray: 800; stroke-dashoffset: 800; opacity: 0; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-arc { animation: bionicEcoDraw 1200ms cubic-bezier(0.22,1,0.36,1) 500ms forwards; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-line-a { animation: bionicEcoDraw 900ms cubic-bezier(0.22,1,0.36,1) 700ms forwards; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-line-b { animation: bionicEcoDraw 900ms cubic-bezier(0.22,1,0.36,1) 1000ms forwards; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-line-c { animation: bionicEcoDraw 1100ms cubic-bezier(0.22,1,0.36,1) 1300ms forwards; }
+        @keyframes bionicEcoDraw {
+          0% { stroke-dashoffset: 800; opacity: 0; }
           20% { opacity: 1; }
           100% { stroke-dashoffset: 0; opacity: 1; }
         }
-        @keyframes bionicCleanGlow {
-          0%, 100% { stroke-opacity: 0.55; }
-          50% { stroke-opacity: 1; }
+
+        .bionic-eco-flow { opacity: 0; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-flow {
+          opacity: 0.85;
+          animation: bionicEcoFlow 3.6s linear 1.4s infinite;
+        }
+        @keyframes bionicEcoFlow { to { stroke-dashoffset: -160; } }
+
+        .bionic-eco-ring { animation: bionicEcoSpin 22s linear infinite; transform-origin: center; }
+        @keyframes bionicEcoSpin { to { transform: rotate(360deg); } }
+
+        .bionic-eco-pulse { animation: bionicEcoPulse 5s ease-in-out infinite; }
+        @keyframes bionicEcoPulse {
+          0%, 100% { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.2), 0 28px 60px -22px rgba(47,107,86,0.35); }
+          50% { box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.4), 0 32px 70px -16px rgba(47,107,86,0.45); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .bionic-clean-fade, .bionic-clean-card, .bionic-clean-hub,
-          .bionic-clean-pulse, .bionic-clean-ring, .bionic-clean-ring-2,
-          .bionic-clean-line {
+          .bionic-eco-fade, .bionic-eco-core, .bionic-eco-node,
+          .bionic-eco-orbit, .bionic-eco-arc, .bionic-eco-line,
+          .bionic-eco-flow, .bionic-eco-ring, .bionic-eco-pulse {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
             stroke-dashoffset: 0 !important;
           }
+          .bionic-eco-node { transform: translate(-50%, -50%) !important; }
         }
       `}</style>
     </section>
   );
 }
 
-const BIONIC_ACCENTS = {
-  green: { fg: "#2f6b56", soft: "rgba(63,169,114,0.16)", ring: "rgba(47,107,86,0.22)" },
-  teal: { fg: "#3d8a85", soft: "rgba(79,170,160,0.16)", ring: "rgba(60,138,133,0.24)" },
-  blue: { fg: "#4F8FA0", soft: "rgba(120,170,200,0.18)", ring: "rgba(79,143,160,0.26)" },
-  forest: { fg: "#1f5a48", soft: "rgba(31,90,72,0.14)", ring: "rgba(31,90,72,0.24)" },
+const BIONIC_ECO_ACCENTS = {
+  green: { fg: "#2f6b56", soft: "rgba(63,169,114,0.18)", ring: "rgba(47,107,86,0.24)", dot: "#3FA972" },
+  forest: { fg: "#1f5a48", soft: "rgba(31,90,72,0.16)", ring: "rgba(31,90,72,0.26)", dot: "#2f6b56" },
+  teal: { fg: "#3d8a85", soft: "rgba(79,170,160,0.18)", ring: "rgba(60,138,133,0.26)", dot: "#4FA39D" },
+  blue: { fg: "#4F8FA0", soft: "rgba(120,170,200,0.18)", ring: "rgba(79,143,160,0.28)", dot: "#5FA0B5" },
+  lavender: { fg: "#5b4f8a", soft: "rgba(139,127,184,0.2)", ring: "rgba(139,127,184,0.3)", dot: "#8B7FB8" },
 } as const;
-type BionicAccent = keyof typeof BIONIC_ACCENTS;
+type BionicEcoAccent = keyof typeof BIONIC_ECO_ACCENTS;
 
-function BionicCleanPillar({
+function BionicEcoNode({
   Icon,
   tag,
   title,
   desc,
-  delay,
   accent,
+  pos,
+  side,
+  delay,
+  size,
 }: {
   Icon: typeof Brain;
   tag: string;
   title: string;
   desc: string;
+  accent: BionicEcoAccent;
+  pos: { x: number; y: number };
+  side: "left" | "right" | "top" | "bottom";
   delay: number;
-  accent: BionicAccent;
+  size: "lg" | "md";
 }) {
-  const c = BIONIC_ACCENTS[accent];
+  const c = BIONIC_ECO_ACCENTS[accent];
+  const w = size === "lg" ? "w-[200px] sm:w-[224px]" : "w-[188px] sm:w-[208px]";
+  const align =
+    side === "left"
+      ? "text-left"
+      : side === "right"
+      ? "text-right"
+      : "text-center";
   return (
     <div
-      className="bionic-clean-card group relative overflow-hidden rounded-2xl border border-[#0B1220]/10 bg-white/95 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
+      className={`bionic-eco-node absolute z-10 ${w}`}
       style={{
+        left: `${pos.x}%`,
+        top: `${pos.y}%`,
         animationDelay: `${delay}ms`,
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 38px -28px rgba(11,30,24,0.25)",
       }}
     >
       <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
-        style={{ background: `linear-gradient(90deg, ${c.fg}00, ${c.fg}88, ${c.fg}00)` }}
-      />
-      <span
-        aria-hidden
-        className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl"
+        className={`relative overflow-hidden rounded-2xl border border-[#0B1220]/10 bg-white/85 px-4 py-3 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${align}`}
         style={{
-          color: c.fg,
-          background: `linear-gradient(140deg, ${c.soft}, rgba(255,255,255,0))`,
-          boxShadow: `inset 0 0 0 1px ${c.ring}`,
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 38px -28px rgba(11,30,24,0.28)",
         }}
       >
-        <Icon className="h-[18px] w-[18px]" />
-      </span>
-      <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em]" style={{ color: c.fg }}>
-        {tag}
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[2px]"
+          style={{ background: `linear-gradient(90deg, ${c.fg}00, ${c.fg}88, ${c.fg}00)` }}
+        />
+        <div className={`flex items-center gap-2.5 ${side === "right" ? "flex-row-reverse" : ""}`}>
+          <span
+            aria-hidden
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+            style={{
+              color: c.fg,
+              background: `linear-gradient(140deg, ${c.soft}, rgba(255,255,255,0))`,
+              boxShadow: `inset 0 0 0 1px ${c.ring}`,
+            }}
+          >
+            <Icon className="h-[14px] w-[14px]" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="text-[9.5px] font-semibold uppercase tracking-[0.16em]" style={{ color: c.fg }}>
+              {tag}
+            </div>
+            <div className="font-display text-[0.92rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+              {title}
+            </div>
+          </div>
+        </div>
+        <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted-foreground">{desc}</p>
       </div>
-      <div className="mt-1 font-display text-[1.05rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
-        {title}
-      </div>
-      <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">{desc}</p>
     </div>
   );
 }
 
-function BionicCleanCapability({
+function BionicEcoIntelNode({
   Icon,
   title,
-  desc,
-  delay,
   accent,
+  pos,
+  side,
+  delay,
 }: {
   Icon: typeof Brain;
   title: string;
-  desc: string;
+  accent: BionicEcoAccent;
+  pos: { x: number; y: number };
+  side: "left" | "right";
   delay: number;
-  accent: BionicAccent;
 }) {
-  const c = BIONIC_ACCENTS[accent];
+  const c = BIONIC_ECO_ACCENTS[accent];
   return (
     <div
-      className="bionic-clean-card group relative overflow-hidden rounded-2xl border border-[#0B1220]/10 bg-white/95 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
+      className="bionic-eco-node absolute z-10 w-[160px] sm:w-[176px]"
       style={{
+        left: `${pos.x}%`,
+        top: `${pos.y}%`,
         animationDelay: `${delay}ms`,
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 14px 32px -24px rgba(11,30,24,0.22)",
       }}
     >
-      <div className="flex items-start gap-3">
+      <div
+        className={`relative flex items-center gap-2.5 rounded-full border border-[#0B1220]/10 bg-white/85 px-3 py-2 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 ${side === "right" ? "flex-row-reverse" : ""}`}
+        style={{
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,0.95) inset, 0 14px 30px -24px rgba(11,30,24,0.28)",
+        }}
+      >
         <span
           aria-hidden
-          className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
           style={{
             color: c.fg,
             background: `linear-gradient(140deg, ${c.soft}, rgba(255,255,255,0))`,
             boxShadow: `inset 0 0 0 1px ${c.ring}`,
           }}
         >
-          <Icon className="h-4 w-4" />
+          <Icon className="h-[13px] w-[13px]" />
         </span>
-        <div className="min-w-0">
-          <div className="font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
-            {title}
-          </div>
-          <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{desc}</p>
-        </div>
+        <span className={`font-display text-[0.78rem] font-semibold leading-tight tracking-tight text-[#0B1220] ${side === "right" ? "text-right" : ""}`}>
+          {title}
+        </span>
       </div>
     </div>
   );
