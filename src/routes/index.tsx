@@ -1325,113 +1325,163 @@ function BionicAIModelSection() {
             className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
             style={{ animationDelay: "220ms" }}
           >
-            How human expertise, proprietary platforms, and multi-layered AI work together
-            to improve investor outcomes.
+            Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
           </p>
         </div>
 
-        {/* ── LAYER 1: Human Relationship ── */}
-        <div className="relative mx-auto mt-16 max-w-3xl">
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-[1fr_auto_1fr] sm:gap-5">
-            <div className="bionic-eco-fade" style={{ animationDelay: "360ms" }}>
-              <BionicRelationshipCard
-                title="Client"
-                desc="Goals, values and aspirations"
-                Icon={Users}
-                align="right"
+        {/* ── PILLARS: Human Expertise · Structured Technology · Intelligence Layer ── */}
+        <div className="relative mx-auto mt-16 max-w-6xl">
+          {/* faint topographic background lines */}
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 1200 520"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="bionicArc" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
+                <stop offset="50%" stopColor="rgba(47,107,86,0.45)" />
+                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
+              </linearGradient>
+            </defs>
+            {/* connector arc between the three pillars */}
+            <path
+              d="M 200 320 Q 600 80 1000 320"
+              fill="none"
+              stroke="url(#bionicArc)"
+              strokeWidth="1"
+              strokeDasharray="3 5"
+            />
+            <circle cx="200" cy="320" r="3.5" fill="#3fa972" />
+            <circle cx="600" cy="135" r="3.5" fill="#3fa972" />
+            <circle cx="1000" cy="320" r="3.5" fill="#3fa972" />
+          </svg>
+
+          <div className="relative grid grid-cols-1 items-end gap-5 sm:grid-cols-3 sm:gap-6">
+            {/* 01 Human Expertise */}
+            <div className="bionic-eco-fade sm:mb-4" style={{ animationDelay: "320ms" }}>
+              <BionicPillarCard
+                index="01"
+                title="Human Expertise"
+                tag="Dedicated Investment Managers"
+                bullets={[
+                  "Personalised guidance",
+                  "Goal understanding",
+                  "Behavioural insight",
+                  "Collaborative decision-making",
+                ]}
+                accent="#3fa972"
               />
             </div>
 
-            {/* Connector ↔ */}
-            <div
-              className="bionic-eco-fade hidden flex-col items-center justify-center sm:flex"
-              style={{ animationDelay: "520ms" }}
-              aria-hidden
-            >
-              <div className="relative h-px w-16 overflow-hidden">
-                <div
-                  className="h-px w-full"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.55) 50%, rgba(47,107,86,0) 100%)",
-                  }}
-                />
-              </div>
-              <div
-                className="mt-2 flex h-7 w-7 items-center justify-center rounded-full border bg-white"
-                style={{ borderColor: "rgba(47,107,86,0.25)" }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2f6b56" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 7l-3 3 3 3" />
-                  <path d="M17 17l3-3-3-3" />
-                  <path d="M4 10h16" />
-                </svg>
-              </div>
-              <div className="mt-2 h-px w-16 overflow-hidden">
-                <div
-                  className="h-px w-full"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.55) 50%, rgba(47,107,86,0) 100%)",
-                  }}
-                />
-              </div>
+            {/* 02 Structured Technology — elevated */}
+            <div className="bionic-eco-fade sm:-mt-10 sm:mb-12" style={{ animationDelay: "460ms" }}>
+              <BionicPillarCard
+                index="02"
+                title="Structured Technology"
+                tag="Proprietary Tech Stack"
+                bullets={[
+                  "Goal planning",
+                  "Portfolio reviews",
+                  "Process discipline",
+                  "Visibility & continuity",
+                ]}
+                accent="#8b7fd6"
+              />
             </div>
 
-            <div className="bionic-eco-fade" style={{ animationDelay: "440ms" }}>
-              <BionicRelationshipCard
-                title="Investment Manager"
-                desc="Expertise, judgement and stewardship"
-                Icon={UserCheck}
-                align="left"
+            {/* 03 Intelligence Layer */}
+            <div className="bionic-eco-fade sm:mb-4" style={{ animationDelay: "600ms" }}>
+              <BionicPillarCard
+                index="03"
+                title="Intelligence Layer"
+                tag="Enterprise-wide AI Deployment"
+                bullets={[
+                  "AI-assisted review quality",
+                  "Pattern detection",
+                  "Contextual nudges",
+                  "Prioritised engagement",
+                ]}
+                accent="#5fb6a8"
               />
             </div>
           </div>
 
-          {/* Vertical thread down to Platform layer */}
-          <div
-            aria-hidden
-            className="bionic-eco-thread mx-auto mt-8 h-10 w-px"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-            }}
-          />
-        </div>
+          {/* Central Bionic Model orb */}
+          <div className="bionic-eco-fade mt-10 flex justify-center sm:mt-6" style={{ animationDelay: "780ms" }}>
+            <div className="relative">
+              <div
+                aria-hidden
+                className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(closest-side, rgba(63,169,114,0.22), rgba(63,169,114,0) 70%)",
+                }}
+              />
+              <div
+                className="relative flex h-[124px] w-[124px] items-center justify-center rounded-full bg-white"
+                style={{
+                  boxShadow:
+                    "0 0 0 1px rgba(47,107,86,0.18), 0 0 0 8px rgba(63,169,114,0.06), 0 0 0 14px rgba(63,169,114,0.04), 0 24px 50px -24px rgba(47,107,86,0.35)",
+                }}
+              >
+                <div className="text-center">
+                  <div className="font-display text-[0.95rem] font-semibold tracking-tight text-[#0B1220]">
+                    Bionic Model
+                  </div>
+                  <div className="mt-1 text-[0.6rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                    Human · Tech · AI
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        {/* ── LAYER 2: Platform ── */}
-        <div className="relative mx-auto mt-2 max-w-3xl">
+          {/* Better Investor Outcomes bar */}
           <div
-            className="bionic-eco-fade relative overflow-hidden rounded-[22px] border bg-white/75 px-5 py-6 backdrop-blur-xl sm:px-8 sm:py-7"
+            className="bionic-eco-fade mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border bg-white/75 px-5 py-4 backdrop-blur-md sm:justify-between sm:px-7"
             style={{
-              animationDelay: "660ms",
+              animationDelay: "900ms",
               borderColor: "rgba(47,107,86,0.18)",
-              boxShadow:
-                "0 1px 0 rgba(255,255,255,0.95) inset, 0 30px 70px -40px rgba(11,30,24,0.30), 0 2px 8px -4px rgba(47,107,86,0.10)",
+              boxShadow: "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
             }}
           >
-            <div
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-[2px]"
-              style={{
-                background:
-                  "linear-gradient(90deg, transparent, rgba(47,107,86,0.55), transparent)",
-              }}
-            />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-              <BionicPlatformCard title="Dreams into Action (DiA)" Icon={Sparkles} />
-              <BionicPlatformCard title="Advisor Central" Icon={MonitorSmartphone} />
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden
+                className="flex h-9 w-9 items-center justify-center rounded-full"
+                style={{
+                  background: "linear-gradient(140deg, rgba(63,169,114,0.20), rgba(255,255,255,0))",
+                  boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
+                  color: "#2f6b56",
+                }}
+              >
+                <Sparkles className="h-4 w-4" />
+              </span>
+              <span className="font-display text-[0.95rem] font-semibold text-[#0B1220]">
+                Better Investor Outcomes
+              </span>
             </div>
-            <p className="mx-auto mt-5 max-w-2xl text-center text-[0.88rem] leading-relaxed text-muted-foreground sm:text-[0.92rem]">
-              Our proprietary engagement and relationship platforms capture context,
-              structure information, and enable collaborative decision-making.
-            </p>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.84rem] text-muted-foreground">
+              {[
+                { label: "Better Context", dot: "#3fa972" },
+                { label: "Stronger Structure", dot: "#8b7fd6" },
+                { label: "Deeper Insights", dot: "#5fb6a8" },
+                { label: "More Consistent Portfolio Guidance", dot: "#e0a458" },
+              ].map((o) => (
+                <li key={o.label} className="flex items-center gap-2">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: o.dot }} />
+                  {o.label}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Vertical thread down to AI layer */}
           <div
             aria-hidden
-            className="bionic-eco-thread mx-auto mt-8 h-10 w-px"
+            className="bionic-eco-thread mx-auto mt-10 h-10 w-px"
             style={{
               background:
                 "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
@@ -1538,6 +1588,66 @@ function BionicAIModelSection() {
         }
       `}</style>
     </section>
+  );
+}
+
+function BionicPillarCard({
+  index,
+  title,
+  tag,
+  bullets,
+  accent,
+}: {
+  index: string;
+  title: string;
+  tag: string;
+  bullets: string[];
+  accent: string;
+}) {
+  return (
+    <div
+      className="group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6"
+      style={{
+        borderColor: "rgba(11,18,32,0.08)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[2px]"
+        style={{
+          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
+        }}
+      />
+      <div className="flex items-center justify-between">
+        <span className="text-[0.7rem] font-medium tracking-[0.2em] text-muted-foreground">
+          {index}
+        </span>
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+      </div>
+      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+        {title}
+      </h3>
+      <span
+        className="mt-3 inline-flex items-center rounded-md px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em]"
+        style={{
+          color: accent,
+          background: `color-mix(in oklab, ${accent} 12%, transparent)`,
+          boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${accent} 30%, transparent)`,
+        }}
+      >
+        {tag}
+      </span>
+      <ul className="mt-4 space-y-2">
+        {bullets.map((b) => (
+          <li key={b} className="flex items-start gap-2 text-[0.88rem] leading-relaxed text-[#0B1220]/80">
+            <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
