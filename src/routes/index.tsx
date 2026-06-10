@@ -1319,13 +1319,14 @@ function BionicAIModelSection() {
             className="bionic-eco-fade text-balance font-display text-[1.85rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1220] sm:text-[2.2rem] lg:text-[2.6rem]"
             style={{ animationDelay: "80ms" }}
           >
-            The <span className="text-[#2f6b56]">FinEdge Bionic AI Model</span>
+            How Our Bionic Model Helps You Become a{" "}
+            <span className="text-[#2f6b56]">Better Investor</span>
           </h2>
           <p
             className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
             style={{ animationDelay: "220ms" }}
           >
-            How human expertise, proprietary platforms, and multi-layered AI work together to improve investor outcomes.
+            FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
           </p>
         </div>
 
