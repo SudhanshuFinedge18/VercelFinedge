@@ -1554,6 +1554,53 @@ function BionicAIModelSection() {
   );
 }
 
+function BionicIntelCard({
+  n,
+  delay,
+}: {
+  n: { key: string; title: string; desc: string; Icon: React.ComponentType<{ className?: string }> };
+  delay: number;
+}) {
+  return (
+    <div
+      className="bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
+      style={{
+        animationDelay: `${delay}ms`,
+        borderColor: "rgba(11,18,32,0.08)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[2px]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
+        }}
+      />
+      <span
+        aria-hidden
+        className="flex h-9 w-9 items-center justify-center rounded-lg"
+        style={{
+          color: "#2f6b56",
+          background:
+            "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
+          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+        }}
+      >
+        <n.Icon className="h-4 w-4" />
+      </span>
+      <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+        {n.title}
+      </h3>
+      <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
+        {n.desc}
+      </p>
+    </div>
+  );
+}
+
 function BionicSysCard({
   eyebrow,
   title,
