@@ -136,6 +136,16 @@ function HomePage() {
         <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
+        <section aria-labelledby="proof-heading" className="bg-background pt-16 sm:pt-20 lg:pt-24">
+          <div className="mx-auto max-w-6xl px-6 text-center lg:px-8">
+            <h2
+              id="proof-heading"
+              className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+            >
+              Don't Just Take Our Word For It
+            </h2>
+          </div>
+        </section>
         <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
@@ -2506,7 +2516,7 @@ function RecognitionsMarquee() {
     <div className="relative z-10 mt-6 lg:mt-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-3">
-          <h3 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#0B1220]">
+          <h3 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Awards Won by Our Bionic Investment Platform
           </h3>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
@@ -4455,7 +4465,7 @@ function GoogleReviewsSection() {
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
+          <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Google Reviews from Our Clients
           </h2>
           <p
