@@ -136,6 +136,16 @@ function HomePage() {
         <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
+        <section aria-labelledby="proof-heading" className="bg-background pt-16 sm:pt-20 lg:pt-24">
+          <div className="mx-auto max-w-6xl px-6 text-center lg:px-8">
+            <h2
+              id="proof-heading"
+              className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+            >
+              Don't Just Take Our Word For It
+            </h2>
+          </div>
+        </section>
         <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
