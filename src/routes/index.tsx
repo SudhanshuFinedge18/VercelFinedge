@@ -1440,7 +1440,7 @@ function BionicAIModelSection() {
           </div>
 
           {/* Mobile: stacked Client → Hub → Investment Manager */}
-          <div className="flex flex-col gap-5 md:hidden">
+          <div className="flex flex-col gap-5 lg:hidden max-w-xl mx-auto">
             <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
