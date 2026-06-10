@@ -131,6 +131,7 @@ function HomePage() {
         <Hero />
         <ProblemSection />
 
+        <BionicAIModelSection />
         <OperatingModel />
         <ValuePropositionStrip />
         <FivePsFramework />
