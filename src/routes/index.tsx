@@ -4065,7 +4065,7 @@ function FinalCTA() {
             "linear-gradient(180deg, color-mix(in oklab, var(--aura-mint) 22%, transparent) 0%, transparent 55%), linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--aura-lavender) 18%, transparent) 100%)",
         }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:py-16">
         <div className="relative overflow-hidden rounded-3xl border border-border bg-white/75 p-10 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_30px_80px_-40px_rgba(30,50,90,0.3)] backdrop-blur-md sm:p-14 lg:p-20">
           {/* Faint radial glow behind the headline area */}
           <div
