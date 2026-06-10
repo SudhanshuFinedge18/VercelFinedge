@@ -1427,85 +1427,223 @@ function BionicAIModelSection() {
               structure information, and enable collaborative decision-making.
             </p>
           </div>
-
-          {/* Vertical thread down to AI layer */}
-          <div
-            aria-hidden
-            className="bionic-eco-thread mx-auto mt-8 h-10 w-px"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-            }}
-          />
         </div>
 
-        {/* ── LAYER 3: AI Intelligence ── */}
-        <div className="relative mx-auto mt-2 max-w-5xl">
-          {/* Subtle AI node */}
-          <div className="bionic-eco-fade flex justify-center" style={{ animationDelay: "880ms" }}>
-            <div className="relative">
-              <div
-                aria-hidden
-                className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[140px] w-[140px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(closest-side, rgba(63,169,114,0.30), rgba(63,169,114,0) 70%)",
-                }}
-              />
-              <div
-                className="relative flex h-[64px] w-[64px] items-center justify-center rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
-                  boxShadow:
-                    "inset 0 1px 4px rgba(255,255,255,0.9), inset 0 -8px 14px rgba(11,30,24,0.18), 0 18px 36px -18px rgba(47,107,86,0.55), 0 0 0 1px rgba(47,107,86,0.22)",
-                }}
-              >
-                <Brain className="h-5 w-5 text-white" />
-              </div>
-            </div>
-          </div>
+        {/* ── LAYER 3: AI Intelligence — central AI core orbited by 4 modules ── */}
+        <div className="relative mx-auto mt-10 max-w-5xl sm:mt-12">
+          {/* Desktop / tablet: AI core centered, 4 modules around it, faint curves feeding UP into the platform box */}
+          <div className="relative hidden h-[600px] sm:block lg:h-[640px]">
+            {/* Faint connector curves from each card up toward the platform layer above.
+                Top of SVG aligns with top of this layer (which sits just under DiA / Advisor Central). */}
+            <svg
+              aria-hidden
+              className="absolute inset-0 h-full w-full"
+              viewBox="0 0 1000 640"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="bionicAiLine" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="#2f6b56" stopOpacity="0" />
+                  <stop offset="40%" stopColor="#2f6b56" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#2f6b56" stopOpacity="0.55" />
+                </linearGradient>
+                <radialGradient id="bionicAiCoreHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#3fa972" stopOpacity="0.28" />
+                  <stop offset="70%" stopColor="#3fa972" stopOpacity="0" />
+                </radialGradient>
+              </defs>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-            {intel.map((n, i) => (
-              <div
-                key={n.key}
-                className="bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
-                style={{
-                  animationDelay: `${1040 + i * 110}ms`,
-                  borderColor: "rgba(11,18,32,0.08)",
-                  boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
-                }}
-              >
+              {/* Halo behind core */}
+              <circle cx="500" cy="320" r="180" fill="url(#bionicAiCoreHalo)" className="bionic-eco-core-pulse-svg" />
+
+              {/* Curves from each module up to a shared crown above the core */}
+              {/* Left card (anchored at its top-center) → up */}
+              <path
+                d="M 140 290 C 140 180, 380 120, 500 60"
+                stroke="url(#bionicAiLine)"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                className="bionic-eco-link"
+                style={{ animationDelay: "900ms" }}
+              />
+              {/* Right card → up */}
+              <path
+                d="M 860 290 C 860 180, 620 120, 500 60"
+                stroke="url(#bionicAiLine)"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                className="bionic-eco-link"
+                style={{ animationDelay: "1000ms" }}
+              />
+              {/* Bottom-left card → up past the core */}
+              <path
+                d="M 290 530 C 300 360, 380 180, 500 60"
+                stroke="url(#bionicAiLine)"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                className="bionic-eco-link"
+                style={{ animationDelay: "1100ms" }}
+              />
+              {/* Bottom-right card → up past the core */}
+              <path
+                d="M 710 530 C 700 360, 620 180, 500 60"
+                stroke="url(#bionicAiLine)"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                className="bionic-eco-link"
+                style={{ animationDelay: "1200ms" }}
+              />
+            </svg>
+
+            {/* AI Core — centered */}
+            <div
+              className="bionic-eco-fade absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+              style={{ animationDelay: "820ms" }}
+            >
+              <div className="relative">
                 <div
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-[2px]"
+                  className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[170px] w-[170px] -translate-x-1/2 -translate-y-1/2 rounded-full"
                   style={{
                     background:
-                      "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
+                      "radial-gradient(closest-side, rgba(63,169,114,0.32), rgba(63,169,114,0) 70%)",
                   }}
                 />
-                <span
-                  aria-hidden
-                  className="flex h-9 w-9 items-center justify-center rounded-lg"
+                <div
+                  className="relative flex h-[112px] w-[112px] items-center justify-center rounded-full"
                   style={{
-                    color: "#2f6b56",
                     background:
-                      "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-                    boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+                      "radial-gradient(circle at 35% 28%, #ffffff 0%, #eaf6ef 38%, #bfe1cf 70%, #2f6b56 100%)",
+                    boxShadow:
+                      "inset 0 2px 6px rgba(255,255,255,0.95), inset 0 -10px 18px rgba(11,30,24,0.22), 0 26px 50px -22px rgba(47,107,86,0.55), 0 0 0 1px rgba(47,107,86,0.22)",
                   }}
                 >
-                  <n.Icon className="h-4 w-4" />
-                </span>
-                <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
-                  {n.title}
-                </h3>
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
-                  {n.desc}
-                </p>
+                  <span className="font-display text-[1.6rem] font-semibold tracking-[-0.04em] text-white drop-shadow-[0_1px_2px_rgba(11,30,24,0.4)]">
+                    AI
+                  </span>
+                </div>
               </div>
-            ))}
+            </div>
+
+            {/* Four modules — left, right, bottom-left, bottom-right */}
+            {(() => {
+              const positions = [
+                // Left middle
+                { style: { left: "0%", top: "38%" }, i: 0 },
+                // Right middle
+                { style: { right: "0%", top: "38%" }, i: 1 },
+                // Bottom-left
+                { style: { left: "10%", bottom: "0%" }, i: 2 },
+                // Bottom-right
+                { style: { right: "10%", bottom: "0%" }, i: 3 },
+              ] as const;
+              return positions.map((p) => {
+                const n = intel[p.i];
+                return (
+                  <div
+                    key={n.key}
+                    className="bionic-eco-fade group absolute w-[260px] overflow-hidden rounded-2xl border bg-white/90 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 lg:w-[280px]"
+                    style={{
+                      ...p.style,
+                      animationDelay: `${1040 + p.i * 110}ms`,
+                      borderColor: "rgba(11,18,32,0.08)",
+                      boxShadow:
+                        "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
+                    }}
+                  >
+                    <div
+                      aria-hidden
+                      className="absolute inset-x-0 top-0 h-[2px]"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
+                      }}
+                    />
+                    <span
+                      aria-hidden
+                      className="flex h-9 w-9 items-center justify-center rounded-lg"
+                      style={{
+                        color: "#2f6b56",
+                        background:
+                          "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
+                        boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+                      }}
+                    >
+                      <n.Icon className="h-4 w-4" />
+                    </span>
+                    <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+                      {n.title}
+                    </h3>
+                    <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
+                      {n.desc}
+                    </p>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+
+          {/* Mobile fallback — core on top, 4 modules stacked */}
+          <div className="sm:hidden">
+            <div className="bionic-eco-fade flex justify-center" style={{ animationDelay: "820ms" }}>
+              <div className="relative">
+                <div
+                  aria-hidden
+                  className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[140px] w-[140px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(closest-side, rgba(63,169,114,0.30), rgba(63,169,114,0) 70%)",
+                  }}
+                />
+                <div
+                  className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 35% 28%, #ffffff 0%, #eaf6ef 38%, #bfe1cf 70%, #2f6b56 100%)",
+                    boxShadow:
+                      "inset 0 2px 6px rgba(255,255,255,0.95), inset 0 -10px 18px rgba(11,30,24,0.22), 0 22px 44px -20px rgba(47,107,86,0.55), 0 0 0 1px rgba(47,107,86,0.22)",
+                  }}
+                >
+                  <span className="font-display text-[1.3rem] font-semibold tracking-[-0.04em] text-white">
+                    AI
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-4">
+              {intel.map((n, i) => (
+                <div
+                  key={n.key}
+                  className="bionic-eco-fade relative overflow-hidden rounded-2xl border bg-white/90 p-5 backdrop-blur-md"
+                  style={{
+                    animationDelay: `${1040 + i * 110}ms`,
+                    borderColor: "rgba(11,18,32,0.08)",
+                    boxShadow:
+                      "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
+                  }}
+                >
+                  <span
+                    aria-hidden
+                    className="flex h-9 w-9 items-center justify-center rounded-lg"
+                    style={{
+                      color: "#2f6b56",
+                      background:
+                        "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
+                      boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+                    }}
+                  >
+                    <n.Icon className="h-4 w-4" />
+                  </span>
+                  <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+                    {n.title}
+                  </h3>
+                  <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
+                    {n.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
