@@ -126,13 +126,14 @@ function HomePage() {
       <main id="main">
         <Hero />
         <ProblemSection />
-        
+
         <OperatingModel />
         <ValuePropositionStrip />
         <FivePsFramework />
+        <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
-        <RecognitionsMarquee />
+        <FeaturedInStrip />
         <TrustCredentialsSection />
         
         <FinalCTA />
@@ -194,7 +195,6 @@ function Hero() {
         </dl>
 
       </div>
-      <FeaturedInStrip />
     </section>
   );
 }
