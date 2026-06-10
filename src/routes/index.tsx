@@ -1330,71 +1330,12 @@ function BionicAIModelSection() {
           </p>
         </div>
 
-        {/* ── TOP CONNECTED SYSTEM ── */}
-        <div className="relative mx-auto mt-14 max-w-5xl">
-          {/* Connector SVG */}
-          <svg
-            aria-hidden
-            className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
-            viewBox="0 0 1000 480"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="bionicSysLine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
-                <stop offset="50%" stopColor="rgba(47,107,86,0.55)" />
-                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-              </linearGradient>
-              <linearGradient id="bionicSysVert" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
-                <stop offset="50%" stopColor="rgba(47,107,86,0.45)" />
-                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-              </linearGradient>
-            </defs>
-            {/* horizontal top: client <-> investment manager */}
-            <path d="M 220 90 Q 500 30 780 90" fill="none" stroke="url(#bionicSysLine)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* horizontal bottom: DiA <-> Advisor Central */}
-            <path d="M 220 390 Q 500 450 780 390" fill="none" stroke="url(#bionicSysLine)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* verticals */}
-            <path d="M 220 130 L 220 350" fill="none" stroke="url(#bionicSysVert)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            <path d="M 780 130 L 780 350" fill="none" stroke="url(#bionicSysVert)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* diagonals through center */}
-            <path d="M 260 130 L 740 350" fill="none" stroke="url(#bionicSysLine)" strokeWidth="0.8" strokeDasharray="3 6" className="bionic-sys-line" opacity="0.6" />
-            <path d="M 740 130 L 260 350" fill="none" stroke="url(#bionicSysLine)" strokeWidth="0.8" strokeDasharray="3 6" className="bionic-sys-line" opacity="0.6" />
-          </svg>
-
-          <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-32 sm:gap-y-10">
-            {/* Subtle relationship connector with centered badge (Client ↔ Investment Manager) */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-[72px] hidden h-px w-[52%] -translate-x-1/2 sm:block"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.28) 50%, rgba(47,107,86,0) 100%)",
-              }}
-            />
-            <div className="pointer-events-none absolute left-1/2 top-[72px] z-10 hidden -translate-x-1/2 -translate-y-1/2 sm:block">
-              <div
-                className="flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1"
-                style={{
-                  borderColor: "rgba(47,107,86,0.22)",
-                  boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.9) inset, 0 6px 16px -10px rgba(11,30,24,0.25)",
-                }}
-              >
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2f6b56" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-                <span className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#2f6b56]">
-                  Collaborative Decision-Making
-                </span>
-              </div>
-            </div>
+        {/* ── TOP CONNECTED SYSTEM — Ecosystem Hub ── */}
+        <div className="relative mx-auto mt-14 max-w-6xl">
+          {/* Desktop: Client ── Hub ── Investment Manager */}
+          <div className="hidden md:flex items-stretch justify-between gap-0 relative">
             {/* Client */}
-            <div className="bionic-eco-fade relative" style={{ animationDelay: "320ms" }}>
+            <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Client"
@@ -1402,8 +1343,92 @@ function BionicAIModelSection() {
                 accent="#3fa972"
               />
             </div>
+
+            {/* Connector left */}
+            <div className="relative flex-1 self-center mx-2">
+              <div
+                className="h-px w-full"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.35) 50%, rgba(47,107,86,0.55) 100%)",
+                }}
+              />
+              <span className="absolute right-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[rgba(47,107,86,0.35)]" />
+            </div>
+
+            {/* Shared Collaborative Environment — the Hub */}
+            <div className="bionic-eco-fade relative z-20 w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
+              <div
+                className="relative overflow-hidden rounded-[32px] border p-7"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(63,169,114,0.06) 0%, rgba(95,182,168,0.07) 100%)",
+                  borderColor: "rgba(47,107,86,0.18)",
+                  boxShadow:
+                    "0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 50px -28px rgba(11,30,24,0.18)",
+                }}
+              >
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -top-24 -left-24 h-56 w-56 rounded-full blur-3xl"
+                  style={{ background: "rgba(95,182,168,0.22)" }}
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -bottom-24 -right-24 h-56 w-56 rounded-full blur-3xl"
+                  style={{ background: "rgba(63,169,114,0.18)" }}
+                />
+
+                <div className="relative z-10 mb-6 text-center">
+                  <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
+                    Proprietary Platform
+                  </span>
+                  <h3 className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
+                    Shared Collaborative Environment
+                  </h3>
+                </div>
+
+                <div className="relative z-10 grid grid-cols-2 gap-3">
+                  <div
+                    className="flex items-center justify-center rounded-2xl border bg-white/85 px-4 py-5 text-center backdrop-blur-sm"
+                    style={{
+                      borderColor: "rgba(255,255,255,0.9)",
+                      boxShadow: "0 6px 18px -10px rgba(11,30,24,0.18)",
+                    }}
+                  >
+                    <p className="text-[0.95rem] font-semibold text-[#0b1e18]">
+                      Dreams into Action (DiA)
+                    </p>
+                  </div>
+                  <div
+                    className="flex items-center justify-center rounded-2xl border bg-white/85 px-4 py-5 text-center backdrop-blur-sm"
+                    style={{
+                      borderColor: "rgba(255,255,255,0.9)",
+                      boxShadow: "0 6px 18px -10px rgba(11,30,24,0.18)",
+                    }}
+                  >
+                    <p className="text-[0.95rem] font-semibold text-[#0b1e18]">
+                      Advisor Central
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Connector right */}
+            <div className="relative flex-1 self-center mx-2">
+              <div
+                className="h-px w-full"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(47,107,86,0.55) 0%, rgba(47,107,86,0.35) 50%, rgba(47,107,86,0) 100%)",
+                }}
+              />
+              <span className="absolute left-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[rgba(47,107,86,0.35)]" />
+            </div>
+
             {/* Investment Manager */}
-            <div className="bionic-eco-fade relative" style={{ animationDelay: "440ms" }}>
+            <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Investment Manager"
@@ -1412,28 +1437,59 @@ function BionicAIModelSection() {
                 align="right"
               />
             </div>
-            {/* DiA */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "580ms" }}>
+          </div>
+
+          {/* Mobile: stacked Client → Hub → Investment Manager */}
+          <div className="flex flex-col gap-5 md:hidden">
+            <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
-                eyebrow="Proprietary Platform"
-                title="Dreams into Action (DiA)"
-                accent="#5fb6a8"
+                eyebrow="Human Relationship"
+                title="Client"
+                desc="Goals, values and aspirations"
+                accent="#3fa972"
               />
             </div>
-            {/* Advisor Central */}
+            <div aria-hidden className="mx-auto h-8 w-px" style={{ background: "linear-gradient(180deg, rgba(47,107,86,0.4) 0%, rgba(47,107,86,0) 100%)" }} />
+            <div
+              className="bionic-eco-fade relative overflow-hidden rounded-[28px] border p-6"
+              style={{
+                animationDelay: "560ms",
+                background:
+                  "linear-gradient(180deg, rgba(63,169,114,0.06) 0%, rgba(95,182,168,0.07) 100%)",
+                borderColor: "rgba(47,107,86,0.18)",
+              }}
+            >
+              <div className="mb-5 text-center">
+                <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
+                  Proprietary Platform
+                </span>
+                <h3 className="mt-1.5 text-[0.85rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
+                  Shared Collaborative Environment
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 gap-3">
+                <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-4 py-4 text-center shadow-sm">
+                  <p className="text-[0.95rem] font-semibold text-[#0b1e18]">Dreams into Action (DiA)</p>
+                </div>
+                <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-4 py-4 text-center shadow-sm">
+                  <p className="text-[0.95rem] font-semibold text-[#0b1e18]">Advisor Central</p>
+                </div>
+              </div>
+            </div>
+            <div aria-hidden className="mx-auto h-8 w-px" style={{ background: "linear-gradient(180deg, rgba(47,107,86,0.4) 0%, rgba(47,107,86,0) 100%)" }} />
             <div className="bionic-eco-fade" style={{ animationDelay: "700ms" }}>
               <BionicSysCard
-                eyebrow="Proprietary Platform"
-                title="Advisor Central"
-                accent="#5fb6a8"
-                align="right"
+                eyebrow="Human Relationship"
+                title="Investment Manager"
+                desc="Expertise, judgement and stewardship"
+                accent="#3fa972"
               />
             </div>
           </div>
 
-          {/* Supporting line below DiA + Advisor Central pair */}
+          {/* Supporting line below the hub */}
           <p
-            className="bionic-eco-fade mx-auto mt-6 max-w-2xl text-center text-[0.92rem] font-light leading-relaxed text-muted-foreground sm:mt-7"
+            className="bionic-eco-fade mx-auto mt-8 max-w-2xl text-center text-[0.92rem] font-light leading-relaxed text-muted-foreground"
             style={{ animationDelay: "820ms" }}
           >
             Our proprietary engagement and relationship platforms capture context, structure information, and enable collaborative decision-making.
