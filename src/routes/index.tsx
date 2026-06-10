@@ -1427,56 +1427,47 @@ function BionicAIModelSection() {
           </div>
 
           {/* Desktop: AI core centred with cards flanking + below */}
-          <div className="relative hidden sm:block" style={{ height: 340 }}>
+          <div className="relative hidden sm:block" style={{ height: 420 }}>
             <svg
               aria-hidden
               className="pointer-events-none absolute inset-0 h-full w-full"
-              viewBox="0 0 1000 340"
+              viewBox="0 0 1000 420"
               preserveAspectRatio="none"
             >
               <defs>
-                <radialGradient id="bionicArcLine" cx="0.5" cy="0.3" r="0.7">
+                <radialGradient id="bionicArcLine" cx="0.5" cy="0.5" r="0.7">
                   <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
                   <stop offset="100%" stopColor="rgba(47,107,86,0)" />
                 </radialGradient>
               </defs>
-              {/* Subtle connectors from orb centre (500, 90) to each card */}
-              <path d="M 410 90 C 360 90 320 90 280 90" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 590 90 C 640 90 680 90 720 90" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 150 C 460 200 400 230 340 250" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 150 C 540 200 600 230 660 250" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              {/* Subtle connectors from orb centre (500, 110) to each card */}
+              <path d="M 410 110 C 370 110 330 110 290 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 590 110 C 630 110 670 110 710 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 170 C 460 240 400 290 340 330" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 170 C 540 240 600 290 660 330" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
             </svg>
 
-            {/* AI core — absolutely centred */}
+            {/* AI core — top row, centred horizontally */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[90px] z-10 -translate-x-1/2 -translate-y-1/2"
+              className="bionic-eco-fade absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
               style={{ animationDelay: "860ms" }}
             >
               <BionicAICore />
             </div>
 
-            {/* Left of core: Analytics */}
-            <div
-              className="absolute left-[1%] top-[90px] w-[220px] -translate-y-1/2 lg:w-[240px]"
-            >
+            {/* Top row: Analytics left, Conversation right */}
+            <div className="absolute left-[1%] top-0 w-[230px] lg:w-[250px]">
               <BionicIntelCard n={intel[0]} delay={1040} compact />
             </div>
-            {/* Right of core: Conversation */}
-            <div
-              className="absolute right-[1%] top-[90px] w-[220px] -translate-y-1/2 lg:w-[240px]"
-            >
+            <div className="absolute right-[1%] top-0 w-[230px] lg:w-[250px]">
               <BionicIntelCard n={intel[1]} delay={1150} compact />
             </div>
-            {/* Bottom-left: Operating Brain */}
-            <div
-              className="absolute left-[10%] bottom-0 w-[220px] lg:w-[240px]"
-            >
+
+            {/* Bottom row */}
+            <div className="absolute left-[10%] bottom-0 w-[230px] lg:w-[250px]">
               <BionicIntelCard n={intel[2]} delay={1260} compact />
             </div>
-            {/* Bottom-right: Communication */}
-            <div
-              className="absolute right-[10%] bottom-0 w-[220px] lg:w-[240px]"
-            >
+            <div className="absolute right-[10%] bottom-0 w-[230px] lg:w-[250px]">
               <BionicIntelCard n={intel[3]} delay={1370} compact />
             </div>
           </div>
