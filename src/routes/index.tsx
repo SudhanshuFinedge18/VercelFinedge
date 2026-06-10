@@ -3921,7 +3921,7 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
+      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
