@@ -627,11 +627,11 @@ function ProblemSection() {
         >
           <button
             onClick={() => {
-              document.getElementById("bionic-model")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              document.getElementById("bionic-ai-model")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
+            aria-label="Scroll to bionic AI model"
             className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <span className="text-xs font-medium uppercase tracking-[0.18em]">Scroll</span>
             <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
           </button>
         </div>
