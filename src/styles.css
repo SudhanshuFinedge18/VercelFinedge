@@ -471,38 +471,6 @@
   }
 }
 
-/* Word-by-word typewriter reveal for the storytelling fold. Each word
-   fades in sequentially; lines complete before the next starts. */
-@keyframes fold2-word-in {
-  0%   { opacity: 0; transform: translateY(4px); filter: blur(2px); }
-  100% { opacity: 1; transform: translateY(0);   filter: blur(0);   }
-}
-.fold2-word {
-  display: inline-block;
-  opacity: 0;
-  animation: fold2-word-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: opacity, transform, filter;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fold2-word {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
-}
-
-@keyframes fold2-scroll-bounce {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50%      { transform: translateY(6px); opacity: 1; }
-}
-.fold2-scroll-cue {
-  animation: fold2-scroll-bounce 1.6s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fold2-scroll-cue { animation: none !important; }
-}
-
 /* Outcomes strip — entrance + subtle shimmer + dot pulse */
 @keyframes outcomes-rise {
   0%   { opacity: 0; transform: translateY(14px); }
@@ -614,37 +582,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .featured-in-track { animation: none !important; }
-}
-
-/* Bionic semi-circle — arc draws between cards as each one reveals */
-@keyframes bionic-arc-draw {
-  from { stroke-dashoffset: var(--arc-len, 600); opacity: 0; }
-  20%  { opacity: 1; }
-  to   { stroke-dashoffset: 0; opacity: 1; }
-}
-.bionic-arc {
-  stroke-dasharray: var(--arc-len, 600);
-  stroke-dashoffset: var(--arc-len, 600);
-  opacity: 0;
-}
-.bionic-arc-left  { --arc-len: 560; }
-.bionic-arc-top   { --arc-len: 220; }
-.bionic-arc-right { --arc-len: 560; }
-
-.bionic-stage[data-active="true"] .bionic-arc-left {
-  animation: bionic-arc-draw 1100ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
-}
-.bionic-stage[data-active="true"] .bionic-arc-top {
-  animation: bionic-arc-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms both;
-}
-.bionic-stage[data-active="true"] .bionic-arc-right {
-  animation: bionic-arc-draw 1100ms cubic-bezier(0.22, 1, 0.36, 1) 1500ms both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bionic-arc {
-    stroke-dashoffset: 0 !important;
-    opacity: 1 !important;
-    animation: none !important;
-  }
 }

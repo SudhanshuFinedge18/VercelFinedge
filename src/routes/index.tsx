@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,24 +13,11 @@ import {
   ClipboardCheck,
   MonitorSmartphone,
   Linkedin,
+  ShieldCheck,
   BadgeCheck,
   Building2,
   Sparkles,
   CalendarCheck,
-  Compass,
-  Flag,
-  Lightbulb,
-  Layers,
-  RefreshCw,
-  Cpu,
-  Trophy,
-  ChevronDown,
-  Brain,
-  MessageSquare,
-  BarChart3,
-  Send,
-  Link2,
-  Handshake,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -39,12 +26,10 @@ import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
 import gptwLogo from "@/assets/awards/gptw.png.asset.json";
-import journeyIcon01 from "@/assets/journey/journey-19.png.asset.json";
-import journeyIcon02 from "@/assets/journey/journey-20.png.asset.json";
-import journeyIcon03 from "@/assets/journey/journey-21-new.png.asset.json";
-import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
-import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
-import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
+import amfiCalendarIcon from "@/assets/amfi-calendar.png.asset.json";
+import arnShieldIcon from "@/assets/arn-shield.png.asset.json";
+import registeredDocIcon from "@/assets/registered-doc.png.asset.json";
+import trademarkTmIcon from "@/assets/trademark-tm.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 
 
@@ -131,15 +116,11 @@ function HomePage() {
       <main id="main">
         <Hero />
         <ProblemSection />
-
-        <BionicAIModelSection />
+        <BionicArcTransition />
         <OperatingModel />
-        <ValuePropositionStrip />
         <FivePsFramework />
-        <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
-        <FeaturedInStrip />
         <TrustCredentialsSection />
         
         <FinalCTA />
@@ -201,6 +182,7 @@ function Hero() {
         </dl>
 
       </div>
+      <FeaturedInStrip />
     </section>
   );
 }
@@ -226,7 +208,7 @@ function FeaturedInStrip() {
   return (
     <section
       aria-label="Featured in"
-      className="relative z-10 bg-white"
+      className="relative z-10 border-y border-border/70 bg-white"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3 px-5 py-3 sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-4">
         <h2 className="flex-none font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
@@ -440,249 +422,210 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  // Clean typewriter storytelling fold. All text exists in the DOM from
-  // first paint (SEO-friendly); the animation only visually reveals it
-  // word-by-word. Groups auto-advance on a timer after typing completes —
-  // no scroll-jacking. After the final group the user can scroll on.
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [activeGroup, setActiveGroup] = useState(0);
-  const [started, setStarted] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  // Problem blocks drift in from above like slow raindrops and settle around
+  // the central question. Positions are tuned so nothing overlaps the text.
+  type Block = { label: string; desc: string; top: string; left: string; rot: number };
+  const blocks: Block[] = [
+    { label: "Market noise",          desc: "Too many opinions. Too little context.",        top: "2%",  left: "2%",  rot: -3 },
+    { label: "Return chasing",        desc: "Yesterday's winners rarely build tomorrow's plan.", top: "4%",  left: "70%", rot: 2  },
+    { label: "Emotional decisions",   desc: "Fear and greed interrupt compounding.",            top: "30%", left: "0%",  rot: 3  },
+    { label: "Product-first advice",  desc: "The product comes before the purpose.",               top: "32%", left: "84%", rot: -2 },
+    { label: "No clear structure",    desc: "Investments drift when goals aren't defined.",       top: "70%", left: "1%",  rot: 2  },
+    { label: "Delayed reviews",       desc: "Life evolves. Portfolios should too.",      top: "76%", left: "72%", rot: -2 },
+    { label: "Finfluencer choices",   desc: "Influence replaces individual suitability.",      top: "86%", left: "26%", rot: 3  },
+    { label: "Comparison & FOMO",     desc: "Someone else's journey starts guiding yours.",       top: "68%", left: "84%", rot: -3 },
+  ];
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduceMotion(mq.matches);
-    update();
-    mq.addEventListener?.("change", update);
-    return () => mq.removeEventListener?.("change", update);
-  }, []);
-
-  // Start the sequence once the section is sufficiently visible.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (started) return;
-    const el = sectionRef.current;
+    const el = wrapRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            setStarted(true);
+            setActive(true);
             io.disconnect();
-            break;
           }
         }
       },
-      { threshold: [0, 0.15, 0.5] }
-
+      { threshold: 0.25 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [started]);
-
-  const groups: string[][] = [
-    [
-      "Investing has never been easier.",
-      "Information, tools, and access are everywhere.",
-      "Yet creating wealth still feels difficult.",
-    ],
-    [
-      "Investors are left navigating noise, complexity and conflict of interest on their own.",
-    ],
-    [
-      "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
-    ],
-  ];
-
-  const WORD_MS = 130;
-  const LINE_PAUSE_MS = 700;
-  const INTER_GROUP_PAUSE_MS = 950;
-
-
-  // Compute total typing time per group (sum of words*WORD_MS + LINE_PAUSE_MS per line)
-  const groupDurations = groups.map((lines) =>
-    lines.reduce((sum, line) => {
-      const n = line.trim().split(/\s+/).length;
-      return sum + n * WORD_MS + LINE_PAUSE_MS;
-    }, 0)
-  );
-
-  // Auto-advance through groups once the section is in view.
-  useEffect(() => {
-    if (!started || reduceMotion) return;
-    if (activeGroup >= groups.length - 1) return;
-    const delay = groupDurations[activeGroup] + INTER_GROUP_PAUSE_MS;
-    const id = window.setTimeout(() => {
-      setActiveGroup((g) => Math.min(g + 1, groups.length - 1));
-    }, delay);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, activeGroup, reduceMotion]);
+  }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Why investing still feels difficult"
-      className="relative bg-white"
-    >
-      {/* SEO: full narrative present in DOM from page load */}
-      <div className="sr-only">
-        <p>Investing has never been easier.</p>
-        <p>Information, tools, and access are everywhere.</p>
-        <p>Yet creating wealth still feels difficult.</p>
-        <p>Investors are left navigating noise, complexity and conflict of interest on their own.</p>
-        <p>That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
-      </div>
-
-      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
-
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-24 text-center sm:gap-12" aria-hidden="true">
-          {groups.map((lines, gi) => {
-            const isRevealed = reduceMotion ? true : activeGroup >= gi;
-            const hasStartedTyping = reduceMotion ? true : activeGroup >= gi;
-            return (
-              <div
-                key={gi}
-                className="flex w-full flex-col items-center gap-5 transition-opacity duration-[520ms] ease-out sm:gap-6"
-                style={{
-                  opacity: isRevealed ? 1 : 0,
-                }}
-              >
-                {(() => {
-                  const WORD_MS = 130;
-                  const LINE_PAUSE_MS = 700;
-                  let cursor = 0;
-                  return lines.map((line, li) => {
-                    const words = line.split(/(\s+)/); // keep spaces
-                    const lineStart = cursor;
-                    const wordTokens = words.filter((w) => w.trim().length > 0);
-                    const lineDuration = wordTokens.length * WORD_MS;
-                    cursor = lineStart + lineDuration + LINE_PAUSE_MS;
-                    let wordIdx = 0;
-                    return (
-                      <p
-                        key={li}
-                        className={
-                          "font-display text-balance font-medium leading-[1.18] tracking-[-0.02em] text-foreground " +
-                          (gi === 2
-                            ? "text-2xl sm:text-4xl lg:text-5xl"
-                            : "text-2xl sm:text-3xl lg:text-[2.6rem]")
-                        }
-                      >
-                        {reduceMotion
-                          ? line
-                          : words.map((tok, ti) => {
-                              const isSpace = tok.trim().length === 0;
-                              if (isSpace) return <span key={ti}>{tok}</span>;
-                              const delay = lineStart + wordIdx * WORD_MS;
-                              wordIdx += 1;
-                              const play = hasStartedTyping && started;
-                              return (
-                                <span
-                                  key={`${gi}-${ti}`}
-                                  className="fold2-word"
-                                  style={{
-                                    animationDelay: play ? `${delay}ms` : "0ms",
-                                    animationPlayState: play ? "running" : "paused",
-                                    opacity: play ? undefined : 0,
-                                  }}
-                                >
-                                  {tok}
-                                </span>
-                              );
-                            })}
-                      </p>
-                    );
-                  });
-                })()}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Scroll cue — appears once the final line has finished typing */}
+    <section className="bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
-          style={{
-            opacity: reduceMotion ? 1 : activeGroup === 2 ? 1 : 0,
-            transitionDelay: activeGroup === 2 && !reduceMotion ? "2200ms" : "0ms",
-          }}
+          ref={wrapRef}
+          data-active={active ? "true" : "false"}
+          className="fold2-stage relative mx-auto min-h-[460px] w-full"
         >
-          <button
-            onClick={() => {
-              document.getElementById("bionic-model")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          {/* Soft ambient backdrop */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(60% 50% at 50% 50%, rgba(127,184,172,0.10), transparent 70%), radial-gradient(50% 40% at 80% 20%, rgba(63,108,181,0.08), transparent 75%)",
             }}
-            className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <span className="text-xs font-medium uppercase tracking-[0.18em]">Scroll</span>
-            <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
-          </button>
+          />
+
+          {/* Falling problem blocks */}
+          {blocks.map((b, i) => (
+            <div
+              key={b.label}
+              className="fold2-drop absolute w-[180px] rounded-2xl border border-border bg-white/95 p-3.5 text-left shadow-[0_18px_36px_-20px_rgba(30,50,90,0.35),0_2px_6px_-2px_rgba(30,50,90,0.08)] backdrop-blur-md sm:w-[200px]"
+              style={{
+                top: b.top,
+                left: b.left,
+                ["--blk-rot" as string]: `${b.rot}deg`,
+                animationDelay: `${3200 + i * 180}ms`,
+              }}
+            >
+              <div className="mb-1.5">
+                <span className="font-display text-[0.88rem] font-semibold tracking-tight text-foreground">
+                  {b.label}
+                </span>
+              </div>
+              <p className="text-[0.72rem] leading-snug text-muted-foreground">{b.desc}</p>
+            </div>
+          ))}
+
+          {/* Centered narrative */}
+          <div className="relative z-10 mx-auto flex min-h-[460px] max-w-3xl flex-col items-center justify-center px-2 text-center">
+            <p
+              className="fold2-beat fold2-beat-slow text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
+              style={{ animationDelay: `0ms` }}
+            >
+              Information, tools, and investment access are everywhere. Investing has never been easier.
+            </p>
+            <p
+              className="fold2-beat fold2-beat-slow mt-8 text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2rem] lg:text-[2.25rem]"
+              style={{ animationDelay: `2400ms` }}
+            >
+              Then why does creating wealth{" "}
+              <span className="text-[color:var(--pop-mint)]">feel so difficult</span>?
+            </p>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
+/* ---- 2 → 3 curved scroll transition (Dezerv-style horizon arc) ---- */
 
-/* ---------------- 3. Bionic Model ---------------- */
+function BionicArcTransition() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const arcRef = useRef<HTMLDivElement | null>(null);
+  const glowRef = useRef<HTMLDivElement | null>(null);
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-  style,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [shown, setShown] = useState(false);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const t = window.setTimeout(() => setShown(true), delay);
-            io.disconnect();
-            return () => window.clearTimeout(t);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [delay]);
+    const wrap = wrapRef.current;
+    const arc = arcRef.current;
+    const glow = glowRef.current;
+    if (!wrap || !arc || !glow) return;
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // progress: 0 when wrap bottom hits viewport bottom, 1 when wrap top reaches viewport top
+      const total = rect.height + vh;
+      const passed = vh - rect.top;
+      let p = passed / total;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - p, 3);
+      const lift = eased * 90; // px lift
+      arc.style.transform = `translate3d(0, ${-lift}px, 0)`;
+      glow.style.transform = `translate3d(-50%, ${-lift * 0.6}px, 0)`;
+      glow.style.opacity = String(0.55 + eased * 0.35);
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? "translateY(0)" : "translateY(14px)",
-        transition:
-          "opacity 700ms cubic-bezier(0.22,1,0.36,1), transform 700ms cubic-bezier(0.22,1,0.36,1)",
-        ...(style || {}),
-      }}
+      ref={wrapRef}
+      aria-hidden
+      className="relative w-full overflow-hidden bg-background"
+      style={{ height: "clamp(140px, 18vw, 240px)" }}
     >
-      {children}
+      {/* Soft radial glow behind the curve */}
+      <div
+        ref={glowRef}
+        className="pointer-events-none absolute left-1/2 bottom-0 -z-0 will-change-transform"
+        style={{
+          width: "min(1200px, 110%)",
+          height: "320px",
+          transform: "translate(-50%, 0)",
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 72%)",
+          filter: "blur(8px)",
+          opacity: 0.55,
+          transition: "opacity 400ms ease-out",
+        }}
+      />
+
+      {/* The horizon arc — fills with Fold 3's top color so Fold 3 visually emerges from behind it */}
+      <div
+        ref={arcRef}
+        className="pointer-events-none absolute inset-x-0 bottom-0 will-change-transform"
+        style={{ height: "100%" }}
+      >
+        <svg
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="arc-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fafbfc" />
+              <stop offset="100%" stopColor="#f3f5f8" />
+            </linearGradient>
+            <linearGradient id="arc-stroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="rgba(46,140,90,0)" />
+              <stop offset="50%" stopColor="rgba(46,140,90,0.35)" />
+              <stop offset="100%" stopColor="rgba(46,140,90,0)" />
+            </linearGradient>
+          </defs>
+          {/* Large rising arc — concave-up horizon */}
+          <path
+            d="M 0 240 L 0 150 Q 720 -40 1440 150 L 1440 240 Z"
+            fill="url(#arc-fill)"
+          />
+          {/* Crisp 1px highlight along the arc edge */}
+          <path
+            d="M 0 150 Q 720 -40 1440 150"
+            fill="none"
+            stroke="url(#arc-stroke)"
+            strokeWidth="1"
+          />
+        </svg>
+      </div>
     </div>
   );
 }
+
+/* ---------------- 3. Bionic Model ---------------- */
 
 
 const BIONIC_LAYERS = [
@@ -1150,20 +1093,7 @@ function EcosystemBackground() {
 
 function OrbitalCore() {
   return (
-    <a
-      href="https://www.finedge.in/why-finedge"
-      className="group relative flex h-[280px] w-[280px] items-center justify-center transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.98]"
-    >
-      {/* Hover glow ring */}
-      <span
-        aria-hidden
-        className="absolute inset-[-4px] rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background: "conic-gradient(from 0deg, rgba(46,140,90,0.35), rgba(43,182,166,0.35), rgba(63,143,203,0.35), rgba(109,88,168,0.35), rgba(46,140,90,0.35))",
-          WebkitMask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
-          mask: "radial-gradient(circle, transparent 66%, #000 67%, #000 100%)",
-        }}
-      />
+    <div className="relative flex h-[280px] w-[280px] items-center justify-center">
       {/* Soft atmospheric glow */}
       <span
         aria-hidden
@@ -1211,7 +1141,7 @@ function OrbitalCore() {
       />
       {/* Label */}
       <div className="relative z-10 text-center">
-        <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
+        <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full"
           style={{
             background: "linear-gradient(135deg, #2E8C5A 0%, #2BB6A6 50%, #3F8FCB 100%)",
             boxShadow: "0 6px 14px -2px rgba(43,182,166,0.55)",
@@ -1222,991 +1152,244 @@ function OrbitalCore() {
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
           </svg>
         </div>
-        <div className="font-display text-[1.22rem] font-bold tracking-[0.02em] text-[#1a2347] transition-colors duration-300 group-hover:text-[#2E8C5A]">
+        <div className="font-display text-[1.22rem] font-bold tracking-[0.02em] text-[#1a2347]">
           BIONIC CORE
         </div>
-        <div className="mt-1.5 text-[0.78rem] font-medium leading-tight text-[#1a2347]/65 transition-colors duration-300 group-hover:text-[#1a2347]/85">
+        <div className="mt-1.5 text-[0.78rem] font-medium leading-tight text-[#1a2347]/65">
           Human + Tech + AI
         </div>
       </div>
-    </a>
-  );
-}
-
-/* ---------------- Bionic AI Model Diagram ---------------- */
-
-function BionicAIModelSection() {
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setActive(true);
-            io.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const intel = [
-    {
-      key: "analytics",
-      title: "Analytics & Predictive Intelligence",
-      desc: "Detects patterns, trends, business signals, and portfolio-level insights.",
-      Icon: BarChart3,
-    },
-    {
-      key: "conversation",
-      title: "Conversation & Behaviour Intelligence",
-      desc: "Analyses transcripts, sentiment, keywords, engagement quality, and relationship signals.",
-      Icon: MessageSquare,
-    },
-    {
-      key: "operating",
-      title: "Operating Brain & Review Intelligence",
-      desc: "Strengthens portfolio reviews, communication quality, process adherence, and recommendation logic.",
-      Icon: ClipboardCheck,
-    },
-    {
-      key: "communication",
-      title: "Communication & Content Intelligence",
-      desc: "Improves clarity, consistency, brand communication, and contextual output quality.",
-      Icon: Send,
-    },
-  ] as const;
-
-  return (
-    <section
-      id="bionic-ai-model"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
-    >
-      {/* Soft ambient wash */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute left-1/2 top-[10%] h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-80 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(63,169,114,0.14) 0%, rgba(63,169,114,0) 70%)",
-          }}
-        />
-        <div
-          className="absolute left-1/2 bottom-[6%] h-[440px] w-[760px] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(47,107,86,0.12) 0%, rgba(47,107,86,0) 72%)",
-          }}
-        />
-      </div>
-
-      <div
-        ref={stageRef}
-        data-active={active ? "true" : "false"}
-        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:pt-24"
-      >
-        {/* Heading */}
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            className="bionic-eco-fade text-balance font-display text-[1.85rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1220] sm:text-[2.2rem] lg:text-[2.6rem]"
-            style={{ animationDelay: "80ms" }}
-          >
-            How Our Bionic Model Helps You Become a{" "}
-            <span className="text-[#2f6b56]">Better Investor</span>
-          </h2>
-          <p
-            className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
-            style={{ animationDelay: "220ms" }}
-          >
-            FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
-          </p>
-        </div>
-
-        {/* ── TOP CONNECTED SYSTEM ── */}
-        <div className="relative mx-auto mt-14 max-w-5xl">
-          {/* Connector SVG */}
-          <svg
-            aria-hidden
-            className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
-            viewBox="0 0 1000 480"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="bionicSysLine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
-                <stop offset="50%" stopColor="rgba(47,107,86,0.55)" />
-                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-              </linearGradient>
-              <linearGradient id="bionicSysVert" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
-                <stop offset="50%" stopColor="rgba(47,107,86,0.45)" />
-                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-              </linearGradient>
-            </defs>
-            {/* horizontal top: client <-> investment manager */}
-            <path d="M 220 90 Q 500 30 780 90" fill="none" stroke="url(#bionicSysLine)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* horizontal bottom: DiA <-> Advisor Central */}
-            <path d="M 220 390 Q 500 450 780 390" fill="none" stroke="url(#bionicSysLine)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* verticals */}
-            <path d="M 220 130 L 220 350" fill="none" stroke="url(#bionicSysVert)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            <path d="M 780 130 L 780 350" fill="none" stroke="url(#bionicSysVert)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* diagonals through center */}
-            <path d="M 260 130 L 740 350" fill="none" stroke="url(#bionicSysLine)" strokeWidth="0.8" strokeDasharray="3 6" className="bionic-sys-line" opacity="0.6" />
-            <path d="M 740 130 L 260 350" fill="none" stroke="url(#bionicSysLine)" strokeWidth="0.8" strokeDasharray="3 6" className="bionic-sys-line" opacity="0.6" />
-          </svg>
-
-          <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-32 sm:gap-y-10">
-            {/* Luminous human-relationship bridge (Client ↔ Investment Manager) */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-[58px] hidden h-[44px] w-[58%] -translate-x-1/2 sm:block"
-            >
-              <div
-                className="absolute inset-0 rounded-full bionic-human-bridge-glow"
-                style={{
-                  background:
-                    "radial-gradient(60% 100% at 50% 50%, rgba(201,169,106,0.22) 0%, rgba(63,169,114,0.16) 45%, rgba(63,169,114,0) 75%)",
-                  filter: "blur(6px)",
-                }}
-              />
-              <div
-                className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.55) 25%, rgba(201,169,106,0.7) 50%, rgba(63,169,114,0.55) 75%, rgba(63,169,114,0) 100%)",
-                }}
-              />
-              <div className="bionic-human-bridge-pulse absolute top-1/2 h-[6px] w-[6px] -translate-y-1/2 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgba(255,244,214,0.95) 0%, rgba(201,169,106,0.7) 45%, rgba(63,169,114,0) 80%)",
-                  boxShadow: "0 0 12px rgba(201,169,106,0.7), 0 0 24px rgba(63,169,114,0.35)",
-                }}
-              />
-            </div>
-            {/* Client */}
-            <div className="bionic-eco-fade relative" style={{ animationDelay: "320ms" }}>
-              <BionicSysCard
-                eyebrow="Human Relationship"
-                title="Client"
-                desc="Goals, values, aspirations"
-                accent="#4fa86a"
-                variant="human"
-              />
-            </div>
-            {/* Investment Manager */}
-            <div className="bionic-eco-fade relative" style={{ animationDelay: "440ms" }}>
-              <BionicSysCard
-                eyebrow="Human Relationship"
-                title="Investment Manager"
-                desc="Expertise, judgement, and stewardship"
-                accent="#4fa86a"
-                align="right"
-                variant="human"
-              />
-            </div>
-            {/* DiA */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "580ms" }}>
-              <BionicSysCard
-                eyebrow="Proprietary Platform"
-                title="Dreams into Action (DiA)"
-                desc="Our proprietary engagement platform captures client goals, financial context, and enables collaborative decision-making."
-                accent="#5fb6a8"
-              />
-            </div>
-            {/* Advisor Central */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "700ms" }}>
-              <BionicSysCard
-                eyebrow="Proprietary Platform"
-                title="Advisor Central"
-                desc="Our proprietary relationship platform captures client context, review workflows, engagement triggers, and continuity."
-                accent="#5fb6a8"
-                align="right"
-              />
-            </div>
-          </div>
-
-          {/* Vertical thread to AI hub */}
-          <div
-            aria-hidden
-            className="bionic-eco-thread mx-auto mt-10 h-12 w-px"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-            }}
-          />
-        </div>
-
-        {/* ── AI INTELLIGENCE LAYER HUB (compact diamond) ── */}
-        <div className="relative mx-auto mt-2 max-w-5xl">
-          {/* Mobile: stacked core + cards */}
-          <div className="sm:hidden">
-            <BionicAICore />
-            <div className="mt-6 flex flex-col gap-4">
-              {intel.map((n, i) => (
-                <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
-              ))}
-            </div>
-          </div>
-
-          {/* Desktop: AI core centred with cards flanking + below */}
-          <div className="relative hidden sm:block" style={{ height: 420 }}>
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              viewBox="0 0 1000 420"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <radialGradient id="bionicArcLine" cx="0.5" cy="0.5" r="0.7">
-                  <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
-                  <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-                </radialGradient>
-              </defs>
-              {/* Subtle connectors from orb centre (500, 110) to each card */}
-              <path d="M 410 110 C 370 110 330 110 290 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 590 110 C 630 110 670 110 710 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 170 C 460 240 400 290 340 330" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 170 C 540 240 600 290 660 330" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-            </svg>
-
-            {/* AI core — top row, centred horizontally */}
-            <div
-              className="bionic-eco-fade absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
-              style={{ animationDelay: "860ms" }}
-            >
-              <BionicAICore />
-            </div>
-
-            {/* Top row: Analytics left, Conversation right */}
-            <div className="absolute left-[1%] top-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[0]} delay={1040} compact />
-            </div>
-            <div className="absolute right-[1%] top-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[1]} delay={1150} compact />
-            </div>
-
-            {/* Bottom row */}
-            <div className="absolute left-[10%] bottom-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[2]} delay={1260} compact />
-            </div>
-            <div className="absolute right-[10%] bottom-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[3]} delay={1370} compact />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <style>{`
-        .bionic-eco-fade { opacity: 0; transform: translateY(10px); }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-fade {
-          animation: bionicEcoFade 760ms cubic-bezier(0.22,1,0.36,1) forwards;
-        }
-        @keyframes bionicEcoFade { to { opacity: 1; transform: translateY(0); } }
-
-        .bionic-eco-thread { transform: scaleY(0); transform-origin: top; opacity: 0; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-thread {
-          animation: bionicEcoThread 700ms cubic-bezier(0.22,1,0.36,1) 600ms forwards;
-        }
-        @keyframes bionicEcoThread { to { transform: scaleY(1); opacity: 1; } }
-
-        .bionic-eco-core-pulse { animation: bionicEcoHalo 5.5s ease-in-out infinite; }
-        @keyframes bionicEcoHalo {
-          0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.75; }
-          50%      { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
-        }
-
-        .bionic-sys-line { opacity: 0; }
-        .bionic-eco-stage[data-active="true"] .bionic-sys-line {
-          animation: bionicSysLine 1200ms ease-out 500ms forwards;
-        }
-        @keyframes bionicSysLine { to { opacity: 0.9; } }
-
-        .bionic-human-bridge-pulse {
-          left: 0;
-          animation: bionicHumanBridge 6.5s ease-in-out infinite;
-          will-change: left, opacity;
-        }
-        @keyframes bionicHumanBridge {
-          0%   { left: 4%;  opacity: 0; }
-          12%  { opacity: 0.95; }
-          50%  { left: 96%; opacity: 0.95; }
-          62%  { opacity: 0; }
-          63%  { left: 4%;  opacity: 0; }
-          100% { left: 4%;  opacity: 0; }
-        }
-        .bionic-human-bridge-glow {
-          animation: bionicHumanBridgeGlow 6.5s ease-in-out infinite;
-        }
-        @keyframes bionicHumanBridgeGlow {
-          0%, 100% { opacity: 0.55; }
-          50%      { opacity: 0.95; }
-        }
-        .bionic-human-glow {
-          animation: bionicHumanHalo 7.5s ease-in-out infinite;
-        }
-        @keyframes bionicHumanHalo {
-          0%, 100% { opacity: 0.45; transform: scale(1); }
-          50%      { opacity: 0.75; transform: scale(1.02); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line,
-          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow {
-            animation: none !important;
-            opacity: 1 !important;
-            transform: none !important;
-          }
-        }
-      `}</style>
-    </section>
-  );
-}
-
-function BionicAICore() {
-  return (
-    <div className="relative">
-      <div
-        aria-hidden
-        className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(63,169,114,0.28), rgba(63,169,114,0) 70%)",
-        }}
-      />
-      <div
-        className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
-        style={{
-          boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.20), 0 0 0 8px rgba(63,169,114,0.06), 0 0 0 16px rgba(63,169,114,0.04), 0 26px 56px -24px rgba(47,107,86,0.40)",
-        }}
-      >
-        <div className="flex flex-col items-center text-center">
-          <span
-            aria-hidden
-            className="flex h-8 w-8 items-center justify-center rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
-              boxShadow:
-                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.18), 0 8px 18px -8px rgba(47,107,86,0.5)",
-            }}
-          >
-            <Brain className="h-4 w-4 text-white" />
-          </span>
-          <div className="mt-1.5 font-display text-[0.8rem] font-semibold tracking-tight text-[#0B1220]">
-            AI Intelligence
-          </div>
-          <div className="text-[0.65rem] font-medium tracking-tight text-muted-foreground">
-            Layer
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
-
-function BionicIntelCard({
-  n,
-  delay,
-  compact = false,
-}: {
-  n: { key: string; title: string; desc: string; Icon: React.ComponentType<{ className?: string }> };
-  delay: number;
-  compact?: boolean;
-}) {
-  return (
-    <div
-      className={`bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${compact ? "p-4" : "p-5"}`}
-
-      style={{
-        animationDelay: `${delay}ms`,
-        borderColor: "rgba(11,18,32,0.08)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
-      }}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
-        }}
-      />
-      <span
-        aria-hidden
-        className={`flex items-center justify-center rounded-lg ${compact ? "h-8 w-8" : "h-9 w-9"}`}
-        style={{
-          color: "#2f6b56",
-          background:
-            "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
-        }}
-      >
-        <n.Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
-      </span>
-      <h3 className={`font-display font-semibold leading-snug tracking-tight text-[#0B1220] ${compact ? "mt-3 text-[0.88rem]" : "mt-4 text-[0.98rem]"}`}>
-        {n.title}
-      </h3>
-      <p className={`leading-relaxed text-muted-foreground ${compact ? "mt-1.5 text-[0.78rem]" : "mt-2 text-[0.84rem]"}`}>
-        {n.desc}
-      </p>
-    </div>
-  );
-}
-
-function BionicSysCard({
-  eyebrow,
-  title,
-  desc,
-  accent,
-  align = "left",
-  variant = "platform",
-}: {
-  eyebrow: string;
-  title: string;
-  desc: string;
-  accent: string;
-  align?: "left" | "right";
-  variant?: "platform" | "human";
-}) {
-  const isHuman = variant === "human";
-  // Warmer accent for the human layer: green → warm gold
-  const topAccent = isHuman
-    ? `linear-gradient(90deg, rgba(47,107,86,0), ${accent} 35%, #c9a96a 65%, rgba(201,169,106,0))`
-    : `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`;
-  return (
-    <div
-      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
-      style={{
-        borderColor: isHuman ? "rgba(124,107,46,0.18)" : "rgba(11,18,32,0.08)",
-        background: isHuman
-          ? "linear-gradient(155deg, #fbf6ec 0%, #fdfaf2 45%, #f4f7ee 100%)"
-          : undefined,
-        boxShadow: isHuman
-          ? "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(63,169,114,0.10), 0 8px 22px -14px rgba(201,169,106,0.45), 0 30px 60px -28px rgba(47,107,86,0.32), 0 50px 90px -50px rgba(11,30,24,0.30)"
-          : "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
-        transform: isHuman ? "translateZ(0)" : undefined,
-      }}
-    >
-      {isHuman && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-2xl bionic-human-glow"
-          style={{
-            background:
-              "conic-gradient(from 140deg at 50% 50%, rgba(63,169,114,0) 0deg, rgba(63,169,114,0.18) 70deg, rgba(201,169,106,0.22) 180deg, rgba(63,169,114,0.18) 290deg, rgba(63,169,114,0) 360deg)",
-            filter: "blur(10px)",
-            opacity: 0.55,
-            zIndex: -1,
-          }}
-        />
-      )}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
-        style={{ background: topAccent }}
-      />
-      <div className={`flex items-center gap-2 ${align === "right" ? "sm:justify-end" : ""}`}>
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
-        <span className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          {eyebrow}
-        </span>
-      </div>
-      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
-        {title}
-      </h3>
-      <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
-        {desc}
-      </p>
-    </div>
-  );
-}
-
-function BionicPillarCard({
-
-  index,
-  title,
-  tag,
-  bullets,
-  accent,
-}: {
-  index: string;
-  title: string;
-  tag: string;
-  bullets: string[];
-  accent: string;
-}) {
-  return (
-    <div
-      className="group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6"
-      style={{
-        borderColor: "rgba(11,18,32,0.08)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
-      }}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
-        }}
-      />
-      <div className="flex items-center justify-between">
-        <span className="text-[0.7rem] font-medium tracking-[0.2em] text-muted-foreground">
-          {index}
-        </span>
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
-      </div>
-      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
-        {title}
-      </h3>
-      <span
-        className="mt-3 inline-flex items-center rounded-md px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em]"
-        style={{
-          color: accent,
-          background: `color-mix(in oklab, ${accent} 12%, transparent)`,
-          boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${accent} 30%, transparent)`,
-        }}
-      >
-        {tag}
-      </span>
-      <ul className="mt-4 space-y-2">
-        {bullets.map((b) => (
-          <li key={b} className="flex items-start gap-2 text-[0.88rem] leading-relaxed text-[#0B1220]/80">
-            <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} />
-            <span>{b}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function BionicRelationshipCard({
-  title,
-  desc,
-  Icon,
-  align,
-}: {
-  title: string;
-  desc: string;
-  Icon: typeof Brain;
-  align: "left" | "right";
-}) {
-  const isRight = align === "right";
-  return (
-    <div
-      className="relative h-full overflow-hidden rounded-2xl border bg-white/90 px-5 py-5 backdrop-blur-md sm:px-6 sm:py-6"
-      style={{
-        borderColor: "rgba(47,107,86,0.18)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 26px 56px -32px rgba(11,30,24,0.30), 0 2px 6px -4px rgba(47,107,86,0.10)",
-      }}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, rgba(47,107,86,0.55), transparent)",
-        }}
-      />
-      <div
-        className={`flex items-center gap-4 ${
-          isRight ? "flex-row-reverse text-right sm:text-right" : "text-left"
-        }`}
-      >
-        <span
-          aria-hidden
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-          style={{
-            color: "#2f6b56",
-            background:
-              "linear-gradient(140deg, rgba(63,169,114,0.18), rgba(255,255,255,0))",
-            boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
-          }}
-        >
-          <Icon className="h-[18px] w-[18px]" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="font-display text-[1.05rem] font-semibold leading-tight tracking-tight text-[#0B1220] sm:text-[1.12rem]">
-            {title}
-          </div>
-          <div className="mt-1 text-[0.84rem] leading-snug text-muted-foreground sm:text-[0.88rem]">
-            {desc}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function BionicPlatformCard({
-  title,
-  Icon,
-}: {
-  title: string;
-  Icon: typeof Brain;
-}) {
-  return (
-    <div
-      className="relative flex items-center gap-3 rounded-xl border bg-white/85 px-4 py-3.5 backdrop-blur-md sm:px-5 sm:py-4"
-      style={{
-        borderColor: "rgba(47,107,86,0.16)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.9) inset, 0 12px 28px -22px rgba(11,30,24,0.22)",
-      }}
-    >
-      <span
-        aria-hidden
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-        style={{
-          color: "#2f6b56",
-          background:
-            "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.20)",
-        }}
-      >
-        <Icon className="h-4 w-4" />
-      </span>
-      <div className="font-display text-[0.98rem] font-semibold leading-tight tracking-tight text-[#0B1220] sm:text-[1.02rem]">
-        {title}
-      </div>
-    </div>
-  );
-}
-
-
 
 function OperatingModel() {
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const [active, setActive] = useState(false);
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [autoIdx, setAutoIdx] = useState(0);
-
-  useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !active || hovered !== null) return;
-    const id = window.setInterval(() => {
-      setAutoIdx((i) => (i + 1) % 6);
-    }, 1400);
-    return () => window.clearInterval(id);
-  }, [active, hovered]);
-
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setActive(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setActive(true);
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.18, rootMargin: "0px 0px -10% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const milestones = [
+  const cards = [
     {
       num: "01",
-      title: "Understanding You",
-      desc: "We start by understanding your goals, responsibilities, cash flows, and aspirations so every recommendation is grounded in your reality.",
-      Icon: Compass,
-      iconSrc: journeyIcon01.url,
+      title: "Human Expertise",
+      kicker: "DEDICATED INVESTMENT MANAGERS",
+      points: [
+        "Personalised guidance",
+        "Goal understanding",
+        "Behavioural insight",
+        "Collaborative decision-making",
+      ],
       accent: "#3FA972",
-      position: "above" as const,
+      accentSoft: "rgba(63,169,114,0.10)",
+      ring: "rgba(63,169,114,0.35)",
     },
     {
       num: "02",
-      title: "Defining Your Goals",
-      desc: "We help you define what matters most: retirement, children's education, financial independence, wealth creation. Your goals drive our plan.",
-      Icon: Flag,
-      iconSrc: journeyIcon02.url,
-      accent: "#2BB6A6",
-      position: "below" as const,
+      title: "Structured Technology",
+      kicker: "PROPRIETARY TECH STACK",
+      points: [
+        "Goal planning",
+        "Portfolio reviews",
+        "Process discipline",
+        "Visibility & continuity",
+      ],
+      accent: "#6D74D8",
+      accentSoft: "rgba(109,116,216,0.10)",
+      ring: "rgba(109,116,216,0.35)",
     },
     {
       num: "03",
-      title: "Planning with DiA",
-      desc: "Collaborate with investing experts, visualise outcomes, and analyze scenarios through DiA, our award-winning investment platform.",
-      Icon: Lightbulb,
-      iconSrc: journeyIcon03.url,
-      accent: "#4FA8E0",
-      position: "above" as const,
-    },
-    {
-      num: "04",
-      title: "Aligning Portfolio",
-      desc: "We align the right investment products to your goals and risk appetite and build a portfolio designed for success.",
-      Icon: Layers,
-      iconSrc: journeyIcon04.url,
-      accent: "#6D74D8",
-      position: "below" as const,
-    },
-    {
-      num: "05",
-      title: "Review and Realign",
-      desc: "Timebound reviews to track your progress and keep your investments aligned as markets evolve.",
-      Icon: RefreshCw,
-      iconSrc: journeyIcon05.url,
-      accent: "#8B6CD8",
-      position: "above" as const,
-    },
-    {
-      num: "06",
-      title: "AI Enabled Processes",
-      desc: "Enterprise-wide AI deployment identifies patterns, strengthens review quality, continuity, and supports timely engagement.",
-      Icon: Cpu,
-      iconSrc: journeyIcon06.url,
-      accent: "#E08A4F",
-      position: "below" as const,
+      title: "Intelligence Layer",
+      kicker: "ENTERPRISE-WIDE AI DEPLOYMENT",
+      points: [
+        "AI-assisted review quality",
+        "Pattern detection",
+        "Contextual nudges",
+        "Prioritised engagement",
+      ],
+      accent: "#2BB6A6",
+      accentSoft: "rgba(43,182,166,0.10)",
+      ring: "rgba(43,182,166,0.35)",
     },
   ];
 
+  // Semi-circle geometry (desktop)
+  // viewBox 1180 x 540, arc center at (590, 470), radius 360
+  // angles: left 135°, top 90°, right 45° (measured from +x axis, going up)
+  // → top card center (590, 110); left (335, 215); right (845, 215)
+  const CARD_W = 236;
+  const CARD_H_OFFSET = 0; // we position by top of card; arc point ≈ card visual center-top
 
   return (
-    <section id="bionic-model" className="relative overflow-hidden bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
-      {/* Soft background */}
+    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+      {/* Subtle flowing wave-grid background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 60%, rgba(109,116,216,0.05) 0%, rgba(255,255,255,0) 70%)",
-          }}
-        />
-        {/* Subtle flowing lines — premium, calm background texture */}
         <svg
           className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1600 900"
-          preserveAspectRatio="none"
-          style={{ filter: "blur(0.6px)" }}
+          viewBox="0 0 1440 800"
+          preserveAspectRatio="xMidYMid slice"
         >
           <defs>
-            <linearGradient id="bg-line-mint" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="om-bg-wave-a" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#3FA972" stopOpacity="0" />
-              <stop offset="50%" stopColor="#3FA972" stopOpacity="0.22" />
+              <stop offset="35%" stopColor="#2BB6A6" stopOpacity="0.55" />
+              <stop offset="70%" stopColor="#4FA8E0" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#6D74D8" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="om-bg-wave-b" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#4FA8E0" stopOpacity="0" />
+              <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.5" />
               <stop offset="100%" stopColor="#3FA972" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="bg-line-aqua" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2BB6A6" stopOpacity="0" />
-              <stop offset="50%" stopColor="#2BB6A6" stopOpacity="0.20" />
-              <stop offset="100%" stopColor="#2BB6A6" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="bg-line-blue" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#4FA8E0" stopOpacity="0" />
-              <stop offset="50%" stopColor="#4FA8E0" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#4FA8E0" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="bg-line-purple" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#8B6CD8" stopOpacity="0" />
-              <stop offset="50%" stopColor="#8B6CD8" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#8B6CD8" stopOpacity="0" />
-            </linearGradient>
+            <radialGradient id="om-bg-soft" cx="50%" cy="55%" r="60%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.6" />
+            </radialGradient>
           </defs>
-          <path d="M -50 120 C 350 60, 700 200, 1100 130 S 1700 80, 1700 80" fill="none" stroke="url(#bg-line-mint)" strokeWidth="0.7" />
-          <path d="M -50 220 C 300 160, 750 300, 1150 220 S 1700 180, 1700 180" fill="none" stroke="url(#bg-line-aqua)" strokeWidth="0.7" />
-          <path d="M -50 340 C 380 270, 720 420, 1120 340 S 1700 300, 1700 300" fill="none" stroke="url(#bg-line-blue)" strokeWidth="0.7" />
-          <path d="M -50 460 C 320 400, 780 540, 1180 460 S 1700 420, 1700 420" fill="none" stroke="url(#bg-line-purple)" strokeWidth="0.7" />
-          <path d="M -50 580 C 360 520, 740 660, 1140 580 S 1700 540, 1700 540" fill="none" stroke="url(#bg-line-mint)" strokeWidth="0.7" />
-          <path d="M -50 700 C 340 640, 760 780, 1160 700 S 1700 660, 1700 660" fill="none" stroke="url(#bg-line-aqua)" strokeWidth="0.7" />
-          <path d="M -50 820 C 380 760, 720 880, 1120 800 S 1700 760, 1700 760" fill="none" stroke="url(#bg-line-blue)" strokeWidth="0.7" />
+
+          {/* Flowing horizontal wave-grid lines */}
+          <g opacity="0.22" fill="none" strokeWidth="1.2">
+            {Array.from({ length: 14 }).map((_, i) => {
+              const offset = i * 10;
+              return (
+                <path
+                  key={`wa-${i}`}
+                  d={`M -50 ${360 + offset} C 280 ${260 + offset}, 520 ${480 + offset}, 780 ${380 + offset} S 1240 ${280 + offset}, 1500 ${360 + offset}`}
+                  stroke="url(#om-bg-wave-a)"
+                />
+              );
+            })}
+          </g>
+          <g opacity="0.18" fill="none" strokeWidth="1.1">
+            {Array.from({ length: 10 }).map((_, i) => {
+              const offset = i * 12;
+              return (
+                <path
+                  key={`wb-${i}`}
+                  d={`M -50 ${500 + offset} C 320 ${420 + offset}, 600 ${600 + offset}, 880 ${500 + offset} S 1260 ${440 + offset}, 1500 ${500 + offset}`}
+                  stroke="url(#om-bg-wave-b)"
+                />
+              );
+            })}
+          </g>
+
+          {/* Soft white vignette to keep cards/text crisp */}
+          <rect width="1440" height="800" fill="url(#om-bg-soft)" />
         </svg>
       </div>
 
-
-      <div
-        ref={stageRef}
-        className="journey-stage relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-10"
-        data-active={active ? "true" : "false"}
-      >
-        {/* Editorial header — heading left, subheading right */}
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 lg:items-end">
-          <Reveal delay={0} className="lg:col-span-7">
-            <h2 className="text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]">
-              How Our Bionic Model Helps You Become a{" "}
-              <span className="font-semibold text-[#2f6b56]">Better Investor</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={220} className="lg:col-span-5">
-            <p className="max-w-md text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground lg:text-[1rem]">
-              FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
-            </p>
-          </Reveal>
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12 lg:pt-14">
+        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center text-center">
+          <h2 className="text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+            How Our Bionic Model Helps You Become a Better Investor
+          </h2>
+          <p className="mt-3 max-w-2xl text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground sm:text-base">
+            Human expertise, intelligent technology, and AI working as one system so every decision you make is built on clarity, discipline, and confidence.
+          </p>
         </div>
 
-        {/* Desktop journey: wave + editorial steps */}
-        <div className="relative mx-auto mt-14 hidden lg:block w-full max-w-6xl">
-          {/* Soft wave path */}
+        {/* Desktop semi-circle composition */}
+        <div className="relative mx-auto mt-4 hidden lg:block" style={{ height: 440, maxWidth: 1100 }}>
           <svg
             aria-hidden
-            viewBox="0 0 1200 140"
-            preserveAspectRatio="none"
-            className="block h-[120px] w-full"
+            viewBox="0 0 1180 440"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            preserveAspectRatio="xMidYMid meet"
           >
             <defs>
-              <linearGradient id="journey-rail" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#3FA972" stopOpacity="0.55" />
-                <stop offset="35%" stopColor="#2BB6A6" stopOpacity="0.6" />
-                <stop offset="70%" stopColor="#6D74D8" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#E08A4F" stopOpacity="0.5" />
-              </linearGradient>
+              <radialGradient id="om-ring-fade" cx="50%" cy="100%" r="65%">
+                <stop offset="0%" stopColor="#6D74D8" stopOpacity="0.0" />
+                <stop offset="60%" stopColor="#6D74D8" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#6D74D8" stopOpacity="0.0" />
+              </radialGradient>
             </defs>
-            {/* Base ghost wave */}
+
+            {/* Orbital semi-circle rings around the core (cx=590, cy=380) */}
+            <path d="M 270 380 A 320 320 0 0 1 910 380" fill="none" stroke="rgba(20,30,60,0.07)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 340 380 A 250 250 0 0 1 840 380" fill="none" stroke="rgba(20,30,60,0.05)" strokeWidth="1" strokeDasharray="2 6" />
+            <path d="M 410 380 A 170 170 0 0 1 770 380" fill="none" stroke="rgba(20,30,60,0.04)" strokeWidth="1" strokeDasharray="2 6" />
+
+            {/* Subtle arc highlights aligned with each card's orbit */}
             <path
-              d="M 40 80 C 240 20, 440 130, 600 75 S 960 20, 1160 80"
+              id="om-arc-left"
+              d="M 270 380 A 320 320 0 0 1 590 60"
               fill="none"
-              stroke="rgba(20,30,60,0.10)"
-              strokeWidth="1.25"
-              strokeLinecap="round"
+              stroke="rgba(63,169,114,0.28)"
+              strokeWidth="1.1"
             />
-            {/* Animated wave on top */}
             <path
-              d="M 40 80 C 240 20, 440 130, 600 75 S 960 20, 1160 80"
+              id="om-arc-right"
+              d="M 590 60 A 320 320 0 0 1 910 380"
               fill="none"
-              stroke="url(#journey-rail)"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              className="journey-rail-line"
-              pathLength={1}
+              stroke="rgba(43,182,166,0.28)"
+              strokeWidth="1.1"
             />
+            {/* small accent at top crown */}
+            <path
+              id="om-arc-top"
+              d="M 490 80 A 320 320 0 0 1 690 80"
+              fill="none"
+              stroke="rgba(109,116,216,0.30)"
+              strokeWidth="1.1"
+            />
+
+            {/* Slow travelling dots along the outer arc */}
+            <circle r="3" fill="#3FA972">
+              <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#om-arc-left" />
+              </animateMotion>
+            </circle>
+            <circle r="3" fill="#2BB6A6">
+              <animateMotion dur="14s" begin="2s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#om-arc-right" />
+              </animateMotion>
+            </circle>
+            <circle r="2.5" fill="#6D74D8">
+              <animateMotion dur="10s" begin="1s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#om-arc-top" />
+              </animateMotion>
+            </circle>
           </svg>
 
-          {/* Steps row */}
-          <div className="grid grid-cols-6 gap-4 pt-7 xl:gap-5">
-            {milestones.map((m, i) => {
-              const isHighlighted = hovered === i || (hovered === null && autoIdx === i);
-              return (
-              <div
-                key={m.num}
-                className="journey-step group relative rounded-2xl border bg-white/70 px-4 pb-5 pt-9 xl:px-5 xl:pt-10 backdrop-blur-sm transition-all duration-500"
-                style={{
-                  animationDelay: `${550 + i * 130}ms`,
-                  ['--accent' as never]: m.accent,
-                  transform: isHighlighted ? 'translateY(-7px)' : 'translateY(0)',
-                  borderColor: isHighlighted ? `${m.accent}66` : 'rgba(20,30,60,0.08)',
-                  background: isHighlighted ? '#ffffff' : 'rgba(255,255,255,0.7)',
-                  boxShadow: isHighlighted
-                    ? `0 20px 44px -22px ${m.accent}55, 0 0 0 1px ${m.accent}22, 0 8px 24px -16px rgba(20,30,60,0.18)`
-                    : '0 0 0 0 transparent',
-                }}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-              >
-                {/* Floating circular icon badge */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none mx-auto -mt-[60px] mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white transition-all duration-500"
-                  style={{
-                    border: `1.5px solid ${m.accent}`,
-                    transform: isHighlighted ? 'scale(1.08)' : 'scale(1)',
-                    boxShadow: isHighlighted
-                      ? `0 8px 22px -8px ${m.accent}80, 0 0 0 4px ${m.accent}14`
-                      : `0 4px 12px -6px ${m.accent}55`,
-                  }}
-                >
-                  <img
-                    src={m.iconSrc}
-                    alt=""
-                    aria-hidden
-                    className="block h-7 w-7 object-contain object-center transition-transform duration-300"
-                  />
-                </div>
-
-                <div
-                  className="text-[11px] font-medium tracking-[0.18em] transition-all duration-300"
-                  style={{
-                    color: m.accent,
-                    textShadow: isHighlighted ? `0 0 12px ${m.accent}55` : 'none',
-                  }}
-                >
-                  {m.num}
-                </div>
-                <h3 className="mt-2 font-display text-[1.02rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
-                  {m.title}
-                </h3>
-                <div
-                  className="mt-2 h-px transition-all duration-500"
-                  style={{
-                    background: m.accent,
-                    opacity: isHighlighted ? 0.85 : 0.6,
-                    width: isHighlighted ? '3.5rem' : '2rem',
-                  }}
-                />
-                <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
-                  {m.desc}
-                </p>
-              </div>
-              );
-            })}
+          {/* Top-centre card (Structured Technology) — highest */}
+          <div
+            className="absolute"
+            style={{ left: `calc(50% - ${CARD_W / 2}px)`, top: 0, width: CARD_W }}
+          >
+            <BionicCard {...cards[1]} />
+          </div>
+          {/* Bottom-left card (Human Expertise) — lower on the arc */}
+          <div
+            className="absolute"
+            style={{ left: 40, top: 120, width: CARD_W }}
+          >
+            <BionicCard {...cards[0]} />
+          </div>
+          {/* Bottom-right card (Intelligence Layer) — lower on the arc */}
+          <div
+            className="absolute"
+            style={{ right: 40, top: 120, width: CARD_W }}
+          >
+            <BionicCard {...cards[2]} />
           </div>
 
+          {/* Central Bionic Core — beneath the cards, sitting on the arc base */}
+          <div
+            className="absolute"
+            style={{ left: "50%", top: 380, transform: "translate(-50%, -50%)" }}
+          >
+            <BionicCoreOrb />
+          </div>
         </div>
 
-
-        {/* Mobile/tablet vertical stack */}
-        <div className="mt-10 grid gap-3 lg:hidden">
-          {milestones.map((m, i) => (
-            <Reveal key={m.num} delay={400 + i * 120}>
-              <div
-                className="rounded-2xl border bg-white/80 p-4 backdrop-blur-sm"
-                style={{
-                  borderColor: "rgba(20,30,60,0.08)",
-                  boxShadow: "0 8px 24px -18px rgba(20,30,60,0.18)",
-                }}
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                    style={{
-                      background: `linear-gradient(135deg, ${m.accent}26, ${m.accent}10)`,
-                      color: m.accent,
-                    }}
-                  >
-                    <img src={m.iconSrc} alt="" aria-hidden className="h-5 w-5 object-contain" />
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-[0.12em]" style={{ color: m.accent }}>
-                    {m.num}
-                  </span>
-                  <span className="font-display text-[0.98rem] font-semibold tracking-tight text-[#0B1220]">
-                    {m.title}
-                  </span>
-                </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{m.desc}</p>
-              </div>
-            </Reveal>
+        {/* Mobile/tablet stacked */}
+        <div className="mt-8 grid gap-4 lg:hidden sm:grid-cols-2">
+          {cards.map((c) => (
+            <BionicCard key={c.num} {...c} />
           ))}
+          <div className="flex items-center justify-center py-4 sm:col-span-2">
+            <BionicCoreOrb />
+          </div>
         </div>
 
-        {/* Outcomes strip — mobile/tablet only (desktop has the destination pill) */}
-        <Reveal delay={2400} className="relative z-10 mt-8 lg:hidden">
+        {/* Better Investor Outcomes strip */}
+        <div className="relative z-10 mt-16 lg:mt-14">
           <div
             className="outcomes-strip mx-auto max-w-5xl rounded-2xl border px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm"
             style={{
@@ -2260,118 +1443,17 @@ function OperatingModel() {
               </ul>
             </div>
           </div>
-        </Reveal>
-      </div>
-
-      <div className="h-4 lg:h-6" />
-
-      <style>{`
-        .journey-stage[data-active="true"] .journey-rail-line {
-          stroke-dasharray: 1;
-          stroke-dashoffset: 1;
-          animation: journeyDraw 1600ms cubic-bezier(0.4, 0, 0.2, 1) 350ms forwards;
-        }
-        @keyframes journeyDraw {
-          to { stroke-dashoffset: 0; }
-        }
-        .journey-stage .journey-dot {
-          opacity: 0;
-          transform: scale(0.4);
-        }
-        .journey-stage[data-active="true"] .journey-dot {
-          animation: journeyDotIn 420ms cubic-bezier(0.2,0.8,0.2,1) forwards;
-        }
-        @keyframes journeyDotIn {
-          to { opacity: 1; transform: scale(1); }
-        }
-        .journey-stage .journey-step {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        .journey-stage[data-active="true"] .journey-step {
-          animation: journeyStepIn 560ms cubic-bezier(0.2,0.8,0.2,1) forwards;
-        }
-        @keyframes journeyStepIn {
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .journey-stage .journey-rail-line,
-          .journey-stage .journey-dot,
-          .journey-stage .journey-step {
-            animation: none !important;
-            opacity: 1 !important;
-            transform: none !important;
-            stroke-dashoffset: 0 !important;
-          }
-        }
-      `}</style>
-
-    </section>
-  );
-}
-
-function ValuePropositionStrip() {
-  const bullets = [
-    { label: "Zero Sales Targets", color: "#3FA972" },
-    { label: "Conflict Free", color: "#4FA8E0" },
-    { label: "Collaborative Digital Environment", color: "#8B6CD8" },
-  ];
-
-  return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
-        <div
-          className="relative flex flex-col items-start gap-5 rounded-[28px] border bg-white/80 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-center lg:gap-10 lg:px-10 lg:py-7"
-          style={{
-            borderColor: "rgba(63,169,114,0.18)",
-            boxShadow:
-              "0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 40px -28px rgba(20,30,60,0.18)",
-          }}
-        >
-          {/* Leading badge + title */}
-          <div className="flex shrink-0 items-center gap-4">
-            <span
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full"
-              style={{
-                background: "linear-gradient(135deg, #3FA97233, #3FA97211)",
-                color: "#2F8A5C",
-              }}
-            >
-              <Sparkles className="h-5 w-5" />
-            </span>
-            <span className="font-display text-base font-semibold tracking-tight text-[#0B1220] sm:text-lg">
-              A Client-First Model for Long-Term Wealth Creation
-            </span>
-          </div>
-
-          {/* Divider on desktop */}
-          <span
-            aria-hidden
-            className="hidden h-8 w-px shrink-0 lg:block"
-            style={{ background: "linear-gradient(to bottom, transparent, rgba(11,18,32,0.12), transparent)" }}
-          />
-
-          {/* Bullets */}
-          <ul className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:flex-1">
-            {bullets.map((b) => (
-              <li
-                key={b.label}
-                className="flex items-center gap-2 text-[0.92rem] text-[#3a4456]"
-              >
-                <span
-                  aria-hidden
-                  className="inline-block h-2 w-2 shrink-0 rounded-full"
-                  style={{ background: b.color, boxShadow: `0 0 0 3px ${b.color}1F` }}
-                />
-                <span className="font-medium text-[#0B1220]">{b.label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
+
       </div>
+
+      <div className="h-8 lg:h-10" />
+
+      <RecognitionsMarquee />
     </section>
   );
 }
+
 
 const RECOGNITIONS = [
   {
@@ -2409,11 +1491,11 @@ const RECOGNITIONS = [
 function RecognitionsMarquee() {
   const items = [...RECOGNITIONS, ...RECOGNITIONS];
   return (
-    <div className="relative z-10 mt-6 lg:mt-10">
+    <div className="relative z-10 mt-10 lg:mt-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-3">
           <h3 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#0B1220]">
-            Awards Won by Our Bionic Investment Platform
+            Recognition for Our Bionic Investment Platform
           </h3>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
         </div>
@@ -3465,7 +2547,7 @@ function OutcomePillars() {
   ];
 
   return (
-    <section className="relative bg-white">
+    <section className="relative border-b border-border bg-white">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -3742,19 +2824,8 @@ function WhoFor() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-background">
-      {/* Soft ambient FinEdge aura — mint → lavender wash */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 55%, transparent), transparent 70%)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 55%, transparent), transparent 70%)" }}
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="border-b border-border bg-surface/40">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionLead
           eyebrow="Who FinEdge is for"
           title="Built for serious, long-term wealth creators."
@@ -3766,9 +2837,9 @@ function WhoFor() {
             <a
               key={title}
               href={href}
-              className="group flex flex-col rounded-2xl border border-border bg-white/70 p-6 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_12px_32px_-20px_rgba(30,50,90,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_2px_4px_rgba(30,50,90,0.05),0_18px_40px_-18px_rgba(30,50,90,0.25)]"
+              className="group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-primary"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/20">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
                 <Icon size={20} />
               </span>
               <h3 className="mt-5 font-display text-lg font-semibold text-foreground">{title}</h3>
@@ -3816,28 +2887,17 @@ function ProofTrust() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-background">
-      {/* Soft ambient aura — sky glow centered behind credentials */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-sky) 45%, transparent), transparent 72%)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full opacity-45 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="border-b border-border bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionLead
           eyebrow="Proof & trust"
           title="A regulated, long-tenured investing partner."
           intro="In a YMYL category, credibility is non-negotiable. Our regulatory posture, tenure, and client voices are how we earn the right to manage your goals."
         />
 
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_20px_50px_-30px_rgba(30,50,90,0.25)] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((c) => (
-            <div key={c.label} className="bg-white/85 p-6 backdrop-blur-md">
+            <div key={c.label} className="bg-surface p-6">
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {c.label}
               </dt>
@@ -3850,7 +2910,7 @@ function ProofTrust() {
           {voices.map((v, i) => (
             <figure
               key={i}
-              className="flex flex-col rounded-2xl border border-border bg-white/75 p-7 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_14px_36px_-22px_rgba(30,50,90,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
+              className="flex flex-col rounded-2xl border border-border bg-surface p-7"
             >
               <svg
                 className="h-6 w-6 text-primary"
@@ -3889,19 +2949,8 @@ function FromTheDesk() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-background">
-      {/* Soft ambient aura — peach + lavender wash */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-24 -top-10 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-peach) 45%, transparent), transparent 70%)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+    <section className="border-b border-border bg-surface/40">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLead
             eyebrow="From the FinEdge desk"
@@ -3911,7 +2960,7 @@ function FromTheDesk() {
           />
           <a
             href="https://www.finedge.in/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white/70 px-5 py-2.5 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:border-primary/40 hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
           >
             All Investing Insights <ArrowUpRight size={14} />
           </a>
@@ -3922,7 +2971,7 @@ function FromTheDesk() {
             <a
               key={p.title}
               href={p.href}
-              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white/75 p-7 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_14px_36px_-22px_rgba(30,50,90,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
+              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-primary"
             >
               <div>
                 <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-primary">
@@ -3951,47 +3000,34 @@ function FromTheDesk() {
 
 function FinalCTA() {
   return (
-    <section className="relative overflow-hidden bg-background">
-      {/* Section-wide soft gradient wash so CTA feels connected to the sections above */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-full"
-        style={{
-          background:
-            "linear-gradient(180deg, color-mix(in oklab, var(--aura-mint) 22%, transparent) 0%, transparent 55%), linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--aura-lavender) 18%, transparent) 100%)",
-        }}
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-white/75 p-10 shadow-[0_1px_2px_rgba(30,50,90,0.04),0_30px_80px_-40px_rgba(30,50,90,0.3)] backdrop-blur-md sm:p-14 lg:p-20">
-          {/* Faint radial glow behind the headline area */}
+    <section className="bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="relative overflow-hidden rounded-3xl border border-border-strong bg-surface p-10 sm:p-14 lg:p-20">
           <div
-            className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[680px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-60 blur-3xl"
-            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full opacity-50 blur-3xl"
-            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 28%, transparent), transparent 70%)" }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full opacity-45 blur-3xl"
-            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
+            className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full opacity-30 blur-3xl"
+            style={{ background: "radial-gradient(circle, oklch(0.92 0.18 122 / 0.45), transparent 60%)" }}
             aria-hidden
           />
           <div className="relative max-w-3xl">
             <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Every good investment journey starts with a conversation.
+              Start investing inside a system built for the next thirty years.
             </h2>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Speak with us about your goals, priorities, and the investing decisions you want to make with greater clarity.
+              Human Expertise. AI Intelligence. Technology Infrastructure. One
+              disciplined ecosystem, orchestrated around your goals.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
-                href={CONTACT_URL}
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_rgba(30,50,90,0.4)] transition-transform hover:-translate-y-0.5"
+                href={SIGNUP_URL}
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5"
               >
-                Connect With Us <ArrowRight size={16} />
+                Get an Investment Plan <ArrowRight size={16} />
+              </a>
+              <a
+                href={CONTACT_URL}
+                className="text-sm font-medium text-foreground underline-offset-4 hover:text-secondary hover:underline"
+              >
+                Or talk to an advisor →
               </a>
             </div>
           </div>
@@ -4071,8 +3107,8 @@ function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [rotateIdx, setRotateIdx] = useState(0);
-  const rotationMs = 4200;
-  const flipMs = 1600;
+  const [rotationMs, setRotationMs] = useState(4200);
+  const [flipMs, setFlipMs] = useState(1600);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -4105,7 +3141,7 @@ function FivePsFramework() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-background">
+    <section ref={sectionRef} className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div
@@ -4115,8 +3151,11 @@ function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(20px)",
           }}
         >
-          <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Our 5P Investing Framework
+          <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">
+            Our Investing Philosophy
+          </div>
+          <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            The 5 Ps Framework
           </h2>
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
             Our bionic model, powered by the 5P investing framework, keeps every
@@ -4214,6 +3253,55 @@ function FivePsFramework() {
           </p>
         </div>
 
+        {/* Timing controls */}
+        <div
+          className="mt-6 mx-auto max-w-md rounded-xl border border-border bg-card/60 px-5 py-4 backdrop-blur-sm"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(12px)",
+            transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
+            transitionDelay: "900ms",
+          }}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1">
+              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                Rotation interval
+              </label>
+              <input
+                type="range"
+                min={1500}
+                max={8000}
+                step={100}
+                value={rotationMs}
+                onChange={(e) => setRotationMs(Number(e.target.value))}
+                className="mt-1.5 w-full accent-primary"
+              />
+              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
+                {(rotationMs / 1000).toFixed(1)}s
+              </div>
+            </div>
+            <span className="h-8 w-px bg-border shrink-0" />
+            <div className="flex-1">
+              <label className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                Flip speed
+              </label>
+              <input
+                type="range"
+                min={400}
+                max={3000}
+                step={50}
+                value={flipMs}
+                onChange={(e) => setFlipMs(Number(e.target.value))}
+                className="mt-1.5 w-full accent-secondary"
+              />
+              <div className="mt-0.5 text-right text-[11px] tabular-nums text-foreground">
+                {(flipMs / 1000).toFixed(2)}s
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );
@@ -4247,23 +3335,15 @@ function FivePCircle({
       <div
         className="absolute inset-0 rounded-2xl border border-border bg-card transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent"
         style={{
-          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06)`,
+          boxShadow: `0 8px 32px -12px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.06), inset 0 0 40px ${tint}30`,
         }}
       />
-      {/* Subtle gradient wash on hover */}
+      {/* Glow on hover */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          background: `linear-gradient(160deg, color-mix(in oklab, ${tint} 55%, transparent) 0%, color-mix(in oklab, ${tint} 18%, transparent) 45%, transparent 100%)`,
-        }}
-      />
-      {/* Soft outer glow on hover */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${tint} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${tint} 65%, transparent)`,
+          boxShadow: `0 24px 60px -18px ${tint}cc, 0 0 0 1.5px ${tint}99 inset, inset 0 0 80px ${tint}55`,
         }}
       />
       {/* Content */}
@@ -4363,63 +3443,87 @@ function GoogleReviewsSection() {
     })),
   };
 
-  const reviews = GOOGLE_REVIEWS.slice(0, 3);
   return (
     <section
       id="google-reviews"
-      className="relative flex min-h-screen flex-col justify-center bg-gradient-to-b from-white via-[#fafbfc] to-white"
+      className="border-b border-border bg-surface/40"
       itemScope
       itemType="https://schema.org/Organization"
       aria-label="Google Reviews from FinEdge clients"
     >
       <script
         type="application/ld+json"
+        // crawlable structured data for Google rich results
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
-      <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
-        {/* Heading + subheading — centered */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
-            Google Reviews from Our Clients
-          </h2>
-          <p
-            className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base"
-            itemProp="aggregateRating"
-            itemScope
-            itemType="https://schema.org/AggregateRating"
-          >
-            <meta itemProp="bestRating" content="5" />
-            <meta itemProp="worstRating" content="1" />
-            <span itemProp="reviewCount">1,900</span>+ investors rate{" "}
-            <span className="font-semibold text-foreground">
-              FinEdge <span itemProp="ratingValue">4.7</span>
-              <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
-            </span>{" "}
-            on Google for goal-based investing and disciplined wealth creation.
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+          {/* Left — heading + stat */}
+          <div className="flex flex-col justify-center">
+            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+              Google Reviews
+              <br />
+              from Our Clients
+            </h2>
+            <p
+              className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+              itemProp="aggregateRating"
+              itemScope
+              itemType="https://schema.org/AggregateRating"
+            >
+              <meta itemProp="bestRating" content="5" />
+              <meta itemProp="worstRating" content="1" />
+              <span itemProp="reviewCount">1,900</span>+ investors rate{" "}
+              <span className="font-semibold text-foreground">
+                FinEdge <span itemProp="ratingValue">4.7</span>
+                <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
+              </span>{" "}
+              on Google for goal-based investing and disciplined wealth creation.
+            </p>
+            <a
+              href="https://www.google.com/search?q=finedge&sourceid=chrome&ie=UTF-8#lrd=0x390d031e8cfb578b:0xd9f76ffd878d79fe,1,,,,"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex w-fit items-center gap-1 border-b border-foreground/40 pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              View all Google Reviews
+            </a>
+          </div>
 
-        {/* 3 review cards in a clean horizontal row */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
-          {reviews.map((r) => (
-            <ReviewCard key={r.name} review={r} />
-          ))}
-        </div>
+          {/* Right — review cards (auto-swiping pairs) */}
+          <ReviewsCarousel />
 
-        {/* CTA */}
-        <div className="mt-12 flex justify-center sm:mt-14">
-          <a
-            href="https://www.google.com/search?q=finedge&sourceid=chrome&ie=UTF-8#lrd=0x390d031e8cfb578b:0xd9f76ffd878d79fe,1,,,,"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 border-b border-foreground/40 pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-          >
-            View all Google Reviews <span aria-hidden>→</span>
-          </a>
+
+
         </div>
       </div>
     </section>
+  );
+}
+
+function ReviewsCarousel() {
+  const pairs: GoogleReview[][] = [];
+  for (let i = 0; i < GOOGLE_REVIEWS.length; i += 2) {
+    pairs.push(GOOGLE_REVIEWS.slice(i, i + 2));
+  }
+  const slides = [...pairs, pairs[0]];
+
+  return (
+    <div className="review-carousel-mask relative overflow-hidden pb-2">
+      <div className="review-carousel-track flex w-[300%]">
+        {slides.map((pair, si) => (
+          <div
+            key={si}
+            className="grid w-1/3 shrink-0 grid-cols-1 gap-5 px-1 sm:grid-cols-2"
+          >
+            {pair.map((r) => (
+              <ReviewCard key={`${si}-${r.name}`} review={r} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -4428,9 +3532,9 @@ function GoogleReviewsSection() {
 function ReviewCard({ review }: { review: GoogleReview }) {
   return (
     <article
-      className="group relative flex h-full flex-col justify-between rounded-2xl border border-border/70 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-[0_20px_50px_-24px_rgba(20,30,60,0.18)] sm:p-8"
+      className="relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-7"
       style={{
-        boxShadow: "0 4px 18px -10px rgba(20,30,60,0.10)",
+        boxShadow: `0 8px 32px -16px rgba(20,30,60,0.12), inset 0 0 60px ${review.accent}22`,
       }}
       itemProp="review"
       itemScope
@@ -4450,19 +3554,19 @@ function ReviewCard({ review }: { review: GoogleReview }) {
           <meta itemProp="bestRating" content="5" />
           <meta itemProp="worstRating" content="1" />
           {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="text-[15px] leading-none" aria-hidden>★</span>
+            <span key={i} className="text-base leading-none" aria-hidden>★</span>
           ))}
         </div>
         {/* Body */}
         <p
-          className="mt-4 text-[14.5px] leading-relaxed text-foreground/80"
+          className="mt-4 text-[15px] italic leading-relaxed text-foreground/85"
           itemProp="reviewBody"
         >
           {review.body}…
         </p>
         <button
           type="button"
-          className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
         >
           Read more <span aria-hidden>→</span>
         </button>
@@ -4470,21 +3574,21 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 
       {/* Author */}
       <div
-        className="mt-6 flex items-center gap-3 border-t border-border/60 pt-5"
+        className="mt-6 flex items-center justify-between"
         itemProp="author"
         itemScope
         itemType="https://schema.org/Person"
       >
+        <span className="text-sm font-semibold text-[#f5b301]" itemProp="name">
+          {review.name}
+        </span>
         <img
           src={review.photo}
           alt={review.name}
           loading="lazy"
-          className="h-9 w-9 rounded-full border border-border object-cover"
+          className="h-10 w-10 rounded-full border border-border object-cover"
           itemProp="image"
         />
-        <span className="text-[13.5px] font-semibold text-foreground" itemProp="name">
-          {review.name}
-        </span>
       </div>
     </article>
   );
@@ -4515,50 +3619,49 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     name: "Radhika Gupta",
     role: "MD & CEO",
     company: "Edelweiss Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/radhikagupta2/",
+    linkedin: "https://www.linkedin.com/in/iamradhikagupta/",
     photo: radhikaPhoto.url,
     quote: [
-      "FinEdge's commitment to delivering elite service and their focus on putting clients first, distinguishes them in the industry. By consistently prioritizing their clients and providing investment platforms that cater to individual financial goals, FinEdge empowers people to achieve their aspirations.",
+      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they've earned from clients. Their innovative approach, combining human expertise with advanced technology through the Bionic business model, sets a high standard for excellence and continues to shape the future of investing in India.",
     ],
   },
   {
     name: "Kalpen Parekh",
     role: "MD & CEO",
     company: "DSP Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/kalpen-parekh-3a9a047/",
+    linkedin: "https://www.linkedin.com/in/kalpenparekh/",
     photo: kalpenPhoto.url,
     quote: [
-      "Being digital is easy, building trust in digital is not. FinEdge has achieved this by bringing human touch in their interactions with investors around things that matter to consumers – their objectives & life purpose, their dreams, their anxieties and how money and right investing can help them achieve their goals.",
+      "FinEdge's commitment to delivering elite service and putting clients first distinguishes them in the industry. Their consistent growth reflects the trust they have earned from investors over the years. By combining human expertise with advanced technology through their Bionic business model, they have created a differentiated investing experience that continues to raise the standard for excellence in the industry.",
     ],
   },
   {
     name: "Avinash Satwalekar",
     role: "President",
     company: "Franklin Templeton",
-    linkedin: "https://www.linkedin.com/in/avinash-satwalekar-7732292/",
+    linkedin: "https://www.linkedin.com/in/avinash-satwalekar-3a73331/",
     photo: avinashPhoto.url,
     quote: [
-      "The choice for FinEdge was never about 'Technology or Humans' but always 'Technology and Humans' or Hutech. This unique 'Bionic' business model christened as 'Dreams into Action (DiA)' investing platform, was a perfect answer for building a scalable, conversational, and personalized goal based financial planning culture in the country.",
+      "FinEdge's success comes from combining technology and human expertise rather than choosing one over the other. Their unique Bionic model and Dreams into Action (DiA) platform have created a scalable, conversational, and personalized goal-based investing experience. Their belief that direction is more important than speed is reflected in their disciplined, client-first approach and unbiased guidance to investors across India and beyond.",
     ],
   },
   {
     name: "Nilesh Shah",
     role: "President and MD",
     company: "Kotak Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/nilesh-shah-8831191b/",
+    linkedin: "https://www.linkedin.com/in/nilesh-shah-37029a14/",
     photo: nileshPhoto.url,
     quote: [
-      "The company's 'Dreams into Action' platform revolutionizes the investment process, making it accessible and interactive. Coupled with their top-notch team that provides hyper-customized financial solutions, they set an example for others in the industry.",
+      "FinEdge's unique Bionic business model brilliantly blends human expertise with cutting-edge technology to enable a more efficient and personalized investing experience. Their achievement of reaching the ₹1000 crore AUM milestone reflects the trust of thousands of investors and their commitment to putting clients first. Through Dreams into Action (DiA) and hyper-customized financial solutions, they continue to set a strong example for the industry.",
     ],
   },
   {
     name: "Saurabh Nanavati",
     role: "Chief Executive Officer",
     company: "Invesco Mutual Fund",
-    linkedin: "https://www.linkedin.com/in/saurabh-nanavati-11a91a/",
     photo: saurabhPhoto.url,
     quote: [
-      "FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach is helping them to deliver superior investment experience to clients and helping them achieve their financial goals.",
+      "We at Invesco extend our heartfelt congratulations to the FinEdge team on the momentous achievement of reaching INR 1,000 Cr of Assets Under Management. FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach has played a pivotal role in this remarkable achievement, in the process helping them to deliver superior investment experience to clients and helping them achieve their financial goals. We take this opportunity to express our sincere gratitude to everyone involved in making this milestone a reality and we are sure that Rs. 10,000 crores will be the likely next target, given the ambitious nature of this team and the great platform which has already been set-up. We wish FinEdge all the very best for years to come and thank them for their contribution to the Fund Management industry.",
     ],
   },
 ];
@@ -4583,7 +3686,7 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -4606,10 +3709,11 @@ function IndustryLeadersSection() {
             id="industry-leaders-heading"
             className="text-balance font-semibold leading-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]"
           >
-            Industry Leaders Take on <span className="text-foreground">FinEdge</span>
+            Industry Leaders Take on <span className="text-primary">FinEdge</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-            Industry leaders have recognised FinEdge for combining human expertise, technology, and a client-first investing process to make goal-based investing more structured, scalable, and trustworthy.
+            Industry leaders have recognised FinEdge for combining human expertise,
+            technology, and a client-first investing process.
           </p>
         </div>
 
@@ -4763,7 +3867,7 @@ function IndustryLeadersSection() {
   );
 }
 
-/* ---------------- 6. Regulatory Information ---------------- */
+/* ---------------- 6. Trust & Credentials ---------------- */
 
 function TrustCredentialsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -4792,64 +3896,170 @@ function TrustCredentialsSection() {
     return () => obs.disconnect();
   }, []);
 
-  const items = [
-    { label: "AMFI Registered Since", value: "October 2011" },
-    { label: "ARN Number", value: "83676" },
-    { label: "Registered Entity", value: "Financial Edge Fintech Private Ltd." },
+  const cards = [
+    {
+      label: "AMFI Registered Since",
+      value: "October 2011",
+      hint: "14+ years of continuous registration",
+      iconUrl: amfiCalendarIcon.url,
+    },
+    {
+      label: "ARN Number",
+      value: "83676",
+      hint: "AMFI-issued distributor code",
+      iconUrl: arnShieldIcon.url,
+      mono: true,
+    },
+    {
+      label: "Registered Entity",
+      value: "Financial Edge Fintech Private Ltd.",
+      hint: "Operating company",
+      iconUrl: registeredDocIcon.url,
+    },
+    {
+      label: "Registered Trademarks",
+      value: "FinEdge\u00AE & Dreams into Action (DiA)\u2122",
+      hint: "Protected brand marks",
+      iconUrl: trademarkTmIcon.url,
+    },
   ];
+
 
   return (
     <section
       ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
-      className="bg-background py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-surface-2/60 via-background to-surface/40 py-20 sm:py-24 lg:py-28"
     >
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Soft aura accents */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 top-1/4 h-[360px] w-[360px] rounded-full opacity-40 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-mint) 0%, transparent 65%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-28 bottom-1/4 h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--aura-lavender) 0%, transparent 65%)" }}
+      />
+      {/* Subtle grid overlay */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage:
+            "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+        }}
+      />
+
+      <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className={`text-center transition-all duration-700 ease-out ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+            Regulated &amp; Trusted
+          </span>
           <h2
             id="trust-credentials-heading"
-            className={`font-display text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl lg:text-[38px] transition-all duration-700 ease-out ${
+            className={`mt-5 whitespace-nowrap font-display text-xl font-semibold leading-tight tracking-tight text-foreground transition-all duration-700 ease-out sm:text-2xl md:text-3xl lg:text-[38px] ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: inView ? "100ms" : "0ms" }}
           >
-            Regulatory Information
+            A regulated investing partner{" "}
+            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              since 2011
+            </span>
           </h2>
           <p
-            className={`mx-auto mt-5 max-w-4xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg transition-all duration-700 ease-out ${
+            className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground transition-all duration-700 ease-out sm:text-lg ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: inView ? "200ms" : "0ms" }}
           >
-            We are an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd.
-            <br className="hidden md:block" />
-            Mutual Fund registration valid until 21 Oct 2029; SIF registration valid until 25 Aug 2028.
+            FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd., with AMFI registration held continuously since October 2011.
           </p>
         </div>
 
-        <dl className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map(({ label, value }, idx) => (
+
+        {/* Cards */}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map(({ label, value, hint, iconUrl, mono }, idx) => (
             <div
               key={label}
-              className={`rounded-xl border border-border bg-card p-6 transition-all duration-700 ease-out ${
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--secondary)_40%,transparent)] ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
               style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
             >
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+
+              {/* Top accent line */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              {/* Corner glow */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-60"
+                style={{ background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)" }}
+              />
+
+              <div className="flex items-center justify-between">
+                <img
+                  src={iconUrl}
+                  alt=""
+                  aria-hidden
+                  className="h-11 w-11 rounded-xl object-contain"
+                />
+              </div>
+
+
+              <dt className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
               </dt>
-              <dd className="mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
+              <dd
+                className={`mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px] ${
+                  mono ? "font-mono tracking-wider" : ""
+                }`}
+              >
                 {value}
               </dd>
+              <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground/85">
+                {hint}
+              </p>
             </div>
           ))}
-        </dl>
+        </div>
+
+        {/* Compliance line */}
+        <div
+          className={`mx-auto mt-12 w-full max-w-6xl transition-all duration-700 ease-out ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+          style={{ transitionDelay: inView ? `${300 + cards.length * 120}ms` : "0ms" }}
+        >
+          <div className="flex items-center justify-center gap-3 overflow-x-auto rounded-xl border border-border/70 bg-card/50 px-5 py-4 backdrop-blur-sm">
+            <ShieldCheck
+              className="h-4 w-4 flex-shrink-0 text-primary"
+              aria-hidden
+            />
+            <p className="whitespace-nowrap text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">
+              FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with{" "}
+              <span className="font-semibold text-foreground">ARN 83676</span>{" "}
+              <span className="text-muted-foreground/80">
+                (Mutual Fund validity up to 21 Oct 2026 and SIF validity up to 25 Aug 2028).
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
