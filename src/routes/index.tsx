@@ -195,7 +195,6 @@ function Hero() {
         </dl>
 
       </div>
-      <FeaturedInStrip />
     </section>
   );
 }
