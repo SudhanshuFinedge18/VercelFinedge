@@ -4465,7 +4465,7 @@ function GoogleReviewsSection() {
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
+          <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Google Reviews from Our Clients
           </h2>
           <p
