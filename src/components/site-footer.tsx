@@ -130,7 +130,7 @@ function LinkList({ items }: { items: LinkItem[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-background">
+    <footer className="relative overflow-hidden bg-background">
       {/* subtle FinEdge gradient accents */}
       <div
         aria-hidden="true"
