@@ -2317,7 +2317,10 @@ function ValuePropositionStrip() {
   ];
 
   return (
-    <section className="relative -mt-6 overflow-hidden bg-white sm:-mt-8 lg:-mt-10">
+    <section
+      aria-labelledby="client-first-model-heading"
+      className="relative -mt-6 overflow-hidden bg-white sm:-mt-8 lg:-mt-10"
+    >
       <div className="mx-auto max-w-7xl px-5 pt-2 pb-12 sm:px-8 sm:pt-4 sm:pb-16 lg:pt-6 lg:pb-20">
         <div
           className="relative flex flex-col items-start gap-5 rounded-[28px] border bg-white/80 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-center lg:gap-10 lg:px-10 lg:py-7"
@@ -2330,6 +2333,7 @@ function ValuePropositionStrip() {
           {/* Leading badge + title */}
           <div className="flex shrink-0 items-center gap-4">
             <span
+              aria-hidden="true"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full"
               style={{
                 background: "linear-gradient(135deg, #3FA97233, #3FA97211)",
@@ -2338,9 +2342,12 @@ function ValuePropositionStrip() {
             >
               <Sparkles className="h-5 w-5" />
             </span>
-            <span className="font-display text-base font-semibold tracking-tight text-[#0B1220] sm:text-lg">
+            <h2
+              id="client-first-model-heading"
+              className="font-display text-base font-semibold tracking-tight text-[#0B1220] sm:text-lg"
+            >
               A Client-First Model for Long-Term Wealth Creation
-            </span>
+            </h2>
           </div>
 
           {/* Divider on desktop */}
