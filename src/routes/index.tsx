@@ -1488,6 +1488,25 @@ function BionicAIModelSection() {
 
           {/* Desktop: AI core centered, four cards forming a semicircle (left, right, bottom-left, bottom-right) */}
           <div className="relative hidden sm:block" style={{ height: 480 }}>
+            {/* Vertical dotted connectors: Client → Analytics, Investment Manager → Conversation */}
+            <svg
+              aria-hidden
+              className="pointer-events-none absolute left-0 right-0 h-[170px] w-full"
+              style={{ top: -150 }}
+              viewBox="0 0 1000 170"
+              preserveAspectRatio="none"
+            >
+              <line
+                x1="125" y1="0" x2="125" y2="170"
+                stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
+                className="bionic-sys-line"
+              />
+              <line
+                x1="875" y1="0" x2="875" y2="170"
+                stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
+                className="bionic-sys-line"
+              />
+            </svg>
             <svg
               aria-hidden
               className="pointer-events-none absolute inset-0 h-full w-full"
