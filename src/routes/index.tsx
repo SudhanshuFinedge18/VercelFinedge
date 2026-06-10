@@ -144,6 +144,9 @@ function HomePage() {
             >
               Don't Just Take Our Word For It
             </p>
+            <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+              See what the world says about us
+            </p>
             <a
               href="#recognitions"
               aria-label="Scroll to recognitions"
