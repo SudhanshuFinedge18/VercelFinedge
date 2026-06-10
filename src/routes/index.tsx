@@ -264,7 +264,7 @@ function FeaturedInStrip() {
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className="h-8 sm:h-10 w-auto max-w-[160px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+                  className="h-10 sm:h-14 lg:h-16 w-auto max-w-[200px] sm:max-w-[240px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
                   loading="lazy"
                   draggable={false}
                 />
