@@ -1606,7 +1606,20 @@ function BionicAIModelSection() {
 
 function BionicAICore() {
   return (
-    <div className="relative">
+    <div className="bionic-core-group group relative cursor-default">
+      {/* Slow rotating ring */}
+      <div
+        aria-hidden
+        className="bionic-core-ring absolute left-1/2 top-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background:
+            "conic-gradient(from 0deg, rgba(63,169,114,0) 0deg, rgba(63,169,114,0.4) 90deg, rgba(63,169,114,0) 180deg, rgba(63,169,114,0.4) 270deg, rgba(63,169,114,0) 360deg)",
+          maskImage:
+            "radial-gradient(closest-side, transparent 68%, #000 70%, #000 78%, transparent 82%)",
+          WebkitMaskImage:
+            "radial-gradient(closest-side, transparent 68%, #000 70%, #000 78%, transparent 82%)",
+        }}
+      />
       <div
         aria-hidden
         className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -1616,7 +1629,7 @@ function BionicAICore() {
         }}
       />
       <div
-        className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
+        className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white transition-transform duration-500 ease-out group-hover:scale-105"
         style={{
           boxShadow:
             "0 0 0 1px rgba(47,107,86,0.20), 0 0 0 8px rgba(63,169,114,0.06), 0 0 0 16px rgba(63,169,114,0.04), 0 26px 56px -24px rgba(47,107,86,0.40)",
@@ -1625,7 +1638,7 @@ function BionicAICore() {
         <div className="flex flex-col items-center text-center">
           <span
             aria-hidden
-            className="flex h-8 w-8 items-center justify-center rounded-full"
+            className="bionic-core-brain flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-500 group-hover:scale-110"
             style={{
               background:
                 "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
