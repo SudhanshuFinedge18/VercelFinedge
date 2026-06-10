@@ -1535,35 +1535,6 @@ function BionicAIModelSection() {
 
           {/* Desktop: AI core centered, four cards forming a semicircle (left, right, bottom-left, bottom-right) */}
           <div className="relative hidden sm:block" style={{ height: 480 }}>
-            {/* Cross-fold curved connectors: Analytics → Client, Conversation → Investment Manager.
-                Extends above the 480px block to reach the upper human-relationship row. */}
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute left-0 right-0 w-full"
-              style={{ top: -300, height: 'calc(100% + 300px)' }}
-              viewBox="0 0 1000 780"
-              preserveAspectRatio="none"
-            >
-              {/* Analytics & Predictive Intelligence (lower-left card) ⇢ Client (upper-left card) */}
-              <path
-                d="M 130 540 C 60 420, 40 260, 130 110"
-                fill="none"
-                stroke="rgba(47,107,86,0.5)"
-                strokeWidth="1.2"
-                strokeDasharray="4 7"
-                className="bionic-sys-line"
-              />
-              {/* Conversation & Behaviour Intelligence (lower-right card) ⇢ Investment Manager (upper-right card) */}
-              <path
-                d="M 870 540 C 940 420, 960 260, 870 110"
-                fill="none"
-                stroke="rgba(47,107,86,0.5)"
-                strokeWidth="1.2"
-                strokeDasharray="4 7"
-                className="bionic-sys-line"
-              />
-            </svg>
-
             <svg
               aria-hidden
               className="pointer-events-none absolute inset-0 h-full w-full"
