@@ -1530,8 +1530,37 @@ function BionicAIModelSection() {
         }
         @keyframes bionicSysLine { to { opacity: 0.9; } }
 
+        .bionic-human-bridge-pulse {
+          left: 0;
+          animation: bionicHumanBridge 6.5s ease-in-out infinite;
+          will-change: left, opacity;
+        }
+        @keyframes bionicHumanBridge {
+          0%   { left: 4%;  opacity: 0; }
+          12%  { opacity: 0.95; }
+          50%  { left: 96%; opacity: 0.95; }
+          62%  { opacity: 0; }
+          63%  { left: 4%;  opacity: 0; }
+          100% { left: 4%;  opacity: 0; }
+        }
+        .bionic-human-bridge-glow {
+          animation: bionicHumanBridgeGlow 6.5s ease-in-out infinite;
+        }
+        @keyframes bionicHumanBridgeGlow {
+          0%, 100% { opacity: 0.55; }
+          50%      { opacity: 0.95; }
+        }
+        .bionic-human-glow {
+          animation: bionicHumanHalo 7.5s ease-in-out infinite;
+        }
+        @keyframes bionicHumanHalo {
+          0%, 100% { opacity: 0.45; transform: scale(1); }
+          50%      { opacity: 0.75; transform: scale(1.02); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line {
+          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line,
+          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
