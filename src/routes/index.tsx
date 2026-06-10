@@ -2388,7 +2388,7 @@ function ValuePropositionStrip() {
   return (
     <section
       aria-labelledby="client-first-model-heading"
-      className="relative -mt-6 overflow-hidden bg-white sm:-mt-8 lg:-mt-10"
+      className="relative mt-4 overflow-hidden bg-white sm:mt-6 lg:mt-8"
     >
       <div className="mx-auto max-w-7xl px-5 pt-2 pb-12 sm:px-8 sm:pt-4 sm:pb-16 lg:pt-6 lg:pb-20">
         <div
