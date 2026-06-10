@@ -1312,18 +1312,11 @@ function BionicAIModelSection() {
       >
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <div
-            className="bionic-eco-fade mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#2f6b56]/20 bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2f6b56] backdrop-blur"
-            style={{ animationDelay: "20ms" }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3FA972]" />
-            FinEdge Bionic AI
-          </div>
           <h2
-            className="bionic-eco-fade text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B1220] sm:text-[2.4rem] lg:text-[2.85rem]"
+            className="bionic-eco-fade text-balance font-display text-[1.85rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1220] sm:text-[2.2rem] lg:text-[2.6rem]"
             style={{ animationDelay: "80ms" }}
           >
-            The FinEdge <span className="text-[#2f6b56]">Bionic AI Model</span>
+            How Our <span className="text-[#2f6b56]">Bionic Model</span> Helps You Become a Better Investor
           </h2>
           <p
             className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
@@ -1423,8 +1416,8 @@ function BionicAIModelSection() {
               style={{ animationDelay: "320ms" }}
             >
               <BionicEcoNode
-                eyebrow="Client"
-                title="Goals, values, and aspirations"
+                title="Client"
+                desc="Goals, values, and aspirations"
                 Icon={Users}
                 accent="#2f6b56"
                 soft="rgba(63,169,114,0.18)"
@@ -1440,8 +1433,8 @@ function BionicAIModelSection() {
               style={{ animationDelay: "420ms" }}
             >
               <BionicEcoNode
-                eyebrow="Investment Manager"
-                title="Expertise, judgment, and stewardship"
+                title="Investment Manager"
+                desc="Expertise, judgment, and stewardship"
                 Icon={UserCheck}
                 accent="#2f6b56"
                 soft="rgba(63,169,114,0.18)"
@@ -1449,14 +1442,6 @@ function BionicAIModelSection() {
                 size="lg"
                 align="right"
               />
-            </div>
-
-            {/* "Human relationship" label centred between the two */}
-            <div
-              className="bionic-eco-fade absolute left-1/2 top-[12px] -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70"
-              style={{ animationDelay: "520ms" }}
-            >
-              · human relationship ·
             </div>
 
             {/* ── PLATFORM bridge: DiA + Advisor Central ── */}
@@ -1471,7 +1456,6 @@ function BionicAIModelSection() {
                     "0 1px 0 rgba(255,255,255,0.95) inset, 0 26px 60px -36px rgba(11,30,24,0.30), 0 2px 8px -4px rgba(79,143,170,0.10)",
                 }}
               >
-                {/* subtle top sheen */}
                 <div
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-[2px]"
@@ -1482,8 +1466,7 @@ function BionicAIModelSection() {
                 />
                 <div className="grid grid-cols-2 gap-3 sm:gap-5">
                   <BionicEcoNode
-                    eyebrow="Dreams into Action"
-                    title="DiA"
+                    title="Dreams into Action (DiA)"
                     Icon={Sparkles}
                     accent="#2f6b56"
                     soft="rgba(63,169,114,0.16)"
@@ -1492,7 +1475,6 @@ function BionicAIModelSection() {
                     flat
                   />
                   <BionicEcoNode
-                    eyebrow="Advisor Central"
                     title="Advisor Central"
                     Icon={MonitorSmartphone}
                     accent="#4F8FA0"
