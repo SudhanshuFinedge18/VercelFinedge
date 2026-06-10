@@ -161,7 +161,7 @@ function HomePage() {
         <TrustCredentialsSection />
         
         <FinalCTA />
-        <OperatingModel />
+        
       </main>
       <SiteFooter />
     </div>
