@@ -1498,7 +1498,7 @@ function BionicAIModelSection() {
           {/* Vertical thread to AI hub */}
           <div
             aria-hidden
-            className="bionic-eco-thread mx-auto mt-8 h-12 w-px"
+            className="bionic-eco-thread mx-auto mt-4 h-6 w-px"
             style={{
               background:
                 "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
@@ -1508,7 +1508,7 @@ function BionicAIModelSection() {
 
 
         {/* ── AI INTELLIGENCE LAYER HUB (compact diamond) ── */}
-        <div className="relative mx-auto mt-2 max-w-5xl">
+        <div className="relative mx-auto -mt-4 max-w-5xl">
           {/* Mobile: stacked core + cards */}
           <div className="sm:hidden">
             <BionicAICore />
@@ -1558,7 +1558,7 @@ function BionicAIModelSection() {
 
             {/* AI core — top centre */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
+              className="bionic-eco-fade absolute left-1/2 top-[70px] z-10 -translate-x-1/2 -translate-y-1/2"
               style={{ animationDelay: "860ms" }}
             >
               <BionicAICore />
