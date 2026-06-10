@@ -1657,8 +1657,7 @@ function BionicIntelCard({
 }) {
   return (
     <div
-      className={`bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${compact ? "p-4" : "p-5"}`}
-
+      className={`bionic-eco-fade bionic-intel-card group relative overflow-hidden rounded-2xl border bg-white/85 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:border-[#2f6b56]/40 hover:bg-white ${compact ? "p-4" : "p-5"}`}
       style={{
         animationDelay: `${delay}ms`,
         borderColor: "rgba(11,18,32,0.08)",
@@ -1666,17 +1665,35 @@ function BionicIntelCard({
           "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
       }}
     >
+      {/* Hover glow sheen */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
+            "radial-gradient(120% 80% at 50% 0%, rgba(63,169,114,0.16), rgba(63,169,114,0) 60%)",
+        }}
+      />
+      {/* Shimmer sweep on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -translate-x-full opacity-0 transition-all duration-700 ease-out group-hover:translate-x-full group-hover:opacity-100"
+        style={{
+          background:
+            "linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[2px] transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.7), rgba(47,107,86,0))",
         }}
       />
       <span
         aria-hidden
-        className={`flex items-center justify-center rounded-lg ${compact ? "h-8 w-8" : "h-9 w-9"}`}
+        className={`relative flex items-center justify-center rounded-lg transition-all duration-500 group-hover:scale-110 group-hover:rotate-[-6deg] ${compact ? "h-8 w-8" : "h-9 w-9"}`}
         style={{
           color: "#2f6b56",
           background:
@@ -1684,17 +1701,18 @@ function BionicIntelCard({
           boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
         }}
       >
-        <n.Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
+        <n.Icon className={`transition-transform duration-500 group-hover:scale-110 ${compact ? "h-3.5 w-3.5" : "h-4 w-4"}`} />
       </span>
-      <h3 className={`font-display font-semibold leading-snug tracking-tight text-[#0B1220] ${compact ? "mt-3 text-[0.88rem]" : "mt-4 text-[0.98rem]"}`}>
+      <h3 className={`relative font-display font-semibold leading-snug tracking-tight text-[#0B1220] transition-colors duration-300 group-hover:text-[#2f6b56] ${compact ? "mt-3 text-[0.88rem]" : "mt-4 text-[0.98rem]"}`}>
         {n.title}
       </h3>
-      <p className={`leading-relaxed text-muted-foreground ${compact ? "mt-1.5 text-[0.78rem]" : "mt-2 text-[0.84rem]"}`}>
+      <p className={`relative leading-relaxed text-muted-foreground ${compact ? "mt-1.5 text-[0.78rem]" : "mt-2 text-[0.84rem]"}`}>
         {n.desc}
       </p>
     </div>
   );
 }
+
 
 function BionicSysCard({
   eyebrow,
