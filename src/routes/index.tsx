@@ -3154,7 +3154,7 @@ function ProofTrust() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden bg-background">
       {/* Soft ambient aura — sky glow centered behind credentials */}
       <div
         aria-hidden
