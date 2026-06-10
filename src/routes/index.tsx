@@ -248,7 +248,7 @@ function FeaturedInStrip() {
         </div>
 
         <div
-          className="featured-in-mask relative mt-6 overflow-hidden rounded-2xl border py-6 sm:py-8"
+          className="featured-in-mask relative mt-6 overflow-hidden rounded-2xl border py-8 sm:py-10"
           style={{
             borderColor: "rgba(20,30,60,0.08)",
             background:
