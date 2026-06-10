@@ -144,7 +144,7 @@ function HomePage() {
             >
               Don't Just Take Our Word For It
             </p>
-            <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            <p className="mt-3 text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl">
               See what the world says about us
             </p>
             <a
