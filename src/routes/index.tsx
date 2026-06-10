@@ -3932,7 +3932,7 @@ function ProofTrust() {
         className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full opacity-45 blur-3xl"
         style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-mint) 50%, transparent), transparent 70%)" }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <SectionLead
           eyebrow="Proof & trust"
           title="A regulated, long-tenured investing partner."
