@@ -247,7 +247,7 @@ function FeaturedInStrip() {
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
         </div>
 
-        <div className="featured-in-mask relative mt-1 overflow-hidden py-6 sm:py-8 lg:py-10">
+        <div className="featured-in-mask relative overflow-hidden py-6 sm:py-8 lg:py-10">
           <div className="featured-in-track flex w-max items-center gap-16 sm:gap-24 lg:gap-32">
             {items.map((logo, i) => (
               <div
@@ -4888,7 +4888,7 @@ function TrustCredentialsSection() {
       ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
-      className="bg-background py-20 sm:py-24 lg:py-28"
+      className="bg-background py-12 sm:py-14 lg:py-16"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
