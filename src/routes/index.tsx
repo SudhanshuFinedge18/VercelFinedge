@@ -2317,7 +2317,7 @@ function ValuePropositionStrip() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-white">
+    <section className="relative -mt-6 overflow-hidden bg-white sm:-mt-8 lg:-mt-10">
       <div className="mx-auto max-w-7xl px-5 pt-2 pb-12 sm:px-8 sm:pt-4 sm:pb-16 lg:pt-6 lg:pb-20">
         <div
           className="relative flex flex-col items-start gap-5 rounded-[28px] border bg-white/80 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-center lg:gap-10 lg:px-10 lg:py-7"
