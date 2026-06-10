@@ -1458,82 +1458,60 @@ function BionicAIModelSection() {
             </div>
           </div>
 
-          {/* Arc orbit: 4 cards around the AI core */}
-          <div className="relative mt-6 sm:mt-8">
-            {/* Curved connector lines from orb (top centre) to each card */}
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
-              viewBox="0 0 1000 360"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="bionicArcLine" x1="0.5" y1="0" x2="0.5" y2="1">
-                  <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
-                  <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-                </linearGradient>
-              </defs>
-              {/* to Analytics (top-left) */}
-              <path d="M 500 0 C 380 30 260 70 180 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-              {/* to Conversation (top-right) */}
-              <path d="M 500 0 C 620 30 740 70 820 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-              {/* to Operating (bottom-left) */}
-              <path d="M 500 0 C 420 120 320 200 220 280" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-              {/* to Communication (bottom-right) */}
-              <path d="M 500 0 C 580 120 680 200 780 280" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
-            </svg>
+          {/* Arc orbit: 4 cards on a semi-circle around the AI core */}
+          <div className="relative mt-6 sm:mt-4">
+            {/* Mobile stacked fallback */}
+            <div className="flex flex-col gap-4 sm:hidden">
+              {intel.map((n, i) => (
+                <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
+              ))}
+            </div>
 
-            <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-6 lg:gap-x-24">
-              {intel.map((n, i) => {
-                // 0: top-left, 1: top-right, 2: bottom-left, 3: bottom-right
-                const offsetClass =
-                  i === 0
-                    ? "sm:-translate-y-2 sm:-mr-2"
-                    : i === 1
-                    ? "sm:-translate-y-2 sm:-ml-2"
-                    : i === 2
-                    ? "sm:translate-y-2 sm:-mr-2"
-                    : "sm:translate-y-2 sm:-ml-2";
-                return (
-                  <div
-                    key={n.key}
-                    className={`bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${offsetClass}`}
-                    style={{
-                      animationDelay: `${1040 + i * 110}ms`,
-                      borderColor: "rgba(11,18,32,0.08)",
-                      boxShadow:
-                        "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
-                    }}
-                  >
-                    <div
-                      aria-hidden
-                      className="absolute inset-x-0 top-0 h-[2px]"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
-                      }}
-                    />
-                    <span
-                      aria-hidden
-                      className="flex h-9 w-9 items-center justify-center rounded-lg"
-                      style={{
-                        color: "#2f6b56",
-                        background:
-                          "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-                        boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
-                      }}
-                    >
-                      <n.Icon className="h-4 w-4" />
-                    </span>
-                    <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
-                      {n.title}
-                    </h3>
-                    <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
-                      {n.desc}
-                    </p>
-                  </div>
-                );
-              })}
+            {/* Desktop arc */}
+            <div className="relative hidden sm:block" style={{ height: 460 }}>
+              <svg
+                aria-hidden
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                viewBox="0 0 1000 460"
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <linearGradient id="bionicArcLine" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
+                    <stop offset="100%" stopColor="rgba(47,107,86,0)" />
+                  </linearGradient>
+                </defs>
+                {/* Faint guide arc (semi-circle) */}
+                <path
+                  d="M 120 40 A 380 380 0 0 0 880 40"
+                  fill="none"
+                  stroke="rgba(47,107,86,0.18)"
+                  strokeWidth="1"
+                  strokeDasharray="2 8"
+                  className="bionic-sys-line"
+                />
+                {/* Subtle connectors from orb (500,0) to each card */}
+                <path d="M 500 0 C 400 30 280 60 200 90"   fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+                <path d="M 500 0 C 600 30 720 60 800 90"   fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+                <path d="M 500 0 C 460 120 400 220 340 320" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+                <path d="M 500 0 C 540 120 600 220 660 320" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+              </svg>
+
+              {/* Cards positioned on the arc */}
+              {[
+                { pos: { left:  "1%",  top: "4%"  }, i: 0 },
+                { pos: { right: "1%",  top: "4%"  }, i: 1 },
+                { pos: { left:  "16%", top: "54%" }, i: 2 },
+                { pos: { right: "16%", top: "54%" }, i: 3 },
+              ].map(({ pos, i }) => (
+                <div
+                  key={intel[i].key}
+                  className="absolute w-[240px] lg:w-[270px]"
+                  style={pos as React.CSSProperties}
+                >
+                  <BionicIntelCard n={intel[i]} delay={1040 + i * 110} />
+                </div>
+              ))}
             </div>
           </div>
         </div>
