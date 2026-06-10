@@ -1,108 +1,268 @@
-const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
+import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
+
+type LinkItem = { label: string; href: string };
+
+const LEGAL: LinkItem[] = [
+  { label: "Privacy Policy", href: "https://www.finedge.in/privacy-policy" },
+  { label: "Disclosure", href: "https://www.finedge.in/disclosure" },
+  { label: "Terms and Conditions", href: "https://www.finedge.in/terms-and-conditions" },
+];
+
+const COMPANY: LinkItem[] = [
+  { label: "About Us", href: "https://www.finedge.in/about-us" },
+  { label: "Services", href: "https://www.finedge.in/services" },
+  { label: "Revenue Model", href: "#" },
+  { label: "FAQs", href: "https://www.finedge.in/faqs/" },
+];
+
+const RECOGNITION: LinkItem[] = [
+  { label: "FinEdge in the News", href: "#" },
+  { label: "Client Reviews", href: "https://www.finedge.in/reviews" },
+  { label: "Milestones and Achievements", href: "https://finedge.in/milestones-and-achievements" },
+];
+
+// Explore items are split into 4 columns so they vertically align with the
+// Legal / Company / Recognition / Contact columns above.
+const EXPLORE_COL_1: LinkItem[] = [
+  { label: "NRI Investing", href: "https://www.finedge.in/how-should-an-nri-invest-in-india" },
+  { label: "SIPs", href: "https://www.finedge.in/sip-advantages" },
+  { label: "Best Investment Strategy 2026", href: "https://www.finedge.in/blog/mutual-funds/best-investment-strategy" },
+  { label: "Retirement Planning", href: "https://www.finedge.in/retirement-planning" },
+];
+
+const EXPLORE_COL_2: LinkItem[] = [
+  { label: "Investing for Armed Forces", href: "https://www.finedge.in/best-investment-plan-armed-forces" },
+  { label: "Mutual Funds", href: "https://www.finedge.in/mutual-funds-kyu-sahi-hai" },
+  { label: "SIP Calculator", href: "https://www.finedge.in/mutual-fund-sip-calculator" },
+  { label: "Portfolio Review", href: "https://www.finedge.in/review-my-investment-portfolio" },
+];
+
+const EXPLORE_COL_3: LinkItem[] = [
   {
-    heading: "Disclosure",
-    links: [
-      { label: "Privacy Policy", href: "https://www.finedge.in/privacy-policy" },
-      { label: "Terms & Conditions", href: "https://www.finedge.in/terms-and-conditions" },
-    ],
+    label: "Investing for Merchant Navy",
+    href: "https://www.finedge.in/blog/correct-investing-practices/investment-planning-for-indian-seafarers-in-the-merchant-navy",
+  },
+  { label: "SIFs", href: "https://www.finedge.in/blog/markets/should-you-invest-in-specialised-investment-funds-sifs" },
+  { label: "Step Up SIP Calculator", href: "https://www.finedge.in/mutual-fund-step-up-sip-calculator" },
+];
+
+type Social = { label: string; href: string; bg: string; icon: React.ReactNode };
+
+const SOCIALS: Social[] = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/finedge-official/?viewAsMember=true",
+    bg: "#0A66C2",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
+      </svg>
+    ),
   },
   {
-    heading: "Social Handles",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/company/finedge" },
-      { label: "Instagram", href: "https://www.instagram.com/finedge" },
-      { label: "YouTube", href: "https://www.youtube.com/@finedge" },
-      { label: "X (Twitter)", href: "https://twitter.com/finedge" },
-    ],
+    label: "Instagram",
+    href: "https://www.instagram.com/finedge_official/?hl=en",
+    bg: "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 00-2.13 1.38A5.86 5.86 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.32.8.74 1.47 1.38 2.13a5.86 5.86 0 002.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 002.13-1.38 5.86 5.86 0 001.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 00-1.38-2.13A5.86 5.86 0 0019.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" />
+      </svg>
+    ),
   },
   {
-    heading: "Company",
-    links: [
-      { label: "About", href: "https://www.finedge.in/about-us" },
-      { label: "Services", href: "https://www.finedge.in/services" },
-      { label: "Reviews & Ratings", href: "https://www.finedge.in/success-stories" },
-      { label: "Blog", href: "https://www.finedge.in/blog" },
-      { label: "FAQs", href: "https://www.finedge.in/faqs" },
-    ],
+    label: "X",
+    href: "https://x.com/FinEdgeOfficial",
+    bg: "#000000",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
   },
   {
-    heading: "Recognition",
-    links: [
-      { label: "Awards", href: "https://www.finedge.in/awards" },
-      { label: "Media Mentions", href: "https://www.finedge.in/media" },
-      { label: "Industry Recognition", href: "https://www.finedge.in/recognition" },
-      { label: "Partnerships", href: "https://www.finedge.in/partnerships" },
-    ],
+    label: "Facebook",
+    href: "https://www.facebook.com/FinEdgeOfficial/",
+    bg: "#1877F2",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" />
+      </svg>
+    ),
   },
   {
-    heading: "Quick Links",
-    links: [
-      { label: "NRI Investing", href: "https://www.finedge.in/nri-investing" },
-      { label: "Dreams into Action (DiA)", href: "https://www.finedge.in/dreams-into-action" },
-      { label: "SIP Investing", href: "https://www.finedge.in/sip-investing" },
-      { label: "Mutual Funds", href: "https://www.finedge.in/mutual-funds" },
-      { label: "Goal-Based Investing", href: "https://www.finedge.in/goal-based-investing" },
-      { label: "Retirement Planning", href: "https://www.finedge.in/retirement-planning" },
-    ],
+    label: "YouTube",
+    href: "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
+    bg: "#FF0000",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M23.5 6.2a3 3 0 00-2.12-2.12C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.53A3 3 0 00.5 6.2 31.5 31.5 0 000 12a31.5 31.5 0 00.5 5.8 3 3 0 002.12 2.12C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.53a3 3 0 002.12-2.12A31.5 31.5 0 0024 12a31.5 31.5 0 00-.5-5.8zM9.6 15.57V8.43L15.82 12 9.6 15.57z" />
+      </svg>
+    ),
   },
 ];
 
+function ColumnHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/70">
+      {children}
+    </h3>
+  );
+}
+
+function LinkList({ items }: { items: LinkItem[] }) {
+  return (
+    <ul className="mt-5 space-y-3 text-sm">
+      {items.map((item) => (
+        <li key={item.label}>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground/85 transition-colors hover:text-primary"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <footer className="relative overflow-hidden bg-background">
+      {/* subtle FinEdge gradient accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -left-32 h-72 w-72 rounded-full opacity-40 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 -right-32 h-80 w-80 rounded-full opacity-40 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in oklab, #6aa9ff 22%, transparent), transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        {/* Brand + Socials */}
+        <div className="mb-12 flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href="https://www.finedge.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="FinEdge home"
+            className="inline-block transition-opacity hover:opacity-80"
+          >
+            <img
+              src={finedgeLogo.url}
+              alt="FinEdge"
+              className="h-10 w-auto sm:h-11"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+
+          <ul className="flex flex-wrap items-center gap-3">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`FinEdge on ${s.label}`}
+                  title={s.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
+                  style={{ background: s.bg }}
+                >
+                  {s.icon}
+                  <span className="sr-only">{s.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Columns */}
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="font-display text-2xl font-bold tracking-tight text-foreground">
-              Fin<span className="text-primary">Edge</span>
-              <span className="ml-1 align-top text-[0.55rem] text-muted-foreground" aria-hidden>
-                ™
-              </span>
-            </div>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-              A modern intelligent investing ecosystem built on Human Expertise,
-              AI Intelligence, and Technology Infrastructure.
-            </p>
+            <ColumnHeading>Legal</ColumnHeading>
+            <LinkList items={LEGAL} />
+          </div>
+
+          <div>
+            <ColumnHeading>Contact</ColumnHeading>
+            <ul className="mt-5 space-y-3 text-sm">
+              <li>
+                <a
+                  href="https://maps.app.goo.gl/9FSSJXhmfZfqRdAS9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground/85 transition-colors hover:text-primary"
+                >
+                  Plot No. 14, 3rd Floor, Sector 44,
+                  <br />
+                  Gurugram, Haryana 122003
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+911246619500"
+                  className="text-foreground/85 transition-colors hover:text-primary"
+                >
+                  +91 124 6619500
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:info@finedge.in"
+                  className="text-foreground/85 transition-colors hover:text-primary"
+                >
+                  info@finedge.in
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <ColumnHeading>Company</ColumnHeading>
+            <LinkList items={COMPANY} />
+          </div>
+
+          <div>
+            <ColumnHeading>Recognition</ColumnHeading>
+            <LinkList items={RECOGNITION} />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-          {COLUMNS.map((col) => (
-            <div key={col.heading}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/70">
-                {col.heading}
-              </h3>
-              <ul className="mt-5 space-y-3 text-sm">
-                {col.links.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="text-foreground/85 transition-colors hover:text-primary"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        {/* Explore — aligned to columns above */}
+        <div className="mt-12">
+          <ColumnHeading>Explore</ColumnHeading>
+          <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <LinkList items={EXPLORE_COL_1} />
             </div>
-          ))}
+            <div>
+              <LinkList items={EXPLORE_COL_2} />
+            </div>
+            <div>
+              <LinkList items={EXPLORE_COL_3} />
+            </div>
+            <div aria-hidden="true" />
+          </div>
         </div>
 
-        <div className="mt-14 space-y-4 border-t border-border pt-8 text-xs leading-relaxed text-muted-foreground">
+        {/* Compliance */}
+        <div className="mt-14 space-y-3 border-t border-border pt-8 text-center text-xs leading-relaxed text-muted-foreground">
           <p>
-            <span className="font-semibold text-foreground/90">
-              Mutual Fund investments are subject to market risks, read all scheme-related documents carefully.
-            </span>{" "}
-            Past performance is not an indicator of future returns.
+            Mutual Fund investments are subject to market risks, read all scheme-related documents carefully. Past performance is not an indicator of future returns. FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN - 83676 (valid upto 21-10-29 &amp; SIF validity upto 25-08-28) and has held AMFI registration since October 2011. FinEdge &amp; Dreams into Action (DiA) are registered trademarks under Financial Edge Fintech Private Ltd.
           </p>
-          <p>
-            FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with
-            ARN&nbsp;-&nbsp;83676 (valid up to 21-10-26 &amp; SIF validity up to 25-08-28)
-            and has held AMFI registration since October 2011. FinEdge &amp; Dreams
-            into Action (DiA) are registered trademarks under Financial Edge
-            Fintech Private Ltd.
-          </p>
-          <p>All rights are reserved with FinEdge. Copyright © 2023.</p>
+          <p>All rights are reserved with FinEdge. Copyright © 2023</p>
         </div>
       </div>
     </footer>
