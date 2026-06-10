@@ -4231,7 +4231,7 @@ function FivePsFramework() {
 
   return (
     <section ref={sectionRef} id="five-ps" className="scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 py-10 sm:py-14 lg:px-8 lg:py-16">
         {/* Header */}
         <div
           className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
