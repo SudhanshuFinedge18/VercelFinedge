@@ -1974,7 +1974,7 @@ function OperatingModel() {
           </Reveal>
           <Reveal delay={220} className="lg:col-span-5">
             <p className="max-w-md text-pretty text-[0.95rem] font-light leading-relaxed text-muted-foreground lg:text-[1rem]">
-              FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment, bringing better context, stronger structure, deeper insights, and more consistent portfolio guidance.
+              FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
             </p>
           </Reveal>
         </div>
