@@ -500,8 +500,8 @@ function ProblemSection() {
     "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
   ];
 
-  // Much slower than the reference video — each line dwells ~4.2s.
-  const STEP_MS = 4200;
+  // Faster cadence — each line dwells ~2s before advancing.
+  const STEP_MS = 2000;
 
   useEffect(() => {
     if (!started || reduceMotion) return;
@@ -515,56 +515,16 @@ function ProblemSection() {
   // Vertical spacing between stacked lines (in rem-ish px). The stack is
   // translated so the active line sits at the optical center.
   const ROW_PX = 96;
-
-  return (
-    <section
-      ref={sectionRef}
-      aria-label="Why investing still feels difficult"
-      className="relative bg-white"
-    >
-      {/* SEO: full narrative present in DOM from page load */}
-      <div className="sr-only">
-        {lines.map((l, i) => (
-          <p key={i}>{l}</p>
-        ))}
-      </div>
-
-      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
-        <div
-          className="relative mx-auto w-full max-w-5xl"
-          aria-hidden="true"
-          style={{ height: `${ROW_PX * 5}px` }}
-        >
-          {/* Soft top/bottom fade so off-focus lines feel like a slot reel */}
-          <div
-            className="pointer-events-none absolute inset-0 z-10"
-            style={{
-              background:
-                "linear-gradient(to bottom, white 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, white 100%)",
-            }}
-          />
-
-          <div
-            className="absolute left-0 right-0 top-1/2 flex flex-col items-center"
-            style={{
-              transform: `translateY(calc(-50% - ${active * ROW_PX}px))`,
-              transition: reduceMotion
-                ? "none"
-                : "transform 1600ms cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-          >
-            {lines.map((line, i) => {
-              const distance = Math.abs(i - active);
-              const isActive = i === active;
+...
               const opacity = reduceMotion
                 ? 1
                 : isActive
                   ? 1
                   : distance === 1
-                    ? 0.22
+                    ? 0.55
                     : distance === 2
-                      ? 0.1
-                      : 0.04;
+                      ? 0.4
+                      : 0.3;
               return (
                 <p
                   key={i}
@@ -578,10 +538,10 @@ function ProblemSection() {
                     height: `${ROW_PX}px`,
                     opacity,
                     color: isActive ? "var(--color-foreground)" : "var(--color-foreground)",
-                    filter: isActive || reduceMotion ? "none" : "blur(0.4px)",
+                    filter: isActive || reduceMotion ? "none" : "blur(0.2px)",
                     transition: reduceMotion
                       ? "none"
-                      : "opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), filter 1400ms ease-out",
+                      : "opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 700ms ease-out",
                   }}
                 >
                   {line}
