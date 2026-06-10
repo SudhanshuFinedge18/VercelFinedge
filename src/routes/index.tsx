@@ -1556,11 +1556,11 @@ function BionicAIModelSection() {
                 strokeDasharray="4 7"
                 className="bionic-sys-line"
               />
-              {/* Radial spokes from AI core (500,215) to each card centre */}
-              <path d="M 500 215 L 120 215" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 215 L 880 215" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 215 L 292 410" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 215 L 708 410" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              {/* Radial spokes from AI core (500,215) to each of the four cards */}
+              <path d="M 500 215 L 320 240" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 215 L 680 240" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 215 L 320 360" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 215 L 680 360" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
             </svg>
 
             {/* AI core — centered */}
