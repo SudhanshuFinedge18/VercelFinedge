@@ -515,7 +515,47 @@ function ProblemSection() {
   // Vertical spacing between stacked lines (in rem-ish px). The stack is
   // translated so the active line sits at the optical center.
   const ROW_PX = 96;
-...
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Why investing still feels difficult"
+      className="relative bg-white"
+    >
+      {/* SEO: full narrative present in DOM from page load */}
+      <div className="sr-only">
+        {lines.map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
+      </div>
+
+      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
+        <div
+          className="relative mx-auto w-full max-w-5xl"
+          aria-hidden="true"
+          style={{ height: `${ROW_PX * 5}px` }}
+        >
+          {/* Soft top/bottom fade so off-focus lines feel like a slot reel */}
+          <div
+            className="pointer-events-none absolute inset-0 z-10"
+            style={{
+              background:
+                "linear-gradient(to bottom, white 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, white 100%)",
+            }}
+          />
+
+          <div
+            className="absolute left-0 right-0 top-1/2 flex flex-col items-center"
+            style={{
+              transform: `translateY(calc(-50% - ${active * ROW_PX}px))`,
+              transition: reduceMotion
+                ? "none"
+                : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            {lines.map((line, i) => {
+              const distance = Math.abs(i - active);
+              const isActive = i === active;
               const opacity = reduceMotion
                 ? 1
                 : isActive
