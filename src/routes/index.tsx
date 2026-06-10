@@ -4179,46 +4179,6 @@ function FivePsFramework() {
           ))}
         </div>
 
-        {/* Use-case strip with rotating phrase — single line, matches 5P sentence styling */}
-        <div
-          className="mt-14 mx-auto max-w-6xl rounded-2xl border border-border-strong px-6 py-6 sm:px-8 sm:py-7 shadow-sm transition-all duration-700"
-          style={{
-            background:
-              "linear-gradient(90deg, color-mix(in oklab, oklch(0.92 0.08 165) 22%, var(--color-card)) 0%, color-mix(in oklab, oklch(0.88 0.07 290) 18%, var(--color-card)) 50%, color-mix(in oklab, oklch(0.90 0.06 230) 22%, var(--color-card)) 100%)",
-            opacity: inView ? 1 : 0,
-            transform: inView ? "translateY(0)" : "translateY(16px)",
-            transitionDelay: "700ms",
-          }}
-        >
-          <p
-            className="whitespace-nowrap overflow-x-auto text-center text-[15px] sm:text-[17px] leading-[1.6] text-foreground"
-            style={{ perspective: "1200px" }}
-          >
-            From{" "}
-            <span
-              key={rotateIdx}
-              className="fivep-flip-box inline-block align-middle font-semibold"
-              style={{
-                color: "var(--secondary)",
-                background:
-                  "color-mix(in oklab, var(--primary) 22%, transparent)",
-                border:
-                  "1px solid color-mix(in oklab, var(--secondary) 22%, transparent)",
-                borderRadius: "8px",
-                padding: "2px 10px",
-                animation: `fivep-flip-in ${flipMs}ms cubic-bezier(0.22, 1, 0.36, 1) both`,
-                transformOrigin: "center",
-                transformStyle: "preserve-3d",
-              }}
-            >
-              {FIVEP_ROTATE_WORDS[rotateIdx]}
-            </span>
-            , the <span className="font-semibold">5P Framework</span> keeps every investing journey{" "}
-            <span className="font-semibold">structured</span>,{" "}
-            <span className="font-semibold">personalised</span>, and{" "}
-            <span className="font-semibold">goal-led</span>.
-          </p>
-        </div>
 
       </div>
     </section>
