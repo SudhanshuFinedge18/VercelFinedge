@@ -133,7 +133,6 @@ function HomePage() {
         <ProblemSection />
 
         <BionicAIModelSection />
-        <OperatingModel />
         <ValuePropositionStrip />
         <FivePsFramework />
         <RecognitionsMarquee />
@@ -143,6 +142,7 @@ function HomePage() {
         <TrustCredentialsSection />
         
         <FinalCTA />
+        <OperatingModel />
       </main>
       <SiteFooter />
     </div>
