@@ -247,15 +247,8 @@ function FeaturedInStrip() {
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
         </div>
 
-        <div
-          className="featured-in-mask relative mt-6 overflow-hidden rounded-2xl border py-12 sm:py-16 lg:py-20"
-          style={{
-            borderColor: "rgba(20,30,60,0.08)",
-            background:
-              "linear-gradient(90deg, rgba(168,222,232,0.08) 0%, rgba(214,200,255,0.06) 50%, rgba(168,230,207,0.08) 100%)",
-          }}
-        >
-          <div className="featured-in-track flex w-max items-center gap-14 sm:gap-20 lg:gap-28">
+        <div className="featured-in-mask relative mt-6 overflow-hidden py-12 sm:py-16 lg:py-20">
+          <div className="featured-in-track flex w-max items-center gap-16 sm:gap-24 lg:gap-32">
             {items.map((logo, i) => (
               <div
                 key={`${logo.name}-${i}`}
@@ -264,7 +257,7 @@ function FeaturedInStrip() {
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className="h-20 sm:h-28 lg:h-32 w-auto max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+                  className="h-28 sm:h-36 lg:h-44 w-auto max-w-[380px] sm:max-w-[480px] lg:max-w-[560px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
                   loading="lazy"
                   draggable={false}
                 />
