@@ -3570,7 +3570,7 @@ function OutcomePillars() {
 
   return (
     <section className="relative bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             <span className="h-px w-6 bg-foreground/30" /> What this means for you
