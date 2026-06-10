@@ -133,6 +133,7 @@ function HomePage() {
         <ProblemSection />
 
         <BionicAIModelSection />
+        <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
         <RecognitionsMarquee />
