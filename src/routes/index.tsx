@@ -1912,37 +1912,59 @@ function BionicOSIntelCard({
   desc,
   delay,
   index,
+  accent = "green",
 }: {
   Icon: typeof Brain;
   title: string;
   desc: string;
   delay: number;
   index: number;
+  accent?: "green" | "blue" | "lavender";
 }) {
+  const palette = {
+    green: { fg: "#2f6b56", soft: "rgba(63,169,114,0.18)", ring: "rgba(47,107,86,0.22)" },
+    blue: { fg: "#4F6F8F", soft: "rgba(79,111,143,0.18)", ring: "rgba(79,111,143,0.25)" },
+    lavender: { fg: "#5b4f8a", soft: "rgba(139,127,184,0.2)", ring: "rgba(139,127,184,0.3)" },
+  }[accent];
   return (
     <div
-      className="bionic-os-block group relative rounded-[12px] border border-[#0B1220]/10 bg-white/90 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 sm:p-5"
+      className="bionic-os-block group relative overflow-hidden rounded-[14px] border border-[#0B1220]/10 bg-white/92 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 sm:p-5"
       style={{
         animationDelay: `${delay}ms`,
         boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 12px 30px -24px rgba(11,18,32,0.22)",
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 16px 36px -26px rgba(11,30,24,0.28)",
       }}
     >
+      <div
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-[3px]"
+        style={{
+          background: `linear-gradient(180deg, ${palette.fg}, ${palette.fg}33)`,
+        }}
+      />
       <div className="flex items-start gap-3">
         <span
           aria-hidden
-          className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#2f6b56]/25 bg-[#2f6b56]/5 text-[#2f6b56]"
+          className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+          style={{
+            color: palette.fg,
+            background: `linear-gradient(140deg, ${palette.soft}, rgba(255,255,255,0))`,
+            boxShadow: `inset 0 0 0 1px ${palette.ring}`,
+          }}
         >
-          <Icon className="h-3.5 w-3.5" />
+          <Icon className="h-4 w-4" />
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#0B1220]/40">
+            <span
+              className="font-mono text-[10px] font-semibold tracking-[0.14em]"
+              style={{ color: palette.fg }}
+            >
               0{index}
             </span>
-            <span className="h-px w-4 bg-[#0B1220]/12" />
+            <span className="h-px w-4 bg-[#0B1220]/15" />
           </div>
-          <div className="mt-1 font-display text-[0.95rem] font-semibold tracking-tight text-[#0B1220]">
+          <div className="mt-1 font-display text-[0.98rem] font-semibold tracking-tight text-[#0B1220]">
             {title}
           </div>
           <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
