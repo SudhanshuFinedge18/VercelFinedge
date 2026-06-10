@@ -1369,8 +1369,8 @@ function BionicAIModelSection() {
         <div className="relative mx-auto mt-14 max-w-[1080px]">
           {/* Top row — 4 pillars */}
           <div className="relative z-20 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-            {pillars.map((p, i) => (
-              <BionicCleanPillar key={p.key} {...p} delay={320 + i * 110} />
+            {pillars.map(({ key, ...p }, i) => (
+              <BionicCleanPillar key={key} {...p} delay={320 + i * 110} />
             ))}
           </div>
 
