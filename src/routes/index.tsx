@@ -1261,28 +1261,24 @@ function BionicAIModelSection() {
   const intel = [
     {
       key: "analytics",
-      num: "1",
       title: "Analytics & Predictive Intelligence",
       desc: "Detects patterns, trends, business signals, and portfolio-level insights.",
       Icon: BarChart3,
     },
     {
       key: "conversation",
-      num: "2",
       title: "Conversation & Behaviour Intelligence",
       desc: "Analyses transcripts, sentiment, keywords, engagement quality, and relationship signals.",
       Icon: MessageSquare,
     },
     {
       key: "operating",
-      num: "3",
       title: "Operating Brain & Review Intelligence",
       desc: "Strengthens portfolio reviews, communication quality, process adherence, and recommendation logic.",
       Icon: ClipboardCheck,
     },
     {
       key: "communication",
-      num: "4",
       title: "Communication & Content Intelligence",
       desc: "Improves clarity, consistency, brand communication, and contextual output quality.",
       Icon: Send,
@@ -1292,15 +1288,22 @@ function BionicAIModelSection() {
   return (
     <section
       id="bionic-ai-model"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7fbf9] to-white"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
     >
-      {/* Soft radial aura behind the entire ecosystem */}
+      {/* Soft ambient wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
-          className="absolute left-1/2 top-1/2 h-[920px] w-[1200px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90 blur-3xl"
+          className="absolute left-1/2 top-[10%] h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-80 blur-3xl"
           style={{
             background:
-              "radial-gradient(34% 32% at 50% 22%, rgba(63,169,114,0.16) 0%, rgba(63,169,114,0) 70%), radial-gradient(42% 40% at 50% 72%, rgba(47,107,86,0.18) 0%, rgba(47,107,86,0) 72%), radial-gradient(30% 28% at 22% 60%, rgba(79,143,170,0.10) 0%, rgba(79,143,170,0) 72%), radial-gradient(30% 28% at 78% 60%, rgba(139,127,184,0.10) 0%, rgba(139,127,184,0) 72%)",
+              "radial-gradient(50% 50% at 50% 50%, rgba(63,169,114,0.14) 0%, rgba(63,169,114,0) 70%)",
+          }}
+        />
+        <div
+          className="absolute left-1/2 bottom-[6%] h-[440px] w-[760px] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(50% 50% at 50% 50%, rgba(47,107,86,0.12) 0%, rgba(47,107,86,0) 72%)",
           }}
         />
       </div>
@@ -1308,7 +1311,7 @@ function BionicAIModelSection() {
       <div
         ref={stageRef}
         data-active={active ? "true" : "false"}
-        className="bionic-eco-stage relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:pt-24"
+        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:pt-24"
       >
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -1323,225 +1326,156 @@ function BionicAIModelSection() {
             style={{ animationDelay: "220ms" }}
           >
             How human expertise, proprietary platforms, and multi-layered AI work together
-            to improve investor outcomes
+            to improve investor outcomes.
           </p>
         </div>
 
-        {/* Ecosystem diagram */}
-        <div className="relative mx-auto mt-14 w-full max-w-5xl">
-          {/* SVG connectors (behind everything) */}
-          <svg
-            aria-hidden
-            viewBox="0 0 1000 820"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-          >
-            <defs>
-              <linearGradient id="bionicEcoHuman" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#2f6b56" stopOpacity="0.05" />
-                <stop offset="50%" stopColor="#2f6b56" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#2f6b56" stopOpacity="0.05" />
-              </linearGradient>
-              <linearGradient id="bionicEcoHP" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2f6b56" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#4F8FA0" stopOpacity="0.35" />
-              </linearGradient>
-              <linearGradient id="bionicEcoPA" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4F8FA0" stopOpacity="0.40" />
-                <stop offset="100%" stopColor="#8B7FB8" stopOpacity="0.45" />
-              </linearGradient>
-              <radialGradient id="bionicEcoCore" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#3FA972" stopOpacity="0.55" />
-                <stop offset="55%" stopColor="#2f6b56" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#2f6b56" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            {/* Soft core glow */}
-            <circle cx="500" cy="600" r="260" fill="url(#bionicEcoCore)" className="bionic-eco-core-glow" />
-
-            {/* Human relationship arc — Client (top-left) ↔ Investment Manager (top-right) */}
-            <path
-              d="M 230 110 Q 500 -10 770 110"
-              fill="none"
-              stroke="url(#bionicEcoHuman)"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="3 6"
-              className="bionic-eco-arc bionic-eco-arc-human"
-            />
-
-            {/* Human → Platform connectors */}
-            <path
-              d="M 230 150 C 230 260, 320 320, 360 360"
-              fill="none"
-              stroke="url(#bionicEcoHP)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="bionic-eco-arc bionic-eco-arc-hp1"
-            />
-            <path
-              d="M 770 150 C 770 260, 680 320, 640 360"
-              fill="none"
-              stroke="url(#bionicEcoHP)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="bionic-eco-arc bionic-eco-arc-hp2"
-            />
-
-            {/* Platform → AI core */}
-            <path
-              d="M 360 460 C 380 540, 440 580, 500 590"
-              fill="none"
-              stroke="url(#bionicEcoPA)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="bionic-eco-arc bionic-eco-arc-pa1"
-            />
-            <path
-              d="M 640 460 C 620 540, 560 580, 500 590"
-              fill="none"
-              stroke="url(#bionicEcoPA)"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              className="bionic-eco-arc bionic-eco-arc-pa2"
-            />
-          </svg>
-
-          {/* Layout grid — positions use percentage placement on a relative stage */}
-          <div className="relative h-[760px] sm:h-[780px] lg:h-[820px]">
-            {/* ── HUMAN: Client (top-left) ── */}
-            <div
-              className="bionic-eco-fade absolute left-0 top-0 w-[44%] sm:w-[38%] lg:w-[34%]"
-              style={{ animationDelay: "320ms" }}
-            >
-              <BionicEcoNode
+        {/* ── LAYER 1: Human Relationship ── */}
+        <div className="relative mx-auto mt-16 max-w-3xl">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-[1fr_auto_1fr] sm:gap-5">
+            <div className="bionic-eco-fade" style={{ animationDelay: "360ms" }}>
+              <BionicRelationshipCard
                 title="Client"
-                desc="Goals, values, and aspirations"
+                desc="Goals, values and aspirations"
                 Icon={Users}
-                accent="#2f6b56"
-                soft="rgba(63,169,114,0.18)"
-                ring="rgba(47,107,86,0.22)"
-                size="lg"
-                align="left"
-              />
-            </div>
-
-            {/* ── HUMAN: Investment Manager (top-right) ── */}
-            <div
-              className="bionic-eco-fade absolute right-0 top-0 w-[44%] sm:w-[38%] lg:w-[34%]"
-              style={{ animationDelay: "420ms" }}
-            >
-              <BionicEcoNode
-                title="Investment Manager"
-                desc="Expertise, judgment, and stewardship"
-                Icon={UserCheck}
-                accent="#2f6b56"
-                soft="rgba(63,169,114,0.18)"
-                ring="rgba(47,107,86,0.22)"
-                size="lg"
                 align="right"
               />
             </div>
 
-            {/* ── PLATFORM bridge: DiA + Advisor Central ── */}
+            {/* Connector ↔ */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[230px] w-[88%] max-w-[640px] -translate-x-1/2 sm:top-[250px] lg:top-[270px]"
-              style={{ animationDelay: "640ms" }}
+              className="bionic-eco-fade hidden flex-col items-center justify-center sm:flex"
+              style={{ animationDelay: "520ms" }}
+              aria-hidden
             >
-              <div
-                className="relative overflow-hidden rounded-[22px] border border-[#4F8FA0]/20 bg-white/75 px-4 py-4 backdrop-blur-xl sm:px-6 sm:py-5"
-                style={{
-                  boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 26px 60px -36px rgba(11,30,24,0.30), 0 2px 8px -4px rgba(79,143,170,0.10)",
-                }}
-              >
+              <div className="relative h-px w-16 overflow-hidden">
                 <div
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-[2px]"
+                  className="h-px w-full"
                   style={{
                     background:
-                      "linear-gradient(90deg, transparent, rgba(79,143,170,0.55), transparent)",
+                      "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.55) 50%, rgba(47,107,86,0) 100%)",
                   }}
                 />
-                <div className="grid grid-cols-2 gap-3 sm:gap-5">
-                  <BionicEcoNode
-                    title="Dreams into Action (DiA)"
-                    Icon={Sparkles}
-                    accent="#2f6b56"
-                    soft="rgba(63,169,114,0.16)"
-                    ring="rgba(47,107,86,0.20)"
-                    size="md"
-                    flat
-                  />
-                  <BionicEcoNode
-                    title="Advisor Central"
-                    Icon={MonitorSmartphone}
-                    accent="#4F8FA0"
-                    soft="rgba(79,143,170,0.16)"
-                    ring="rgba(79,143,170,0.22)"
-                    size="md"
-                    flat
-                  />
-                </div>
-                <p className="mt-3.5 text-center text-[0.82rem] leading-relaxed text-muted-foreground sm:text-[0.86rem]">
-                  Our proprietary engagement and relationship platforms capture context,
-                  structure information, and enable collaborative decision-making.
-                </p>
+              </div>
+              <div
+                className="mt-2 flex h-7 w-7 items-center justify-center rounded-full border bg-white"
+                style={{ borderColor: "rgba(47,107,86,0.25)" }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2f6b56" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 7l-3 3 3 3" />
+                  <path d="M17 17l3-3-3-3" />
+                  <path d="M4 10h16" />
+                </svg>
+              </div>
+              <div className="mt-2 h-px w-16 overflow-hidden">
+                <div
+                  className="h-px w-full"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.55) 50%, rgba(47,107,86,0) 100%)",
+                  }}
+                />
               </div>
             </div>
 
-            {/* ── AI CORE (lower middle) ── */}
+            <div className="bionic-eco-fade" style={{ animationDelay: "440ms" }}>
+              <BionicRelationshipCard
+                title="Investment Manager"
+                desc="Expertise, judgement and stewardship"
+                Icon={UserCheck}
+                align="left"
+              />
+            </div>
+          </div>
+
+          {/* Vertical thread down to Platform layer */}
+          <div
+            aria-hidden
+            className="bionic-eco-thread mx-auto mt-8 h-10 w-px"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
+            }}
+          />
+        </div>
+
+        {/* ── LAYER 2: Platform ── */}
+        <div className="relative mx-auto mt-2 max-w-3xl">
+          <div
+            className="bionic-eco-fade relative overflow-hidden rounded-[22px] border bg-white/75 px-5 py-6 backdrop-blur-xl sm:px-8 sm:py-7"
+            style={{
+              animationDelay: "660ms",
+              borderColor: "rgba(47,107,86,0.18)",
+              boxShadow:
+                "0 1px 0 rgba(255,255,255,0.95) inset, 0 30px 70px -40px rgba(11,30,24,0.30), 0 2px 8px -4px rgba(47,107,86,0.10)",
+            }}
+          >
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[500px] -translate-x-1/2 sm:top-[510px] lg:top-[520px]"
-              style={{ animationDelay: "880ms" }}
-            >
-              <div className="relative">
-                {/* halo */}
-                <div
-                  aria-hidden
-                  className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-                  style={{
-                    background:
-                      "radial-gradient(closest-side, rgba(63,169,114,0.30), rgba(63,169,114,0) 70%)",
-                  }}
-                />
-                <div
-                  aria-hidden
-                  className="absolute left-1/2 top-1/2 h-[170px] w-[170px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
-                  style={{ borderColor: "rgba(47,107,86,0.18)" }}
-                />
-                {/* core orb */}
-                <div
-                  className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full sm:h-[130px] sm:w-[130px]"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 38%, #cfe9d9 68%, #2f6b56 100%)",
-                    boxShadow:
-                      "inset 0 2px 6px rgba(255,255,255,0.9), inset 0 -16px 24px rgba(11,30,24,0.18), 0 30px 60px -28px rgba(47,107,86,0.55), 0 0 0 1px rgba(47,107,86,0.18)",
-                  }}
-                >
-                  <div className="flex flex-col items-center text-center">
-                    <Brain className="h-[22px] w-[22px] text-[#2f6b56]" />
-                    <span className="mt-1 font-display text-[1.05rem] font-semibold tracking-tight text-[#0B1220]">
-                      AI
-                    </span>
-                  </div>
-                </div>
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, rgba(47,107,86,0.55), transparent)",
+              }}
+            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+              <BionicPlatformCard title="Dreams into Action (DiA)" Icon={Sparkles} />
+              <BionicPlatformCard title="Advisor Central" Icon={MonitorSmartphone} />
+            </div>
+            <p className="mx-auto mt-5 max-w-2xl text-center text-[0.88rem] leading-relaxed text-muted-foreground sm:text-[0.92rem]">
+              Our proprietary engagement and relationship platforms capture context,
+              structure information, and enable collaborative decision-making.
+            </p>
+          </div>
+
+          {/* Vertical thread down to AI layer */}
+          <div
+            aria-hidden
+            className="bionic-eco-thread mx-auto mt-8 h-10 w-px"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
+            }}
+          />
+        </div>
+
+        {/* ── LAYER 3: AI Intelligence ── */}
+        <div className="relative mx-auto mt-2 max-w-5xl">
+          {/* Subtle AI node */}
+          <div className="bionic-eco-fade flex justify-center" style={{ animationDelay: "880ms" }}>
+            <div className="relative">
+              <div
+                aria-hidden
+                className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[140px] w-[140px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(closest-side, rgba(63,169,114,0.30), rgba(63,169,114,0) 70%)",
+                }}
+              />
+              <div
+                className="relative flex h-[64px] w-[64px] items-center justify-center rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
+                  boxShadow:
+                    "inset 0 1px 4px rgba(255,255,255,0.9), inset 0 -8px 14px rgba(11,30,24,0.18), 0 18px 36px -18px rgba(47,107,86,0.55), 0 0 0 1px rgba(47,107,86,0.22)",
+                }}
+              >
+                <Brain className="h-5 w-5 text-white" />
               </div>
             </div>
           </div>
 
-          {/* ── INTELLIGENCE MODULES (below the diagram, 4-up grid) ── */}
-          <div className="relative -mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {intel.map((n, i) => (
               <div
                 key={n.key}
-                className="bionic-eco-fade group relative overflow-hidden rounded-2xl border border-[#0B1220]/8 bg-white/85 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/25"
+                className="bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
                 style={{
                   animationDelay: `${1040 + i * 110}ms`,
+                  borderColor: "rgba(11,18,32,0.08)",
                   boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.24)",
+                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
                 }}
               >
                 <div
@@ -1549,36 +1483,27 @@ function BionicAIModelSection() {
                   className="absolute inset-x-0 top-0 h-[2px]"
                   style={{
                     background:
-                      "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.55), rgba(47,107,86,0))",
+                      "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
                   }}
                 />
-                <div className="flex items-start gap-3">
-                  <span
-                    aria-hidden
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                    style={{
-                      color: "#2f6b56",
-                      background:
-                        "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-                      boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.20)",
-                    }}
-                  >
-                    <n.Icon className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-[0.78rem] font-semibold text-[#2f6b56]">
-                        {n.num}.
-                      </span>
-                      <h3 className="font-display text-[0.95rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
-                        {n.title}
-                      </h3>
-                    </div>
-                    <p className="mt-2 text-[0.82rem] leading-relaxed text-muted-foreground">
-                      {n.desc}
-                    </p>
-                  </div>
-                </div>
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 items-center justify-center rounded-lg"
+                  style={{
+                    color: "#2f6b56",
+                    background:
+                      "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
+                    boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+                  }}
+                >
+                  <n.Icon className="h-4 w-4" />
+                </span>
+                <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+                  {n.title}
+                </h3>
+                <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
+                  {n.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -1592,33 +1517,23 @@ function BionicAIModelSection() {
         }
         @keyframes bionicEcoFade { to { opacity: 1; transform: translateY(0); } }
 
-        .bionic-eco-arc { stroke-dasharray: 600; stroke-dashoffset: 600; opacity: 0; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-arc-human { animation: bionicEcoDraw 1200ms cubic-bezier(0.22,1,0.36,1) 520ms forwards; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-arc-hp1   { animation: bionicEcoDraw 1100ms cubic-bezier(0.22,1,0.36,1) 760ms forwards; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-arc-hp2   { animation: bionicEcoDraw 1100ms cubic-bezier(0.22,1,0.36,1) 820ms forwards; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-arc-pa1   { animation: bionicEcoDraw 1100ms cubic-bezier(0.22,1,0.36,1) 1000ms forwards; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-arc-pa2   { animation: bionicEcoDraw 1100ms cubic-bezier(0.22,1,0.36,1) 1060ms forwards; }
-        @keyframes bionicEcoDraw { to { stroke-dashoffset: 0; opacity: 1; } }
-
-        .bionic-eco-core-glow { opacity: 0; }
-        .bionic-eco-stage[data-active="true"] .bionic-eco-core-glow {
-          animation: bionicEcoCoreIn 1400ms ease-out 700ms forwards, bionicEcoCoreBreathe 7s ease-in-out 2.1s infinite;
+        .bionic-eco-thread { transform: scaleY(0); transform-origin: top; opacity: 0; }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-thread {
+          animation: bionicEcoThread 700ms cubic-bezier(0.22,1,0.36,1) 600ms forwards;
         }
-        @keyframes bionicEcoCoreIn { to { opacity: 1; } }
-        @keyframes bionicEcoCoreBreathe { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+        @keyframes bionicEcoThread { to { transform: scaleY(1); opacity: 1; } }
 
         .bionic-eco-core-pulse { animation: bionicEcoHalo 5.5s ease-in-out infinite; }
         @keyframes bionicEcoHalo {
           0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.75; }
-          50%      { transform: translate(-50%,-50%) scale(1.07); opacity: 1; }
+          50%      { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .bionic-eco-fade, .bionic-eco-arc, .bionic-eco-core-glow, .bionic-eco-core-pulse {
+          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
-            stroke-dashoffset: 0 !important;
           }
         }
       `}</style>
@@ -1626,74 +1541,95 @@ function BionicAIModelSection() {
   );
 }
 
-function BionicEcoNode({
+function BionicRelationshipCard({
   title,
   desc,
   Icon,
-  accent,
-  soft,
-  ring,
-  size,
   align,
-  flat,
 }: {
   title: string;
-  desc?: string;
+  desc: string;
   Icon: typeof Brain;
-  accent: string;
-  soft: string;
-  ring: string;
-  size: "lg" | "md";
-  align?: "left" | "right" | "center";
-  flat?: boolean;
+  align: "left" | "right";
 }) {
-  const isLg = size === "lg";
-  const justify =
-    align === "right" ? "flex-row-reverse text-right" : "flex-row text-left";
+  const isRight = align === "right";
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border ${
-        flat ? "border-[#0B1220]/6 bg-white/70" : "border-[#0B1220]/8 bg-white/90"
-      } px-4 py-3.5 backdrop-blur-md sm:px-5 sm:py-4`}
+      className="relative h-full overflow-hidden rounded-2xl border bg-white/90 px-5 py-5 backdrop-blur-md sm:px-6 sm:py-6"
       style={{
-        boxShadow: flat
-          ? "0 1px 0 rgba(255,255,255,0.9) inset, 0 10px 24px -22px rgba(11,30,24,0.20)"
-          : "0 1px 0 rgba(255,255,255,0.95) inset, 0 26px 56px -32px rgba(11,30,24,0.32), 0 2px 6px -4px " +
-            ring,
+        borderColor: "rgba(47,107,86,0.18)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 26px 56px -32px rgba(11,30,24,0.30), 0 2px 6px -4px rgba(47,107,86,0.10)",
       }}
     >
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-[2px]"
-        style={{ background: `linear-gradient(90deg, ${accent}00, ${accent}aa, ${accent}00)` }}
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, rgba(47,107,86,0.55), transparent)",
+        }}
       />
-      <div className={`flex items-center gap-3 ${justify}`}>
+      <div
+        className={`flex items-center gap-4 ${
+          isRight ? "flex-row-reverse text-right sm:text-right" : "text-left"
+        }`}
+      >
         <span
           aria-hidden
-          className="flex shrink-0 items-center justify-center rounded-xl"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
           style={{
-            color: accent,
-            background: `linear-gradient(140deg, ${soft}, rgba(255,255,255,0))`,
-            boxShadow: `inset 0 0 0 1px ${ring}`,
-            width: isLg ? "2.6rem" : "2.2rem",
-            height: isLg ? "2.6rem" : "2.2rem",
+            color: "#2f6b56",
+            background:
+              "linear-gradient(140deg, rgba(63,169,114,0.18), rgba(255,255,255,0))",
+            boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
           }}
         >
-          <Icon className={isLg ? "h-[18px] w-[18px]" : "h-[15px] w-[15px]"} />
+          <Icon className="h-[18px] w-[18px]" />
         </span>
         <div className="min-w-0 flex-1">
-          <div
-            className="font-display font-semibold leading-tight tracking-tight text-[#0B1220]"
-            style={{ fontSize: isLg ? "1.05rem" : "0.98rem" }}
-          >
+          <div className="font-display text-[1.05rem] font-semibold leading-tight tracking-tight text-[#0B1220] sm:text-[1.12rem]">
             {title}
           </div>
-          {desc ? (
-            <div className="mt-1 text-[0.78rem] leading-snug text-muted-foreground sm:text-[0.82rem]">
-              {desc}
-            </div>
-          ) : null}
+          <div className="mt-1 text-[0.84rem] leading-snug text-muted-foreground sm:text-[0.88rem]">
+            {desc}
+          </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function BionicPlatformCard({
+  title,
+  Icon,
+}: {
+  title: string;
+  Icon: typeof Brain;
+}) {
+  return (
+    <div
+      className="relative flex items-center gap-3 rounded-xl border bg-white/85 px-4 py-3.5 backdrop-blur-md sm:px-5 sm:py-4"
+      style={{
+        borderColor: "rgba(47,107,86,0.16)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.9) inset, 0 12px 28px -22px rgba(11,30,24,0.22)",
+      }}
+    >
+      <span
+        aria-hidden
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+        style={{
+          color: "#2f6b56",
+          background:
+            "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
+          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.20)",
+        }}
+      >
+        <Icon className="h-4 w-4" />
+      </span>
+      <div className="font-display text-[0.98rem] font-semibold leading-tight tracking-tight text-[#0B1220] sm:text-[1.02rem]">
+        {title}
       </div>
     </div>
   );
