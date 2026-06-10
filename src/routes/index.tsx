@@ -1364,23 +1364,53 @@ function BionicAIModelSection() {
           </svg>
 
           <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-32 sm:gap-y-10">
+            {/* Luminous human-relationship bridge (Client ↔ Investment Manager) */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-[58px] hidden h-[44px] w-[58%] -translate-x-1/2 sm:block"
+            >
+              <div
+                className="absolute inset-0 rounded-full bionic-human-bridge-glow"
+                style={{
+                  background:
+                    "radial-gradient(60% 100% at 50% 50%, rgba(201,169,106,0.22) 0%, rgba(63,169,114,0.16) 45%, rgba(63,169,114,0) 75%)",
+                  filter: "blur(6px)",
+                }}
+              />
+              <div
+                className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.55) 25%, rgba(201,169,106,0.7) 50%, rgba(63,169,114,0.55) 75%, rgba(63,169,114,0) 100%)",
+                }}
+              />
+              <div className="bionic-human-bridge-pulse absolute top-1/2 h-[6px] w-[6px] -translate-y-1/2 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,244,214,0.95) 0%, rgba(201,169,106,0.7) 45%, rgba(63,169,114,0) 80%)",
+                  boxShadow: "0 0 12px rgba(201,169,106,0.7), 0 0 24px rgba(63,169,114,0.35)",
+                }}
+              />
+            </div>
             {/* Client */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
+            <div className="bionic-eco-fade relative" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Client"
                 desc="Goals, values, aspirations"
-                accent="#3fa972"
+                accent="#4fa86a"
+                variant="human"
               />
             </div>
             {/* Investment Manager */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "440ms" }}>
+            <div className="bionic-eco-fade relative" style={{ animationDelay: "440ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Investment Manager"
                 desc="Expertise, judgement, and stewardship"
-                accent="#3fa972"
+                accent="#4fa86a"
                 align="right"
+                variant="human"
               />
             </div>
             {/* DiA */}
