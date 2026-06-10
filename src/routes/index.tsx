@@ -1593,7 +1593,7 @@ function BionicIntelCard({
       />
       <span
         aria-hidden
-        className="flex h-9 w-9 items-center justify-center rounded-lg"
+        className={`flex items-center justify-center rounded-lg ${compact ? "h-8 w-8" : "h-9 w-9"}`}
         style={{
           color: "#2f6b56",
           background:
@@ -1601,12 +1601,12 @@ function BionicIntelCard({
           boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
         }}
       >
-        <n.Icon className="h-4 w-4" />
+        <n.Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
       </span>
-      <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+      <h3 className={`font-display font-semibold leading-snug tracking-tight text-[#0B1220] ${compact ? "mt-3 text-[0.88rem]" : "mt-4 text-[0.98rem]"}`}>
         {n.title}
       </h3>
-      <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
+      <p className={`leading-relaxed text-muted-foreground ${compact ? "mt-1.5 text-[0.78rem]" : "mt-2 text-[0.84rem]"}`}>
         {n.desc}
       </p>
     </div>
