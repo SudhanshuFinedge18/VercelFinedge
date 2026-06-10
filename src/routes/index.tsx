@@ -1329,147 +1329,90 @@ function BionicAIModelSection() {
           </p>
         </div>
 
-        {/* ── TOP CONNECTED SYSTEM ── */}
-        <div className="relative mx-auto mt-14 max-w-5xl">
-          {/* Connector SVG */}
-          <svg
-            aria-hidden
-            className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
-            viewBox="0 0 1000 480"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="bionicSysLine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
-                <stop offset="50%" stopColor="rgba(47,107,86,0.55)" />
-                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-              </linearGradient>
-              <linearGradient id="bionicSysVert" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(47,107,86,0)" />
-                <stop offset="50%" stopColor="rgba(47,107,86,0.45)" />
-                <stop offset="100%" stopColor="rgba(47,107,86,0)" />
-              </linearGradient>
-            </defs>
-            {/* horizontal top: client <-> investment manager */}
-            <path d="M 220 90 Q 500 30 780 90" fill="none" stroke="url(#bionicSysLine)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* horizontal bottom: DiA <-> Advisor Central */}
-            <path d="M 220 390 Q 500 450 780 390" fill="none" stroke="url(#bionicSysLine)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* verticals */}
-            <path d="M 220 130 L 220 350" fill="none" stroke="url(#bionicSysVert)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            <path d="M 780 130 L 780 350" fill="none" stroke="url(#bionicSysVert)" strokeWidth="1.2" strokeDasharray="4 6" className="bionic-sys-line" />
-            {/* diagonals through center */}
-            <path d="M 260 130 L 740 350" fill="none" stroke="url(#bionicSysLine)" strokeWidth="0.8" strokeDasharray="3 6" className="bionic-sys-line" opacity="0.6" />
-            <path d="M 740 130 L 260 350" fill="none" stroke="url(#bionicSysLine)" strokeWidth="0.8" strokeDasharray="3 6" className="bionic-sys-line" opacity="0.6" />
-          </svg>
-
-          <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-32 sm:gap-y-10">
-            {/* Client */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
-              <BionicSysCard
-                eyebrow="Human Relationship"
-                title="Client"
-                desc="Goals, values, aspirations"
-                accent="#3fa972"
-              />
-            </div>
-            {/* Investment Manager */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "440ms" }}>
-              <BionicSysCard
-                eyebrow="Human Relationship"
-                title="Investment Manager"
-                desc="Expertise, judgement, and stewardship"
-                accent="#3fa972"
-                align="right"
-              />
-            </div>
-            {/* DiA */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "580ms" }}>
-              <BionicSysCard
-                eyebrow="Proprietary Platform"
-                title="Dreams into Action (DiA)"
-                desc="Our proprietary engagement platform captures client goals, financial context, and enables collaborative decision-making."
-                accent="#5fb6a8"
-              />
-            </div>
-            {/* Advisor Central */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "700ms" }}>
-              <BionicSysCard
-                eyebrow="Proprietary Platform"
-                title="Advisor Central"
-                desc="Our proprietary relationship platform captures client context, review workflows, engagement triggers, and continuity."
-                accent="#5fb6a8"
-                align="right"
-              />
-            </div>
-          </div>
-
-          {/* Vertical thread to AI hub */}
-          <div
-            aria-hidden
-            className="bionic-eco-thread mx-auto mt-10 h-12 w-px"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-            }}
-          />
-        </div>
-
-        {/* ── AI INTELLIGENCE LAYER HUB (compact diamond) ── */}
-        <div className="relative mx-auto mt-2 max-w-5xl">
-          {/* Mobile: stacked core + cards */}
+        {/* ── ORBIT: Client / IM / DiA / Advisor Central around AI core ── */}
+        <div className="relative mx-auto mt-12 max-w-5xl">
+          {/* Mobile: stacked */}
           <div className="sm:hidden">
-            <BionicAICore />
+            <div className="flex justify-center">
+              <BionicAICore />
+            </div>
             <div className="mt-6 flex flex-col gap-4">
-              {intel.map((n, i) => (
-                <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
-              ))}
+              <BionicSysCard eyebrow="Human Relationship"  title="Client"                 desc="Goals, values, aspirations" accent="#3fa972" />
+              <BionicSysCard eyebrow="Human Relationship"  title="Investment Manager"     desc="Expertise, judgement, and stewardship" accent="#3fa972" />
+              <BionicSysCard eyebrow="Proprietary Platform" title="Dreams into Action (DiA)" desc="Our proprietary engagement platform captures client goals, financial context, and enables collaborative decision-making." accent="#5fb6a8" />
+              <BionicSysCard eyebrow="Proprietary Platform" title="Advisor Central"       desc="Our proprietary relationship platform captures client context, review workflows, engagement triggers, and continuity." accent="#5fb6a8" />
             </div>
           </div>
 
-          {/* Desktop: AI core centred with cards flanking + below */}
-          <div className="relative hidden sm:block" style={{ height: 420 }}>
+          {/* Desktop: orbit */}
+          <div className="relative hidden sm:block" style={{ height: 520 }}>
             <svg
               aria-hidden
               className="pointer-events-none absolute inset-0 h-full w-full"
-              viewBox="0 0 1000 420"
+              viewBox="0 0 1000 520"
               preserveAspectRatio="none"
             >
               <defs>
-                <radialGradient id="bionicArcLine" cx="0.5" cy="0.5" r="0.7">
+                <radialGradient id="bionicOrbitLine" cx="0.5" cy="0.5" r="0.7">
                   <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
                   <stop offset="100%" stopColor="rgba(47,107,86,0)" />
                 </radialGradient>
               </defs>
-              {/* Subtle connectors from orb centre (500, 110) to each card */}
-              <path d="M 410 110 C 370 110 330 110 290 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 590 110 C 630 110 670 110 710 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 170 C 460 240 400 290 340 330" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 170 C 540 240 600 290 660 330" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              {/* Faint orbital ring */}
+              <ellipse
+                cx="500" cy="260" rx="380" ry="200"
+                fill="none"
+                stroke="rgba(47,107,86,0.18)"
+                strokeWidth="1"
+                strokeDasharray="2 8"
+                className="bionic-sys-line"
+              />
+              {/* Subtle connectors from core (500,260) to each card */}
+              <path d="M 440 220 C 380 200 320 180 250 160"  fill="none" stroke="url(#bionicOrbitLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 560 220 C 620 200 680 180 750 160"  fill="none" stroke="url(#bionicOrbitLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 440 300 C 380 330 320 360 250 400"  fill="none" stroke="url(#bionicOrbitLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 560 300 C 620 330 680 360 750 400"  fill="none" stroke="url(#bionicOrbitLine)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
             </svg>
 
-            {/* AI core — top row, centred horizontally */}
+            {/* AI core — centred */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
-              style={{ animationDelay: "860ms" }}
+              className="bionic-eco-fade absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
+              style={{ animationDelay: "320ms" }}
             >
               <BionicAICore />
             </div>
 
-            {/* Top row: Analytics left, Conversation right */}
-            <div className="absolute left-[1%] top-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[0]} delay={1040} compact />
+            {/* Top-left: Client */}
+            <div className="bionic-eco-fade absolute left-[1%] top-[6%] w-[280px] lg:w-[300px]" style={{ animationDelay: "440ms" }}>
+              <BionicSysCard eyebrow="Human Relationship" title="Client" desc="Goals, values, aspirations" accent="#3fa972" />
             </div>
-            <div className="absolute right-[1%] top-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[1]} delay={1150} compact />
+            {/* Top-right: Investment Manager */}
+            <div className="bionic-eco-fade absolute right-[1%] top-[6%] w-[280px] lg:w-[300px]" style={{ animationDelay: "560ms" }}>
+              <BionicSysCard eyebrow="Human Relationship" title="Investment Manager" desc="Expertise, judgement, and stewardship" accent="#3fa972" align="right" />
             </div>
+            {/* Bottom-left: DiA */}
+            <div className="bionic-eco-fade absolute left-[1%] bottom-0 w-[300px] lg:w-[320px]" style={{ animationDelay: "700ms" }}>
+              <BionicSysCard eyebrow="Proprietary Platform" title="Dreams into Action (DiA)" desc="Our proprietary engagement platform captures client goals, financial context, and enables collaborative decision-making." accent="#5fb6a8" />
+            </div>
+            {/* Bottom-right: Advisor Central */}
+            <div className="bionic-eco-fade absolute right-[1%] bottom-0 w-[300px] lg:w-[320px]" style={{ animationDelay: "820ms" }}>
+              <BionicSysCard eyebrow="Proprietary Platform" title="Advisor Central" desc="Our proprietary relationship platform captures client context, review workflows, engagement triggers, and continuity." accent="#5fb6a8" align="right" />
+            </div>
+          </div>
+        </div>
 
-            {/* Bottom row */}
-            <div className="absolute left-[10%] bottom-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[2]} delay={1260} compact />
+        {/* ── AI INTELLIGENCE LAYER — supporting cards row ── */}
+        <div className="relative mx-auto mt-12 max-w-5xl">
+          <div className="bionic-eco-fade mb-6 text-center" style={{ animationDelay: "900ms" }}>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#2f6b56]/15 bg-white/70 px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-[#2f6b56] backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3fa972]" />
+              AI Intelligence Layer
             </div>
-            <div className="absolute right-[10%] bottom-0 w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[3]} delay={1370} compact />
-            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {intel.map((n, i) => (
+              <BionicIntelCard key={n.key} n={n} delay={1000 + i * 110} compact />
+            ))}
           </div>
         </div>
       </div>
