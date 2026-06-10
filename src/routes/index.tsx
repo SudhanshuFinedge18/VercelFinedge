@@ -1414,9 +1414,10 @@ function BionicAIModelSection() {
           />
         </div>
 
-        {/* ── AI INTELLIGENCE LAYER HUB ── */}
+        {/* ── AI INTELLIGENCE LAYER HUB (arc layout) ── */}
         <div className="relative mx-auto mt-2 max-w-5xl">
-          <div className="bionic-eco-fade flex flex-col items-center" style={{ animationDelay: "860ms" }}>
+          {/* AI core at top centre */}
+          <div className="bionic-eco-fade relative z-10 flex flex-col items-center" style={{ animationDelay: "860ms" }}>
             <div className="relative">
               <div
                 aria-hidden
@@ -1455,58 +1456,85 @@ function BionicAIModelSection() {
                 </div>
               </div>
             </div>
-            {/* thread down to cards */}
-            <div
-              aria-hidden
-              className="bionic-eco-thread mt-8 h-10 w-px"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-              }}
-            />
           </div>
 
+          {/* Arc orbit: 4 cards around the AI core */}
+          <div className="relative mt-6 sm:mt-8">
+            {/* Curved connector lines from orb (top centre) to each card */}
+            <svg
+              aria-hidden
+              className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
+              viewBox="0 0 1000 360"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="bionicArcLine" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stopColor="rgba(47,107,86,0.55)" />
+                  <stop offset="100%" stopColor="rgba(47,107,86,0)" />
+                </linearGradient>
+              </defs>
+              {/* to Analytics (top-left) */}
+              <path d="M 500 0 C 380 30 260 70 180 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+              {/* to Conversation (top-right) */}
+              <path d="M 500 0 C 620 30 740 70 820 110" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+              {/* to Operating (bottom-left) */}
+              <path d="M 500 0 C 420 120 320 200 220 280" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+              {/* to Communication (bottom-right) */}
+              <path d="M 500 0 C 580 120 680 200 780 280" fill="none" stroke="url(#bionicArcLine)" strokeWidth="1.1" strokeDasharray="4 6" className="bionic-sys-line" />
+            </svg>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-            {intel.map((n, i) => (
-              <div
-                key={n.key}
-                className="bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
-                style={{
-                  animationDelay: `${1040 + i * 110}ms`,
-                  borderColor: "rgba(11,18,32,0.08)",
-                  boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
-                }}
-              >
-                <div
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-[2px]"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
-                  }}
-                />
-                <span
-                  aria-hidden
-                  className="flex h-9 w-9 items-center justify-center rounded-lg"
-                  style={{
-                    color: "#2f6b56",
-                    background:
-                      "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-                    boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
-                  }}
-                >
-                  <n.Icon className="h-4 w-4" />
-                </span>
-                <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
-                  {n.title}
-                </h3>
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
-                  {n.desc}
-                </p>
-              </div>
-            ))}
+            <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-6 lg:gap-x-24">
+              {intel.map((n, i) => {
+                // 0: top-left, 1: top-right, 2: bottom-left, 3: bottom-right
+                const offsetClass =
+                  i === 0
+                    ? "sm:-translate-y-2 sm:-mr-2"
+                    : i === 1
+                    ? "sm:-translate-y-2 sm:-ml-2"
+                    : i === 2
+                    ? "sm:translate-y-2 sm:-mr-2"
+                    : "sm:translate-y-2 sm:-ml-2";
+                return (
+                  <div
+                    key={n.key}
+                    className={`bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${offsetClass}`}
+                    style={{
+                      animationDelay: `${1040 + i * 110}ms`,
+                      borderColor: "rgba(11,18,32,0.08)",
+                      boxShadow:
+                        "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
+                    }}
+                  >
+                    <div
+                      aria-hidden
+                      className="absolute inset-x-0 top-0 h-[2px]"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
+                      }}
+                    />
+                    <span
+                      aria-hidden
+                      className="flex h-9 w-9 items-center justify-center rounded-lg"
+                      style={{
+                        color: "#2f6b56",
+                        background:
+                          "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
+                        boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+                      }}
+                    >
+                      <n.Icon className="h-4 w-4" />
+                    </span>
+                    <h3 className="mt-4 font-display text-[0.98rem] font-semibold leading-snug tracking-tight text-[#0B1220]">
+                      {n.title}
+                    </h3>
+                    <p className="mt-2 text-[0.84rem] leading-relaxed text-muted-foreground">
+                      {n.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
