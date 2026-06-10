@@ -1398,7 +1398,7 @@ function BionicAIModelSection() {
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Client"
-                desc="Goals, values, aspirations"
+                desc="Goals, values and aspirations"
                 accent="#3fa972"
               />
             </div>
@@ -1407,7 +1407,7 @@ function BionicAIModelSection() {
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Investment Manager"
-                desc="Expertise, judgement, and stewardship"
+                desc="Expertise, judgement and stewardship"
                 accent="#3fa972"
                 align="right"
               />
@@ -1417,7 +1417,6 @@ function BionicAIModelSection() {
               <BionicSysCard
                 eyebrow="Proprietary Platform"
                 title="Dreams into Action (DiA)"
-                desc="Our proprietary engagement platform captures client goals, financial context, and enables collaborative decision-making."
                 accent="#5fb6a8"
               />
             </div>
@@ -1426,23 +1425,31 @@ function BionicAIModelSection() {
               <BionicSysCard
                 eyebrow="Proprietary Platform"
                 title="Advisor Central"
-                desc="Our proprietary relationship platform captures client context, review workflows, engagement triggers, and continuity."
                 accent="#5fb6a8"
                 align="right"
               />
             </div>
           </div>
 
+          {/* Supporting line below DiA + Advisor Central pair */}
+          <p
+            className="bionic-eco-fade mx-auto mt-6 max-w-2xl text-center text-[0.92rem] font-light leading-relaxed text-muted-foreground sm:mt-7"
+            style={{ animationDelay: "820ms" }}
+          >
+            Our proprietary engagement and relationship platforms capture context, structure information, and enable collaborative decision-making.
+          </p>
+
           {/* Vertical thread to AI hub */}
           <div
             aria-hidden
-            className="bionic-eco-thread mx-auto mt-10 h-12 w-px"
+            className="bionic-eco-thread mx-auto mt-8 h-12 w-px"
             style={{
               background:
                 "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
             }}
           />
         </div>
+
 
         {/* ── AI INTELLIGENCE LAYER HUB (compact diamond) ── */}
         <div className="relative mx-auto mt-2 max-w-5xl">
