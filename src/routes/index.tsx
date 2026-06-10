@@ -146,8 +146,8 @@ function HomePage() {
             </h2>
           </div>
         </section>
-        <RecognitionsMarquee />
         <GoogleReviewsSection />
+        <RecognitionsMarquee />
         <IndustryLeadersSection />
         <FeaturedInStrip />
         <TrustCredentialsSection />
