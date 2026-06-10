@@ -220,7 +220,7 @@ function FeaturedInStrip() {
   return (
     <section
       aria-label="Featured in"
-      className="relative z-10 border-y border-border/70 bg-white"
+      className="relative z-10 bg-white"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3 px-5 py-3 sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-4">
         <h2 className="flex-none font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
@@ -1330,7 +1330,7 @@ function OperatingModel() {
 
 
   return (
-    <section id="bionic-model" className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+    <section id="bionic-model" className="relative overflow-hidden bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
       {/* Soft background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -1656,7 +1656,7 @@ function ValuePropositionStrip() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-white">
+    <section className="relative overflow-hidden bg-white">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div
           className="relative flex flex-col items-start gap-5 rounded-[28px] border bg-white/80 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-center lg:gap-10 lg:px-10 lg:py-7"
@@ -2803,7 +2803,7 @@ function OutcomePillars() {
   ];
 
   return (
-    <section className="relative border-b border-border bg-white">
+    <section className="relative bg-white">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -3080,7 +3080,7 @@ function WhoFor() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden bg-background">
       {/* Soft ambient FinEdge aura — mint → lavender wash */}
       <div
         aria-hidden
@@ -3154,7 +3154,7 @@ function ProofTrust() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden bg-background">
       {/* Soft ambient aura — sky glow centered behind credentials */}
       <div
         aria-hidden
@@ -3227,7 +3227,7 @@ function FromTheDesk() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden bg-background">
       {/* Soft ambient aura — peach + lavender wash */}
       <div
         aria-hidden
@@ -3443,7 +3443,7 @@ function FivePsFramework() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="border-b border-border bg-background">
+    <section ref={sectionRef} className="bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div
@@ -3705,7 +3705,7 @@ function GoogleReviewsSection() {
   return (
     <section
       id="google-reviews"
-      className="relative flex min-h-screen flex-col justify-center border-b border-border bg-gradient-to-b from-white via-[#fafbfc] to-white"
+      className="relative flex min-h-screen flex-col justify-center bg-gradient-to-b from-white via-[#fafbfc] to-white"
       itemScope
       itemType="https://schema.org/Organization"
       aria-label="Google Reviews from FinEdge clients"
@@ -3921,7 +3921,7 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden border-y border-border bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
+      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-12 sm:py-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -4141,7 +4141,7 @@ function TrustCredentialsSection() {
       ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
-      className="border-y border-border bg-background py-20 sm:py-24 lg:py-28"
+      className="bg-background py-20 sm:py-24 lg:py-28"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
