@@ -4220,7 +4220,7 @@ function FivePsFramework() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-background">
+    <section ref={sectionRef} id="five-ps" className="scroll-mt-24 bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
         {/* Header */}
         <div
