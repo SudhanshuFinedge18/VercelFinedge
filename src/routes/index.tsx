@@ -1667,10 +1667,34 @@ function BionicAIModelSection() {
           50%      { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
         }
 
+        .bionic-eco-link {
+          stroke-dasharray: 600;
+          stroke-dashoffset: 600;
+          opacity: 0;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-eco-link {
+          animation: bionicEcoLink 1400ms cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes bionicEcoLink {
+          0%   { stroke-dashoffset: 600; opacity: 0; }
+          30%  { opacity: 1; }
+          100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        .bionic-eco-core-pulse-svg {
+          transform-origin: 500px 320px;
+          animation: bionicEcoHaloSvg 5.5s ease-in-out infinite;
+        }
+        @keyframes bionicEcoHaloSvg {
+          0%, 100% { transform: scale(1); opacity: 0.8; }
+          50%      { transform: scale(1.08); opacity: 1; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse {
+          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-eco-link, .bionic-eco-core-pulse-svg {
             animation: none !important;
             opacity: 1 !important;
+            stroke-dashoffset: 0 !important;
             transform: none !important;
           }
         }
