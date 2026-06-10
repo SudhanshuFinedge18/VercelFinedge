@@ -1289,23 +1289,23 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#fafcfb] to-white"
     >
-      {/* Restrained ambient backdrop */}
+      {/* Premium ambient FinEdge glow behind whole diagram */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
-          className="absolute left-1/2 top-1/2 h-[760px] w-[1080px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl"
+          className="absolute left-1/2 top-[46%] h-[860px] w-[1180px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90 blur-3xl"
           style={{
             background:
-              "radial-gradient(40% 50% at 50% 40%, rgba(47,107,86,0.10) 0%, rgba(47,107,86,0) 70%), radial-gradient(40% 45% at 75% 75%, rgba(79,111,143,0.08) 0%, rgba(79,111,143,0) 70%)",
+              "radial-gradient(38% 46% at 30% 32%, rgba(63,169,114,0.16) 0%, rgba(63,169,114,0) 70%), radial-gradient(34% 42% at 72% 30%, rgba(79,111,143,0.14) 0%, rgba(79,111,143,0) 70%), radial-gradient(32% 40% at 50% 78%, rgba(139,127,184,0.13) 0%, rgba(139,127,184,0) 72%)",
           }}
         />
         <div
           className="absolute inset-x-0 top-0 h-full"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(11,18,32,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(11,18,32,0.035) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
+              "linear-gradient(rgba(11,18,32,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(11,18,32,0.028) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
             maskImage:
-              "radial-gradient(ellipse at center, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 70%)",
+              "radial-gradient(ellipse at center, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 72%)",
           }}
         />
       </div>
@@ -1335,217 +1335,271 @@ function BionicAIModelSection() {
             className="bionic-os-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
             style={{ animationDelay: "220ms" }}
           >
-            Human expertise, proprietary platforms, and multi-layered AI work together to
-            improve investor outcomes.
+            People, platform, and intelligence working as one — so every decision is
+            sharper, every conversation more personal, and every plan better executed.
           </p>
         </div>
 
         {/* Diagram */}
         <div className="relative mx-auto mt-12 max-w-[1040px] sm:mt-14">
-          {/* LAYER 1 — Relationship Bar */}
+          {/* LAYER 1 — Relationship */}
           <div
-            className="bionic-os-block relative overflow-hidden rounded-[14px] border border-[#0B1220]/10 bg-white/85 backdrop-blur-md"
+            className="bionic-os-block relative overflow-hidden rounded-[16px] border border-[#0B1220]/10 bg-white/85 backdrop-blur-md"
             style={{
               animationDelay: "320ms",
               boxShadow:
-                "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 50px -32px rgba(11,18,32,0.22)",
+                "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 60px -34px rgba(11,30,24,0.24)",
             }}
           >
             <div
               aria-hidden
-              className="absolute inset-x-0 top-0 h-px"
+              className="absolute inset-x-0 top-0 h-[2px]"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent 0%, rgba(47,107,86,0.35) 50%, transparent 100%)",
+                  "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.55) 25%, rgba(79,111,143,0.55) 75%, rgba(79,111,143,0) 100%)",
               }}
             />
+            <div className="flex items-center justify-between px-5 pt-3 sm:px-7">
+              <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#2f6b56]">
+                The Relationship
+              </span>
+              <span className="hidden text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:inline">
+                Human partnership at the centre
+              </span>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr]">
               {/* Client */}
-              <div className="flex items-start gap-3 px-5 py-5 sm:px-7 sm:py-6">
+              <div className="flex items-start gap-3 px-5 pb-6 pt-4 sm:px-7">
                 <span
                   aria-hidden
-                  className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#2f6b56]/25 bg-[#2f6b56]/5 text-[#2f6b56]"
+                  className="relative mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#2f6b56]"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 30%, rgba(63,169,114,0.18), rgba(63,169,114,0.04) 70%)",
+                    boxShadow:
+                      "inset 0 0 0 1px rgba(47,107,86,0.22), 0 6px 18px -10px rgba(47,107,86,0.35)",
+                  }}
                 >
-                  <Users className="h-4 w-4" />
+                  <Users className="h-[18px] w-[18px]" />
                 </span>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#2f6b56]">
-                      01 · Partner
-                    </span>
-                  </div>
-                  <div className="mt-1 font-display text-[1.05rem] font-semibold tracking-tight text-[#0B1220]">
-                    Client
+                  <div className="font-display text-[1.08rem] font-semibold tracking-tight text-[#0B1220]">
+                    You, the Investor
                   </div>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
-                    Goals, cash flows, aspirations, behaviour, context
+                    Goals, cash flows, aspirations, behaviour, context.
                   </p>
                 </div>
               </div>
 
               {/* Center connector */}
-              <div className="relative hidden items-center justify-center px-4 md:flex">
-                <div
-                  aria-hidden
-                  className="absolute inset-y-6 left-0 w-px"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, transparent, rgba(11,18,32,0.12), transparent)",
-                  }}
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-y-6 right-0 w-px"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, transparent, rgba(11,18,32,0.12), transparent)",
-                  }}
-                />
-                <div className="flex flex-col items-center gap-1.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="bionic-os-pulse h-1 w-1 rounded-full bg-[#3FA972]" />
-                    <span className="h-px w-6 bg-gradient-to-r from-[#3FA972]/60 to-[#4F6F8F]/60" />
+              <div className="relative hidden items-center justify-center px-2 md:flex">
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="bionic-os-pulse h-1.5 w-1.5 rounded-full bg-[#3FA972]" />
+                    <span className="h-px w-8 bg-gradient-to-r from-[#3FA972]/70 to-[#4F6F8F]/70" />
                     <span
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-[#0B1220]/12 bg-white text-[#2f6b56]"
-                      style={{ boxShadow: "0 0 0 3px rgba(47,107,86,0.06)" }}
+                      className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0B1220]"
+                      style={{
+                        boxShadow:
+                          "0 0 0 1px rgba(47,107,86,0.18), 0 0 0 4px rgba(47,107,86,0.06), 0 8px 22px -12px rgba(11,30,24,0.35)",
+                      }}
                     >
-                      <Link2 className="h-3.5 w-3.5" />
+                      <Handshake className="h-4 w-4 text-[#2f6b56]" />
                     </span>
-                    <span className="h-px w-6 bg-gradient-to-r from-[#4F6F8F]/60 to-[#3FA972]/60" />
-                    <span className="bionic-os-pulse h-1 w-1 rounded-full bg-[#4F6F8F]" />
+                    <span className="h-px w-8 bg-gradient-to-r from-[#4F6F8F]/70 to-[#3FA972]/70" />
+                    <span className="bionic-os-pulse h-1.5 w-1.5 rounded-full bg-[#4F6F8F]" />
                   </div>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                    Collaboration
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#0B1220]/55">
+                    Shared Plan
                   </span>
                 </div>
               </div>
 
               {/* Investment Manager */}
-              <div className="flex items-start gap-3 border-t border-[#0B1220]/8 px-5 py-5 sm:px-7 sm:py-6 md:justify-end md:border-l md:border-t-0 md:text-right">
+              <div className="flex items-start gap-3 border-t border-[#0B1220]/8 px-5 pb-6 pt-4 sm:px-7 md:justify-end md:border-l md:border-t-0 md:text-right">
                 <div className="order-2 min-w-0 md:order-1">
-                  <div className="flex items-center gap-2 md:justify-end">
-                    <span className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#4F6F8F]">
-                      02 · Partner
-                    </span>
-                  </div>
-                  <div className="mt-1 font-display text-[1.05rem] font-semibold tracking-tight text-[#0B1220]">
+                  <div className="font-display text-[1.08rem] font-semibold tracking-tight text-[#0B1220]">
                     Dedicated Investment Manager
                   </div>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
-                    Expertise, judgment, stewardship
+                    Expertise, judgment, stewardship — beside you for the long arc.
                   </p>
                 </div>
                 <span
                   aria-hidden
-                  className="order-1 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#4F6F8F]/30 bg-[#4F6F8F]/5 text-[#4F6F8F] md:order-2"
+                  className="order-1 mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#4F6F8F] md:order-2"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 30%, rgba(79,111,143,0.18), rgba(79,111,143,0.04) 70%)",
+                    boxShadow:
+                      "inset 0 0 0 1px rgba(79,111,143,0.25), 0 6px 18px -10px rgba(79,111,143,0.35)",
+                  }}
                 >
-                  <UserCheck className="h-4 w-4" />
+                  <UserCheck className="h-[18px] w-[18px]" />
                 </span>
               </div>
             </div>
           </div>
 
           {/* Vertical connector → platform */}
-          <div className="relative mx-auto h-8 w-full sm:h-10">
+          <div className="relative mx-auto h-10 w-full sm:h-12">
             <svg
               aria-hidden
               className="absolute inset-0 h-full w-full"
-              viewBox="0 0 600 40"
+              viewBox="0 0 600 48"
               preserveAspectRatio="none"
             >
+              <defs>
+                <linearGradient id="bos-conn-1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#3FA972" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#4F6F8F" stopOpacity="0.55" />
+                </linearGradient>
+              </defs>
               <path
-                d="M 120 0 L 120 20 L 480 20 L 480 0"
-                stroke="rgba(11,18,32,0.18)"
+                d="M 120 0 L 120 24 L 480 24 L 480 0"
+                stroke="rgba(11,18,32,0.16)"
                 strokeWidth="1"
                 fill="none"
-                strokeDasharray="3 4"
                 className="bionic-os-line bionic-os-line-1"
               />
               <path
-                d="M 300 20 L 300 40"
-                stroke="rgba(11,18,32,0.22)"
-                strokeWidth="1"
+                d="M 300 24 L 300 48"
+                stroke="url(#bos-conn-1)"
+                strokeWidth="1.25"
                 fill="none"
                 className="bionic-os-line bionic-os-line-1"
+              />
+              <path
+                d="M 300 24 L 300 48"
+                stroke="#3FA972"
+                strokeWidth="1.5"
+                fill="none"
+                strokeDasharray="2 10"
+                className="bionic-os-flow"
               />
             </svg>
           </div>
 
-          {/* LAYER 2 — Operating Platform (DiA + Advisor Central) */}
+          {/* LAYER 2 — Operating Platform */}
           <div
-            className="bionic-os-block relative overflow-hidden rounded-[14px] border border-[#0B1220]/10 bg-gradient-to-b from-white/90 to-[#fafcfb]/90 backdrop-blur-md"
+            className="bionic-os-block relative overflow-hidden rounded-[16px] border border-[#0B1220]/10 backdrop-blur-md"
             style={{
               animationDelay: "640ms",
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(247,251,249,0.96) 100%)",
               boxShadow:
-                "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 60px -34px rgba(11,18,32,0.24)",
+                "0 1px 0 rgba(255,255,255,0.95) inset, 0 28px 70px -36px rgba(11,30,24,0.28)",
             }}
           >
-            <div className="flex items-center justify-between border-b border-[#0B1220]/8 px-5 py-3 sm:px-7">
-              <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#0B1220]/70">
-                Proprietary Operating Layer
-              </span>
+            <div
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.6) 50%, rgba(79,111,143,0.6) 100%)",
+              }}
+            />
+            {/* Ribbon header */}
+            <div
+              className="relative flex items-center justify-between border-b border-[#0B1220]/8 px-5 py-3.5 sm:px-7"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(47,107,86,0.06), rgba(79,111,143,0.05))",
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/90 text-[#2f6b56] shadow-[0_0_0_1px_rgba(47,107,86,0.18)]">
+                  <Layers className="h-3 w-3" />
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B1220]/80">
+                  The Operating Platform
+                </span>
+              </div>
               <span className="hidden text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:inline">
-                Engagement · Structure · Decisioning
+                Where planning meets engagement
               </span>
             </div>
             <div className="relative grid grid-cols-1 md:grid-cols-2">
+              {/* Soft inner glow */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(60% 80% at 50% 100%, rgba(63,169,114,0.07), transparent 70%)",
+                }}
+              />
               {/* Connecting rail between two modules */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 hidden h-px w-24 -translate-x-1/2 -translate-y-1/2 md:block"
+                className="pointer-events-none absolute left-1/2 top-1/2 hidden h-px w-28 -translate-x-1/2 -translate-y-1/2 md:block"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(47,107,86,0.4), rgba(79,111,143,0.4))",
+                    "linear-gradient(90deg, rgba(47,107,86,0.5), rgba(79,111,143,0.5))",
                 }}
               />
               <div
                 aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 hidden h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#0B1220]/15 bg-white md:block"
+                className="pointer-events-none absolute left-1/2 top-1/2 hidden h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-white md:block"
+                style={{ boxShadow: "0 0 0 1px rgba(47,107,86,0.25)" }}
               />
 
               {/* DiA */}
-              <div className="px-5 py-6 sm:px-7 sm:py-7">
+              <div className="relative px-5 py-6 sm:px-7 sm:py-7">
                 <div className="flex items-start gap-3">
                   <span
                     aria-hidden
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#2f6b56]/25 bg-[#2f6b56]/5 text-[#2f6b56]"
+                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#2f6b56]"
+                    style={{
+                      background:
+                        "linear-gradient(140deg, rgba(63,169,114,0.18), rgba(63,169,114,0.04))",
+                      boxShadow:
+                        "inset 0 0 0 1px rgba(47,107,86,0.22), 0 8px 22px -14px rgba(47,107,86,0.4)",
+                    }}
                   >
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-[18px] w-[18px]" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#2f6b56]">
-                      Platform · Planning
+                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#2f6b56]">
+                      Planning Engine
                     </div>
-                    <div className="mt-1 font-display text-[1.05rem] font-semibold tracking-tight text-[#0B1220]">
+                    <div className="mt-1 font-display text-[1.1rem] font-semibold tracking-tight text-[#0B1220]">
                       Dreams into Action (DiA)
                     </div>
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
-                      Collaborative planning, scenario visualisation, and goal mapping that
-                      align the client and Investment Manager around one shared plan.
+                      Collaborative planning, scenario visualisation, and goal mapping —
+                      aligning you and your Investment Manager on one shared plan.
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Advisor Central */}
-              <div className="border-t border-[#0B1220]/8 px-5 py-6 sm:px-7 sm:py-7 md:border-l md:border-t-0">
+              <div className="relative border-t border-[#0B1220]/8 px-5 py-6 sm:px-7 sm:py-7 md:border-l md:border-t-0">
                 <div className="flex items-start gap-3">
                   <span
                     aria-hidden
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#4F6F8F]/30 bg-[#4F6F8F]/5 text-[#4F6F8F]"
+                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#4F6F8F]"
+                    style={{
+                      background:
+                        "linear-gradient(140deg, rgba(79,111,143,0.18), rgba(79,111,143,0.04))",
+                      boxShadow:
+                        "inset 0 0 0 1px rgba(79,111,143,0.25), 0 8px 22px -14px rgba(79,111,143,0.4)",
+                    }}
                   >
-                    <MonitorSmartphone className="h-4 w-4" />
+                    <MonitorSmartphone className="h-[18px] w-[18px]" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#4F6F8F]">
-                      Platform · Engagement
+                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4F6F8F]">
+                      Engagement Engine
                     </div>
-                    <div className="mt-1 font-display text-[1.05rem] font-semibold tracking-tight text-[#0B1220]">
+                    <div className="mt-1 font-display text-[1.1rem] font-semibold tracking-tight text-[#0B1220]">
                       Advisor Central
                     </div>
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
-                      Relationship continuity, review discipline, and prioritised engagement
-                      across every client touchpoint.
+                      Relationship continuity, review discipline, and prioritised
+                      engagement across every client touchpoint.
                     </p>
                   </div>
                 </div>
@@ -1554,42 +1608,86 @@ function BionicAIModelSection() {
           </div>
 
           {/* Vertical connector → AI layer */}
-          <div className="relative mx-auto h-8 w-full sm:h-10">
+          <div className="relative mx-auto h-10 w-full sm:h-12">
             <svg
               aria-hidden
               className="absolute inset-0 h-full w-full"
-              viewBox="0 0 600 40"
+              viewBox="0 0 600 48"
               preserveAspectRatio="none"
             >
+              <defs>
+                <linearGradient id="bos-conn-2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#4F6F8F" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#8B7FB8" stopOpacity="0.6" />
+                </linearGradient>
+              </defs>
               <path
-                d="M 300 0 L 300 40"
-                stroke="rgba(11,18,32,0.22)"
-                strokeWidth="1"
+                d="M 300 0 L 300 48"
+                stroke="url(#bos-conn-2)"
+                strokeWidth="1.25"
                 fill="none"
                 className="bionic-os-line bionic-os-line-2"
+              />
+              <path
+                d="M 300 0 L 300 48"
+                stroke="#8B7FB8"
+                strokeWidth="1.5"
+                fill="none"
+                strokeDasharray="2 10"
+                className="bionic-os-flow"
+                style={{ animationDelay: "-1.5s" }}
               />
             </svg>
           </div>
 
           {/* LAYER 3 — AI core + intelligence modules */}
           <div
-            className="bionic-os-block relative overflow-hidden rounded-[14px] border border-[#0B1220]/10 bg-white/85 backdrop-blur-md"
+            className="bionic-os-block relative overflow-hidden rounded-[16px] border border-[#0B1220]/10 bg-white/85 backdrop-blur-md"
             style={{
               animationDelay: "980ms",
               boxShadow:
-                "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 60px -34px rgba(11,18,32,0.24)",
+                "0 1px 0 rgba(255,255,255,0.95) inset, 0 28px 70px -36px rgba(11,30,24,0.28)",
             }}
           >
-            <div className="flex items-center justify-between border-b border-[#0B1220]/8 px-5 py-3 sm:px-7">
-              <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#0B1220]/70">
-                AI-Enabled Intelligence
-              </span>
+            <div
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(79,111,143,0) 0%, rgba(79,111,143,0.55) 30%, rgba(139,127,184,0.7) 70%, rgba(139,127,184,0) 100%)",
+              }}
+            />
+            <div
+              className="relative flex items-center justify-between border-b border-[#0B1220]/8 px-5 py-3.5 sm:px-7"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(79,111,143,0.05), rgba(139,127,184,0.06))",
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/90 text-[#5b4f8a] shadow-[0_0_0_1px_rgba(139,127,184,0.3)]">
+                  <Brain className="h-3 w-3" />
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B1220]/80">
+                  Intelligence That Listens & Learns
+                </span>
+              </div>
               <span className="hidden text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:inline">
-                Four Layers · One System
+                Four lenses · one mind
               </span>
             </div>
 
-            <div className="relative px-5 py-8 sm:px-8 sm:py-10">
+            <div className="relative px-5 py-10 sm:px-8 sm:py-12">
+              {/* Soft aurora behind core */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[420px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl lg:block"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 50%, rgba(63,169,114,0.16), rgba(63,169,114,0) 55%), radial-gradient(circle at 30% 60%, rgba(79,111,143,0.14), rgba(79,111,143,0) 60%), radial-gradient(circle at 70% 60%, rgba(139,127,184,0.16), rgba(139,127,184,0) 60%)",
+                }}
+              />
+
               {/* Connector lines from core to 4 boxes (desktop) */}
               <svg
                 aria-hidden
@@ -1597,53 +1695,124 @@ function BionicAIModelSection() {
                 viewBox="0 0 1000 480"
                 preserveAspectRatio="none"
               >
-                <path d="M 500 120 L 500 200" stroke="rgba(11,18,32,0.16)" strokeWidth="1" fill="none" className="bionic-os-line bionic-os-line-3" />
-                <path d="M 500 280 L 500 360" stroke="rgba(11,18,32,0.16)" strokeWidth="1" fill="none" className="bionic-os-line bionic-os-line-3" />
-                <path d="M 420 240 L 320 240" stroke="rgba(11,18,32,0.16)" strokeWidth="1" fill="none" className="bionic-os-line bionic-os-line-3" />
-                <path d="M 580 240 L 680 240" stroke="rgba(11,18,32,0.16)" strokeWidth="1" fill="none" className="bionic-os-line bionic-os-line-3" />
+                <defs>
+                  <linearGradient id="bos-spoke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#3FA972" stopOpacity="0.55" />
+                    <stop offset="50%" stopColor="#4F6F8F" stopOpacity="0.5" />
+                    <stop offset="100%" stopColor="#8B7FB8" stopOpacity="0.55" />
+                  </linearGradient>
+                </defs>
+                {[
+                  "M 500 120 L 500 200",
+                  "M 500 280 L 500 360",
+                  "M 420 240 L 320 240",
+                  "M 580 240 L 680 240",
+                ].map((d, i) => (
+                  <g key={i}>
+                    <path
+                      d={d}
+                      stroke="url(#bos-spoke)"
+                      strokeWidth="1.25"
+                      fill="none"
+                      className="bionic-os-line bionic-os-line-3"
+                    />
+                    <path
+                      d={d}
+                      stroke="#3FA972"
+                      strokeWidth="1.5"
+                      fill="none"
+                      strokeDasharray="2 9"
+                      className="bionic-os-flow"
+                      style={{ animationDelay: `${-i * 0.6}s` }}
+                    />
+                  </g>
+                ))}
               </svg>
 
               <div className="relative grid grid-cols-1 items-center gap-5 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
                 {/* Left column */}
                 <div className="flex flex-col gap-4">
-                  <BionicOSIntelCard delay={1180} {...intel[0]} index={1} />
-                  <BionicOSIntelCard delay={1300} {...intel[2]} index={3} />
+                  <BionicOSIntelCard delay={1180} {...intel[0]} index={1} accent="green" />
+                  <BionicOSIntelCard delay={1300} {...intel[2]} index={3} accent="blue" />
                 </div>
 
                 {/* AI core */}
                 <div className="flex items-center justify-center py-2">
                   <div
-                    className="bionic-os-core relative flex h-40 w-40 items-center justify-center rounded-full sm:h-44 sm:w-44"
+                    className="bionic-os-core relative flex h-52 w-52 items-center justify-center rounded-full sm:h-56 sm:w-56"
                     style={{ animationDelay: "1080ms" }}
                   >
+                    {/* Outer luminous halo */}
                     <div
                       aria-hidden
-                      className="absolute inset-0 rounded-full"
+                      className="absolute -inset-6 rounded-full opacity-90 blur-2xl"
                       style={{
                         background:
-                          "conic-gradient(from 120deg, rgba(47,107,86,0.28), rgba(79,111,143,0.24), rgba(139,127,184,0.22), rgba(47,107,86,0.28))",
-                        filter: "blur(10px)",
+                          "conic-gradient(from 90deg, rgba(63,169,114,0.35), rgba(79,111,143,0.3), rgba(139,127,184,0.32), rgba(63,169,114,0.35))",
                       }}
                     />
+                    {/* Rotating conic ring */}
                     <div
                       aria-hidden
-                      className="absolute inset-2 rounded-full border border-[#0B1220]/10"
+                      className="bionic-os-ring absolute inset-0 rounded-full"
+                      style={{
+                        background:
+                          "conic-gradient(from 0deg, rgba(63,169,114,0.65), rgba(79,111,143,0.55), rgba(139,127,184,0.6), rgba(63,169,114,0.65))",
+                        WebkitMask:
+                          "radial-gradient(circle, transparent 58%, #000 60%, #000 70%, transparent 72%)",
+                        mask: "radial-gradient(circle, transparent 58%, #000 60%, #000 70%, transparent 72%)",
+                      }}
                     />
+                    {/* Static fine ring */}
                     <div
-                      className="relative z-10 flex h-[78%] w-[78%] flex-col items-center justify-center rounded-full bg-white text-center"
+                      aria-hidden
+                      className="absolute inset-3 rounded-full border border-[#0B1220]/10"
+                    />
+                    {/* Orbiting dots */}
+                    <div aria-hidden className="bionic-os-orbit absolute inset-2 rounded-full">
+                      <span
+                        className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#3FA972]"
+                        style={{ boxShadow: "0 0 10px rgba(63,169,114,0.7)" }}
+                      />
+                    </div>
+                    <div
+                      aria-hidden
+                      className="bionic-os-orbit-rev absolute inset-4 rounded-full"
+                    >
+                      <span
+                        className="absolute left-1/2 bottom-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#8B7FB8]"
+                        style={{ boxShadow: "0 0 10px rgba(139,127,184,0.7)" }}
+                      />
+                    </div>
+                    {/* Center disc */}
+                    <div
+                      className="relative z-10 flex h-[72%] w-[72%] flex-col items-center justify-center rounded-full bg-white text-center"
                       style={{
                         boxShadow:
-                          "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.15), 0 18px 50px -28px rgba(11,30,24,0.35)",
+                          "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(47,107,86,0.18), 0 28px 60px -28px rgba(11,30,24,0.45)",
+                        background:
+                          "radial-gradient(circle at 50% 30%, #ffffff 0%, #fafdfb 70%)",
                       }}
                     >
-                      <span className="text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#2f6b56]">
-                        Core
+                      <span
+                        aria-hidden
+                        className="mb-1.5 flex h-7 w-7 items-center justify-center rounded-full text-[#2f6b56]"
+                        style={{
+                          background:
+                            "radial-gradient(circle at 30% 30%, rgba(63,169,114,0.25), rgba(63,169,114,0.04) 70%)",
+                          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.2)",
+                        }}
+                      >
+                        <Brain className="h-3.5 w-3.5" />
                       </span>
-                      <div className="mt-1.5 font-display text-[1.4rem] font-semibold leading-none tracking-tight text-[#0B1220]">
-                        AI
-                      </div>
-                      <div className="mt-1 px-3 text-[10.5px] font-medium leading-snug tracking-tight text-[#0B1220]/70">
+                      <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]">
+                        AI Core
+                      </span>
+                      <div className="mt-1 font-display text-[1.18rem] font-semibold leading-none tracking-tight text-[#0B1220]">
                         Enabled Intelligence
+                      </div>
+                      <div className="mt-1.5 px-4 text-[10.5px] font-medium leading-snug tracking-tight text-[#0B1220]/65">
+                        Powered by people, platform &amp; process
                       </div>
                     </div>
                   </div>
@@ -1651,8 +1820,8 @@ function BionicAIModelSection() {
 
                 {/* Right column */}
                 <div className="flex flex-col gap-4">
-                  <BionicOSIntelCard delay={1240} {...intel[1]} index={2} />
-                  <BionicOSIntelCard delay={1360} {...intel[3]} index={4} />
+                  <BionicOSIntelCard delay={1240} {...intel[1]} index={2} accent="lavender" />
+                  <BionicOSIntelCard delay={1360} {...intel[3]} index={4} accent="green" />
                 </div>
               </div>
             </div>
@@ -1673,11 +1842,17 @@ function BionicAIModelSection() {
         }
         @keyframes bionicOSBlockIn { to { opacity: 1; transform: translateY(0); } }
 
-        .bionic-os-core { opacity: 0; transform: scale(0.9); }
+        .bionic-os-core { opacity: 0; transform: scale(0.88); }
         .bionic-os-stage[data-active="true"] .bionic-os-core {
-          animation: bionicOSCoreIn 820ms cubic-bezier(0.22,1,0.36,1) forwards;
+          animation: bionicOSCoreIn 900ms cubic-bezier(0.22,1,0.36,1) forwards;
         }
         @keyframes bionicOSCoreIn { to { opacity: 1; transform: scale(1); } }
+
+        .bionic-os-ring { animation: bionicOSRing 22s linear infinite; transform-origin: center; }
+        @keyframes bionicOSRing { to { transform: rotate(360deg); } }
+
+        .bionic-os-orbit { animation: bionicOSRing 14s linear infinite; transform-origin: center; }
+        .bionic-os-orbit-rev { animation: bionicOSRing 18s linear infinite reverse; transform-origin: center; }
 
         .bionic-os-line { stroke-dasharray: 400; stroke-dashoffset: 400; opacity: 0; }
         .bionic-os-stage[data-active="true"] .bionic-os-line-1 {
@@ -1695,6 +1870,18 @@ function BionicAIModelSection() {
           100% { stroke-dashoffset: 0; opacity: 1; }
         }
 
+        .bionic-os-flow {
+          stroke-dashoffset: 0;
+          opacity: 0;
+        }
+        .bionic-os-stage[data-active="true"] .bionic-os-flow {
+          opacity: 0.8;
+          animation: bionicOSFlow 3s linear infinite;
+        }
+        @keyframes bionicOSFlow {
+          to { stroke-dashoffset: -120; }
+        }
+
         .bionic-os-pulse {
           animation: bionicOSPulse 2.4s ease-in-out infinite;
         }
@@ -1704,7 +1891,9 @@ function BionicAIModelSection() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .bionic-os-fade, .bionic-os-block, .bionic-os-core, .bionic-os-line, .bionic-os-pulse {
+          .bionic-os-fade, .bionic-os-block, .bionic-os-core, .bionic-os-line,
+          .bionic-os-pulse, .bionic-os-ring, .bionic-os-orbit, .bionic-os-orbit-rev,
+          .bionic-os-flow {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
