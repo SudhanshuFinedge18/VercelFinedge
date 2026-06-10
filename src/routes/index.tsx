@@ -1645,8 +1645,8 @@ function BionicAIModelSection() {
 }
 
 function BionicEcoNode({
-  eyebrow,
   title,
+  desc,
   Icon,
   accent,
   soft,
@@ -1655,8 +1655,8 @@ function BionicEcoNode({
   align,
   flat,
 }: {
-  eyebrow: string;
   title: string;
+  desc?: string;
   Icon: typeof Brain;
   accent: string;
   soft: string;
@@ -1701,17 +1701,16 @@ function BionicEcoNode({
         </span>
         <div className="min-w-0 flex-1">
           <div
-            className="text-[10px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: accent }}
-          >
-            {eyebrow}
-          </div>
-          <div
             className="font-display font-semibold leading-tight tracking-tight text-[#0B1220]"
-            style={{ fontSize: isLg ? "1.05rem" : "0.95rem", marginTop: "2px" }}
+            style={{ fontSize: isLg ? "1.05rem" : "0.98rem" }}
           >
             {title}
           </div>
+          {desc ? (
+            <div className="mt-1 text-[0.78rem] leading-snug text-muted-foreground sm:text-[0.82rem]">
+              {desc}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
