@@ -248,23 +248,23 @@ function FeaturedInStrip() {
         </div>
 
         <div
-          className="featured-in-mask relative mt-6 overflow-hidden rounded-2xl border py-6 sm:py-8"
+          className="featured-in-mask relative mt-6 overflow-hidden rounded-2xl border py-8 sm:py-10"
           style={{
             borderColor: "rgba(20,30,60,0.08)",
             background:
               "linear-gradient(90deg, rgba(168,222,232,0.08) 0%, rgba(214,200,255,0.06) 50%, rgba(168,230,207,0.08) 100%)",
           }}
         >
-          <div className="featured-in-track flex w-max items-center gap-8 sm:gap-12 lg:gap-16">
+          <div className="featured-in-track flex w-max items-center gap-10 sm:gap-14 lg:gap-20">
             {items.map((logo, i) => (
               <div
                 key={`${logo.name}-${i}`}
-                className="flex shrink-0 items-center justify-center px-2"
+                className="flex shrink-0 items-center justify-center px-4 sm:px-5"
               >
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className="h-10 sm:h-14 lg:h-16 w-auto max-w-[200px] sm:max-w-[240px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+                  className="h-12 sm:h-16 lg:h-20 w-auto max-w-[240px] sm:max-w-[280px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
                   loading="lazy"
                   draggable={false}
                 />
