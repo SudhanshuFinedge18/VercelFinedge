@@ -3080,7 +3080,7 @@ function WhoFor() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden bg-background">
       {/* Soft ambient FinEdge aura — mint → lavender wash */}
       <div
         aria-hidden
