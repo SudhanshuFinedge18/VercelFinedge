@@ -233,6 +233,7 @@ const FEATURED_IN = [
 ];
 
 function FeaturedInStrip() {
+  const items = [...FEATURED_IN, ...FEATURED_IN];
   return (
     <section
       aria-label="Featured in"
@@ -240,31 +241,37 @@ function FeaturedInStrip() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
         <div className="flex flex-col items-center gap-3">
-          <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#0B1220]">
+          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Featured In
           </h2>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
         </div>
 
-        <ul
-          role="list"
-          className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
+        <div
+          className="featured-in-mask relative mt-6 overflow-hidden rounded-2xl border py-6 sm:py-8"
+          style={{
+            borderColor: "rgba(20,30,60,0.08)",
+            background:
+              "linear-gradient(90deg, rgba(168,222,232,0.08) 0%, rgba(214,200,255,0.06) 50%, rgba(168,230,207,0.08) 100%)",
+          }}
         >
-          {FEATURED_IN.map((logo) => (
-            <li
-              key={logo.name}
-              className="group flex h-24 sm:h-28 items-center justify-center rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white px-6 py-4 shadow-[0_1px_2px_rgba(20,30,60,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(20,30,60,0.18)] hover:shadow-[0_8px_24px_-6px_rgba(20,30,60,0.12)]"
-            >
-              <img
-                src={logo.src}
-                alt={logo.name}
-                className="max-h-12 sm:max-h-14 w-auto max-w-[180px] object-contain opacity-95 transition-all duration-300 group-hover:scale-[1.04] group-hover:opacity-100"
-                loading="lazy"
-                draggable={false}
-              />
-            </li>
-          ))}
-        </ul>
+          <div className="featured-in-track flex w-max items-center gap-8 sm:gap-12 lg:gap-16">
+            {items.map((logo, i) => (
+              <div
+                key={`${logo.name}-${i}`}
+                className="flex shrink-0 items-center justify-center px-2"
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  className="h-8 sm:h-10 w-auto max-w-[160px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
