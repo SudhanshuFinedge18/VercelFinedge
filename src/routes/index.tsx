@@ -13,7 +13,6 @@ import {
   ClipboardCheck,
   MonitorSmartphone,
   Linkedin,
-  
   BadgeCheck,
   Building2,
   Sparkles,
@@ -26,6 +25,11 @@ import {
   Cpu,
   Trophy,
   ChevronDown,
+  Brain,
+  MessageSquare,
+  BarChart3,
+  Send,
+  Link2,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
