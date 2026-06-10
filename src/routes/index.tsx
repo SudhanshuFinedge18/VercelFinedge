@@ -1537,7 +1537,7 @@ function BionicAIModelSection() {
         @keyframes bionicSysLine { to { opacity: 0.9; } }
 
         @media (prefers-reduced-motion: reduce) {
-          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse {
+          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
