@@ -531,25 +531,16 @@ function ProblemSection() {
 
       <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
 
-        <div className="relative mx-auto w-full max-w-4xl text-center" aria-hidden="true">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-24 text-center sm:gap-12" aria-hidden="true">
           {groups.map((lines, gi) => {
-            const isActive = reduceMotion ? true : activeGroup === gi;
-            const isPast = !reduceMotion && activeGroup > gi;
+            const isRevealed = reduceMotion ? true : activeGroup >= gi;
+            const hasStartedTyping = reduceMotion ? true : activeGroup >= gi;
             return (
               <div
                 key={gi}
-                className="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-all duration-[520ms] ease-out sm:gap-6"
+                className="flex w-full flex-col items-center gap-5 transition-opacity duration-[520ms] ease-out sm:gap-6"
                 style={{
-                  opacity: reduceMotion ? 1 : isActive ? 1 : 0,
-                  transform: reduceMotion
-                    ? "none"
-                    : isActive
-                    ? "translateY(0)"
-                    : isPast
-                    ? "translateY(-24px)"
-                    : "translateY(24px)",
-                  pointerEvents: isActive ? "auto" : "none",
-                  position: reduceMotion ? "relative" : "absolute",
+                  opacity: isRevealed ? 1 : 0,
                 }}
               >
                 {(() => {
@@ -580,10 +571,10 @@ function ProblemSection() {
                               if (isSpace) return <span key={ti}>{tok}</span>;
                               const delay = lineStart + wordIdx * WORD_MS;
                               wordIdx += 1;
-                              const play = isActive && (started || reduceMotion);
+                              const play = hasStartedTyping && started;
                               return (
                                 <span
-                                  key={`${gi}-${started ? "s" : "ns"}-${activeGroup === gi ? "on" : "off"}-${ti}`}
+                                  key={`${gi}-${ti}`}
                                   className="fold2-word"
                                   style={{
                                     animationDelay: play ? `${delay}ms` : "0ms",
