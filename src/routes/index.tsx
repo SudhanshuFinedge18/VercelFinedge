@@ -1558,7 +1558,7 @@ function BionicAIModelSection() {
 
             {/* AI core — top centre */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
+              className="bionic-eco-fade absolute left-1/2 top-[70px] z-10 -translate-x-1/2 -translate-y-1/2"
               style={{ animationDelay: "860ms" }}
             >
               <BionicAICore />
