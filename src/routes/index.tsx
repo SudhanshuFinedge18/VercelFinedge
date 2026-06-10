@@ -1520,16 +1520,62 @@ function BionicAIModelSection() {
   );
 }
 
+function BionicAICore() {
+  return (
+    <div className="relative">
+      <div
+        aria-hidden
+        className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(63,169,114,0.28), rgba(63,169,114,0) 70%)",
+        }}
+      />
+      <div
+        className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
+        style={{
+          boxShadow:
+            "0 0 0 1px rgba(47,107,86,0.20), 0 0 0 8px rgba(63,169,114,0.06), 0 0 0 16px rgba(63,169,114,0.04), 0 26px 56px -24px rgba(47,107,86,0.40)",
+        }}
+      >
+        <div className="flex flex-col items-center text-center">
+          <span
+            aria-hidden
+            className="flex h-8 w-8 items-center justify-center rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
+              boxShadow:
+                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.18), 0 8px 18px -8px rgba(47,107,86,0.5)",
+            }}
+          >
+            <Brain className="h-4 w-4 text-white" />
+          </span>
+          <div className="mt-1.5 font-display text-[0.8rem] font-semibold tracking-tight text-[#0B1220]">
+            AI Intelligence
+          </div>
+          <div className="text-[0.65rem] font-medium tracking-tight text-muted-foreground">
+            Layer
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function BionicIntelCard({
   n,
   delay,
+  compact = false,
 }: {
   n: { key: string; title: string; desc: string; Icon: React.ComponentType<{ className?: string }> };
   delay: number;
+  compact?: boolean;
 }) {
   return (
     <div
-      className="bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30"
+      className={`bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${compact ? "p-4" : "p-5"}`}
+
       style={{
         animationDelay: `${delay}ms`,
         borderColor: "rgba(11,18,32,0.08)",
