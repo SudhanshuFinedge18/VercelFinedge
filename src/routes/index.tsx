@@ -1530,6 +1530,12 @@ function BionicAIModelSection() {
           50%      { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
         }
 
+        .bionic-sys-line { opacity: 0; }
+        .bionic-eco-stage[data-active="true"] .bionic-sys-line {
+          animation: bionicSysLine 1200ms ease-out 500ms forwards;
+        }
+        @keyframes bionicSysLine { to { opacity: 0.9; } }
+
         @media (prefers-reduced-motion: reduce) {
           .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse {
             animation: none !important;
