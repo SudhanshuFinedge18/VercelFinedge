@@ -1549,6 +1549,85 @@ function BionicAIModelSection() {
   );
 }
 
+function BionicNodeCard({
+  title,
+  desc,
+  Icon,
+  accent,
+}: {
+  title: string;
+  desc: string;
+  Icon: LucideIcon;
+  accent: string;
+}) {
+  return (
+    <div
+      className="relative h-full overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6"
+      style={{
+        borderColor: "rgba(11,18,32,0.08)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[2px]"
+        style={{
+          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
+        }}
+      />
+      <div className="flex items-start gap-4">
+        <span
+          aria-hidden
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+          style={{
+            color: accent,
+            background: `linear-gradient(140deg, color-mix(in oklab, ${accent} 18%, transparent), rgba(255,255,255,0))`,
+            boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${accent} 30%, transparent)`,
+          }}
+        >
+          <Icon className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <h3 className="font-display text-[1.05rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+            {title}
+          </h3>
+          <p className="mt-1 text-[0.86rem] leading-relaxed text-muted-foreground">
+            {desc}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BionicPlatformPill({ title, Icon }: { title: string; Icon: LucideIcon }) {
+  return (
+    <div
+      className="relative flex items-center gap-3 rounded-xl border bg-white/90 px-4 py-3 sm:px-5"
+      style={{
+        borderColor: "rgba(47,107,86,0.18)",
+        boxShadow: "0 1px 0 rgba(255,255,255,0.95) inset, 0 14px 30px -22px rgba(11,30,24,0.22)",
+      }}
+    >
+      <span
+        aria-hidden
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+        style={{
+          color: "#2f6b56",
+          background: "linear-gradient(140deg, rgba(63,169,114,0.18), rgba(255,255,255,0))",
+          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.22)",
+        }}
+      >
+        <Icon className="h-4 w-4" />
+      </span>
+      <span className="font-display text-[0.98rem] font-semibold tracking-tight text-[#0B1220]">
+        {title}
+      </span>
+    </div>
+  );
+}
+
 function BionicPillarCard({
   index,
   title,
