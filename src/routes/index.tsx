@@ -4888,7 +4888,7 @@ function TrustCredentialsSection() {
       ref={sectionRef}
       id="trust-credentials"
       aria-labelledby="trust-credentials-heading"
-      className="bg-background py-12 sm:py-14 lg:py-16"
+      className="bg-background py-8 sm:py-10 lg:py-12"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
