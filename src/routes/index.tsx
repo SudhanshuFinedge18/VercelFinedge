@@ -500,8 +500,9 @@ function ProblemSection() {
     "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
   ];
 
-  // Faster cadence — each line dwells ~2s before advancing.
-  const STEP_MS = 2000;
+  // Progressive focus: each line dwells ~2.2s, then focus moves to the next.
+  // All lines remain visible in place; only emphasis changes.
+  const STEP_MS = 2200;
 
   useEffect(() => {
     if (!started || reduceMotion) return;
@@ -511,10 +512,6 @@ function ProblemSection() {
     }, STEP_MS);
     return () => window.clearTimeout(id);
   }, [started, active, reduceMotion, lines.length]);
-
-  // Vertical spacing between stacked lines (in rem-ish px). The stack is
-  // translated so the active line sits at the optical center.
-  const ROW_PX = 96;
 
   return (
     <section
@@ -529,66 +526,43 @@ function ProblemSection() {
         ))}
       </div>
 
-      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
+      <div className="relative flex min-h-screen w-full items-center justify-center px-6 sm:px-10">
         <div
-          className="relative mx-auto w-full max-w-5xl"
+          className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-8 sm:gap-10 lg:gap-12"
           aria-hidden="true"
-          style={{ height: `${ROW_PX * 5}px` }}
         >
-          {/* Soft top/bottom fade so off-focus lines feel like a slot reel */}
-          <div
-            className="pointer-events-none absolute inset-0 z-10"
-            style={{
-              background:
-                "linear-gradient(to bottom, white 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, white 100%)",
-            }}
-          />
-
-          <div
-            className="absolute left-0 right-0 top-1/2 flex flex-col items-center"
-            style={{
-              transform: `translateY(calc(-50% - ${active * ROW_PX}px))`,
-              transition: reduceMotion
-                ? "none"
-                : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-          >
-            {lines.map((line, i) => {
-              const distance = Math.abs(i - active);
-              const isActive = i === active;
-              const opacity = reduceMotion
-                ? 1
-                : isActive
-                  ? 1
-                  : distance === 1
-                    ? 0.55
-                    : distance === 2
-                      ? 0.4
-                      : 0.3;
-              return (
-                <p
-                  key={i}
-                  className={
-                    "flex items-center justify-center text-balance text-center font-display font-medium leading-[1.18] tracking-[-0.02em] " +
-                    (i === lines.length - 1
-                      ? "text-xl sm:text-3xl lg:text-[2.4rem]"
-                      : "text-2xl sm:text-4xl lg:text-[3rem]")
-                  }
-                  style={{
-                    height: `${ROW_PX}px`,
-                    opacity,
-                    color: isActive ? "var(--color-foreground)" : "var(--color-foreground)",
-                    filter: isActive || reduceMotion ? "none" : "blur(0.2px)",
-                    transition: reduceMotion
-                      ? "none"
-                      : "opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 700ms ease-out",
-                  }}
-                >
-                  {line}
-                </p>
-              );
-            })}
-          </div>
+          {lines.map((line, i) => {
+            const isActive = !reduceMotion && i === active;
+            const isPast = !reduceMotion && i < active;
+            // Past lines stay clearly readable; future lines are dim but visible.
+            const opacity = reduceMotion ? 1 : isActive ? 1 : isPast ? 0.55 : 0.22;
+            return (
+              <p
+                key={i}
+                className={
+                  "text-balance text-center font-display leading-[1.18] tracking-[-0.02em] " +
+                  (i === lines.length - 1
+                    ? "text-xl sm:text-3xl lg:text-[2.4rem]"
+                    : "text-2xl sm:text-4xl lg:text-[3rem]")
+                }
+                style={{
+                  opacity,
+                  fontWeight: isActive ? 600 : 500,
+                  color: "var(--color-foreground)",
+                  transform: isActive ? "scale(1.035)" : "scale(1)",
+                  transformOrigin: "center",
+                  textShadow: isActive
+                    ? "0 0 24px color-mix(in oklab, var(--color-primary) 35%, transparent)"
+                    : "none",
+                  transition: reduceMotion
+                    ? "none"
+                    : "opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1), font-weight 600ms ease-out, text-shadow 900ms ease-out",
+                }}
+              >
+                {line}
+              </p>
+            );
+          })}
         </div>
 
         {/* Scroll cue — appears once the final line is active */}
@@ -598,7 +572,7 @@ function ProblemSection() {
           style={{
             opacity: reduceMotion ? 1 : active === lines.length - 1 ? 1 : 0,
             transitionDelay:
-              active === lines.length - 1 && !reduceMotion ? "1800ms" : "0ms",
+              active === lines.length - 1 && !reduceMotion ? "1200ms" : "0ms",
           }}
         >
           <button
