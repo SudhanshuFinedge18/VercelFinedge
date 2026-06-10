@@ -1551,18 +1551,18 @@ function BionicAIModelSection() {
           </div>
 
           {/* Human layer */}
-          {human.map((n) => (
-            <BionicEcoNode key={n.key} {...n} size="lg" />
+          {human.map(({ key, ...n }) => (
+            <BionicEcoNode key={key} {...n} size="lg" />
           ))}
 
           {/* Platform layer */}
-          {platform.map((n) => (
-            <BionicEcoNode key={n.key} {...n} size="md" />
+          {platform.map(({ key, ...n }) => (
+            <BionicEcoNode key={key} {...n} size="md" />
           ))}
 
           {/* Intelligence layer */}
-          {intel.map((n) => (
-            <BionicEcoIntelNode key={n.key} {...n} />
+          {intel.map(({ key, ...n }) => (
+            <BionicEcoIntelNode key={key} {...n} />
           ))}
         </div>
 
