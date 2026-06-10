@@ -1591,6 +1591,66 @@ function BionicAIModelSection() {
   );
 }
 
+function BionicPillarCard({
+  index,
+  title,
+  tag,
+  bullets,
+  accent,
+}: {
+  index: string;
+  title: string;
+  tag: string;
+  bullets: string[];
+  accent: string;
+}) {
+  return (
+    <div
+      className="group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6"
+      style={{
+        borderColor: "rgba(11,18,32,0.08)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[2px]"
+        style={{
+          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
+        }}
+      />
+      <div className="flex items-center justify-between">
+        <span className="text-[0.7rem] font-medium tracking-[0.2em] text-muted-foreground">
+          {index}
+        </span>
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+      </div>
+      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+        {title}
+      </h3>
+      <span
+        className="mt-3 inline-flex items-center rounded-md px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em]"
+        style={{
+          color: accent,
+          background: `color-mix(in oklab, ${accent} 12%, transparent)`,
+          boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${accent} 30%, transparent)`,
+        }}
+      >
+        {tag}
+      </span>
+      <ul className="mt-4 space-y-2">
+        {bullets.map((b) => (
+          <li key={b} className="flex items-start gap-2 text-[0.88rem] leading-relaxed text-[#0B1220]/80">
+            <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function BionicRelationshipCard({
   title,
   desc,
