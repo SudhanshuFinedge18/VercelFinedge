@@ -130,9 +130,9 @@ function HomePage() {
         <OperatingModel />
         <ValuePropositionStrip />
         <FivePsFramework />
-        <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
+        <RecognitionsMarquee />
         <TrustCredentialsSection />
         
         <FinalCTA />
