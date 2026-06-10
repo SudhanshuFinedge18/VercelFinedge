@@ -1428,7 +1428,7 @@ function BionicAIModelSection() {
             </div>
 
             {/* Investment Manager */}
-            <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
+            <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Investment Manager"
