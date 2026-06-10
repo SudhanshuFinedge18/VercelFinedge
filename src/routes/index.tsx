@@ -1364,33 +1364,34 @@ function BionicAIModelSection() {
           </svg>
 
           <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-32 sm:gap-y-10">
-            {/* Luminous human-relationship bridge (Client ↔ Investment Manager) */}
+            {/* Subtle relationship connector with centered badge (Client ↔ Investment Manager) */}
             <div
               aria-hidden
-              className="pointer-events-none absolute left-1/2 top-[58px] hidden h-[44px] w-[58%] -translate-x-1/2 sm:block"
-            >
+              className="pointer-events-none absolute left-1/2 top-[72px] hidden h-px w-[52%] -translate-x-1/2 sm:block"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.28) 50%, rgba(47,107,86,0) 100%)",
+              }}
+            />
+            <div className="pointer-events-none absolute left-1/2 top-[72px] z-10 hidden -translate-x-1/2 -translate-y-1/2 sm:block">
               <div
-                className="absolute inset-0 rounded-full bionic-human-bridge-glow"
+                className="flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1"
                 style={{
-                  background:
-                    "radial-gradient(60% 100% at 50% 50%, rgba(201,169,106,0.22) 0%, rgba(63,169,114,0.16) 45%, rgba(63,169,114,0) 75%)",
-                  filter: "blur(6px)",
+                  borderColor: "rgba(47,107,86,0.22)",
+                  boxShadow:
+                    "0 1px 0 rgba(255,255,255,0.9) inset, 0 6px 16px -10px rgba(11,30,24,0.25)",
                 }}
-              />
-              <div
-                className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.55) 25%, rgba(201,169,106,0.7) 50%, rgba(63,169,114,0.55) 75%, rgba(63,169,114,0) 100%)",
-                }}
-              />
-              <div className="bionic-human-bridge-pulse absolute top-1/2 h-[6px] w-[6px] -translate-y-1/2 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgba(255,244,214,0.95) 0%, rgba(201,169,106,0.7) 45%, rgba(63,169,114,0) 80%)",
-                  boxShadow: "0 0 12px rgba(201,169,106,0.7), 0 0 24px rgba(63,169,114,0.35)",
-                }}
-              />
+              >
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2f6b56" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#2f6b56]">
+                  Collaborative Decision-Making
+                </span>
+              </div>
             </div>
             {/* Client */}
             <div className="bionic-eco-fade relative" style={{ animationDelay: "320ms" }}>
@@ -1398,8 +1399,7 @@ function BionicAIModelSection() {
                 eyebrow="Human Relationship"
                 title="Client"
                 desc="Goals, values, aspirations"
-                accent="#4fa86a"
-                variant="human"
+                accent="#3fa972"
               />
             </div>
             {/* Investment Manager */}
@@ -1408,9 +1408,8 @@ function BionicAIModelSection() {
                 eyebrow="Human Relationship"
                 title="Investment Manager"
                 desc="Expertise, judgement, and stewardship"
-                accent="#4fa86a"
+                accent="#3fa972"
                 align="right"
-                variant="human"
               />
             </div>
             {/* DiA */}
