@@ -1457,7 +1457,7 @@ function BionicAIModelSection() {
                 {aiBoxes
                   .filter((b) => b.side === "right")
                   .map((b) => (
-                    <BionicAIIntelBox key={b.key} {...b} delay={1380 + b.row * 200} />
+                    <BionicAIIntelBox key={b.key} Icon={b.Icon} accent={b.accent} title={b.title} desc={b.desc} side={b.side} row={b.row} delay={1380 + b.row * 200} />
                   ))}
               </div>
             </div>
