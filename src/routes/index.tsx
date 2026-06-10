@@ -1498,7 +1498,7 @@ function BionicAIModelSection() {
           {/* Vertical thread to AI hub */}
           <div
             aria-hidden
-            className="bionic-eco-thread mx-auto mt-4 h-6 w-px"
+            className="bionic-eco-thread mx-auto mt-2 h-3 w-px"
             style={{
               background:
                 "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
