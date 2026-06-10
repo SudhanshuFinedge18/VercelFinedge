@@ -1542,7 +1542,53 @@ function BionicAIModelSection() {
   );
 }
 
+function BionicSysCard({
+  eyebrow,
+  title,
+  desc,
+  accent,
+  align = "left",
+}: {
+  eyebrow: string;
+  title: string;
+  desc: string;
+  accent: string;
+  align?: "left" | "right";
+}) {
+  return (
+    <div
+      className={`group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""}`}
+      style={{
+        borderColor: "rgba(11,18,32,0.08)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[2px]"
+        style={{
+          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
+        }}
+      />
+      <div className={`flex items-center gap-2 ${align === "right" ? "sm:justify-end" : ""}`}>
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+        <span className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          {eyebrow}
+        </span>
+      </div>
+      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+        {title}
+      </h3>
+      <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
+        {desc}
+      </p>
+    </div>
+  );
+}
+
 function BionicPillarCard({
+
   index,
   title,
   tag,
