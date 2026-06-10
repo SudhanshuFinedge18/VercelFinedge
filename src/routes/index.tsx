@@ -1556,11 +1556,11 @@ function BionicAIModelSection() {
                 strokeDasharray="4 7"
                 className="bionic-sys-line"
               />
-              {/* Radial spokes from AI core (500,215) to each card centre */}
-              <path d="M 500 215 L 120 215" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 215 L 880 215" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 215 L 292 410" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 215 L 708 410" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              {/* Radial spokes from AI core (500,215) to each of the four cards */}
+              <path d="M 500 215 L 320 240" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 215 L 680 240" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 215 L 320 360" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 215 L 680 360" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
             </svg>
 
             {/* AI core — centered */}
@@ -1670,18 +1670,10 @@ function BionicAICore() {
   return (
     <div className="relative">
       <div
-        aria-hidden
-        className="bionic-eco-core-pulse absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(63,169,114,0.28), rgba(63,169,114,0) 70%)",
-        }}
-      />
-      <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.20), 0 0 0 8px rgba(63,169,114,0.06), 0 0 0 16px rgba(63,169,114,0.04), 0 26px 56px -24px rgba(47,107,86,0.40)",
+            "0 0 0 1px rgba(47,107,86,0.18), 0 18px 40px -22px rgba(11,30,24,0.25)",
         }}
       >
         <div className="flex flex-col items-center text-center">
