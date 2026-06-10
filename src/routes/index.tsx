@@ -1330,7 +1330,7 @@ function OperatingModel() {
 
 
   return (
-    <section id="bionic-model" className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
+    <section id="bionic-model" className="relative overflow-hidden bg-gradient-to-b from-[#fafbfc] via-white to-[#f7f8fb]">
       {/* Soft background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
