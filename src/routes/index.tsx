@@ -1502,11 +1502,12 @@ function BionicAIModelSection() {
 
             {/* AI core — top centre */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
+              className="bionic-eco-fade bionic-core-float absolute left-1/2 top-[110px] z-10 -translate-x-1/2 -translate-y-1/2"
               style={{ animationDelay: "860ms" }}
             >
               <BionicAICore />
             </div>
+
 
             {/* Upper row: top-left and top-right cards (cols 1–3 and 10–12 of a 12-col grid) */}
             <div className="absolute inset-x-0 top-[215px] grid grid-cols-12 gap-x-4 items-start">
