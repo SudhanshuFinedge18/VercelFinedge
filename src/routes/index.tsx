@@ -4122,6 +4122,23 @@ function SectionLead({
   );
 }
 
+function BridgeToFiveP() {
+  return (
+    <section className="relative bg-background">
+      <div className="mx-auto max-w-3xl px-6 pt-4 pb-10 text-center sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
+        <p className="text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl">
+          Here are the core beliefs that drive our bionic model
+        </p>
+
+        <div aria-hidden="true" className="mt-6 flex flex-col items-center gap-1.5 text-muted-foreground">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Scroll</span>
+          <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- 5P Investing Framework ---------------- */
 
 const FIVE_PS = [
