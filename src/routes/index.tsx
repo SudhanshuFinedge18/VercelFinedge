@@ -1364,23 +1364,53 @@ function BionicAIModelSection() {
           </svg>
 
           <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-32 sm:gap-y-10">
+            {/* Luminous human-relationship bridge (Client ↔ Investment Manager) */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-[58px] hidden h-[44px] w-[58%] -translate-x-1/2 sm:block"
+            >
+              <div
+                className="absolute inset-0 rounded-full bionic-human-bridge-glow"
+                style={{
+                  background:
+                    "radial-gradient(60% 100% at 50% 50%, rgba(201,169,106,0.22) 0%, rgba(63,169,114,0.16) 45%, rgba(63,169,114,0) 75%)",
+                  filter: "blur(6px)",
+                }}
+              />
+              <div
+                className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.55) 25%, rgba(201,169,106,0.7) 50%, rgba(63,169,114,0.55) 75%, rgba(63,169,114,0) 100%)",
+                }}
+              />
+              <div className="bionic-human-bridge-pulse absolute top-1/2 h-[6px] w-[6px] -translate-y-1/2 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,244,214,0.95) 0%, rgba(201,169,106,0.7) 45%, rgba(63,169,114,0) 80%)",
+                  boxShadow: "0 0 12px rgba(201,169,106,0.7), 0 0 24px rgba(63,169,114,0.35)",
+                }}
+              />
+            </div>
             {/* Client */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
+            <div className="bionic-eco-fade relative" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Client"
                 desc="Goals, values, aspirations"
-                accent="#3fa972"
+                accent="#4fa86a"
+                variant="human"
               />
             </div>
             {/* Investment Manager */}
-            <div className="bionic-eco-fade" style={{ animationDelay: "440ms" }}>
+            <div className="bionic-eco-fade relative" style={{ animationDelay: "440ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Investment Manager"
                 desc="Expertise, judgement, and stewardship"
-                accent="#3fa972"
+                accent="#4fa86a"
                 align="right"
+                variant="human"
               />
             </div>
             {/* DiA */}
@@ -1500,8 +1530,37 @@ function BionicAIModelSection() {
         }
         @keyframes bionicSysLine { to { opacity: 0.9; } }
 
+        .bionic-human-bridge-pulse {
+          left: 0;
+          animation: bionicHumanBridge 6.5s ease-in-out infinite;
+          will-change: left, opacity;
+        }
+        @keyframes bionicHumanBridge {
+          0%   { left: 4%;  opacity: 0; }
+          12%  { opacity: 0.95; }
+          50%  { left: 96%; opacity: 0.95; }
+          62%  { opacity: 0; }
+          63%  { left: 4%;  opacity: 0; }
+          100% { left: 4%;  opacity: 0; }
+        }
+        .bionic-human-bridge-glow {
+          animation: bionicHumanBridgeGlow 6.5s ease-in-out infinite;
+        }
+        @keyframes bionicHumanBridgeGlow {
+          0%, 100% { opacity: 0.55; }
+          50%      { opacity: 0.95; }
+        }
+        .bionic-human-glow {
+          animation: bionicHumanHalo 7.5s ease-in-out infinite;
+        }
+        @keyframes bionicHumanHalo {
+          0%, 100% { opacity: 0.45; transform: scale(1); }
+          50%      { opacity: 0.75; transform: scale(1.02); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line {
+          .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line,
+          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
@@ -1611,28 +1670,51 @@ function BionicSysCard({
   desc,
   accent,
   align = "left",
+  variant = "platform",
 }: {
   eyebrow: string;
   title: string;
   desc: string;
   accent: string;
   align?: "left" | "right";
+  variant?: "platform" | "human";
 }) {
+  const isHuman = variant === "human";
+  // Warmer accent for the human layer: green → warm gold
+  const topAccent = isHuman
+    ? `linear-gradient(90deg, rgba(47,107,86,0), ${accent} 35%, #c9a96a 65%, rgba(201,169,106,0))`
+    : `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`;
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border bg-white/85 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""}`}
+      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
       style={{
-        borderColor: "rgba(11,18,32,0.08)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+        borderColor: isHuman ? "rgba(124,107,46,0.18)" : "rgba(11,18,32,0.08)",
+        background: isHuman
+          ? "linear-gradient(155deg, #fbf6ec 0%, #fdfaf2 45%, #f4f7ee 100%)"
+          : undefined,
+        boxShadow: isHuman
+          ? "0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(63,169,114,0.10), 0 8px 22px -14px rgba(201,169,106,0.45), 0 30px 60px -28px rgba(47,107,86,0.32), 0 50px 90px -50px rgba(11,30,24,0.30)"
+          : "0 1px 0 rgba(255,255,255,0.95) inset, 0 22px 50px -32px rgba(11,30,24,0.28)",
+        transform: isHuman ? "translateZ(0)" : undefined,
       }}
     >
+      {isHuman && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-px rounded-2xl bionic-human-glow"
+          style={{
+            background:
+              "conic-gradient(from 140deg at 50% 50%, rgba(63,169,114,0) 0deg, rgba(63,169,114,0.18) 70deg, rgba(201,169,106,0.22) 180deg, rgba(63,169,114,0.18) 290deg, rgba(63,169,114,0) 360deg)",
+            filter: "blur(10px)",
+            opacity: 0.55,
+            zIndex: -1,
+          }}
+        />
+      )}
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background: `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`,
-        }}
+        style={{ background: topAccent }}
       />
       <div className={`flex items-center gap-2 ${align === "right" ? "sm:justify-end" : ""}`}>
         <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
