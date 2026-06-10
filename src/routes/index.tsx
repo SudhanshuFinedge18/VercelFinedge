@@ -1673,13 +1673,12 @@ function BionicSysCard({
 }: {
   eyebrow: string;
   title: string;
-  desc: string;
+  desc?: string;
   accent: string;
   align?: "left" | "right";
   variant?: "platform" | "human";
 }) {
   const isHuman = variant === "human";
-  // Warmer accent for the human layer: green → warm gold
   const topAccent = isHuman
     ? `linear-gradient(90deg, rgba(47,107,86,0), ${accent} 35%, #c9a96a 65%, rgba(201,169,106,0))`
     : `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`;
@@ -1724,12 +1723,15 @@ function BionicSysCard({
       <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
         {title}
       </h3>
-      <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
-        {desc}
-      </p>
+      {desc ? (
+        <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
+          {desc}
+        </p>
+      ) : null}
     </div>
   );
 }
+
 
 function BionicPillarCard({
 
