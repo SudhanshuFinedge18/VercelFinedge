@@ -4721,14 +4721,14 @@ function TrustCredentialsSection() {
             Regulatory Information
           </h2>
           <p
-            className={`mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg transition-all duration-700 ease-out ${
+            className={`mx-auto mt-5 max-w-4xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg transition-all duration-700 ease-out ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: inView ? "200ms" : "0ms" }}
           >
             We are an AMFI-registered Mutual Fund &amp; SIF distributor operating under Financial Edge Fintech Private Ltd.
-            <br className="hidden sm:block" />
-            Our Mutual Fund registration is valid until 21 Oct 2029 and our SIF registration until 25 Aug 2028.
+            <br className="hidden md:block" />
+            Mutual Fund registration valid until 21 Oct 2029; SIF registration valid until 25 Aug 2028.
           </p>
         </div>
 
