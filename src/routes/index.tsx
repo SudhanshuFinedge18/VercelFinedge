@@ -454,12 +454,12 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection() {
-  // Clean typewriter storytelling fold. All text exists in the DOM from
-  // first paint (SEO-friendly); the animation only visually reveals it
-  // word-by-word. Groups auto-advance on a timer after typing completes —
-  // no scroll-jacking. After the final group the user can scroll on.
+  // Vertical "slot-machine" word-stack storytelling fold. All lines exist
+  // in the DOM from first paint (SEO-friendly); the active line is centered
+  // and emphasized, the others dim above/below. The stack scrolls slowly
+  // through the narrative, and the scroll cue appears on the final line.
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [activeGroup, setActiveGroup] = useState(0);
+  const [active, setActive] = useState(0);
   const [started, setStarted] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -472,7 +472,6 @@ function ProblemSection() {
     return () => mq.removeEventListener?.("change", update);
   }, []);
 
-  // Start the sequence once the section is sufficiently visible.
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (started) return;
@@ -488,51 +487,34 @@ function ProblemSection() {
           }
         }
       },
-      { threshold: [0, 0.15, 0.5] }
-
+      { threshold: [0, 0.15, 0.5] },
     );
     io.observe(el);
     return () => io.disconnect();
   }, [started]);
 
-  const groups: string[][] = [
-    [
-      "Investing has never been easier.",
-      "Information, tools, and access are everywhere.",
-      "Yet creating wealth still feels difficult.",
-    ],
-    [
-      "Investors are left navigating noise, complexity and conflict of interest on their own.",
-    ],
-    [
-      "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
-    ],
+  const lines: string[] = [
+    "Investing has never been easier.",
+    "Information, tools, and access are everywhere.",
+    "Yet creating wealth still feels difficult.",
+    "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
   ];
 
-  const WORD_MS = 130;
-  const LINE_PAUSE_MS = 700;
-  const INTER_GROUP_PAUSE_MS = 950;
+  // Much slower than the reference video — each line dwells ~4.2s.
+  const STEP_MS = 4200;
 
-
-  // Compute total typing time per group (sum of words*WORD_MS + LINE_PAUSE_MS per line)
-  const groupDurations = groups.map((lines) =>
-    lines.reduce((sum, line) => {
-      const n = line.trim().split(/\s+/).length;
-      return sum + n * WORD_MS + LINE_PAUSE_MS;
-    }, 0)
-  );
-
-  // Auto-advance through groups once the section is in view.
   useEffect(() => {
     if (!started || reduceMotion) return;
-    if (activeGroup >= groups.length - 1) return;
-    const delay = groupDurations[activeGroup] + INTER_GROUP_PAUSE_MS;
+    if (active >= lines.length - 1) return;
     const id = window.setTimeout(() => {
-      setActiveGroup((g) => Math.min(g + 1, groups.length - 1));
-    }, delay);
+      setActive((a) => Math.min(a + 1, lines.length - 1));
+    }, STEP_MS);
     return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, activeGroup, reduceMotion]);
+  }, [started, active, reduceMotion, lines.length]);
+
+  // Vertical spacing between stacked lines (in rem-ish px). The stack is
+  // translated so the active line sits at the optical center.
+  const ROW_PX = 96;
 
   return (
     <section
@@ -542,91 +524,88 @@ function ProblemSection() {
     >
       {/* SEO: full narrative present in DOM from page load */}
       <div className="sr-only">
-        <p>Investing has never been easier.</p>
-        <p>Information, tools, and access are everywhere.</p>
-        <p>Yet creating wealth still feels difficult.</p>
-        <p>Investors are left navigating noise, complexity and conflict of interest on their own.</p>
-        <p>That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.</p>
+        {lines.map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
       </div>
 
       <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
+        <div
+          className="relative mx-auto w-full max-w-5xl"
+          aria-hidden="true"
+          style={{ height: `${ROW_PX * 5}px` }}
+        >
+          {/* Soft top/bottom fade so off-focus lines feel like a slot reel */}
+          <div
+            className="pointer-events-none absolute inset-0 z-10"
+            style={{
+              background:
+                "linear-gradient(to bottom, white 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, white 100%)",
+            }}
+          />
 
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-14 text-center sm:gap-12" aria-hidden="true">
-          {groups.map((lines, gi) => {
-            const isRevealed = reduceMotion ? true : activeGroup >= gi;
-            const hasStartedTyping = reduceMotion ? true : activeGroup >= gi;
-            return (
-              <div
-                key={gi}
-                className="flex w-full flex-col items-center gap-5 transition-opacity duration-[520ms] ease-out sm:gap-6"
-                style={{
-                  opacity: isRevealed ? 1 : 0,
-                }}
-              >
-                {(() => {
-                  const WORD_MS = 130;
-                  const LINE_PAUSE_MS = 700;
-                  let cursor = 0;
-                  return lines.map((line, li) => {
-                    const words = line.split(/(\s+)/); // keep spaces
-                    const lineStart = cursor;
-                    const wordTokens = words.filter((w) => w.trim().length > 0);
-                    const lineDuration = wordTokens.length * WORD_MS;
-                    cursor = lineStart + lineDuration + LINE_PAUSE_MS;
-                    let wordIdx = 0;
-                    return (
-                      <p
-                        key={li}
-                        className={
-                          "font-display text-balance font-medium leading-[1.18] tracking-[-0.02em] text-foreground " +
-                          (gi === 2
-                            ? "text-2xl sm:text-4xl lg:text-5xl"
-                            : "text-2xl sm:text-3xl lg:text-[2.6rem]")
-                        }
-                      >
-                        {reduceMotion
-                          ? line
-                          : words.map((tok, ti) => {
-                              const isSpace = tok.trim().length === 0;
-                              if (isSpace) return <span key={ti}>{tok}</span>;
-                              const delay = lineStart + wordIdx * WORD_MS;
-                              wordIdx += 1;
-                              const play = hasStartedTyping && started;
-                              return (
-                                <span
-                                  key={`${gi}-${ti}`}
-                                  className="fold2-word"
-                                  style={{
-                                    animationDelay: play ? `${delay}ms` : "0ms",
-                                    animationPlayState: play ? "running" : "paused",
-                                    opacity: play ? undefined : 0,
-                                  }}
-                                >
-                                  {tok}
-                                </span>
-                              );
-                            })}
-                      </p>
-                    );
-                  });
-                })()}
-              </div>
-            );
-          })}
+          <div
+            className="absolute left-0 right-0 top-1/2 flex flex-col items-center"
+            style={{
+              transform: `translateY(calc(-50% - ${active * ROW_PX}px))`,
+              transition: reduceMotion
+                ? "none"
+                : "transform 1600ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            {lines.map((line, i) => {
+              const distance = Math.abs(i - active);
+              const isActive = i === active;
+              const opacity = reduceMotion
+                ? 1
+                : isActive
+                  ? 1
+                  : distance === 1
+                    ? 0.22
+                    : distance === 2
+                      ? 0.1
+                      : 0.04;
+              return (
+                <p
+                  key={i}
+                  className={
+                    "flex items-center justify-center text-balance text-center font-display font-medium leading-[1.18] tracking-[-0.02em] " +
+                    (i === lines.length - 1
+                      ? "text-xl sm:text-3xl lg:text-[2.4rem]"
+                      : "text-2xl sm:text-4xl lg:text-[3rem]")
+                  }
+                  style={{
+                    height: `${ROW_PX}px`,
+                    opacity,
+                    color: isActive ? "var(--color-foreground)" : "var(--color-foreground)",
+                    filter: isActive || reduceMotion ? "none" : "blur(0.4px)",
+                    transition: reduceMotion
+                      ? "none"
+                      : "opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), filter 1400ms ease-out",
+                  }}
+                >
+                  {line}
+                </p>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Scroll cue — appears once the final line has finished typing */}
+        {/* Scroll cue — appears once the final line is active */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
           style={{
-            opacity: reduceMotion ? 1 : activeGroup === 2 ? 1 : 0,
-            transitionDelay: activeGroup === 2 && !reduceMotion ? "2200ms" : "0ms",
+            opacity: reduceMotion ? 1 : active === lines.length - 1 ? 1 : 0,
+            transitionDelay:
+              active === lines.length - 1 && !reduceMotion ? "1800ms" : "0ms",
           }}
         >
           <button
             onClick={() => {
-              document.getElementById("bionic-ai-model")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              document
+                .getElementById("bionic-ai-model")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             aria-label="Scroll to bionic AI model"
             className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
