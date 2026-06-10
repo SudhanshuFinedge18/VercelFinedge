@@ -258,14 +258,11 @@ export function SiteFooter() {
         </div>
 
         {/* Compliance */}
-        <div className="mt-14 space-y-3 border-t border-border pt-8 text-xs leading-relaxed text-muted-foreground">
+        <div className="mt-14 space-y-3 border-t border-border pt-8 text-center text-xs leading-relaxed text-muted-foreground">
           <p>
-            <span className="font-semibold text-foreground/90">
-              FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN 83676.
-            </span>{" "}
-            Mutual Fund investments are subject to market risks, read all scheme-related documents carefully.
+            Mutual Fund investments are subject to market risks, read all scheme-related documents carefully. Past performance is not an indicator of future returns. FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN - 83676 (valid upto 21-10-29 &amp; SIF validity upto 25-08-28) and has held AMFI registration since October 2011. FinEdge &amp; Dreams into Action (DiA) are registered trademarks under Financial Edge Fintech Private Ltd.
           </p>
-          <p>© 2023 FinEdge. All rights reserved.</p>
+          <p>All rights are reserved with FinEdge. Copyright © 2023</p>
         </div>
       </div>
     </footer>
