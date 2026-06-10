@@ -552,7 +552,7 @@ function ProblemSection() {
 
       <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 sm:px-10">
 
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-24 text-center sm:gap-12" aria-hidden="true">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-10 py-14 text-center sm:gap-12" aria-hidden="true">
           {groups.map((lines, gi) => {
             const isRevealed = reduceMotion ? true : activeGroup >= gi;
             const hasStartedTyping = reduceMotion ? true : activeGroup >= gi;
