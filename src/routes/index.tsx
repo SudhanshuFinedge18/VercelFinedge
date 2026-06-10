@@ -500,8 +500,8 @@ function ProblemSection() {
     "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
   ];
 
-  // Much slower than the reference video — each line dwells ~4.2s.
-  const STEP_MS = 4200;
+  // Faster cadence — each line dwells ~2s before advancing.
+  const STEP_MS = 2000;
 
   useEffect(() => {
     if (!started || reduceMotion) return;
@@ -550,7 +550,7 @@ function ProblemSection() {
               transform: `translateY(calc(-50% - ${active * ROW_PX}px))`,
               transition: reduceMotion
                 ? "none"
-                : "transform 1600ms cubic-bezier(0.22, 1, 0.36, 1)",
+                : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
           >
             {lines.map((line, i) => {
@@ -561,10 +561,10 @@ function ProblemSection() {
                 : isActive
                   ? 1
                   : distance === 1
-                    ? 0.22
+                    ? 0.55
                     : distance === 2
-                      ? 0.1
-                      : 0.04;
+                      ? 0.4
+                      : 0.3;
               return (
                 <p
                   key={i}
@@ -578,10 +578,10 @@ function ProblemSection() {
                     height: `${ROW_PX}px`,
                     opacity,
                     color: isActive ? "var(--color-foreground)" : "var(--color-foreground)",
-                    filter: isActive || reduceMotion ? "none" : "blur(0.4px)",
+                    filter: isActive || reduceMotion ? "none" : "blur(0.2px)",
                     transition: reduceMotion
                       ? "none"
-                      : "opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), filter 1400ms ease-out",
+                      : "opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 700ms ease-out",
                   }}
                 >
                   {line}
