@@ -4462,7 +4462,7 @@ function GoogleReviewsSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
-      <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-6 py-10 sm:py-14 lg:px-8 lg:py-16">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
