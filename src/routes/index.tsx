@@ -1463,12 +1463,12 @@ function BionicAIModelSection() {
             </div>
           </div>
 
-          {/* Desktop: AI core at top, four cards arranged on a semi-circle below */}
-          <div className="relative hidden sm:block" style={{ height: 500 }}>
+          {/* Desktop: AI core at top, four cards on a semi-circle in a 12-col grid */}
+          <div className="relative hidden sm:block" style={{ height: 520 }}>
             <svg
               aria-hidden
               className="pointer-events-none absolute inset-0 h-full w-full"
-              viewBox="0 0 1000 500"
+              viewBox="0 0 1000 520"
               preserveAspectRatio="none"
             >
               <defs>
@@ -1484,20 +1484,20 @@ function BionicAIModelSection() {
                   <stop offset="100%" stopColor="rgba(47,107,86,0)" />
                 </radialGradient>
               </defs>
-              {/* Main semi-circle arc passing under all four cards. Core at (500,110). */}
+              {/* Semi-circle arc bowing under the AI core, passing near all four card centres */}
               <path
-                d="M 170 110 A 330 280 0 0 1 830 110"
+                d="M 125 255 C 220 480, 780 480, 875 255"
                 fill="none"
                 stroke="url(#bionicArcStroke)"
                 strokeWidth="1.2"
                 strokeDasharray="4 7"
                 className="bionic-sys-line"
               />
-              {/* Short radial spokes from AI core to each card centre */}
-              <path d="M 500 110 L 195 217" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 110 L 805 217" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 110 L 374 369" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 110 L 626 369" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              {/* Radial spokes from AI core (500,110) to each card centre */}
+              <path d="M 500 110 L 125 255" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 110 L 875 255" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 110 L 292 405" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 110 L 708 405" fill="none" stroke="url(#bionicArcSpoke)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
             </svg>
 
             {/* AI core — top centre */}
@@ -1508,22 +1508,31 @@ function BionicAIModelSection() {
               <BionicAICore />
             </div>
 
-            {/* Semi-circle: upper-left and upper-right cards near core level */}
-            <div className="absolute left-[3%] top-[147px] w-[230px] lg:w-[250px] -translate-y-0">
-              <BionicIntelCard n={intel[0]} delay={1040} compact />
-            </div>
-            <div className="absolute right-[3%] top-[147px] w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[1]} delay={1150} compact />
+            {/* Upper row: top-left and top-right cards (cols 1–3 and 10–12 of a 12-col grid) */}
+            <div className="absolute inset-x-0 top-[185px] grid grid-cols-12 gap-x-4">
+              <div className="col-span-3">
+                <BionicIntelCard n={intel[0]} delay={1040} compact />
+              </div>
+              <div className="col-span-6" />
+              <div className="col-span-3">
+                <BionicIntelCard n={intel[1]} delay={1150} compact />
+              </div>
             </div>
 
-            {/* Semi-circle: lower-left and lower-right cards deeper along the arc */}
-            <div className="absolute left-[20%] top-[299px] w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[2]} delay={1260} compact />
-            </div>
-            <div className="absolute right-[20%] top-[299px] w-[230px] lg:w-[250px]">
-              <BionicIntelCard n={intel[3]} delay={1370} compact />
+            {/* Lower row: bottom-left and bottom-right cards, inset by 2 cols on each side */}
+            <div className="absolute inset-x-0 top-[335px] grid grid-cols-12 gap-x-4">
+              <div className="col-span-2" />
+              <div className="col-span-3">
+                <BionicIntelCard n={intel[2]} delay={1260} compact />
+              </div>
+              <div className="col-span-2" />
+              <div className="col-span-3">
+                <BionicIntelCard n={intel[3]} delay={1370} compact />
+              </div>
+              <div className="col-span-2" />
             </div>
           </div>
+
 
         </div>
       </div>
