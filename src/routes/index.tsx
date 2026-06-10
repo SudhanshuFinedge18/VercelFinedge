@@ -1241,7 +1241,7 @@ function BionicAIModelSection() {
     {
       key: "operating",
       title: "Operating Brain & Review Intelligence",
-      desc: "Strengthens portfolio reviews, communication quality, process adherence, and recommendation logic.",
+      desc: "Strengthens portfolio reviews, communication quality, process discipline, and recommendation logic.",
       Icon: ClipboardCheck,
     },
     {
