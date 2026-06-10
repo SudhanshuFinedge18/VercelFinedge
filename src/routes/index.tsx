@@ -3705,7 +3705,7 @@ function GoogleReviewsSection() {
   return (
     <section
       id="google-reviews"
-      className="relative flex min-h-screen flex-col justify-center border-b border-border bg-gradient-to-b from-white via-[#fafbfc] to-white"
+      className="relative flex min-h-screen flex-col justify-center bg-gradient-to-b from-white via-[#fafbfc] to-white"
       itemScope
       itemType="https://schema.org/Organization"
       aria-label="Google Reviews from FinEdge clients"
