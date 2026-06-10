@@ -1591,9 +1591,42 @@ function BionicAIModelSection() {
           50%      { opacity: 0.75; transform: scale(1.02); }
         }
 
+        /* Core float — gentle vertical drift */
+        .bionic-core-float { animation: bionicCoreFloat 6s ease-in-out infinite; will-change: transform; }
+        @keyframes bionicCoreFloat {
+          0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+          50%      { transform: translate(-50%, -50%) translateY(-6px); }
+        }
+
+        /* Rotating conic ring around core */
+        .bionic-core-ring { animation: bionicCoreRing 14s linear infinite; opacity: 0.7; }
+        @keyframes bionicCoreRing {
+          to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Animated dashed spokes — draw flow toward cards */
+        .bionic-sys-line { stroke-dashoffset: 0; animation: bionicSpokeFlow 3.5s linear infinite; }
+        .bionic-eco-stage[data-active="true"] .bionic-sys-line {
+          animation: bionicSysLine 1200ms ease-out 500ms forwards, bionicSpokeFlow 3.5s linear 1700ms infinite;
+        }
+        @keyframes bionicSpokeFlow {
+          to { stroke-dashoffset: -22; }
+        }
+
+        /* Intel card subtle idle breathing — only when not hovered */
+        .bionic-intel-card { will-change: transform, box-shadow; }
+        .bionic-intel-card:hover {
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.95) inset,
+            0 0 0 1px rgba(63,169,114,0.18),
+            0 24px 55px -22px rgba(47,107,86,0.40),
+            0 50px 90px -40px rgba(11,30,24,0.25) !important;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line,
-          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow {
+          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow,
+          .bionic-core-float, .bionic-core-ring {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
