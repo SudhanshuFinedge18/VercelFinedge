@@ -136,14 +136,22 @@ function HomePage() {
         <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
-        <section aria-labelledby="proof-heading" className="bg-background pt-16 sm:pt-20 lg:pt-24">
-          <div className="mx-auto max-w-6xl px-6 text-center lg:px-8">
-            <h2
+        <section aria-labelledby="proof-heading" className="relative bg-background">
+          <div className="mx-auto max-w-3xl px-6 pt-4 pb-10 text-center sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
+            <p
               id="proof-heading"
-              className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+              className="text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl"
             >
               Don't Just Take Our Word For It
-            </h2>
+            </p>
+            <a
+              href="#recognitions"
+              aria-label="Scroll to recognitions"
+              className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Scroll</span>
+              <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+            </a>
           </div>
         </section>
         <RecognitionsMarquee />
