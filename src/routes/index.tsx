@@ -4005,7 +4005,7 @@ function FromTheDesk() {
         className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
         style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--aura-lavender) 45%, transparent), transparent 70%)" }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLead
             eyebrow="From the FinEdge desk"
