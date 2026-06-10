@@ -601,7 +601,7 @@
   to { transform: translateX(-50%); }
 }
 .featured-in-track {
-  animation: featured-in-scroll 40s linear infinite;
+  animation: featured-in-scroll 70s linear infinite;
   will-change: transform;
 }
 .featured-in-mask:hover .featured-in-track,

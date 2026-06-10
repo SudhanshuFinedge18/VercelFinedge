@@ -248,16 +248,16 @@ function FeaturedInStrip() {
         </div>
 
         <div className="featured-in-mask relative overflow-hidden py-4 sm:py-5 lg:py-6">
-          <div className="featured-in-track flex w-max items-center gap-10 sm:gap-14 lg:gap-20">
+          <div className="featured-in-track flex w-max items-center gap-16 sm:gap-24 lg:gap-32">
             {items.map((logo, i) => (
               <div
                 key={`${logo.name}-${i}`}
-                className="flex shrink-0 items-center justify-center px-4 sm:px-6"
+                className="flex shrink-0 items-center justify-center px-6 sm:px-8 lg:px-10"
               >
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className="h-10 sm:h-12 lg:h-14 w-auto max-w-[160px] sm:max-w-[200px] lg:max-w-[240px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+                  className="h-24 sm:h-28 lg:h-32 w-auto max-w-[320px] sm:max-w-[400px] lg:max-w-[480px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100"
                   loading="lazy"
                   draggable={false}
                 />
