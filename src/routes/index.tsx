@@ -1333,7 +1333,7 @@ function BionicAIModelSection() {
         {/* ── TOP CONNECTED SYSTEM — Ecosystem Hub ── */}
         <div className="relative mx-auto mt-14 max-w-6xl">
           {/* Desktop: Client ── Hub ── Investment Manager */}
-          <div className="hidden md:flex items-stretch justify-between gap-0 relative">
+          <div className="hidden lg:flex items-stretch justify-between gap-0 relative">
             {/* Client */}
             <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
