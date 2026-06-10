@@ -1335,7 +1335,7 @@ function BionicAIModelSection() {
           {/* Desktop: Client ── Hub ── Investment Manager */}
           <div className="hidden lg:flex items-stretch justify-between gap-0 relative">
             {/* Client */}
-            <div className="bionic-eco-fade relative z-10 w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
+            <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
                 eyebrow="Human Relationship"
                 title="Client"
