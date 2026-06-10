@@ -4131,10 +4131,14 @@ function BridgeToFiveP() {
           Here are the core beliefs that drive our bionic model
         </p>
 
-        <div aria-hidden="true" className="mt-6 flex flex-col items-center gap-1.5 text-muted-foreground">
+        <a
+          href="#five-ps"
+          aria-label="Scroll to 5P Investing Framework"
+          className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+        >
           <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Scroll</span>
           <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
-        </div>
+        </a>
       </div>
     </section>
   );
