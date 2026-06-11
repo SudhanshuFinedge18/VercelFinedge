@@ -477,16 +477,19 @@ function ProblemSection() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (started) return;
     const el = sectionRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
+            // Replay the kinetic sequence every time the fold scrolls into view
+            setActive(0);
             setStarted(true);
-            io.disconnect();
-            break;
+          } else {
+            // Reset so the next entry replays from the first line
+            setStarted(false);
+            setActive(0);
           }
         }
       },
@@ -494,7 +497,7 @@ function ProblemSection() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [started]);
+  }, []);
 
   const lines: string[] = [
     "Investing has never been easier.",
