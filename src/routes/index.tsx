@@ -4578,6 +4578,108 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   );
 }
 
+function ReviewsCarousel({ reviews }: { reviews: GoogleReview[] }) {
+  const VISIBLE = 3;
+  const total = reviews.length;
+  const [index, setIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [animate, setAnimate] = useState(true);
+
+  // extended track for seamless loop: original + first VISIBLE cloned at end
+  const track = [...reviews, ...reviews.slice(0, VISIBLE)];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const id = window.setTimeout(() => setIndex((i) => i + 1), 4500);
+    return () => window.clearTimeout(id);
+  }, [index, isPaused]);
+
+  // when we cross into cloned region, snap back without animation
+  useEffect(() => {
+    if (index === total) {
+      const id = window.setTimeout(() => {
+        setAnimate(false);
+        setIndex(0);
+      }, 900);
+      return () => window.clearTimeout(id);
+    }
+    if (!animate) {
+      const id = window.requestAnimationFrame(() => setAnimate(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+  }, [index, total, animate]);
+
+  const go = (next: number) => {
+    setAnimate(true);
+    setIndex(((next % total) + total) % total);
+  };
+
+  return (
+    <div
+      className="mt-12 sm:mt-14 lg:mt-16"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="relative overflow-hidden">
+        <div
+          className="flex"
+          style={{
+            transform: `translateX(-${(index * 100) / VISIBLE}%)`,
+            transition: animate ? "transform 900ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
+          }}
+        >
+          {track.map((r, i) => (
+            <div
+              key={`${r.name}-${i}`}
+              className="w-full shrink-0 px-3 sm:w-1/2 lg:w-1/3 lg:px-4"
+            >
+              <ReviewCard review={r} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Controls */}
+      <div className="mt-8 flex items-center justify-center gap-6">
+        <button
+          type="button"
+          onClick={() => go(index - 1)}
+          aria-label="Previous reviews"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-white text-foreground transition-colors hover:border-foreground hover:text-foreground"
+        >
+          <span aria-hidden>←</span>
+        </button>
+        <div className="flex items-center gap-2">
+          {reviews.map((_, i) => {
+            const active = i === index % total;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={`Go to review ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/50"
+                }`}
+              />
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          onClick={() => go(index + 1)}
+          aria-label="Next reviews"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-white text-foreground transition-colors hover:border-foreground hover:text-foreground"
+        >
+          <span aria-hidden>→</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+
+
 /* ---------------- Industry Leaders ---------------- */
 
 import radhikaPhoto from "@/assets/leaders/radhika-gupta.png.asset.json";
