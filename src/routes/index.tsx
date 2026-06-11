@@ -4646,7 +4646,7 @@ function IndustryLeadersSection() {
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <h2
