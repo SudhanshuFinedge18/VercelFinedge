@@ -182,18 +182,18 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       <HeroAura />
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-20 lg:pt-28">
-        <h1 className="max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pt-16 lg:pb-14 lg:pt-20">
+        <h1 className="max-w-5xl text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.8rem]">
           Investing powered by{" "}
           <RotatingWords />
         </h1>
 
-        <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Built to help investors stay invested, stay disciplined, and build
-          long-term wealth with clarity and confidence.
+        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Built to help investors stay invested, stay disciplined, and meet
+          long-term financial goals with clarity and confidence.
         </p>
 
-        <div className="mt-10 flex">
+        <div className="mt-8 flex">
           <a
             href={SIGNUP_URL}
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
@@ -203,7 +203,7 @@ function Hero() {
         </div>
 
 
-        <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
+        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 sm:grid-cols-4">
           {[
             { n: 1600, suffix: " Cr+", l: "Assets Under Management" },
             { n: 22000, suffix: "+", l: "Clients Investing With Purpose" },
