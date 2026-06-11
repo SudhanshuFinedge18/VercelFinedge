@@ -4857,7 +4857,7 @@ function TrustCredentialsSection() {
   const items = [
     { label: "AMFI Registered Since", value: "October 2011" },
     { label: "ARN Number", value: "83676" },
-    { label: "Registered Entity", value: "Financial Edge Fintech Private Ltd." },
+    { label: "Registered Entity", value: "Financial Edge Fintech Pvt. Ltd." },
   ];
 
   return (
@@ -4898,7 +4898,7 @@ function TrustCredentialsSection() {
           {items.map(({ label, value }, idx) => (
             <div
               key={label}
-              className={`rounded-xl border border-border bg-card p-6 transition-all duration-700 ease-out ${
+              className={`rounded-xl border border-border bg-card px-6 py-4 transition-all duration-700 ease-out ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
               style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
@@ -4906,7 +4906,7 @@ function TrustCredentialsSection() {
               <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
               </dt>
-              <dd className="mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
+              <dd className="mt-1.5 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
                 {value}
               </dd>
             </div>
