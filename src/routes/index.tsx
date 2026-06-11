@@ -4083,6 +4083,8 @@ function BridgeToFiveP() {
       </div>
     </section>
   );
+}
+
 
 function ProofIntroSection() {
   const lines = ["Don't Just Take Our Word For It", "See what the world says about us"];
