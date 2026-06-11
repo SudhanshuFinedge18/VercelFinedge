@@ -1492,10 +1492,19 @@ function BionicAIModelSection() {
                   <stop offset="100%" stopColor="rgba(47,107,86,0)" />
                 </linearGradient>
               </defs>
-              {/* Radial spokes from AI core (500,130) to each of the three cards */}
-              <path d="M 500 130 L 200 280" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 130 L 500 250" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
-              <path d="M 500 130 L 800 280" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              {/* Soft connecting arc threading through the three card tops */}
+              <path
+                d="M 170 320 Q 500 130 830 320"
+                fill="none"
+                stroke="url(#bionicArcStroke)"
+                strokeWidth="1"
+                strokeDasharray="4 7"
+                className="bionic-sys-line"
+              />
+              {/* Curved spokes from AI core (500,130) to each card */}
+              <path d="M 500 130 Q 360 200 180 300" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 130 L 500 230" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
+              <path d="M 500 130 Q 640 200 820 300" fill="none" stroke="rgba(47,107,86,0.45)" strokeWidth="1" strokeDasharray="3 6" className="bionic-sys-line" />
             </svg>
 
             {/* AI core — centered near the top */}
@@ -1506,10 +1515,10 @@ function BionicAIModelSection() {
               <BionicAICore />
             </div>
 
-            {/* Single row: 3 cards beneath the core */}
-            <div className="absolute inset-x-0 top-[230px] grid grid-cols-12 gap-x-4 items-start">
+            {/* Arc row: center card raised, side cards dropped to form a subtle semicircle */}
+            <div className="absolute inset-x-0 top-[210px] grid grid-cols-12 gap-x-4 items-start">
               <div className="col-span-1" />
-              <div className="col-span-3">
+              <div className="col-span-3 translate-y-12">
                 <BionicIntelCard n={intel[0]} delay={1040} compact />
               </div>
               <div className="col-span-1" />
@@ -1517,11 +1526,12 @@ function BionicAIModelSection() {
                 <BionicIntelCard n={intel[1]} delay={1150} compact />
               </div>
               <div className="col-span-1" />
-              <div className="col-span-3">
+              <div className="col-span-3 translate-y-12">
                 <BionicIntelCard n={intel[2]} delay={1260} compact />
               </div>
             </div>
           </div>
+
 
 
         </div>
