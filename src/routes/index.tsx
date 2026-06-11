@@ -203,7 +203,7 @@ function Hero() {
         </div>
 
 
-        <dl className="mt-20 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
+        <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-4">
           {[
             { n: 1600, suffix: " Cr+", l: "Assets Under Management" },
             { n: 22000, suffix: "+", l: "Clients Investing With Purpose" },
@@ -1281,7 +1281,7 @@ function BionicAIModelSection() {
       <div
         ref={stageRef}
         data-active={active ? "true" : "false"}
-        className="bionic-eco-stage relative z-10 mx-auto max-w-5xl px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:pt-16"
+        className="bionic-eco-stage relative z-10 mx-auto max-w-7xl px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:pt-16"
       >
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -1478,7 +1478,7 @@ function BionicAIModelSection() {
 
 
         {/* ── AI INTELLIGENCE LAYER HUB (compact diamond) ── */}
-        <div className="relative mx-auto -mt-20 max-w-5xl">
+        <div className="relative mx-auto -mt-20 max-w-6xl">
           {/* Mobile: stacked core + cards */}
           <div className="sm:hidden">
             <BionicAICore />
@@ -1500,12 +1500,12 @@ function BionicAIModelSection() {
               preserveAspectRatio="none"
             >
               <line
-                x1="125" y1="15" x2="125" y2="215"
+                x1="112" y1="15" x2="112" y2="215"
                 stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
                 className="bionic-sys-line"
               />
               <line
-                x1="875" y1="15" x2="875" y2="215"
+                x1="888" y1="15" x2="888" y2="215"
                 stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
                 className="bionic-sys-line"
               />
