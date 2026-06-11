@@ -502,7 +502,7 @@ function ProblemSection() {
   const lines: string[] = [
     "Investing has never been easier.",
     "Information, tools, and access are everywhere.",
-    "Yet creating wealth still feels difficult.",
+    "Yet, creating wealth feels more difficult.",
     "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
   ];
 
