@@ -136,26 +136,8 @@ function HomePage() {
         <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
-        <section aria-labelledby="proof-heading" className="relative bg-background">
-          <div className="mx-auto max-w-3xl px-5 pt-4 pb-10 text-center sm:px-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
-            <p
-              id="proof-heading"
-              className="text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl"
-            >
-              Don't Just Take Our Word For It
-            </p>
-            <p className="mt-3 text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl">
-              See what the world says about us
-            </p>
-            <a
-              href="#recognitions"
-              aria-label="Scroll to recognitions"
-              className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
-            </a>
-          </div>
-        </section>
+        <ProofIntroSection />
+
         <RecognitionsMarquee />
         <GoogleReviewsSection />
         <IndustryLeadersSection />
