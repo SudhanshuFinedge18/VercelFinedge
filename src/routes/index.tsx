@@ -4956,41 +4956,42 @@ function IndustryLeadersSection() {
             </blockquote>
 
             <div className="mt-5 flex items-center justify-between gap-4 border-t border-border/40 pt-4">
-              <div className="min-w-0 flex items-center gap-3">
-                <div className="min-w-0">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
                   <p className="truncate text-[14.5px] font-semibold text-foreground">
                     {leader.name}
                   </p>
-                  <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">
-                    {leader.role}
-                    {leader.company !== "—" && (
-                      <>
-                        {" · "}
-                        <span className="text-foreground/70">{leader.company}</span>
-                      </>
-                    )}
-                  </p>
+                  {leader.linkedin && (
+                    <a
+                      href={leader.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${leader.name} on LinkedIn`}
+                      className="inline-flex shrink-0 transition-transform hover:scale-110"
+                    >
+                      <img
+                        src={linkedinLogo.url}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-4 w-4"
+                      />
+                    </a>
+                  )}
                 </div>
-                {leader.linkedin && (
-                  <a
-                    href={leader.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${leader.name} on LinkedIn`}
-                    className="inline-flex shrink-0 transition-transform hover:scale-110"
-                  >
-                    <img
-                      src={linkedinLogo.url}
-                      alt=""
-                      width={18}
-                      height={18}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-[18px] w-[18px]"
-                    />
-                  </a>
-                )}
+                <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">
+                  {leader.role}
+                  {leader.company !== "—" && (
+                    <>
+                      {" · "}
+                      <span className="text-foreground/70">{leader.company}</span>
+                    </>
+                  )}
+                </p>
               </div>
+
               <a
                 href="#industry-leaders"
                 className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-secondary"
