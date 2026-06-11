@@ -4845,7 +4845,7 @@ function IndustryLeadersSection() {
             aria-label="Select an industry leader"
             className="relative flex w-full justify-center"
           >
-            <div className="flex flex-row items-center justify-center gap-10 sm:gap-12 py-12">
+            <div className="flex flex-row items-center justify-center gap-3">
               {(() => {
                 const n = INDUSTRY_LEADERS.length;
                 const center = Math.floor(n / 2);
@@ -4865,10 +4865,10 @@ function IndustryLeadersSection() {
                     onClick={() => setActive(i)}
                     aria-label={`Show quote from ${l.name}`}
                     className={[
-                      "group relative shrink-0 overflow-hidden rounded-2xl bg-white transition-[transform,opacity,box-shadow] duration-500 ease-out will-change-transform [transform-origin:center_center]",
+                      "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
                       isActive
-                        ? "h-[80px] w-[64px] scale-[1.95] p-1 ring-2 ring-primary/70 z-10"
-                        : "h-[60px] w-[60px] p-1 opacity-60 hover:opacity-100 hover:scale-105",
+                        ? "h-[140px] w-[110px] rounded-[1.2rem] p-1.5 ring-2 ring-primary/70 sm:h-[160px] sm:w-[128px] lg:h-[170px] lg:w-[136px]"
+                        : "h-[60px] w-[60px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[70px] lg:w-[70px]",
                     ].join(" ")}
                     style={
                       isActive
@@ -4891,8 +4891,10 @@ function IndustryLeadersSection() {
                         width={400}
                         height={500}
                         className={[
-                          "h-full w-full rounded-xl object-cover object-top transition-[filter] duration-500",
-                          isActive ? "" : "grayscale group-hover:grayscale-0",
+                          "h-full w-full object-cover object-top transition-all duration-500",
+                          isActive
+                            ? "rounded-[1.1rem]"
+                            : "rounded-xl grayscale group-hover:grayscale-0",
                         ].join(" ")}
                       />
                     )}
@@ -4908,7 +4910,7 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-2xl rounded-3xl border border-white/40 bg-white/85 p-5 animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6 lg:max-w-[860px] lg:p-8"
+            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6 lg:max-w-[1120px] lg:p-10"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
