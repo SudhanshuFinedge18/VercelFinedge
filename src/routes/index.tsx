@@ -4083,7 +4083,55 @@ function BridgeToFiveP() {
       </div>
     </section>
   );
+
+function ProofIntroSection() {
+  const lines = ["Don't Just Take Our Word For It", "See what the world says about us"];
+  const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setActive(lines.length - 1);
+      return;
+    }
+    const STEP = 1800;
+    const id = window.setTimeout(
+      () => setActive((a) => (a + 1) % lines.length),
+      active === lines.length - 1 ? STEP * 1.6 : STEP,
+    );
+    return () => window.clearTimeout(id);
+  }, [active, reduceMotion, lines.length]);
+
+  return (
+    <section aria-labelledby="proof-heading" className="relative bg-background">
+      <div className="mx-auto max-w-3xl px-5 pt-4 pb-10 text-center sm:px-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
+        {lines.map((text, i) => {
+          const isActive = i === active;
+          return (
+            <p
+              key={i}
+              id={i === 0 ? "proof-heading" : undefined}
+              className={`text-balance font-display text-lg font-medium tracking-tight transition-all duration-700 ease-out sm:text-xl lg:text-2xl ${
+                i === 0 ? "" : "mt-3"
+              } ${isActive ? "scale-[1.03] text-foreground" : "text-foreground/40"}`}
+            >
+              {text}
+            </p>
+          );
+        })}
+        <a
+          href="#recognitions"
+          aria-label="Scroll to recognitions"
+          className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">SCROLL</span>
+          <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+        </a>
+      </div>
+    </section>
+  );
 }
+
 
 /* ---------------- 5P Investing Framework ---------------- */
 
