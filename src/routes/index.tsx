@@ -4661,14 +4661,14 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-8 grid items-center gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-0">
-          {/* Unified portrait stack — active sits inline, expanded ~2x */}
+        <div className="mt-6 flex flex-col items-center gap-5">
+          {/* Unified portrait row — active sits centered, expanded ~2x */}
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="relative flex justify-center overflow-hidden lg:z-20 lg:justify-end lg:translate-x-10 lg:h-[330px] lg:max-w-[200px]"
+            className="relative flex w-full justify-center"
           >
-            <div className="flex flex-row items-center gap-3 lg:flex-col lg:justify-center lg:gap-3">
+            <div className="flex flex-row items-center justify-center gap-3">
               {(() => {
                 const n = INDUSTRY_LEADERS.length;
                 const center = Math.floor(n / 2);
