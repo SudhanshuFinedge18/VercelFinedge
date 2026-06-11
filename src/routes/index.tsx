@@ -517,6 +517,13 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
     return () => window.clearTimeout(id);
   }, [started, active, reduceMotion, lines.length]);
 
+  useEffect(() => {
+    if (reduceMotion || active === lines.length - 1) {
+      onFinalActive?.();
+    }
+  }, [active, reduceMotion, lines.length, onFinalActive]);
+
+
   return (
     <section
       ref={sectionRef}
