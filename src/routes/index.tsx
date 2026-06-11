@@ -1500,12 +1500,12 @@ function BionicAIModelSection() {
               preserveAspectRatio="none"
             >
               <line
-                x1="125" y1="15" x2="125" y2="215"
+                x1="135.4" y1="15" x2="118.75" y2="215"
                 stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
                 className="bionic-sys-line"
               />
               <line
-                x1="875" y1="15" x2="875" y2="215"
+                x1="864.6" y1="15" x2="881.25" y2="215"
                 stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
                 className="bionic-sys-line"
               />
