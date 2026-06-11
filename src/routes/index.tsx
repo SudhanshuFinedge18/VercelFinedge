@@ -5068,7 +5068,7 @@ function TrustCredentialsSection() {
           {items.map(({ label, value }, idx) => (
             <div
               key={label}
-              className={`rounded-xl border border-border bg-card px-6 py-4 transition-all duration-700 ease-out ${
+              className={`rounded-xl border border-border bg-card px-5 py-4 transition-all duration-700 ease-out ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
               style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
