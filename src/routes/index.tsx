@@ -119,6 +119,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const [bionicReady, setBionicReady] = useState(false);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
@@ -130,13 +131,24 @@ function HomePage() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <ProblemSection />
+        <ProblemSection onFinalActive={() => setBionicReady(true)} />
 
-        <BionicAIModelSection />
+        <div
+          aria-hidden={!bionicReady}
+          style={{
+            opacity: bionicReady ? 1 : 0,
+            transform: bionicReady ? "translateY(0)" : "translateY(12px)",
+            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            pointerEvents: bionicReady ? "auto" : "none",
+          }}
+        >
+          <BionicAIModelSection />
+        </div>
         <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
         <ProofIntroSection />
+
 
         <RecognitionsMarquee />
         <GoogleReviewsSection />
@@ -438,7 +450,7 @@ function HeroAura() {
 
 /* ---------------- 2. Problem ---------------- */
 
-function ProblemSection() {
+function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) {
   // Vertical "slot-machine" word-stack storytelling fold. All lines exist
   // in the DOM from first paint (SEO-friendly); the active line is centered
   // and emphasized, the others dim above/below. The stack scrolls slowly
@@ -504,6 +516,13 @@ function ProblemSection() {
     );
     return () => window.clearTimeout(id);
   }, [started, active, reduceMotion, lines.length]);
+
+  useEffect(() => {
+    if (reduceMotion || active === lines.length - 1) {
+      onFinalActive?.();
+    }
+  }, [active, reduceMotion, lines.length, onFinalActive]);
+
 
   return (
     <section
@@ -5084,13 +5103,13 @@ function TrustCredentialsSection() {
         </dl>
 
         <div
-          className={`mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 py-5 text-center transition-all duration-700 ease-out sm:gap-x-10 ${
+          className={`mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 px-6 py-5 text-center transition-all duration-700 ease-out sm:gap-x-5 ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
           style={{ transitionDelay: inView ? "800ms" : "0ms" }}
         >
           {stats.map((s, i) => (
-            <div key={s.label} className="flex items-center gap-x-6 sm:gap-x-10">
+            <div key={s.label} className="flex items-center gap-x-3 sm:gap-x-5">
               <span className="font-display text-base font-medium tracking-tight text-foreground sm:text-lg">
                 {s.highlight ? (
                   <>
@@ -5102,7 +5121,7 @@ function TrustCredentialsSection() {
                 )}
               </span>
               {i < stats.length - 1 && (
-                <span aria-hidden="true" className="h-5 w-px bg-border" />
+                <span aria-hidden="true" className="h-5 w-px bg-foreground/50" />
               )}
             </div>
           ))}
