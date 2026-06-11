@@ -1234,23 +1234,30 @@ function BionicAIModelSection() {
   const intel = [
     {
       key: "analytics",
+      number: "01",
+      color: "#2E8C5A",
       title: "Analytics & Predictive Intelligence",
       desc: "Detects patterns, trends, business signals, and portfolio-level insights.",
       Icon: BarChart3,
     },
     {
       key: "conversation",
+      number: "02",
+      color: "#6D58A8",
       title: "Conversation & Behaviour AI",
       desc: "Analyses transcripts, sentiment, keywords, engagement quality, and relationship signals.",
       Icon: MessageSquare,
     },
     {
       key: "relationship",
+      number: "03",
+      color: "#2BB6A6",
       title: "Relationship Intelligence",
       desc: "Strengthens portfolio reviews, communication quality, process discipline, and recommendation logic.",
       Icon: Handshake,
     },
   ] as const;
+
 
   return (
     <section
