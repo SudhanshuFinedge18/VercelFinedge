@@ -4653,10 +4653,10 @@ function IndustryLeadersSection() {
             id="industry-leaders-heading"
             className="text-balance font-semibold leading-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]"
           >
-            Industry Leaders Take on <span className="text-foreground">FinEdge</span>
+            AMC CEOs Take on <span className="text-foreground">FinEdge</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-            Industry leaders have recognised FinEdge for combining human expertise, technology, and a client-first investing process to make goal-based investing more structured, scalable, and trustworthy.
+            AMC CEOs have recognised FinEdge for combining human expertise, technology, and a client-first investing process to make goal-based investing more structured, scalable, and trustworthy.
           </p>
         </div>
 
