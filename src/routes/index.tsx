@@ -137,7 +137,7 @@ function HomePage() {
         <BridgeToFiveP />
         <FivePsFramework />
         <section aria-labelledby="proof-heading" className="relative bg-background">
-          <div className="mx-auto max-w-3xl px-6 pt-4 pb-10 text-center sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
+          <div className="mx-auto max-w-3xl px-5 pt-4 pb-10 text-center sm:px-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
             <p
               id="proof-heading"
               className="text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl"
@@ -182,7 +182,7 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       <HeroAura />
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-20 lg:pt-28">
         <h1 className="max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
           Investing powered by{" "}
           <RotatingWords />
@@ -249,7 +249,7 @@ function FeaturedInStrip() {
       aria-label="Featured in"
       className="relative z-10 bg-white"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 lg:py-10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 sm:py-8 lg:py-10">
         <div className="flex flex-col items-center gap-3">
           <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Featured In
@@ -529,7 +529,7 @@ function ProblemSection() {
         ))}
       </div>
 
-      <div className="relative flex min-h-screen w-full items-center justify-center px-6 sm:px-10">
+      <div className="relative flex min-h-screen w-full items-center justify-center px-5 sm:px-8">
         <div
           className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-8 sm:gap-10 lg:gap-12"
           aria-hidden="true"
@@ -2393,7 +2393,7 @@ function ValuePropositionStrip() {
       aria-labelledby="client-first-model-heading"
       className="relative mt-4 overflow-hidden bg-white sm:mt-6 lg:mt-8"
     >
-      <div className="mx-auto max-w-7xl px-5 pt-2 pb-12 sm:px-8 sm:pt-4 sm:pb-16 lg:pt-6 lg:pb-20">
+      <div className="mx-auto max-w-7xl px-5 pt-2 pb-12 sm:px-8 sm:pt-4 sm:pb-14 lg:pt-6 lg:pb-16">
         <div
           className="relative flex flex-col items-start gap-5 rounded-[28px] border bg-white/80 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-center lg:gap-10 lg:px-10 lg:py-7"
           style={{
@@ -2488,7 +2488,7 @@ function RecognitionsMarquee() {
   const items = [...RECOGNITIONS, ...RECOGNITIONS];
   return (
     <div id="recognitions" className="relative z-10 mt-6 scroll-mt-24 lg:mt-10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-center gap-3">
           <h3 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Awards Won by Our Bionic Investment Platform
@@ -4110,7 +4110,7 @@ function SectionLead({
 function BridgeToFiveP() {
   return (
     <section className="relative bg-background">
-      <div className="mx-auto max-w-3xl px-6 pt-4 pb-10 text-center sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
+      <div className="mx-auto max-w-3xl px-5 pt-4 pb-10 text-center sm:px-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
         <p className="text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl">
           Here are the core beliefs that drive our bionic model
         </p>
@@ -4205,7 +4205,7 @@ function FivePsFramework() {
 
   return (
     <section ref={sectionRef} id="five-ps" className="scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-10 sm:py-14 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
         {/* Header */}
         <div
           className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
@@ -4436,7 +4436,7 @@ function GoogleReviewsSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
-      <div className="mx-auto w-full max-w-6xl px-6 py-10 sm:py-14 lg:px-8 lg:py-16">
+      <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
@@ -4658,7 +4658,7 @@ function IndustryLeadersSection() {
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
 
-      <div className="container relative mx-auto max-w-7xl px-4">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <h2
@@ -4864,7 +4864,7 @@ function TrustCredentialsSection() {
       aria-labelledby="trust-credentials-heading"
       className="bg-background py-8 sm:py-10 lg:py-12"
     >
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div
           className={`text-center transition-all duration-700 ease-out ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
