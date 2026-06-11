@@ -4399,7 +4399,32 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
     accent: "oklch(0.90 0.08 220)",
     photo: venkatPhoto.url,
   },
+  {
+    name: "Rohan Mehta",
+    initials: "RM",
+    body:
+      "FinEdge has completely changed the way I think about long-term investing. Their goal-based planning is structured, transparent, and genuinely client-first",
+    accent: "oklch(0.90 0.08 160)",
+    photo: niharikaPhoto.url,
+  },
+  {
+    name: "Ananya Iyer",
+    initials: "AI",
+    body:
+      "What stands out is the discipline and process. My advisor reviews my portfolio regularly and explains every decision clearly without any pressure to transact",
+    accent: "oklch(0.90 0.08 40)",
+    photo: vanshajPhoto.url,
+  },
+  {
+    name: "Suresh Pillai",
+    initials: "SP",
+    body:
+      "Highly recommend FinEdge for serious long-term investors. Their team is knowledgeable, responsive, and focused on outcomes rather than products",
+    accent: "oklch(0.90 0.08 260)",
+    photo: dilnawazPhoto.url,
+  },
 ];
+
 
 function GoogleReviewsSection() {
   const aggregateRating = { ratingValue: "4.7", reviewCount: "1900" };
