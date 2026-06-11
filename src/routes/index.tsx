@@ -1307,12 +1307,12 @@ function BionicAIModelSection() {
         <div className="relative mx-auto mt-14 max-w-6xl">
           {/* Desktop: Client ── Hub ── Investment Manager */}
           <div className="hidden lg:flex items-stretch justify-between gap-0 relative">
-            {/* Client */}
+            {/* You */}
             <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
-                eyebrow="Human Relationship"
-                title="Client"
-                desc="Goals, values and aspirations"
+                eyebrow="\n"
+                title="You"
+                desc="Your aspirations, needs, and requirements"
                 accent="#3fa972"
               />
             </div>
@@ -1354,7 +1354,7 @@ function BionicAIModelSection() {
 
                 <div className="relative z-10 mb-6 text-center">
                   <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
-                    Proprietary Platform
+                    \n
                   </span>
                   <h3 className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
                     Shared Collaborative Environment
@@ -1403,9 +1403,9 @@ function BionicAIModelSection() {
             {/* Investment Manager */}
             <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
               <BionicSysCard
-                eyebrow="Human Relationship"
+                eyebrow="\n"
                 title="Investment Manager"
-                desc="Expertise, judgement and stewardship"
+                desc="Expertise, judgement, and guidance"
                 accent="#3fa972"
                 align="right"
               />
@@ -1416,9 +1416,9 @@ function BionicAIModelSection() {
           <div className="flex flex-col gap-5 lg:hidden max-w-xl mx-auto">
             <div className="bionic-eco-fade" style={{ animationDelay: "320ms" }}>
               <BionicSysCard
-                eyebrow="Human Relationship"
-                title="Client"
-                desc="Goals, values and aspirations"
+                eyebrow="\n"
+                title="You"
+                desc="Your aspirations, needs, and requirements"
                 accent="#3fa972"
               />
             </div>
@@ -1434,7 +1434,7 @@ function BionicAIModelSection() {
             >
               <div className="mb-5 text-center">
                 <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
-                  Proprietary Platform
+                  \n
                 </span>
                 <h3 className="mt-1.5 text-[0.85rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
                   Shared Collaborative Environment
@@ -1452,9 +1452,9 @@ function BionicAIModelSection() {
             <div aria-hidden className="mx-auto h-8 w-px" style={{ background: "linear-gradient(180deg, rgba(47,107,86,0.4) 0%, rgba(47,107,86,0) 100%)" }} />
             <div className="bionic-eco-fade" style={{ animationDelay: "700ms" }}>
               <BionicSysCard
-                eyebrow="Human Relationship"
+                eyebrow="\n"
                 title="Investment Manager"
-                desc="Expertise, judgement and stewardship"
+                desc="Expertise, judgement, and guidance"
                 accent="#3fa972"
               />
             </div>
@@ -1675,10 +1675,10 @@ function BionicAICore() {
             <Brain className="h-4 w-4 text-white" />
           </span>
           <div className="mt-1.5 font-display text-[0.8rem] font-semibold tracking-tight text-[#0B1220]">
-            AI Intelligence
+            Core AI&nbsp;{"\n"}Operating Brain
           </div>
           <div className="text-[0.65rem] font-medium tracking-tight text-muted-foreground">
-            Layer
+            {"\n"}
           </div>
         </div>
       </div>
