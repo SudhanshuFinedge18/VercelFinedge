@@ -512,10 +512,14 @@ function ProblemSection() {
 
   useEffect(() => {
     if (!started || reduceMotion) return;
-    if (active >= lines.length - 1) return;
-    const id = window.setTimeout(() => {
-      setActive((a) => Math.min(a + 1, lines.length - 1));
-    }, STEP_MS);
+    // Loop continuously: dwell longer on the final line before restarting.
+    const isLast = active >= lines.length - 1;
+    const id = window.setTimeout(
+      () => {
+        setActive((a) => (a >= lines.length - 1 ? 0 : a + 1));
+      },
+      isLast ? STEP_MS * 1.6 : STEP_MS,
+    );
     return () => window.clearTimeout(id);
   }, [started, active, reduceMotion, lines.length]);
 
