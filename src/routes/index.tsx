@@ -4865,10 +4865,10 @@ function IndustryLeadersSection() {
                     onClick={() => setActive(i)}
                     aria-label={`Show quote from ${l.name}`}
                     className={[
-                      "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
+                      "group relative shrink-0 overflow-hidden rounded-2xl bg-white transition-[transform,opacity,box-shadow] duration-500 ease-out will-change-transform [transform-origin:center_center]",
                       isActive
-                        ? "h-[140px] w-[110px] rounded-[1.2rem] p-1.5 ring-2 ring-primary/70 sm:h-[160px] sm:w-[128px] lg:h-[170px] lg:w-[136px]"
-                        : "h-[60px] w-[60px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[70px] lg:w-[70px]",
+                        ? "h-[80px] w-[64px] scale-[1.95] p-1 ring-2 ring-primary/70 z-10"
+                        : "h-[60px] w-[60px] p-1 opacity-60 hover:opacity-100 hover:scale-105",
                     ].join(" ")}
                     style={
                       isActive
@@ -4891,10 +4891,8 @@ function IndustryLeadersSection() {
                         width={400}
                         height={500}
                         className={[
-                          "h-full w-full object-cover object-top transition-all duration-500",
-                          isActive
-                            ? "rounded-[1.1rem]"
-                            : "rounded-xl grayscale group-hover:grayscale-0",
+                          "h-full w-full rounded-xl object-cover object-top transition-[filter] duration-500",
+                          isActive ? "" : "grayscale group-hover:grayscale-0",
                         ].join(" ")}
                       />
                     )}
