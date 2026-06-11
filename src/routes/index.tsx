@@ -4747,7 +4747,7 @@ function IndustryLeadersSection() {
             >
               <path d="M9 8c-3.3 0-6 2.7-6 6v10h10V14H7c0-2.2 1.8-4 4-4V8H9zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8h-2z" />
             </svg>
-            <blockquote className="line-clamp-5 text-[14.5px] font-medium leading-[1.65] text-foreground/90 sm:text-[15.5px] sm:leading-[1.7]">
+            <blockquote className="line-clamp-5 mx-auto max-w-[780px] text-[14.5px] font-medium leading-[1.65] text-foreground/90 sm:text-[15.5px] sm:leading-[1.7]">
               {leader.quote.map((seg, idx) =>
                 typeof seg === "string" ? (
                   <span key={idx}>{seg}</span>
