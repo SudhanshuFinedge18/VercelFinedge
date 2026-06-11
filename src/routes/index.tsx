@@ -24,7 +24,7 @@ import {
   RefreshCw,
   Cpu,
   Trophy,
-  ChevronDown,
+  ChevronsDown,
   Brain,
   MessageSquare,
   BarChart3,
@@ -152,7 +152,7 @@ function HomePage() {
               aria-label="Scroll to recognitions"
               className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+              <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
             </a>
           </div>
         </section>
@@ -590,7 +590,7 @@ function ProblemSection() {
             aria-label="Scroll to bionic AI model"
             className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
+            <ChevronsDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
           </button>
         </div>
       </div>
@@ -4124,7 +4124,7 @@ function BridgeToFiveP() {
           className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           
-          <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+          <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
         </a>
       </div>
     </section>
