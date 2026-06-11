@@ -4857,7 +4857,7 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-6 flex flex-col items-center gap-5 sm:gap-6 lg:gap-8">
+        <div className="mt-6 flex flex-col items-center gap-3 sm:gap-4 lg:gap-5">
           {/* Unified portrait row — active sits centered, expanded ~2x */}
           <div
             role="tablist"
