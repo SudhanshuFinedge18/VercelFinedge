@@ -4089,7 +4089,7 @@ function BridgeToFiveP() {
 function ProofIntroSection() {
   const lines = ["Don't Just Take Our Word For It", "See what the world says about us"];
   const [active, setActive] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
     if (reduceMotion) {
