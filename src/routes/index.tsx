@@ -5037,7 +5037,7 @@ function TrustCredentialsSection() {
       aria-labelledby="trust-credentials-heading"
       className="bg-background py-8 sm:py-10 lg:py-12"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
         <div
           className={`text-center transition-all duration-700 ease-out ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -5068,7 +5068,7 @@ function TrustCredentialsSection() {
           {items.map(({ label, value }, idx) => (
             <div
               key={label}
-              className={`rounded-xl border border-border bg-card px-6 py-4 transition-all duration-700 ease-out ${
+              className={`rounded-xl border border-border bg-card px-5 py-4 transition-all duration-700 ease-out ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
               style={{ transitionDelay: inView ? `${300 + idx * 120}ms` : "0ms" }}
@@ -5076,7 +5076,7 @@ function TrustCredentialsSection() {
               <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
               </dt>
-              <dd className="mt-1.5 font-display text-lg font-semibold leading-snug text-foreground sm:text-[20px]">
+              <dd className="mt-1.5 font-display text-base font-semibold leading-snug text-foreground sm:text-[17px]">
                 {value}
               </dd>
             </div>
