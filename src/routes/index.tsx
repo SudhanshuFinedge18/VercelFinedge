@@ -5121,7 +5121,7 @@ function TrustCredentialsSection() {
                 )}
               </span>
               {i < stats.length - 1 && (
-                <span aria-hidden="true" className="h-5 w-px bg-border" />
+                <span aria-hidden="true" className="h-5 w-px bg-foreground/50" />
               )}
             </div>
           ))}
