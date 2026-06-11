@@ -119,6 +119,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const [bionicReady, setBionicReady] = useState(false);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
@@ -130,13 +131,24 @@ function HomePage() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <ProblemSection />
+        <ProblemSection onFinalActive={() => setBionicReady(true)} />
 
-        <BionicAIModelSection />
+        <div
+          aria-hidden={!bionicReady}
+          style={{
+            opacity: bionicReady ? 1 : 0,
+            transform: bionicReady ? "translateY(0)" : "translateY(12px)",
+            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            pointerEvents: bionicReady ? "auto" : "none",
+          }}
+        >
+          <BionicAIModelSection />
+        </div>
         <ValuePropositionStrip />
         <BridgeToFiveP />
         <FivePsFramework />
         <ProofIntroSection />
+
 
         <RecognitionsMarquee />
         <GoogleReviewsSection />
