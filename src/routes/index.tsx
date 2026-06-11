@@ -4690,8 +4690,8 @@ function IndustryLeadersSection() {
                     className={[
                       "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
                       isActive
-                        ? "h-[150px] w-[120px] rounded-[1.4rem] p-1.5 ring-2 ring-primary/70 sm:h-[180px] sm:w-[150px] lg:h-[220px] lg:w-[180px]"
-                        : "h-[68px] w-[68px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[84px] lg:w-[84px]",
+                        ? "h-[140px] w-[110px] rounded-[1.2rem] p-1.5 ring-2 ring-primary/70 sm:h-[160px] sm:w-[128px] lg:h-[170px] lg:w-[136px]"
+                        : "h-[60px] w-[60px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[70px] lg:w-[70px]",
                     ].join(" ")}
                     style={
                       isActive
