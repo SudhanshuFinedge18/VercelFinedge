@@ -4733,7 +4733,7 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-2xl rounded-3xl border border-white/40 bg-white/70 p-6 backdrop-blur-xl animate-in fade-in slide-in-from-right-4 duration-500 sm:p-7 lg:ml-0 lg:max-w-none lg:py-7 lg:pl-24 lg:pr-9"
+            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
