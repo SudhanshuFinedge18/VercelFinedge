@@ -1457,7 +1457,7 @@ function BionicAIModelSection() {
 
 
         {/* ── AI INTELLIGENCE LAYER HUB (3 cards) ── */}
-        <div className="relative mx-auto -mt-44 max-w-6xl">
+        <div className="relative mx-auto -mt-8 max-w-6xl">
           {/* Mobile: stacked core + cards */}
           <div className="sm:hidden">
             <BionicAICore />
