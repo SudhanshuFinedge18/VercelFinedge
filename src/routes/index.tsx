@@ -1363,28 +1363,31 @@ function BionicAIModelSection() {
 
                 <div className="relative z-10 grid grid-cols-2 gap-3">
                   <div
-                    className="flex items-center justify-center rounded-2xl border bg-white/85 px-4 py-5 text-center backdrop-blur-sm"
+                    className="flex items-center justify-center rounded-2xl border bg-white/85 px-3 py-3 text-center backdrop-blur-sm"
                     style={{
                       borderColor: "rgba(255,255,255,0.9)",
                       boxShadow: "0 6px 18px -10px rgba(11,30,24,0.18)",
                     }}
                   >
-                    <p className="text-[0.95rem] font-semibold text-[#0b1e18]">
+                    <p className="text-[0.82rem] font-semibold text-[#0b1e18]">
                       Dreams into Action (DiA)
                     </p>
                   </div>
                   <div
-                    className="flex items-center justify-center rounded-2xl border bg-white/85 px-4 py-5 text-center backdrop-blur-sm"
+                    className="flex items-center justify-center rounded-2xl border bg-white/85 px-3 py-3 text-center backdrop-blur-sm"
                     style={{
                       borderColor: "rgba(255,255,255,0.9)",
                       boxShadow: "0 6px 18px -10px rgba(11,30,24,0.18)",
                     }}
                   >
-                    <p className="text-[0.95rem] font-semibold text-[#0b1e18]">
+                    <p className="text-[0.82rem] font-semibold text-[#0b1e18]">
                       Advisor Central
                     </p>
                   </div>
                 </div>
+                <p className="relative z-10 mt-4 text-center text-[0.78rem] font-light leading-relaxed text-[#0b1e18]/70">
+                  Absorbing and structuring data for meaningful outcomes.
+                </p>
               </div>
             </div>
 
@@ -1441,13 +1444,16 @@ function BionicAIModelSection() {
                 </h3>
               </div>
               <div className="grid grid-cols-1 gap-3">
-                <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-4 py-4 text-center shadow-sm">
-                  <p className="text-[0.95rem] font-semibold text-[#0b1e18]">Dreams into Action (DiA)</p>
+                <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-3 py-3 text-center shadow-sm">
+                  <p className="text-[0.82rem] font-semibold text-[#0b1e18]">Dreams into Action (DiA)</p>
                 </div>
-                <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-4 py-4 text-center shadow-sm">
-                  <p className="text-[0.95rem] font-semibold text-[#0b1e18]">Advisor Central</p>
+                <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-3 py-3 text-center shadow-sm">
+                  <p className="text-[0.82rem] font-semibold text-[#0b1e18]">Advisor Central</p>
                 </div>
               </div>
+              <p className="mt-4 text-center text-[0.78rem] font-light leading-relaxed text-[#0b1e18]/70">
+                Absorbing and structuring data for meaningful outcomes.
+              </p>
             </div>
             <div aria-hidden className="mx-auto h-8 w-px" style={{ background: "linear-gradient(180deg, rgba(47,107,86,0.4) 0%, rgba(47,107,86,0) 100%)" }} />
             <div className="bionic-eco-fade" style={{ animationDelay: "700ms" }}>
@@ -1460,13 +1466,7 @@ function BionicAIModelSection() {
             </div>
           </div>
 
-          {/* Supporting line below the hub */}
-          <p
-            className="bionic-eco-fade mx-auto mt-8 max-w-2xl text-center text-[0.92rem] font-light leading-relaxed text-muted-foreground"
-            style={{ animationDelay: "820ms" }}
-          >
-            Our proprietary engagement and relationship platforms capture context, structure information, and enable collaborative decision-making.
-          </p>
+          {/* Supporting line removed */}
 
           {/* Vertical thread to AI hub */}
           <div
