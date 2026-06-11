@@ -5109,7 +5109,7 @@ function TrustCredentialsSection() {
           style={{ transitionDelay: inView ? "800ms" : "0ms" }}
         >
           {stats.map((s, i) => (
-            <div key={s.label} className="flex items-center gap-x-6 sm:gap-x-10">
+            <div key={s.label} className="flex items-center gap-x-3 sm:gap-x-5">
               <span className="font-display text-base font-medium tracking-tight text-foreground sm:text-lg">
                 {s.highlight ? (
                   <>
