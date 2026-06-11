@@ -4661,7 +4661,7 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-6 flex flex-col items-center gap-8 sm:gap-10 lg:gap-12">
+        <div className="mt-6 flex flex-col items-center gap-5 sm:gap-6 lg:gap-8">
           {/* Unified portrait row — active sits centered, expanded ~2x */}
           <div
             role="tablist"
@@ -4733,7 +4733,7 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6 lg:max-w-[1180px] lg:px-12 lg:py-9"
+            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6 lg:max-w-[1120px] lg:p-10"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
@@ -4747,7 +4747,7 @@ function IndustryLeadersSection() {
             >
               <path d="M9 8c-3.3 0-6 2.7-6 6v10h10V14H7c0-2.2 1.8-4 4-4V8H9zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8h-2z" />
             </svg>
-            <blockquote className="line-clamp-5 text-[14.5px] font-medium leading-[1.65] text-foreground/90 sm:text-[15.5px] sm:leading-[1.7]">
+            <blockquote className="line-clamp-5 mx-auto max-w-[780px] text-[14.5px] font-medium leading-[1.65] text-foreground/90 sm:text-[15.5px] sm:leading-[1.7]">
               {leader.quote.map((seg, idx) =>
                 typeof seg === "string" ? (
                   <span key={idx}>{seg}</span>
