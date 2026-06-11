@@ -5076,7 +5076,7 @@ function TrustCredentialsSection() {
               <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
               </dt>
-              <dd className="mt-1.5 font-display text-lg font-semibold leading-snug text-foreground sm:text-[20px]">
+              <dd className="mt-1.5 font-display text-base font-semibold leading-snug text-foreground sm:text-[17px]">
                 {value}
               </dd>
             </div>
