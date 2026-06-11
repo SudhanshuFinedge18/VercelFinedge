@@ -4620,7 +4620,7 @@ function ReviewsCarousel({ reviews }: { reviews: GoogleReview[] }) {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden">
+      <div className="relative py-6" style={{ overflowX: "hidden", overflowY: "visible" }}>
         <div
           className="flex"
           style={{
