@@ -4857,7 +4857,7 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-6 flex flex-col items-center gap-5 sm:gap-6 lg:gap-8">
+        <div className="mt-6 flex flex-col items-center gap-3 sm:gap-4 lg:gap-5">
           {/* Unified portrait row — active sits centered, expanded ~2x */}
           <div
             role="tablist"
@@ -4929,7 +4929,7 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6 lg:max-w-[1120px] lg:p-10"
+            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 pt-3 pb-5 px-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:pt-4 sm:pb-6 sm:px-6 lg:max-w-[1120px] lg:pt-7 lg:pb-10 lg:px-10"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
