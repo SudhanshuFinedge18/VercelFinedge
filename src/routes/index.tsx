@@ -4095,7 +4095,7 @@ function BridgeToFiveP() {
           aria-label="Scroll to 5P Investing Framework"
           className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
-          
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">SCROLL</span>
           <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
         </a>
       </div>
