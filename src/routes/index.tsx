@@ -5103,7 +5103,7 @@ function TrustCredentialsSection() {
         </dl>
 
         <div
-          className={`mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 py-5 text-center transition-all duration-700 ease-out sm:gap-x-10 ${
+          className={`mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 px-6 py-5 text-center transition-all duration-700 ease-out sm:gap-x-5 ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
           style={{ transitionDelay: inView ? "800ms" : "0ms" }}
