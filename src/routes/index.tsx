@@ -1234,23 +1234,30 @@ function BionicAIModelSection() {
   const intel = [
     {
       key: "analytics",
+      number: "01",
+      color: "#2E8C5A",
       title: "Analytics & Predictive Intelligence",
       desc: "Detects patterns, trends, business signals, and portfolio-level insights.",
       Icon: BarChart3,
     },
     {
       key: "conversation",
+      number: "02",
+      color: "#6D58A8",
       title: "Conversation & Behaviour AI",
       desc: "Analyses transcripts, sentiment, keywords, engagement quality, and relationship signals.",
       Icon: MessageSquare,
     },
     {
       key: "relationship",
+      number: "03",
+      color: "#2BB6A6",
       title: "Relationship Intelligence",
       desc: "Strengthens portfolio reviews, communication quality, process discipline, and recommendation logic.",
       Icon: Handshake,
     },
   ] as const;
+
 
   return (
     <section
@@ -1626,50 +1633,83 @@ function BionicIntelCard({
   delay,
   compact = false,
 }: {
-  n: { key: string; title: string; desc: string; Icon: React.ComponentType<{ className?: string }> };
+  n: {
+    key: string;
+    number?: string;
+    color?: string;
+    title: string;
+    desc: string;
+    Icon: React.ComponentType<{ className?: string }>;
+  };
   delay: number;
   compact?: boolean;
 }) {
+  const color = n.color ?? "#2E8C5A";
   return (
-    <div
-      className={`bionic-eco-fade group relative overflow-hidden rounded-2xl border bg-white/85 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 ${compact ? "p-4" : "p-5"}`}
-
+    <article
+      className={`bionic-eco-fade group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 ${compact ? "p-5" : "p-6"}`}
       style={{
         animationDelay: `${delay}ms`,
-        borderColor: "rgba(11,18,32,0.08)",
-        boxShadow:
-          "0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 40px -28px rgba(11,30,24,0.22)",
+        background:
+          "linear-gradient(155deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.74) 60%, rgba(255,255,255,0.62) 100%)",
+        border: `1px solid ${color}55`,
+        boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px ${color}1A inset, 0 18px 40px -22px ${color}55, 0 8px 22px -16px rgba(26,35,71,0.18)`,
       }}
     >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(47,107,86,0), rgba(47,107,86,0.5), rgba(47,107,86,0))",
-        }}
-      />
+      {/* corner sheen */}
       <span
         aria-hidden
-        className={`flex items-center justify-center rounded-lg ${compact ? "h-8 w-8" : "h-9 w-9"}`}
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
+        style={{ background: `radial-gradient(circle, ${color}38 0%, ${color}00 70%)` }}
+      />
+      {/* top accent line */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-4 top-0 h-px"
+        style={{ background: `linear-gradient(90deg, transparent, ${color}88, transparent)` }}
+      />
+
+      {/* Number eyebrow with rule */}
+      {n.number && (
+        <div className="relative flex items-center gap-2">
+          <span
+            className="font-display text-[0.7rem] font-semibold tracking-[0.2em]"
+            style={{ color }}
+          >
+            {n.number}
+          </span>
+          <span
+            aria-hidden
+            className="h-px flex-1"
+            style={{ background: `linear-gradient(90deg, ${color}55, ${color}00)` }}
+          />
+        </div>
+      )}
+
+      {/* Icon */}
+      <span
+        aria-hidden
+        className={`relative mt-3 flex items-center justify-center rounded-xl ${compact ? "h-10 w-10" : "h-11 w-11"}`}
         style={{
-          color: "#2f6b56",
-          background:
-            "linear-gradient(140deg, rgba(63,169,114,0.16), rgba(255,255,255,0))",
-          boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.18)",
+          background: `linear-gradient(140deg, ${color}2E 0%, ${color}0F 100%)`,
+          boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${color}33 inset, 0 6px 14px -8px ${color}66`,
+          color,
         }}
       >
-        <n.Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
+        <n.Icon className={compact ? "h-4 w-4" : "h-[18px] w-[18px]"} />
       </span>
-      <h3 className={`font-display font-semibold leading-snug tracking-tight text-[#0B1220] ${compact ? "mt-3 text-[0.88rem]" : "mt-4 text-[0.98rem]"}`}>
+
+      <h3 className={`relative font-display font-semibold leading-snug tracking-[-0.01em] text-[#1a2347] ${compact ? "mt-3 text-[0.95rem]" : "mt-4 text-[1.05rem]"}`}>
         {n.title}
       </h3>
-      <p className={`leading-relaxed text-muted-foreground ${compact ? "mt-1.5 text-[0.78rem]" : "mt-2 text-[0.84rem]"}`}>
+      <p className={`relative leading-relaxed text-[#1a2347]/70 ${compact ? "mt-1.5 text-[0.8rem]" : "mt-2 text-[0.86rem]"}`}>
         {n.desc}
       </p>
-    </div>
+    </article>
   );
 }
+
+
 
 function BionicSysCard({
   eyebrow,
