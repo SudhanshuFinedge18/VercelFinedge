@@ -4454,7 +4454,7 @@ function GoogleReviewsSection() {
     })),
   };
 
-  const reviews = GOOGLE_REVIEWS.slice(0, 3);
+  const reviews = GOOGLE_REVIEWS;
   return (
     <section
       id="google-reviews"
