@@ -450,7 +450,7 @@ function HeroAura() {
 
 /* ---------------- 2. Problem ---------------- */
 
-function ProblemSection() {
+function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) {
   // Vertical "slot-machine" word-stack storytelling fold. All lines exist
   // in the DOM from first paint (SEO-friendly); the active line is centered
   // and emphasized, the others dim above/below. The stack scrolls slowly
