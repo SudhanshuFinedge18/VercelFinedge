@@ -4630,7 +4630,7 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-8 sm:py-12"
+      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-6 sm:py-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -4661,14 +4661,14 @@ function IndustryLeadersSection() {
         </div>
 
         {/* Body */}
-        <div className="mt-8 grid items-center gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-0">
-          {/* Unified portrait stack — active sits inline, expanded ~2x */}
+        <div className="mt-6 flex flex-col items-center gap-5">
+          {/* Unified portrait row — active sits centered, expanded ~2x */}
           <div
             role="tablist"
             aria-label="Select an industry leader"
-            className="relative flex justify-center overflow-hidden lg:z-20 lg:justify-end lg:translate-x-10 lg:h-[330px] lg:max-w-[200px]"
+            className="relative flex w-full justify-center"
           >
-            <div className="flex flex-row items-center gap-3 lg:flex-col lg:justify-center lg:gap-3">
+            <div className="flex flex-row items-center justify-center gap-3">
               {(() => {
                 const n = INDUSTRY_LEADERS.length;
                 const center = Math.floor(n / 2);
@@ -4690,8 +4690,8 @@ function IndustryLeadersSection() {
                     className={[
                       "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
                       isActive
-                        ? "h-[150px] w-[120px] rounded-[1.4rem] p-1.5 ring-2 ring-primary/70 sm:h-[180px] sm:w-[150px] lg:h-[220px] lg:w-[180px]"
-                        : "h-[68px] w-[68px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[84px] lg:w-[84px]",
+                        ? "h-[140px] w-[110px] rounded-[1.2rem] p-1.5 ring-2 ring-primary/70 sm:h-[160px] sm:w-[128px] lg:h-[170px] lg:w-[136px]"
+                        : "h-[60px] w-[60px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[70px] lg:w-[70px]",
                     ].join(" ")}
                     style={
                       isActive
@@ -4733,7 +4733,7 @@ function IndustryLeadersSection() {
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-2xl rounded-3xl border border-white/40 bg-white/70 p-6 backdrop-blur-xl animate-in fade-in slide-in-from-right-4 duration-500 sm:p-7 lg:ml-0 lg:max-w-none lg:py-7 lg:pl-24 lg:pr-9"
+            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:p-6"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
