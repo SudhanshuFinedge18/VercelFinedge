@@ -592,8 +592,9 @@ function ProblemSection() {
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             aria-label="Scroll to bionic AI model"
-            className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+            className="flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">Scroll</span>
             <ChevronsDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
           </button>
         </div>
