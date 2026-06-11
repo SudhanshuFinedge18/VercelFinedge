@@ -28,6 +28,7 @@ const EXPLORE_COL_1: LinkItem[] = [
   { label: "SIPs", href: "https://www.finedge.in/sip-advantages" },
   { label: "Best Investment Strategy 2026", href: "https://www.finedge.in/blog/mutual-funds/best-investment-strategy" },
   { label: "Retirement Planning", href: "https://www.finedge.in/retirement-planning" },
+  { label: "Women and Investing", href: "https://www.finedge.in/women-and-investing" },
 ];
 
 const EXPLORE_COL_2: LinkItem[] = [
@@ -35,6 +36,7 @@ const EXPLORE_COL_2: LinkItem[] = [
   { label: "Mutual Funds", href: "https://www.finedge.in/mutual-funds-kyu-sahi-hai" },
   { label: "SIP Calculator", href: "https://www.finedge.in/mutual-fund-sip-calculator" },
   { label: "Portfolio Review", href: "https://www.finedge.in/review-my-investment-portfolio" },
+  { label: "Stocks vs Mutual Funds", href: "#" },
 ];
 
 const EXPLORE_COL_3: LinkItem[] = [
@@ -44,6 +46,10 @@ const EXPLORE_COL_3: LinkItem[] = [
   },
   { label: "SIFs", href: "https://www.finedge.in/blog/markets/should-you-invest-in-specialised-investment-funds-sifs" },
   { label: "Step Up SIP Calculator", href: "https://www.finedge.in/mutual-fund-step-up-sip-calculator" },
+  {
+    label: "Direct and Regular Plans",
+    href: "https://www.finedge.in/blog/correct-investing-practices/direct-vs-regular-mutual-funds-guide",
+  },
 ];
 
 type Social = { label: string; href: string; bg: string; icon: React.ReactNode };

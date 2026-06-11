@@ -4982,6 +4982,14 @@ function TrustCredentialsSection() {
     { label: "AMFI Registered Since", value: "October 2011" },
     { label: "ARN Number", value: "83676" },
     { label: "Registered Entity", value: "Financial Edge Fintech Pvt. Ltd." },
+    { label: "Registered Trademarks", value: "FinEdge & Dreams into Action" },
+  ];
+
+  const stats = [
+    { label: "Single Office" },
+    { label: "50 Employees", highlight: "50" },
+    { label: "100% Digital", highlight: "100%" },
+    { label: "Bootstrapped" },
   ];
 
   return (
@@ -5018,7 +5026,7 @@ function TrustCredentialsSection() {
           </p>
         </div>
 
-        <dl className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map(({ label, value }, idx) => (
             <div
               key={label}
@@ -5030,12 +5038,37 @@ function TrustCredentialsSection() {
               <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {label}
               </dt>
-              <dd className="mt-1.5 font-display text-xl font-semibold leading-snug text-foreground sm:text-[22px]">
+              <dd className="mt-1.5 font-display text-lg font-semibold leading-snug text-foreground sm:text-[20px]">
                 {value}
               </dd>
             </div>
           ))}
         </dl>
+
+        <div
+          className={`mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-border bg-card/60 px-6 py-5 text-center transition-all duration-700 ease-out sm:gap-x-10 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+          style={{ transitionDelay: inView ? "800ms" : "0ms" }}
+        >
+          {stats.map((s, i) => (
+            <div key={s.label} className="flex items-center gap-x-6 sm:gap-x-10">
+              <span className="font-display text-base font-medium tracking-tight text-foreground sm:text-lg">
+                {s.highlight ? (
+                  <>
+                    <span className="text-primary font-semibold">{s.highlight}</span>
+                    {s.label.replace(s.highlight, "")}
+                  </>
+                ) : (
+                  s.label
+                )}
+              </span>
+              {i < stats.length - 1 && (
+                <span aria-hidden="true" className="h-5 w-px bg-border" />
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
