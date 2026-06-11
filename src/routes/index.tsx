@@ -4491,12 +4491,9 @@ function GoogleReviewsSection() {
           </p>
         </div>
 
-        {/* 3 review cards in a clean horizontal row */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
-          {reviews.map((r) => (
-            <ReviewCard key={r.name} review={r} />
-          ))}
-        </div>
+        {/* Rotating carousel — 3 visible on desktop, loops through all reviews */}
+        <ReviewsCarousel reviews={reviews} />
+
 
         {/* CTA */}
         <div className="mt-12 flex justify-center sm:mt-14">
