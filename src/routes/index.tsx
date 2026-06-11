@@ -4982,6 +4982,14 @@ function TrustCredentialsSection() {
     { label: "AMFI Registered Since", value: "October 2011" },
     { label: "ARN Number", value: "83676" },
     { label: "Registered Entity", value: "Financial Edge Fintech Pvt. Ltd." },
+    { label: "Registered Trademarks", value: "FinEdge & Dreams into Action" },
+  ];
+
+  const stats = [
+    { label: "Single Office" },
+    { label: "50 Employees", highlight: "50" },
+    { label: "100% Digital", highlight: "100%" },
+    { label: "Bootstrapped" },
   ];
 
   return (
