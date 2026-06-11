@@ -4065,12 +4065,39 @@ function SectionLead({
 }
 
 function BridgeToFiveP() {
+  const lines = ["Here are the core beliefs", "that drive our bionic model"];
+  const [active, setActive] = useState(0);
+  const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setActive(lines.length - 1);
+      return;
+    }
+    const STEP = 1800;
+    const id = window.setTimeout(
+      () => setActive((a) => (a + 1) % lines.length),
+      active === lines.length - 1 ? STEP * 1.6 : STEP,
+    );
+    return () => window.clearTimeout(id);
+  }, [active, reduceMotion, lines.length]);
+
   return (
     <section className="relative bg-background">
       <div className="mx-auto max-w-3xl px-5 pt-4 pb-10 text-center sm:px-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
-        <p className="text-balance font-display text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl">
-          Here are the core beliefs that drive our bionic model
-        </p>
+        {lines.map((text, i) => {
+          const isActive = i === active;
+          return (
+            <p
+              key={i}
+              className={`text-balance font-display text-lg font-medium tracking-tight transition-all duration-700 ease-out sm:text-xl lg:text-2xl ${
+                i === 0 ? "" : "mt-3"
+              } ${isActive ? "scale-[1.03] text-foreground" : "text-foreground/40"}`}
+            >
+              {text}
+            </p>
+          );
+        })}
 
         <a
           href="#five-ps"
