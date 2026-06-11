@@ -1494,18 +1494,20 @@ function BionicAIModelSection() {
             {/* Vertical dotted connectors: Client → Analytics, Investment Manager → Conversation */}
             <svg
               aria-hidden
-              className="pointer-events-none absolute left-0 right-0 h-[230px] w-full"
-              style={{ top: -200 }}
-              viewBox="0 0 1000 230"
+              className="pointer-events-none absolute left-0 right-0 h-[225px] w-full"
+              style={{ top: -70 }}
+              viewBox="0 0 1000 225"
               preserveAspectRatio="none"
             >
-              <line
-                x1="135.4" y1="15" x2="118.75" y2="215"
+              <path
+                d="M 135.4 0 C 135.4 100, 118.75 100, 118.75 215"
+                fill="none"
                 stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
                 className="bionic-sys-line"
               />
-              <line
-                x1="864.6" y1="15" x2="881.25" y2="215"
+              <path
+                d="M 918.75 0 C 918.75 100, 881.25 100, 881.25 215"
+                fill="none"
                 stroke="rgba(47,107,86,0.55)" strokeWidth="1.2" strokeDasharray="3 6"
                 className="bionic-sys-line"
               />
