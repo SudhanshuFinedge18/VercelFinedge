@@ -4427,7 +4427,7 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
 
 
 function GoogleReviewsSection() {
-  const aggregateRating = { ratingValue: "4.7", reviewCount: "1900" };
+  const aggregateRating = { ratingValue: "4.7", reviewCount: "2000" };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -4482,7 +4482,7 @@ function GoogleReviewsSection() {
           >
             <meta itemProp="bestRating" content="5" />
             <meta itemProp="worstRating" content="1" />
-            <span itemProp="reviewCount">1,900</span>+ investors rate{" "}
+            <span itemProp="reviewCount">2,000</span>+ investors rate{" "}
             <span className="font-semibold text-foreground">
               FinEdge <span itemProp="ratingValue">4.7</span>
               <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
@@ -4590,7 +4590,7 @@ function ReviewsCarousel({ reviews }: { reviews: GoogleReview[] }) {
 
   useEffect(() => {
     if (isPaused) return;
-    const id = window.setTimeout(() => setIndex((i) => i + 1), 4500);
+    const id = window.setTimeout(() => setIndex((i) => i + 1), 2500);
     return () => window.clearTimeout(id);
   }, [index, isPaused]);
 
