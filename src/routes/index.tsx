@@ -4065,44 +4065,55 @@ function SectionLead({
 }
 
 function BridgeToFiveP() {
-  const lines = ["Here are the core beliefs", "that drive our bionic model"];
-  const [active, setActive] = useState(0);
-  const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (reduceMotion) {
-      setActive(lines.length - 1);
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
       return;
     }
-    const STEP = 1800;
-    const id = window.setTimeout(
-      () => setActive((a) => (a + 1) % lines.length),
-      active === lines.length - 1 ? STEP * 1.6 : STEP,
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            obs.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.15 },
     );
-    return () => window.clearTimeout(id);
-  }, [active, reduceMotion, lines.length]);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   return (
-    <section className="relative bg-background">
+    <section ref={sectionRef} className="relative bg-background">
       <div className="mx-auto max-w-3xl px-5 pt-4 pb-10 text-center sm:px-8 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-18">
-        {lines.map((text, i) => {
-          const isActive = i === active;
-          return (
-            <p
-              key={i}
-              className={`text-balance font-display text-lg font-medium tracking-tight transition-all duration-700 ease-out sm:text-xl lg:text-2xl ${
-                i === 0 ? "" : "mt-3"
-              } ${isActive ? "scale-[1.03] text-foreground" : "text-foreground/40"}`}
-            >
-              {text}
-            </p>
-          );
-        })}
+        <p
+          className="text-balance font-display text-lg font-medium tracking-tight transition-all duration-700 ease-out sm:text-xl lg:text-2xl"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(20px)",
+          }}
+        >
+          Here are the core beliefs that drive our bionic model
+        </p>
 
         <a
           href="#five-ps"
           aria-label="Scroll to 5P Investing Framework"
           className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translateY(0)" : "translateY(12px)",
+            transition: "opacity 700ms ease-out, transform 700ms ease-out",
+            transitionDelay: "200ms",
+          }}
         >
           <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">SCROLL</span>
           <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
