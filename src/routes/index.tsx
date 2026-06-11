@@ -4628,51 +4628,47 @@ function ReviewsCarousel({ reviews }: { reviews: GoogleReview[] }) {
             transition: animate ? "transform 900ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
           }}
         >
-          {track.map((r, i) => (
-            <div
-              key={`${r.name}-${i}`}
-              className="w-full shrink-0 px-3 sm:w-1/2 lg:w-1/3 lg:px-4"
-            >
-              <ReviewCard review={r} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Controls */}
-      <div className="mt-8 flex items-center justify-center gap-6">
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          aria-label="Previous reviews"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-white text-foreground transition-colors hover:border-foreground hover:text-foreground"
-        >
-          <span aria-hidden>←</span>
-        </button>
-        <div className="flex items-center gap-2">
-          {reviews.map((_, i) => {
-            const active = i === index % total;
+          {track.map((r, i) => {
+            const isCenter = i === index + 1;
             return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={`Go to review ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/50"
-                }`}
-              />
+              <div
+                key={`${r.name}-${i}`}
+                className="w-full shrink-0 px-3 sm:w-1/2 lg:w-1/3 lg:px-4"
+              >
+                <div
+                  className="transition-all duration-700 ease-out"
+                  style={{
+                    transform: isCenter ? "scale(1.05) translateY(-6px)" : "scale(0.96)",
+                    opacity: isCenter ? 1 : 0.72,
+                    filter: isCenter
+                      ? "drop-shadow(0 24px 40px rgba(20,30,60,0.18))"
+                      : "none",
+                  }}
+                >
+                  <ReviewCard review={r} />
+                </div>
+              </div>
             );
           })}
         </div>
-        <button
-          type="button"
-          onClick={() => go(index + 1)}
-          aria-label="Next reviews"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-white text-foreground transition-colors hover:border-foreground hover:text-foreground"
-        >
-          <span aria-hidden>→</span>
-        </button>
+      </div>
+
+      {/* Dots */}
+      <div className="mt-10 flex items-center justify-center gap-2">
+        {reviews.map((_, i) => {
+          const active = i === index % total;
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Go to review ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/50"
+              }`}
+            />
+          );
+        })}
       </div>
     </div>
   );
