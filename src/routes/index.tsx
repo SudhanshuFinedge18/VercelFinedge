@@ -24,7 +24,7 @@ import {
   RefreshCw,
   Cpu,
   Trophy,
-  ChevronDown,
+  ChevronsDown,
   Brain,
   MessageSquare,
   BarChart3,
@@ -152,7 +152,7 @@ function HomePage() {
               aria-label="Scroll to recognitions"
               className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+              <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
             </a>
           </div>
         </section>
@@ -477,16 +477,19 @@ function ProblemSection() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (started) return;
     const el = sectionRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
+            // Replay the kinetic sequence every time the fold scrolls into view
+            setActive(0);
             setStarted(true);
-            io.disconnect();
-            break;
+          } else {
+            // Reset so the next entry replays from the first line
+            setStarted(false);
+            setActive(0);
           }
         }
       },
@@ -494,7 +497,7 @@ function ProblemSection() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [started]);
+  }, []);
 
   const lines: string[] = [
     "Investing has never been easier.",
@@ -587,7 +590,7 @@ function ProblemSection() {
             aria-label="Scroll to bionic AI model"
             className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ChevronDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
+            <ChevronsDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
           </button>
         </div>
       </div>
@@ -4121,7 +4124,7 @@ function BridgeToFiveP() {
           className="mt-6 inline-flex flex-col items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           
-          <ChevronDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
+          <ChevronsDown className="fold2-scroll-cue h-4 w-4" strokeWidth={2.5} />
         </a>
       </div>
     </section>
