@@ -4845,7 +4845,7 @@ function IndustryLeadersSection() {
             aria-label="Select an industry leader"
             className="relative flex w-full justify-center"
           >
-            <div className="flex flex-row items-center justify-center gap-3">
+            <div className="flex flex-row items-center justify-center gap-10 sm:gap-12 py-12">
               {(() => {
                 const n = INDUSTRY_LEADERS.length;
                 const center = Math.floor(n / 2);
