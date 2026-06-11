@@ -1254,7 +1254,7 @@ function BionicAIModelSection() {
       color: "#6D58A8",
       title: "Conversation & Behaviour AI",
       desc: "Learns from interactions and behavioural patterns to help identify concerns early, improve communication, and strengthen long-term investing discipline.",
-      Icon: Handshake,
+      Icon: MessageSquare,
     },
   ] as const;
 
