@@ -1240,21 +1240,15 @@ function BionicAIModelSection() {
     },
     {
       key: "conversation",
-      title: "Conversation & Behaviour Intelligence",
+      title: "Conversation & Behaviour AI",
       desc: "Analyses transcripts, sentiment, keywords, engagement quality, and relationship signals.",
       Icon: MessageSquare,
     },
     {
-      key: "operating",
-      title: "Operating Brain & Review Intelligence",
+      key: "relationship",
+      title: "Relationship Intelligence",
       desc: "Strengthens portfolio reviews, communication quality, process discipline, and recommendation logic.",
-      Icon: ClipboardCheck,
-    },
-    {
-      key: "communication",
-      title: "Communication & Content Intelligence",
-      desc: "Improves clarity, consistency, brand communication, and contextual output quality.",
-      Icon: Send,
+      Icon: Handshake,
     },
   ] as const;
 
@@ -1317,17 +1311,8 @@ function BionicAIModelSection() {
               />
             </div>
 
-            {/* Connector left */}
-            <div className="relative flex-1 self-center mx-2">
-              <div
-                className="h-px w-full"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(47,107,86,0) 0%, rgba(47,107,86,0.35) 50%, rgba(47,107,86,0.55) 100%)",
-                }}
-              />
-              <span className="absolute right-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[rgba(47,107,86,0.35)]" />
-            </div>
+            {/* Spacer */}
+            <div className="flex-1 mx-2" />
 
             {/* Shared Collaborative Environment — the Hub */}
             <div className="bionic-eco-fade relative z-20 w-[400px] xl:w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
@@ -1385,23 +1370,14 @@ function BionicAIModelSection() {
                     </p>
                   </div>
                 </div>
-                <p className="relative z-10 mt-4 text-center text-[0.78rem] font-light leading-relaxed text-[#0b1e18]/70">
+                <p className="relative z-10 mt-5 text-center text-[0.95rem] font-medium leading-relaxed text-[#0b1e18]/85">
                   Absorbing and structuring data for meaningful outcomes.
                 </p>
               </div>
             </div>
 
-            {/* Connector right */}
-            <div className="relative flex-1 self-center mx-2">
-              <div
-                className="h-px w-full"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(47,107,86,0.55) 0%, rgba(47,107,86,0.35) 50%, rgba(47,107,86,0) 100%)",
-                }}
-              />
-              <span className="absolute left-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[rgba(47,107,86,0.35)]" />
-            </div>
+            {/* Spacer */}
+            <div className="flex-1 mx-2" />
 
             {/* Investment Manager */}
             <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
@@ -1451,7 +1427,7 @@ function BionicAIModelSection() {
                   <p className="text-[0.82rem] font-semibold text-[#0b1e18]">Advisor Central</p>
                 </div>
               </div>
-              <p className="mt-4 text-center text-[0.78rem] font-light leading-relaxed text-[#0b1e18]/70">
+              <p className="mt-5 text-center text-[0.95rem] font-medium leading-relaxed text-[#0b1e18]/85">
                 Absorbing and structuring data for meaningful outcomes.
               </p>
             </div>
