@@ -1276,23 +1276,16 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
     >
-      {/* Dot wave background pattern */}
+      {/* Subtle mint mesh: layered radial blooms — no image, pure CSS for crisp rendering */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-no-repeat"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage: `url(${bionicDotsBg.url})`,
-          backgroundSize: "85% auto",
-          backgroundPosition: "center center",
-          opacity: 0.18,
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
-          WebkitMaskComposite: "source-in",
-          maskComposite: "intersect",
+          background:
+            "radial-gradient(60% 50% at 20% 30%, rgba(95,182,168,0.10) 0%, rgba(95,182,168,0) 60%), radial-gradient(55% 45% at 80% 70%, rgba(63,169,114,0.09) 0%, rgba(63,169,114,0) 60%), radial-gradient(45% 40% at 50% 50%, rgba(127,209,185,0.07) 0%, rgba(127,209,185,0) 70%)",
         }}
       />
+
 
 
       {/* Soft ambient wash */}
