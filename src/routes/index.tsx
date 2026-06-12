@@ -1531,7 +1531,7 @@ function BionicAIModelSection() {
             <div className="absolute right-0 top-[60px] w-[28%] pr-[2%]">
               <BionicIntelCard n={intel[2]} delay={1260} compact />
             </div>
-            <div className="absolute left-1/2 top-[230px] w-[28%] -translate-x-1/2">
+            <div className="absolute left-1/2 top-[280px] w-[28%] -translate-x-1/2">
               <BionicIntelCard n={intel[1]} delay={1150} compact />
             </div>
           </div>
