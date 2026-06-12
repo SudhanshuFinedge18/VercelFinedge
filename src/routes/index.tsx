@@ -31,6 +31,8 @@ import {
   Send,
   Link2,
   Handshake,
+  Heart,
+  ShieldCheck,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
