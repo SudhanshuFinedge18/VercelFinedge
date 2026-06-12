@@ -1816,15 +1816,9 @@ function BionicAICore() {
         <div className="flex flex-col items-center text-center">
           <span
             aria-hidden
-            className="flex h-8 w-8 items-center justify-center rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf7f1 38%, #9ad6c2 72%, #3fa972 100%)",
-              boxShadow:
-                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.14), 0 8px 18px -8px rgba(63,169,114,0.55)",
-            }}
+            className="flex h-8 w-8 items-center justify-center"
           >
-            <Brain className="h-4 w-4 text-white" />
+            <img src={coreAiBrainIcon.url} alt="" className="h-7 w-7 object-contain" />
           </span>
           <div className="mt-1.5 font-display text-[0.8rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
             Core AI
