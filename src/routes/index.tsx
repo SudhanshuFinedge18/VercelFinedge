@@ -1221,6 +1221,21 @@ function OrbitalCore() {
 function BionicAIModelSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
+  const [autoIdx, setAutoIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!active || paused) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setAutoIdx((i) => (i + 1) % 3);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [active, paused]);
 
   useEffect(() => {
     const el = stageRef.current;
