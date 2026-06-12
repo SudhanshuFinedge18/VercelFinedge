@@ -1341,7 +1341,7 @@ function BionicAIModelSection() {
                 eyebrow=""
                 title="You"
                 desc="Your aspirations, needs, and requirements"
-                accent="#3fa972"
+                accent="#5fb6a8"
               />
             </div>
 
@@ -1439,7 +1439,7 @@ function BionicAIModelSection() {
                 eyebrow=""
                 title="Investment Manager"
                 desc="Expertise, judgement, and guidance"
-                accent="#3fa972"
+                accent="#5fb6a8"
                 align="right"
               />
             </div>
@@ -1452,7 +1452,7 @@ function BionicAIModelSection() {
                 eyebrow=""
                 title="You"
                 desc="Your aspirations, needs, and requirements"
-                accent="#3fa972"
+                accent="#5fb6a8"
               />
             </div>
             <div aria-hidden className="mx-auto h-8 w-px" style={{ background: "linear-gradient(180deg, rgba(47,107,86,0.4) 0%, rgba(47,107,86,0) 100%)" }} />
@@ -1491,7 +1491,7 @@ function BionicAIModelSection() {
                 eyebrow=""
                 title="Investment Manager"
                 desc="Expertise, judgement, and guidance"
-                accent="#3fa972"
+                accent="#5fb6a8"
               />
             </div>
           </div>
