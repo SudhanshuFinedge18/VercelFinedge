@@ -141,7 +141,7 @@ function HomePage() {
           style={{
             opacity: bionicReady ? 1 : 0,
             transform: bionicReady ? "translateY(0)" : "translateY(12px)",
-            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            transition: "opacity 500ms ease-out, transform 500ms ease-out",
             pointerEvents: bionicReady ? "auto" : "none",
           }}
         >
