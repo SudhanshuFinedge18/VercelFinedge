@@ -1529,47 +1529,63 @@ function BionicAIModelSection() {
 
           {/* Desktop: AI core centered, three cards in a row below connected by spokes */}
           <div className="relative hidden sm:block" style={{ height: 490 }}>
-            <svg
+            {/* Symmetrical CSS connector lines from brain edge → card edge */}
+            {/* Left connector: brain left edge → left card right edge */}
+            <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              viewBox="0 0 1000 380"
-              preserveAspectRatio="none"
+              className="pointer-events-none absolute"
+              style={{ top: 124, left: "30%", right: "calc(50% + 58px)", height: 1.5 }}
             >
-              <defs>
-                <linearGradient id="bionic-spoke-h" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="rgba(95,182,168,0.55)" />
-                  <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
-                </linearGradient>
-                <linearGradient id="bionic-spoke-h-r" x1="1" y1="0" x2="0" y2="0">
-                  <stop offset="0%" stopColor="rgba(95,182,168,0.55)" />
-                  <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
-                </linearGradient>
-                <linearGradient id="bionic-spoke-v" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(95,182,168,0.55)" />
-                  <stop offset="100%" stopColor="rgba(95,182,168,0.20)" />
-                </linearGradient>
-              </defs>
-              {/* Thin elegant spokes: brain center (500,124) → left card, bottom card, right card */}
-              <path d="M 500 124 L 280 124" fill="none" stroke="url(#bionic-spoke-h)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 182 L 500 290" fill="none" stroke="url(#bionic-spoke-v)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 124 L 720 124" fill="none" stroke="url(#bionic-spoke-h-r)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
-              {/* Soft moving pulses along each spoke */}
-              <circle r="2.2" fill="rgba(95,182,168,0.85)" className="bionic-spoke-pulse-l">
-                <animate attributeName="cx" values="500;280" dur="4.2s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="124;124" dur="4.2s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" repeatCount="indefinite" />
-              </circle>
-              <circle r="2.2" fill="rgba(95,182,168,0.85)" className="bionic-spoke-pulse-b">
-                <animate attributeName="cy" values="182;290" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
-                <animate attributeName="cx" values="500;500" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
-              </circle>
-              <circle r="2.2" fill="rgba(95,182,168,0.85)" className="bionic-spoke-pulse-r">
-                <animate attributeName="cx" values="500;720" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="124;124" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
-              </circle>
-            </svg>
+              <div
+                className="bionic-sys-line absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(95,182,168,0.18) 0%, rgba(95,182,168,0.55) 100%)",
+                }}
+              />
+              <span
+                aria-hidden
+                className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
+              />
+            </div>
+
+            {/* Right connector: brain right edge → right card left edge */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute"
+              style={{ top: 124, left: "calc(50% + 58px)", right: "30%", height: 1.5 }}
+            >
+              <div
+                className="bionic-sys-line absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(95,182,168,0.55) 0%, rgba(95,182,168,0.18) 100%)",
+                }}
+              />
+              <span
+                aria-hidden
+                className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
+              />
+            </div>
+
+            {/* Bottom connector: brain bottom → bottom card top */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2"
+              style={{ top: 182, height: 98, width: 1.5, transform: "translateX(-50%)" }}
+            >
+              <div
+                className="bionic-sys-line absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(95,182,168,0.55) 0%, rgba(95,182,168,0.18) 100%)",
+                }}
+              />
+              <span
+                aria-hidden
+                className="bionic-flow-particle bionic-flow-t2b-down absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
+              />
+            </div>
 
             {/* AI core — centered */}
             <div
