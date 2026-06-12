@@ -1495,9 +1495,9 @@ function BionicAIModelSection() {
               <path d="M 500 128 Q 680 170 820 240" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
             </svg>
 
-            {/* AI core — centered at the top */}
+            {/* AI core — centered, slightly lowered */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-0 z-10 -translate-x-1/2"
+              className="bionic-eco-fade absolute left-1/2 top-[38px] z-10 -translate-x-1/2"
               style={{ animationDelay: "860ms" }}
             >
               <BionicAICore />
