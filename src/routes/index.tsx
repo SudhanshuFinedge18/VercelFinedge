@@ -5182,15 +5182,7 @@ function IndustryLeadersSection() {
             className="relative flex w-full justify-center"
           >
             <div className="flex flex-row items-center justify-center gap-3">
-              {(() => {
-                const n = INDUSTRY_LEADERS.length;
-                const center = Math.floor(n / 2);
-                // Rotate so the active leader sits in the visual center
-                const offset = (active - center + n) % n;
-                const ordered = Array.from({ length: n }, (_, k) => (k + offset) % n);
-                return ordered;
-              })().map((i) => {
-                const l = INDUSTRY_LEADERS[i];
+              {INDUSTRY_LEADERS.map((l, i) => {
                 const isActive = i === active;
                 return (
                   <button
