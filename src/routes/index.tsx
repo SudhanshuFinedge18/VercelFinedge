@@ -140,8 +140,8 @@ function HomePage() {
           aria-hidden={!bionicReady}
           style={{
             opacity: bionicReady ? 1 : 0,
-            transform: bionicReady ? "translateY(0)" : "translateY(12px)",
-            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            transform: bionicReady ? "translateY(0)" : "translateY(8px)",
+            transition: "opacity 420ms ease-out, transform 420ms ease-out",
             pointerEvents: bionicReady ? "auto" : "none",
           }}
         >
