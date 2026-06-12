@@ -1621,6 +1621,48 @@ function BionicAIModelSection() {
         }
         @keyframes bionicSysLine { to { opacity: 0.9; } }
 
+        /* Slow, premium halo breathing on the Core AI */
+        .bionic-core-halo { animation: bionicCoreHalo 7s ease-in-out infinite; will-change: opacity, transform; }
+        @keyframes bionicCoreHalo {
+          0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+          50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.04); }
+        }
+
+        /* Flow particles travelling along connector lines */
+        .bionic-flow-particle {
+          background: radial-gradient(circle, rgba(63,169,114,0.95) 0%, rgba(63,169,114,0.4) 60%, rgba(63,169,114,0) 100%);
+          box-shadow: 0 0 6px rgba(63,169,114,0.55);
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-l2r {
+          animation: bionicFlowL2R 4.6s ease-in-out 900ms infinite;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-r2l {
+          animation: bionicFlowR2L 4.6s ease-in-out 1400ms infinite;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-t2b {
+          animation: bionicFlowT2B 3.4s ease-in-out 1700ms infinite;
+        }
+        @keyframes bionicFlowL2R {
+          0%   { left: 0%;  opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { left: 100%; opacity: 0; }
+        }
+        @keyframes bionicFlowR2L {
+          0%   { right: 0%; left: auto; opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { right: 100%; left: auto; opacity: 0; }
+        }
+        @keyframes bionicFlowT2B {
+          0%   { top: 0%;   opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { top: 100%; opacity: 0; }
+        }
+
         .bionic-human-bridge-pulse {
           left: 0;
           animation: bionicHumanBridge 6.5s ease-in-out infinite;
