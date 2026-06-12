@@ -1781,6 +1781,22 @@ function BionicSysCard({
           }}
         />
       )}
+      {/* Subtle gradient wash on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background: `linear-gradient(160deg, color-mix(in oklab, ${accent} 55%, transparent) 0%, color-mix(in oklab, ${accent} 18%, transparent) 45%, transparent 100%)`,
+        }}
+      />
+      {/* Soft outer glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${accent} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${accent} 65%, transparent)`,
+        }}
+      />
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-[2px]"
