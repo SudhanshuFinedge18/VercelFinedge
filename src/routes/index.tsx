@@ -1276,20 +1276,30 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
     >
+      {/* Wave background pattern */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-no-repeat"
+        style={{
+          backgroundImage: `url(${bionicWavesBg.url})`,
+          backgroundSize: "100% 100%",
+          backgroundPosition: "center",
+        }}
+      />
       {/* Soft ambient wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
           className="absolute left-1/2 top-[10%] h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-80 blur-3xl"
           style={{
             background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(63,169,114,0.14) 0%, rgba(63,169,114,0) 70%)",
+              "radial-gradient(50% 50% at 50% 50%, rgba(63,169,114,0.10) 0%, rgba(63,169,114,0) 70%)",
           }}
         />
         <div
           className="absolute left-1/2 bottom-[6%] h-[440px] w-[760px] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
           style={{
             background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(47,107,86,0.12) 0%, rgba(47,107,86,0) 72%)",
+              "radial-gradient(50% 50% at 50% 50%, rgba(47,107,86,0.08) 0%, rgba(47,107,86,0) 72%)",
           }}
         />
       </div>
@@ -4943,6 +4953,7 @@ import avinashPhoto from "@/assets/leaders/avinash-satwalekar.png.asset.json";
 import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
 import saurabhPhoto from "@/assets/leaders/saurabh-nanavati.png.asset.json";
 import linkedinLogo from "@/assets/linkedin.png.asset.json";
+import bionicWavesBg from "@/assets/bionic-waves-bg.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
