@@ -1756,7 +1756,7 @@ function BionicSysCard({
     : `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`;
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
+      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
       style={{
         borderColor: isHuman ? "rgba(124,107,46,0.18)" : "rgba(11,18,32,0.08)",
         background: isHuman
