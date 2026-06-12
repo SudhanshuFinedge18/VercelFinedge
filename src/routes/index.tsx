@@ -1552,7 +1552,13 @@ function BionicAIModelSection() {
             </div>
             <div className="mt-6 flex flex-col gap-4 px-1">
               {intel.map((n, i) => (
-                <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
+                <BionicIntelCard
+                  key={n.key}
+                  n={n}
+                  delay={1040 + i * 110}
+                  active={autoIdx === i}
+                  onHoverChange={setPaused}
+                />
               ))}
             </div>
           </div>
