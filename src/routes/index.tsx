@@ -246,7 +246,7 @@ function FeaturedInStrip() {
       aria-label="Featured in"
       className="relative z-10 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 sm:py-8 lg:py-10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-6 sm:pt-8 lg:pt-10 pb-2 sm:pb-3 lg:pb-4">
         <div className="flex flex-col items-center gap-3">
           <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
             Featured In
