@@ -1657,10 +1657,10 @@ function BionicAIModelSection() {
           100% { right: 100%; left: auto; opacity: 0; }
         }
         @keyframes bionicFlowT2B {
-          0%   { top: 0%;   opacity: 0; }
+          0%   { top: 100%; opacity: 0; }
           15%  { opacity: 1; }
           85%  { opacity: 1; }
-          100% { top: 100%; opacity: 0; }
+          100% { top: 0%;   opacity: 0; }
         }
 
         .bionic-human-bridge-pulse {
