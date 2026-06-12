@@ -1655,7 +1655,7 @@ function BionicIntelCard({
   const color = n.color ?? "#2E8C5A";
   return (
     <article
-      className={`bionic-eco-fade group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 ${compact ? "p-5" : "p-6"}`}
+      className={`bionic-eco-fade group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent ${compact ? "p-5" : "p-6"}`}
       style={{
         animationDelay: `${delay}ms`,
         background:
@@ -1664,6 +1664,22 @@ function BionicIntelCard({
         boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px ${color}1A inset, 0 18px 40px -22px ${color}55, 0 8px 22px -16px rgba(26,35,71,0.18)`,
       }}
     >
+      {/* Subtle gradient wash on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background: `linear-gradient(160deg, color-mix(in oklab, ${color} 55%, transparent) 0%, color-mix(in oklab, ${color} 18%, transparent) 45%, transparent 100%)`,
+        }}
+      />
+      {/* Soft outer glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${color} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${color} 65%, transparent)`,
+        }}
+      />
       {/* corner sheen */}
       <span
         aria-hidden
@@ -1740,7 +1756,7 @@ function BionicSysCard({
     : `linear-gradient(90deg, rgba(47,107,86,0), ${accent}, rgba(47,107,86,0))`;
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
+      className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent sm:p-6 ${align === "right" ? "sm:text-right" : ""} ${isHuman ? "bionic-human-card" : "bg-white/85"}`}
       style={{
         borderColor: isHuman ? "rgba(124,107,46,0.18)" : "rgba(11,18,32,0.08)",
         background: isHuman
@@ -1765,6 +1781,22 @@ function BionicSysCard({
           }}
         />
       )}
+      {/* Subtle gradient wash on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background: `linear-gradient(160deg, color-mix(in oklab, ${accent} 55%, transparent) 0%, color-mix(in oklab, ${accent} 18%, transparent) 45%, transparent 100%)`,
+        }}
+      />
+      {/* Soft outer glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${accent} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${accent} 65%, transparent)`,
+        }}
+      />
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-[2px]"
