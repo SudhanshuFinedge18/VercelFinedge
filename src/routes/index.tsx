@@ -1693,7 +1693,8 @@ function BionicAIModelSection() {
 
         @media (prefers-reduced-motion: reduce) {
           .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line,
-          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow {
+          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow,
+          .bionic-core-halo, .bionic-flow-particle {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
