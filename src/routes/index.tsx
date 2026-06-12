@@ -1553,7 +1553,7 @@ function BionicAIModelSection() {
                 </div>
               </div>
               <p className="mt-5 text-center text-[0.95rem] font-medium leading-relaxed text-[#0b1e18]/85">
-                Absorbing and structuring data for meaningful outcomes.
+                Connecting your goals, portfolio, and conversations so every decision has better context.
               </p>
             </div>
             <div aria-hidden className="mx-auto h-8 w-px" style={{ background: "linear-gradient(180deg, rgba(47,107,86,0.4) 0%, rgba(47,107,86,0) 100%)" }} />
