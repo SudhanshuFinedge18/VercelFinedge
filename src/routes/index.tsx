@@ -5099,9 +5099,9 @@ function IndustryLeadersSection() {
           background:
             "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 30%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 100% 75% at 50% 50%, black 35%, transparent 95%)",
+            "radial-gradient(ellipse 95% 65% at 50% 50%, black 25%, transparent 100%)",
           maskImage:
-            "radial-gradient(ellipse 100% 75% at 50% 50%, black 35%, transparent 95%)",
+            "radial-gradient(ellipse 95% 65% at 50% 50%, black 25%, transparent 100%)",
         }}
       />
       {/* Brand aura accents */}
@@ -5112,19 +5112,19 @@ function IndustryLeadersSection() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
+        className="pointer-events-none absolute -right-40 top-1/4 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
-      {/* Top + bottom fade into white */}
+      {/* Top + bottom fade into white — taller so the wash dissolves completely */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-32"
-        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-56"
+        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.6) 55%, rgba(255,255,255,0) 100%)" }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
-        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.6) 55%, rgba(255,255,255,0) 100%)" }}
       />
 
 
