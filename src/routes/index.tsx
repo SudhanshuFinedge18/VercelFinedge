@@ -5099,9 +5099,9 @@ function IndustryLeadersSection() {
           background:
             "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 30%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 95% 65% at 50% 50%, black 25%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
           maskImage:
-            "radial-gradient(ellipse 95% 65% at 50% 50%, black 25%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
         }}
       />
       {/* Brand aura accents */}
