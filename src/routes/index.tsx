@@ -1534,7 +1534,7 @@ function BionicAIModelSection() {
             <div
               aria-hidden
               className="pointer-events-none absolute"
-              style={{ top: 124, left: "30%", right: "calc(50% + 58px)", height: 1.5 }}
+              style={{ top: 124, left: "30%", right: "calc(50% + 75px)", height: 1.5 }}
             >
               <div
                 className="bionic-sys-line absolute inset-0"
@@ -1553,7 +1553,7 @@ function BionicAIModelSection() {
             <div
               aria-hidden
               className="pointer-events-none absolute"
-              style={{ top: 124, left: "calc(50% + 58px)", right: "30%", height: 1.5 }}
+              style={{ top: 124, left: "calc(50% + 75px)", right: "30%", height: 1.5 }}
             >
               <div
                 className="bionic-sys-line absolute inset-0"
@@ -1572,7 +1572,7 @@ function BionicAIModelSection() {
             <div
               aria-hidden
               className="pointer-events-none absolute left-1/2"
-              style={{ top: 182, height: 98, width: 1.5, transform: "translateX(-50%)" }}
+              style={{ top: 199, height: 81, width: 1.5, transform: "translateX(-50%)" }}
             >
               <div
                 className="bionic-sys-line absolute inset-0"
