@@ -4466,8 +4466,8 @@ function FivePsFramework() {
         </div>
 
 
-        {/* Desktop / tablet: overlapping squares */}
-        <div className="mt-16 hidden md:block">
+        {/* Desktop (lg+): overlapping squares */}
+        <div className="mt-16 hidden lg:block">
           <div className="relative flex items-stretch justify-center">
             {FIVE_PS.map((p, i) => (
               <div
@@ -4487,12 +4487,14 @@ function FivePsFramework() {
           </div>
         </div>
 
-        {/* Mobile: stacked cards */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:hidden">
+        {/* Mobile + tablet: stacked / grid cards */}
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:hidden">
           {FIVE_PS.map((p, i) => (
             <article
               key={p.n}
-              className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-all duration-700 ease-out"
+              className={`relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-all duration-700 ease-out ${
+                i === 4 ? "sm:col-span-2 sm:mx-auto sm:max-w-[calc(50%-0.75rem)]" : ""
+              }`}
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? "translateY(0)" : "translateY(20px)",
