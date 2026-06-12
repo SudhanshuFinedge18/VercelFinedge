@@ -46,6 +46,9 @@ import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
 import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
 import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
+import aiAnalyticsIcon from "@/assets/ai-analytics.png";
+import aiRelationshipIcon from "@/assets/ai-relationship.png";
+import aiConversationIcon from "@/assets/ai-conversation.png";
 
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
@@ -1245,6 +1248,7 @@ function BionicAIModelSection() {
       title: "Analytics & Predictive Intelligence",
       desc: "Monitors patterns, trends, and portfolio data continuously to surface insights that support smarter, more timely decision-making.",
       Icon: BarChart3,
+      iconSrc: aiAnalyticsIcon,
     },
     {
       key: "relationship",
@@ -1253,6 +1257,7 @@ function BionicAIModelSection() {
       title: "Relationship Intelligence",
       desc: "Deeper context and intelligent prioritisation, enabling more personalised guidance and consistent support.",
       Icon: Handshake,
+      iconSrc: aiRelationshipIcon,
     },
     {
       key: "conversation",
@@ -1261,6 +1266,7 @@ function BionicAIModelSection() {
       title: "Conversation & Behaviour AI",
       desc: "Learns from interactions and behavioural patterns to help identify concerns early, improve communication, and strengthen long-term investing discipline.",
       Icon: MessageSquare,
+      iconSrc: aiConversationIcon,
     },
   ] as const;
 
@@ -1680,6 +1686,7 @@ function BionicIntelCard({
     title: string;
     desc: string;
     Icon: React.ComponentType<{ className?: string }>;
+    iconSrc?: string;
   };
   delay: number;
   compact?: boolean;
@@ -1745,14 +1752,23 @@ function BionicIntelCard({
       {/* Icon */}
       <span
         aria-hidden
-        className={`relative mt-3 flex items-center justify-center rounded-xl ${compact ? "h-10 w-10" : "h-11 w-11"}`}
+        className={`relative mt-3 flex items-center justify-center rounded-xl ${compact ? "h-11 w-11" : "h-12 w-12"}`}
         style={{
           background: `linear-gradient(140deg, ${color}2E 0%, ${color}0F 100%)`,
           boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px ${color}33 inset, 0 6px 14px -8px ${color}66`,
           color,
         }}
       >
-        <n.Icon className={compact ? "h-4 w-4" : "h-[18px] w-[18px]"} />
+        {n.iconSrc ? (
+          <img
+            src={n.iconSrc}
+            alt=""
+            className={compact ? "h-6 w-6 object-contain" : "h-7 w-7 object-contain"}
+            style={{ filter: `drop-shadow(0 1px 0 rgba(255,255,255,0.6))` }}
+          />
+        ) : (
+          <n.Icon className={compact ? "h-4 w-4" : "h-[18px] w-[18px]"} />
+        )}
       </span>
 
       <h3 className={`relative font-display font-semibold leading-snug tracking-[-0.01em] text-[#1a2347] ${compact ? "mt-3 text-[0.95rem]" : "mt-4 text-[1.05rem]"}`}>
