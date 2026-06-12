@@ -1332,8 +1332,8 @@ function BionicAIModelSection() {
             className="bionic-eco-fade text-balance font-display text-[1.85rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1220] sm:text-[2.2rem] lg:text-[2.6rem]"
             style={{ animationDelay: "80ms" }}
           >
-            How Our Bionic Model Helps You Become a{" "}
-            <span className="text-[#2f6b56]">Better Investor</span>
+            How Our Bionic Model Helps You Create a{" "}
+            <span className="text-[#2f6b56]">Better Portfolio</span>
           </h2>
           <p
             className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
