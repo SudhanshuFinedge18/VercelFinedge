@@ -1398,7 +1398,7 @@ function BionicAIModelSection() {
                   <div className="trust-strip-underline" style={{ backgroundColor: item.color }} />
                 </div>
                 {i < arr.length - 1 && (
-                  <span aria-hidden="true" className="hidden md:block h-3 w-px bg-foreground/25" />
+                  <span aria-hidden="true" className="hidden md:block h-2.5 w-px rounded-full bg-foreground/25 rotate-[20deg]" />
                 )}
               </Fragment>
             ))}
