@@ -1535,10 +1535,40 @@ function BionicAIModelSection() {
               viewBox="0 0 1000 380"
               preserveAspectRatio="none"
             >
-              {/* U-shape spokes: brain center (500,124) → left card, bottom card, right card */}
-              <path d="M 500 124 Q 380 124 280 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 182 L 500 290" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 124 Q 620 124 720 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <defs>
+                <linearGradient id="bionic-spoke-h" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
+                </linearGradient>
+                <linearGradient id="bionic-spoke-h-r" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
+                </linearGradient>
+                <linearGradient id="bionic-spoke-v" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="100%" stopColor="rgba(95,182,168,0.20)" />
+                </linearGradient>
+              </defs>
+              {/* Thin elegant spokes: brain center (500,124) → left card, bottom card, right card */}
+              <path d="M 500 124 L 280 124" fill="none" stroke="url(#bionic-spoke-h)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 182 L 500 290" fill="none" stroke="url(#bionic-spoke-v)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 124 L 720 124" fill="none" stroke="url(#bionic-spoke-h-r)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
+              {/* Soft moving pulses along each spoke */}
+              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-l">
+                <animate attributeName="cx" values="500;280" dur="4.2s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="124;124" dur="4.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" repeatCount="indefinite" />
+              </circle>
+              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-b">
+                <animate attributeName="cy" values="182;290" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+                <animate attributeName="cx" values="500;500" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+              </circle>
+              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-r">
+                <animate attributeName="cx" values="500;720" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="124;124" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+              </circle>
             </svg>
 
             {/* AI core — centered */}
