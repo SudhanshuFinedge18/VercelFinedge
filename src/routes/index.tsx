@@ -1610,43 +1610,29 @@ function BionicAIModelSection() {
 function BionicAICore() {
   return (
     <div className="relative">
-      {/* Outer soft bloom */}
+      {/* Soft halo — single low-opacity radial bloom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.14) 0%, rgba(70,160,130,0.08) 30%, rgba(47,107,86,0.03) 55%, rgba(47,107,86,0) 72%)",
-          filter: "blur(20px)",
+            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.10) 0%, rgba(47,107,86,0.05) 40%, rgba(47,107,86,0) 70%)",
+          filter: "blur(18px)",
         }}
       />
-      {/* Luminous conic ring halo (like reference) */}
+      {/* One subtle outer ring */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[164px] w-[164px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          background:
-            "conic-gradient(from 220deg, rgba(255,255,255,0.0) 0deg, rgba(120,200,170,0.45) 70deg, rgba(47,107,86,0.55) 150deg, rgba(180,230,205,0.45) 230deg, rgba(70,160,130,0.4) 310deg, rgba(255,255,255,0.0) 360deg)",
-          filter: "blur(8px)",
-          mask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
-          WebkitMask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
-        }}
-      />
-      {/* Inner crisp ring highlight */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          boxShadow:
-            "0 0 12px 1px rgba(120,200,170,0.3), inset 0 0 8px rgba(47,107,86,0.15)",
-          border: "1px solid rgba(120,200,170,0.3)",
+          border: "1px solid rgba(47,107,86,0.12)",
         }}
       />
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.15), 0 0 18px 2px rgba(47,107,86,0.12), 0 18px 40px -22px rgba(11,30,24,0.18)",
+            "0 0 0 1px rgba(47,107,86,0.10), 0 12px 30px -18px rgba(11,30,24,0.16)",
         }}
       >
         <div className="flex flex-col items-center text-center">
