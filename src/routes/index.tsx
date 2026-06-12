@@ -1655,7 +1655,7 @@ function BionicIntelCard({
   const color = n.color ?? "#2E8C5A";
   return (
     <article
-      className={`bionic-eco-fade group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 ${compact ? "p-5" : "p-6"}`}
+      className={`bionic-eco-fade group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:border-transparent ${compact ? "p-5" : "p-6"}`}
       style={{
         animationDelay: `${delay}ms`,
         background:
