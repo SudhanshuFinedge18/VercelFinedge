@@ -5087,21 +5087,46 @@ function IndustryLeadersSection() {
     <section
       id="industry-leaders"
       aria-labelledby="industry-leaders-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[color:var(--aura-mint)]/30 via-background to-[color:var(--aura-lavender)]/25 py-6 sm:py-8"
+      className="relative overflow-hidden bg-white py-6 sm:py-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
+      {/* Soft tinted wash — feathered radially so there are no hard edges */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 30%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 100% 75% at 50% 50%, black 35%, transparent 95%)",
+          maskImage:
+            "radial-gradient(ellipse 100% 75% at 50% 50%, black 35%, transparent 95%)",
+        }}
+      />
       {/* Brand aura accents */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-peach) 0%, transparent 65%)" }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
+      {/* Top + bottom fade into white */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-32"
+        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+      />
+
 
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10 lg:px-16">
         {/* Heading */}
