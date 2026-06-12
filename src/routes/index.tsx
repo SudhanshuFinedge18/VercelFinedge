@@ -1381,10 +1381,19 @@ function BionicAIModelSection() {
                   className="trust-strip-item group relative flex flex-col items-center md:items-start"
                   style={{ animationDelay: `${100 + i * 150}ms` }}
                 >
-                  <div className="overflow-hidden">
-                    <p className="trust-strip-label font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base cursor-default">
-                      {item.label}
-                    </p>
+                  <div
+                    className="trust-strip-pill"
+                    style={{
+                      color: item.color,
+                      backgroundColor: `color-mix(in oklch, ${item.color}, transparent 92%)`,
+                      border: `1px solid color-mix(in oklch, ${item.color}, transparent 82%)`,
+                    }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="trust-strip-label font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base cursor-default">
+                        {item.label}
+                      </p>
+                    </div>
                   </div>
                   <div className="trust-strip-underline" style={{ backgroundColor: item.color }} />
                 </div>
