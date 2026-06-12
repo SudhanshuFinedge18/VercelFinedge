@@ -1604,30 +1604,43 @@ function BionicAIModelSection() {
 function BionicAICore() {
   return (
     <div className="relative">
-      {/* Ambient glow halo — brand-tinted, matches site palette */}
+      {/* Outer soft bloom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0.22) 28%, rgba(47,107,86,0.08) 55%, rgba(47,107,86,0) 72%)",
-          filter: "blur(14px)",
+            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.40) 0%, rgba(70,160,130,0.22) 30%, rgba(47,107,86,0.08) 55%, rgba(47,107,86,0) 72%)",
+          filter: "blur(18px)",
         }}
       />
+      {/* Luminous conic ring halo (like reference) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 45%, rgba(120,180,150,0.55) 0%, rgba(47,107,86,0.30) 45%, rgba(47,107,86,0) 75%)",
+            "conic-gradient(from 220deg, rgba(255,255,255,0.0) 0deg, rgba(120,200,170,0.95) 70deg, rgba(47,107,86,1) 150deg, rgba(180,230,205,0.95) 230deg, rgba(70,160,130,0.9) 310deg, rgba(255,255,255,0.0) 360deg)",
           filter: "blur(6px)",
+          mask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
+          WebkitMask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
+        }}
+      />
+      {/* Inner crisp ring highlight */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          boxShadow:
+            "0 0 18px 2px rgba(120,200,170,0.65), inset 0 0 12px rgba(47,107,86,0.35)",
+          border: "1px solid rgba(120,200,170,0.55)",
         }}
       />
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.22), 0 0 24px 2px rgba(47,107,86,0.35), 0 0 60px 6px rgba(47,107,86,0.18), 0 18px 40px -22px rgba(11,30,24,0.25)",
+            "0 0 0 1px rgba(47,107,86,0.25), 0 0 22px 2px rgba(47,107,86,0.30), 0 18px 40px -22px rgba(11,30,24,0.25)",
         }}
       >
         <div className="flex flex-col items-center text-center">
