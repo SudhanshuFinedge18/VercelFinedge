@@ -4746,17 +4746,44 @@ function GoogleReviewsSection() {
   return (
     <section
       id="google-reviews"
-      className="relative flex min-h-screen flex-col justify-center bg-gradient-to-b from-white via-[#fafbfc] to-white"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white"
       itemScope
       itemType="https://schema.org/Organization"
       aria-label="Google Reviews from FinEdge clients"
     >
+      {/* Mint waves background — softly blended into the page */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: `url(/__l5e/assets-v1/1dc8dfbc-6471-4dcf-9e93-0d462fd794ea/bionic-waves-mint.png)`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          opacity: 0.5,
+          WebkitMaskImage:
+            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
+          maskImage:
+            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <meta itemProp="name" content="FinEdge" />
-      <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
