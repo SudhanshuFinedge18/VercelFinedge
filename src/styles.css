@@ -655,7 +655,7 @@
    decorative elements that would otherwise create a horizontal scrollbar on
    narrower viewports. */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
