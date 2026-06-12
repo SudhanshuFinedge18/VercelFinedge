@@ -1345,27 +1345,61 @@ function BionicAIModelSection() {
           </p>
           <style>{`
             @keyframes trustStripEnter {
-              from { opacity: 0; transform: translateY(8px); }
-              to { opacity: 1; transform: translateY(0); }
+              0% { opacity: 0; transform: translateY(20px) scale(0.92); filter: blur(4px); }
+              60% { opacity: 1; transform: translateY(-3px) scale(1.02); filter: blur(0); }
+              100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
             }
-            .trust-strip-item { opacity: 0; animation: trustStripEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-            .trust-strip-item .trust-strip-underline { height: 1px; width: 0; transition: width 500ms cubic-bezier(0.16,1,0.3,1); margin-top: 6px; }
-            .trust-strip-item:hover .trust-strip-underline { width: 100%; }
-            .trust-strip-item .trust-strip-label { transition: transform 500ms cubic-bezier(0.16,1,0.3,1); }
-            .trust-strip-item:hover .trust-strip-label { transform: translateY(-2px); }
-            .trust-strip-pill {
-              padding: 5px 16px;
-              border-radius: 100px;
-              transition: box-shadow 500ms cubic-bezier(0.16,1,0.3,1), background-color 500ms cubic-bezier(0.16,1,0.3,1);
+            @keyframes trustIconFloat {
+              0%, 100% { transform: translateY(0); }
+              50% { transform: translateY(-3px); }
             }
-            .trust-strip-item:hover .trust-strip-pill {
-              box-shadow: 0 2px 16px -6px currentColor;
-              background-color: color-mix(in oklch, currentColor, transparent 88%);
+            @keyframes trustIconPulseRing {
+              0% { transform: scale(1); opacity: 0.55; }
+              80% { transform: scale(1.6); opacity: 0; }
+              100% { transform: scale(1.6); opacity: 0; }
+            }
+            @keyframes trustSheen {
+              0% { transform: translateX(-120%) skewX(-18deg); }
+              100% { transform: translateX(260%) skewX(-18deg); }
+            }
+            .trust-strip-item {
+              opacity: 0;
+              animation: trustStripEnter 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+            .trust-strip-icon-wrap { position: relative; }
+            .trust-strip-icon-wrap::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              border-radius: 9999px;
+              border: 1.5px solid rgba(47, 107, 86, 0.45);
+              opacity: 0;
+              pointer-events: none;
+            }
+            .trust-strip-item:hover .trust-strip-icon-wrap::before {
+              animation: trustIconPulseRing 1.1s cubic-bezier(0.22,1,0.36,1) forwards;
+            }
+            .trust-strip-icon { animation: trustIconFloat 4.2s ease-in-out infinite; }
+            .trust-strip-item:nth-child(2) .trust-strip-icon { animation-delay: 0.5s; }
+            .trust-strip-item:nth-child(3) .trust-strip-icon { animation-delay: 1s; }
+            .trust-strip-item:nth-child(4) .trust-strip-icon { animation-delay: 1.5s; }
+            .trust-strip-item:hover .trust-strip-icon { transform: scale(1.08) rotate(-4deg); transition: transform 500ms cubic-bezier(0.22,1,0.36,1); }
+            .trust-strip-sheen {
+              position: absolute;
+              top: 0; bottom: 0; left: 0;
+              width: 40%;
+              background: linear-gradient(90deg, transparent, rgba(47,107,86,0.10), transparent);
+              transform: translateX(-120%) skewX(-18deg);
+              pointer-events: none;
+            }
+            .trust-strip-item:hover .trust-strip-sheen {
+              animation: trustSheen 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
             }
             @media (prefers-reduced-motion: reduce) {
               .trust-strip-item { animation: none; opacity: 1; }
-              .trust-strip-item .trust-strip-label,
-              .trust-strip-item .trust-strip-underline { transition: none; }
+              .trust-strip-icon { animation: none; }
+              .trust-strip-item:hover .trust-strip-sheen,
+              .trust-strip-item:hover .trust-strip-icon-wrap::before { animation: none; }
             }
           `}</style>
           <div
@@ -1382,11 +1416,12 @@ function BionicAIModelSection() {
               return (
                 <div
                   key={item.label}
-                  className="trust-strip-item group flex flex-1 items-center gap-3 rounded-2xl border border-[#E5EAE7] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 hover:shadow-[0_10px_30px_-12px_rgba(47,107,86,0.25)] sm:min-w-[210px]"
-                  style={{ animationDelay: `${100 + i * 150}ms` }}
+                  className="trust-strip-item group relative overflow-hidden flex flex-1 items-center gap-3 rounded-2xl border border-[#E5EAE7] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 hover:-translate-y-1 hover:border-[#2f6b56]/30 hover:shadow-[0_14px_34px_-14px_rgba(47,107,86,0.30)] sm:min-w-[210px]"
+                  style={{ animationDelay: `${180 + i * 140}ms` }}
                 >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EAF4EE] text-[#2f6b56] transition-colors duration-500 group-hover:bg-[#2f6b56] group-hover:text-white">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <span aria-hidden="true" className="trust-strip-sheen" />
+                  <div className="trust-strip-icon-wrap grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EAF4EE] text-[#2f6b56] transition-colors duration-500 group-hover:bg-[#2f6b56] group-hover:text-white">
+                    <Icon className="trust-strip-icon h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 leading-tight">
                     <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
