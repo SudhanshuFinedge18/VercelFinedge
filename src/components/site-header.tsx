@@ -3,13 +3,15 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import logoUrl from "@/assets/finedge-logo.png";
 
-const NAV = [
-  { label: "Why FinEdge", href: "https://www.finedge.in/why-finedge" },
-  { label: "Services", href: "https://www.finedge.in/services" },
-  { label: "Success Stories", href: "https://www.finedge.in/success-stories" },
+type NavItem = { label: string; href: string; internal?: boolean };
+
+const NAV: NavItem[] = [
+  { label: "Why FinEdge", href: "/why-finedge", internal: true },
+  { label: "Services", href: "/services", internal: true },
+  { label: "Success Stories", href: "/success-stories", internal: true },
   { label: "About Us", href: "https://www.finedge.in/about-us" },
   { label: "Blogs", href: "https://www.finedge.in/blogs" },
-  { label: "Careers", href: "https://www.finedge.in/careers" },
+  { label: "Careers", href: "/careers", internal: true },
   { label: "Contact Us", href: "https://www.finedge.in/contact-us" },
 ];
 
@@ -43,15 +45,25 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {NAV.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-sm text-foreground/70 transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV.map((item) =>
+            item.internal ? (
+              <Link
+                key={item.label}
+                to={item.href}
+                className="text-sm text-foreground/70 transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm text-foreground/70 transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -84,16 +96,28 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
           <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8">
-            {NAV.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="flex items-center justify-between rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
-              >
-                {item.label}
-                <ArrowUpRight size={16} className="text-muted-foreground" />
-              </a>
-            ))}
+            {NAV.map((item) =>
+              item.internal ? (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
+                >
+                  {item.label}
+                  <ArrowUpRight size={16} className="text-muted-foreground" />
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="flex items-center justify-between rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
+                >
+                  {item.label}
+                  <ArrowUpRight size={16} className="text-muted-foreground" />
+                </a>
+              ),
+            )}
             <div className="mt-3 flex flex-col gap-2 px-1">
               <a
                 href={SIGNUP_URL}
