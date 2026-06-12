@@ -1489,13 +1489,13 @@ function BionicAIModelSection() {
               viewBox="0 0 1000 380"
               preserveAspectRatio="none"
             >
-              {/* Dotted spokes flowing downward from AI core (500,128) to each card top */}
-              <path d="M 500 128 Q 320 170 180 240" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 128 L 500 200" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 128 Q 680 170 820 240" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              {/* U-shape spokes: brain center (500,96) → left card, bottom card, right card */}
+              <path d="M 500 96 Q 380 100 280 110" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 154 L 500 230" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 96 Q 620 100 720 110" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
             </svg>
 
-            {/* AI core — centered, slightly lowered */}
+            {/* AI core — centered */}
             <div
               className="bionic-eco-fade absolute left-1/2 top-[38px] z-10 -translate-x-1/2"
               style={{ animationDelay: "860ms" }}
@@ -1503,20 +1503,15 @@ function BionicAIModelSection() {
               <BionicAICore />
             </div>
 
-            {/* Downward arc: middle card slightly higher, side cards lower */}
-            <div className="absolute inset-x-0 top-[200px] grid grid-cols-12 gap-x-4 items-start">
-              <div className="col-span-1" />
-              <div className="col-span-3 translate-y-8">
-                <BionicIntelCard n={intel[0]} delay={1040} compact />
-              </div>
-              <div className="col-span-1" />
-              <div className="col-span-3">
-                <BionicIntelCard n={intel[1]} delay={1150} compact />
-              </div>
-              <div className="col-span-1" />
-              <div className="col-span-3 translate-y-8">
-                <BionicIntelCard n={intel[2]} delay={1260} compact />
-              </div>
+            {/* U-shape: left + right beside brain, middle below */}
+            <div className="absolute left-0 top-[60px] w-[28%] pl-[2%]">
+              <BionicIntelCard n={intel[0]} delay={1040} compact />
+            </div>
+            <div className="absolute right-0 top-[60px] w-[28%] pr-[2%]">
+              <BionicIntelCard n={intel[2]} delay={1260} compact />
+            </div>
+            <div className="absolute left-1/2 top-[230px] w-[28%] -translate-x-1/2">
+              <BionicIntelCard n={intel[1]} delay={1150} compact />
             </div>
           </div>
 
