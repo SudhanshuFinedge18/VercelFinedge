@@ -1498,16 +1498,18 @@ function BionicAIModelSection() {
 
           {/* Supporting line removed */}
 
-          {/* Vertical thread to AI hub */}
-          <div
-            aria-hidden
-            className="bionic-eco-thread mx-auto mt-2 h-3 w-px"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-            }}
-          />
-        </div>
+          {/* Vertical thread: Hub → Core AI Operating Brain */}
+          <div className="relative mx-auto mt-3 h-12 w-px">
+            <div
+              aria-hidden
+              className="bionic-eco-thread absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(63,169,114,0.55) 0%, rgba(47,107,86,0.35) 60%, rgba(47,107,86,0) 100%)",
+              }}
+            />
+            <span aria-hidden className="bionic-flow-particle bionic-flow-t2b absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full" />
+          </div>
 
 
         {/* ── AI INTELLIGENCE LAYER HUB (3 cards) ── */}
