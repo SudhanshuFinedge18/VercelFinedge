@@ -1678,6 +1678,15 @@ function BionicAIModelSection() {
           85%  { opacity: 1; }
           100% { top: 0%;   opacity: 0; }
         }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-t2b-down {
+          animation: bionicFlowT2BDown 4.6s ease-in-out 2100ms infinite;
+        }
+        @keyframes bionicFlowT2BDown {
+          0%   { top: 0%;   opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { top: 100%; opacity: 0; }
+        }
 
         .bionic-human-bridge-pulse {
           left: 0;
