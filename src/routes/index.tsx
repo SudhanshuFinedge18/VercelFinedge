@@ -1282,8 +1282,9 @@ function BionicAIModelSection() {
         className="pointer-events-none absolute inset-0 bg-no-repeat"
         style={{
           backgroundImage: `url(${bionicWavesBg.url})`,
-          backgroundSize: "100% 100%",
-          backgroundPosition: "center",
+          backgroundSize: "100% 115%",
+          backgroundPosition: "center top",
+          opacity: 0.9,
         }}
       />
       {/* Soft ambient wash */}
@@ -1555,7 +1556,7 @@ function BionicAIModelSection() {
               />
               <span
                 aria-hidden
-                className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
+                className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
               />
             </div>
 
@@ -1574,7 +1575,7 @@ function BionicAIModelSection() {
               />
               <span
                 aria-hidden
-                className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
+                className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
               />
             </div>
 
@@ -1593,7 +1594,7 @@ function BionicAIModelSection() {
               />
               <span
                 aria-hidden
-                className="bionic-flow-particle bionic-flow-t2b-down absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
+                className="bionic-flow-particle bionic-flow-t2b absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
               />
             </div>
 
