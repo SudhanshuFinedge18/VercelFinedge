@@ -5135,20 +5135,20 @@ function IndustryLeadersSection() {
           background:
             "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 30%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 32%, black 55%, transparent 80%)",
+            "linear-gradient(to bottom, transparent 0%, black 34%, black 50%, transparent 68%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 32%, black 55%, transparent 80%)",
+            "linear-gradient(to bottom, transparent 0%, black 34%, black 50%, transparent 68%)",
         }}
       />
       {/* Brand aura accents — kept well inside the section so they don't touch the bottom edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-10 h-[380px] w-[380px] rounded-full opacity-35 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-10 h-[340px] w-[340px] rounded-full opacity-30 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-peach) 0%, transparent 65%)" }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-[15%] h-[420px] w-[420px] rounded-full opacity-30 blur-3xl"
+        className="pointer-events-none absolute -right-40 top-[12%] h-[380px] w-[380px] rounded-full opacity-25 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
       {/* Top + bottom fade into white — taller so the wash dissolves completely */}
@@ -5159,8 +5159,8 @@ function IndustryLeadersSection() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[22rem]"
-        style={{ background: "linear-gradient(to top, #ffffff 0%, #ffffff 45%, rgba(255,255,255,0.7) 75%, rgba(255,255,255,0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[28rem]"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, #ffffff 60%, rgba(255,255,255,0.85) 80%, rgba(255,255,255,0) 100%)" }}
       />
 
 
