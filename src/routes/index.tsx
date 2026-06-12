@@ -1708,29 +1708,30 @@ function BionicAIModelSection() {
 function BionicAICore() {
   return (
     <div className="relative">
-      {/* Soft halo — single low-opacity radial bloom */}
+      {/* Soft mint halo — single low-opacity radial bloom */}
       <div
         aria-hidden
         className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.10) 0%, rgba(47,107,86,0.05) 40%, rgba(47,107,86,0) 70%)",
-          filter: "blur(18px)",
+            "radial-gradient(circle at 50% 50%, rgba(127,209,185,0.18) 0%, rgba(127,209,185,0.08) 45%, rgba(127,209,185,0) 72%)",
+          filter: "blur(16px)",
         }}
       />
-      {/* One subtle outer ring */}
+      {/* Defined mint ring — clean stroke around the core */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[164px] w-[164px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          border: "1px solid rgba(47,107,86,0.12)",
+          border: "1.25px solid rgba(95,182,168,0.55)",
+          boxShadow: "0 0 0 6px rgba(127,209,185,0.08)",
         }}
       />
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.10), 0 12px 30px -18px rgba(11,30,24,0.16)",
+            "0 0 0 1px rgba(95,182,168,0.18), 0 12px 28px -18px rgba(11,30,24,0.14)",
         }}
       >
         <div className="flex flex-col items-center text-center">
