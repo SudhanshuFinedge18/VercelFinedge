@@ -1530,10 +1530,12 @@ function BionicAIModelSection() {
 
         {/* ── AI INTELLIGENCE LAYER HUB (3 cards) ── */}
         <div className="relative mx-auto -mt-8 max-w-6xl">
-          {/* Mobile: stacked core + cards */}
-          <div className="sm:hidden">
-            <BionicAICore />
-            <div className="mt-6 flex flex-col gap-4">
+          {/* Mobile + tablet: stacked core + cards */}
+          <div className="lg:hidden">
+            <div className="flex justify-center py-6">
+              <BionicAICore />
+            </div>
+            <div className="mt-6 flex flex-col gap-4 px-1">
               {intel.map((n, i) => (
                 <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
               ))}
@@ -1541,7 +1543,7 @@ function BionicAIModelSection() {
           </div>
 
           {/* Desktop: AI core centered, three cards in a row below connected by spokes */}
-          <div className="relative hidden sm:block" style={{ height: 490 }}>
+          <div className="relative hidden lg:block" style={{ height: 490 }}>
             {/* Symmetrical CSS connector lines from brain edge → card edge */}
             {/* Left connector: brain left edge → left card right edge */}
             <div
