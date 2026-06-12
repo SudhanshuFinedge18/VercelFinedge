@@ -1345,8 +1345,18 @@ function BionicAIModelSection() {
               />
             </div>
 
-            {/* Spacer */}
-            <div className="flex-1 mx-2" />
+            {/* Connector: You → Hub */}
+            <div className="relative flex-1 mx-2 self-center h-px">
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.45) 50%, rgba(95,182,168,0.55) 100%)",
+                }}
+              />
+              <span aria-hidden className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
+            </div>
 
             {/* Shared Collaborative Environment — the Hub */}
             <div className="bionic-eco-fade relative z-20 w-[400px] xl:w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
@@ -1410,8 +1420,18 @@ function BionicAIModelSection() {
               </div>
             </div>
 
-            {/* Spacer */}
-            <div className="flex-1 mx-2" />
+            {/* Connector: Hub ← Investment Manager */}
+            <div className="relative flex-1 mx-2 self-center h-px">
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(95,182,168,0.55) 0%, rgba(63,169,114,0.45) 50%, rgba(63,169,114,0) 100%)",
+                }}
+              />
+              <span aria-hidden className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
+            </div>
 
             {/* Investment Manager */}
             <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
@@ -1478,16 +1498,21 @@ function BionicAIModelSection() {
 
           {/* Supporting line removed */}
 
-          {/* Vertical thread to AI hub */}
-          <div
-            aria-hidden
-            className="bionic-eco-thread mx-auto mt-2 h-3 w-px"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0) 100%)",
-            }}
-          />
+          {/* Vertical thread: Hub → Core AI Operating Brain */}
+          <div className="relative mx-auto mt-3 h-12 w-px">
+            <div
+              aria-hidden
+              className="bionic-eco-thread absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(63,169,114,0.55) 0%, rgba(47,107,86,0.35) 60%, rgba(47,107,86,0) 100%)",
+              }}
+            />
+            <span aria-hidden className="bionic-flow-particle bionic-flow-t2b absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full" />
+          </div>
         </div>
+
+
 
 
         {/* ── AI INTELLIGENCE LAYER HUB (3 cards) ── */}
@@ -1510,10 +1535,40 @@ function BionicAIModelSection() {
               viewBox="0 0 1000 380"
               preserveAspectRatio="none"
             >
-              {/* U-shape spokes: brain center (500,124) → left card, bottom card, right card */}
-              <path d="M 500 124 Q 380 124 280 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 182 L 500 290" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 124 Q 620 124 720 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <defs>
+                <linearGradient id="bionic-spoke-h" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
+                </linearGradient>
+                <linearGradient id="bionic-spoke-h-r" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
+                </linearGradient>
+                <linearGradient id="bionic-spoke-v" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="100%" stopColor="rgba(95,182,168,0.20)" />
+                </linearGradient>
+              </defs>
+              {/* Thin elegant spokes: brain center (500,124) → left card, bottom card, right card */}
+              <path d="M 500 124 L 280 124" fill="none" stroke="url(#bionic-spoke-h)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 182 L 500 290" fill="none" stroke="url(#bionic-spoke-v)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 124 L 720 124" fill="none" stroke="url(#bionic-spoke-h-r)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
+              {/* Soft moving pulses along each spoke */}
+              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-l">
+                <animate attributeName="cx" values="500;280" dur="4.2s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="124;124" dur="4.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" repeatCount="indefinite" />
+              </circle>
+              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-b">
+                <animate attributeName="cy" values="182;290" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+                <animate attributeName="cx" values="500;500" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+              </circle>
+              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-r">
+                <animate attributeName="cx" values="500;720" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="124;124" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+              </circle>
             </svg>
 
             {/* AI core — centered */}
@@ -1566,6 +1621,48 @@ function BionicAIModelSection() {
         }
         @keyframes bionicSysLine { to { opacity: 0.9; } }
 
+        /* Slow, premium halo breathing on the Core AI */
+        .bionic-core-halo { animation: bionicCoreHalo 7s ease-in-out infinite; will-change: opacity, transform; }
+        @keyframes bionicCoreHalo {
+          0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+          50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.04); }
+        }
+
+        /* Flow particles travelling along connector lines */
+        .bionic-flow-particle {
+          background: radial-gradient(circle, rgba(63,169,114,0.95) 0%, rgba(63,169,114,0.4) 60%, rgba(63,169,114,0) 100%);
+          box-shadow: 0 0 6px rgba(63,169,114,0.55);
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-l2r {
+          animation: bionicFlowL2R 4.6s ease-in-out 900ms infinite;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-r2l {
+          animation: bionicFlowR2L 4.6s ease-in-out 1400ms infinite;
+        }
+        .bionic-eco-stage[data-active="true"] .bionic-flow-t2b {
+          animation: bionicFlowT2B 3.4s ease-in-out 1700ms infinite;
+        }
+        @keyframes bionicFlowL2R {
+          0%   { left: 0%;  opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { left: 100%; opacity: 0; }
+        }
+        @keyframes bionicFlowR2L {
+          0%   { right: 0%; left: auto; opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { right: 100%; left: auto; opacity: 0; }
+        }
+        @keyframes bionicFlowT2B {
+          0%   { top: 0%;   opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { top: 100%; opacity: 0; }
+        }
+
         .bionic-human-bridge-pulse {
           left: 0;
           animation: bionicHumanBridge 6.5s ease-in-out infinite;
@@ -1596,7 +1693,8 @@ function BionicAIModelSection() {
 
         @media (prefers-reduced-motion: reduce) {
           .bionic-eco-fade, .bionic-eco-thread, .bionic-eco-core-pulse, .bionic-sys-line,
-          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow {
+          .bionic-human-bridge-pulse, .bionic-human-bridge-glow, .bionic-human-glow,
+          .bionic-core-halo, .bionic-flow-particle {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
@@ -1610,43 +1708,29 @@ function BionicAIModelSection() {
 function BionicAICore() {
   return (
     <div className="relative">
-      {/* Outer soft bloom */}
+      {/* Soft halo — single low-opacity radial bloom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.14) 0%, rgba(70,160,130,0.08) 30%, rgba(47,107,86,0.03) 55%, rgba(47,107,86,0) 72%)",
-          filter: "blur(20px)",
+            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.10) 0%, rgba(47,107,86,0.05) 40%, rgba(47,107,86,0) 70%)",
+          filter: "blur(18px)",
         }}
       />
-      {/* Luminous conic ring halo (like reference) */}
+      {/* One subtle outer ring */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[164px] w-[164px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          background:
-            "conic-gradient(from 220deg, rgba(255,255,255,0.0) 0deg, rgba(120,200,170,0.45) 70deg, rgba(47,107,86,0.55) 150deg, rgba(180,230,205,0.45) 230deg, rgba(70,160,130,0.4) 310deg, rgba(255,255,255,0.0) 360deg)",
-          filter: "blur(8px)",
-          mask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
-          WebkitMask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
-        }}
-      />
-      {/* Inner crisp ring highlight */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          boxShadow:
-            "0 0 12px 1px rgba(120,200,170,0.3), inset 0 0 8px rgba(47,107,86,0.15)",
-          border: "1px solid rgba(120,200,170,0.3)",
+          border: "1px solid rgba(47,107,86,0.12)",
         }}
       />
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.15), 0 0 18px 2px rgba(47,107,86,0.12), 0 18px 40px -22px rgba(11,30,24,0.18)",
+            "0 0 0 1px rgba(47,107,86,0.10), 0 12px 30px -18px rgba(11,30,24,0.16)",
         }}
       >
         <div className="flex flex-col items-center text-center">
