@@ -1221,6 +1221,21 @@ function OrbitalCore() {
 function BionicAIModelSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
+  const [autoIdx, setAutoIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!active || paused) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setAutoIdx((i) => (i + 1) % 3);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [active, paused]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -1537,7 +1552,13 @@ function BionicAIModelSection() {
             </div>
             <div className="mt-6 flex flex-col gap-4 px-1">
               {intel.map((n, i) => (
-                <BionicIntelCard key={n.key} n={n} delay={1040 + i * 110} />
+                <BionicIntelCard
+                  key={n.key}
+                  n={n}
+                  delay={1040 + i * 110}
+                  active={autoIdx === i}
+                  onHoverChange={setPaused}
+                />
               ))}
             </div>
           </div>
@@ -1612,13 +1633,13 @@ function BionicAIModelSection() {
 
             {/* U-shape: left + right beside brain, middle below */}
             <div className="absolute left-0 top-[60px] w-[28%] pl-[2%]">
-              <BionicIntelCard n={intel[0]} delay={1040} compact />
+              <BionicIntelCard n={intel[0]} delay={1040} compact active={autoIdx === 0} onHoverChange={setPaused} />
             </div>
             <div className="absolute right-0 top-[60px] w-[28%] pr-[2%]">
-              <BionicIntelCard n={intel[2]} delay={1260} compact />
+              <BionicIntelCard n={intel[2]} delay={1260} compact active={autoIdx === 2} onHoverChange={setPaused} />
             </div>
             <div className="absolute left-1/2 top-[280px] w-[28%] -translate-x-1/2">
-              <BionicIntelCard n={intel[1]} delay={1150} compact />
+              <BionicIntelCard n={intel[1]} delay={1150} compact active={autoIdx === 1} onHoverChange={setPaused} />
             </div>
           </div>
 
@@ -1820,6 +1841,8 @@ function BionicIntelCard({
   n,
   delay,
   compact = false,
+  active = false,
+  onHoverChange,
 }: {
   n: {
     key: string;
@@ -1832,31 +1855,42 @@ function BionicIntelCard({
   };
   delay: number;
   compact?: boolean;
+  active?: boolean;
+  onHoverChange?: (hovered: boolean) => void;
 }) {
   const color = n.color ?? "#2E8C5A";
   return (
     <article
-      className={`bionic-eco-fade group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.035] hover:border-transparent ${compact ? "p-5" : "p-6"}`}
+      onMouseEnter={() => onHoverChange?.(true)}
+      onMouseLeave={() => onHoverChange?.(false)}
+      data-active={active ? "true" : "false"}
+      className={`bionic-eco-fade bionic-intel-card group relative flex flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.035] hover:border-transparent ${compact ? "p-5" : "p-6"}`}
       style={{
         animationDelay: `${delay}ms`,
         background:
           "linear-gradient(155deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.95) 60%, rgba(255,255,255,0.92) 100%)",
         border: `1px solid ${color}33`,
         boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 10px 28px -22px ${color}33, 0 6px 18px -16px rgba(26,35,71,0.12)`,
+        ...(active
+          ? {
+              transform: "translateY(-8px) scale(1.035)",
+              boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 18px 44px -22px color-mix(in oklab, ${color} 32%, transparent), 0 0 0 1px color-mix(in oklab, ${color} 26%, transparent) inset`,
+            }
+          : null),
       }}
     >
-      {/* Subtle gradient wash on hover */}
+      {/* Subtle gradient wash on hover / when auto-active */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[active=true]:opacity-100"
         style={{
           background: `linear-gradient(160deg, color-mix(in oklab, ${color} 12%, transparent) 0%, color-mix(in oklab, ${color} 4%, transparent) 45%, transparent 100%)`,
         }}
       />
-      {/* Soft outer glow on hover */}
+      {/* Soft outer glow on hover / when auto-active */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[active=true]:opacity-100"
         style={{
           boxShadow: `0 18px 44px -22px color-mix(in oklab, ${color} 28%, transparent), inset 0 0 0 1px color-mix(in oklab, ${color} 22%, transparent)`,
         }}
