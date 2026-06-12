@@ -1367,7 +1367,7 @@ function BionicAIModelSection() {
               { label: "Conflict Free", color: "oklch(0.78 0.12 165)" },
               { label: "Collaborative Digital Environment", color: "oklch(0.74 0.11 290)" },
             ].map((item, i, arr) => (
-              <React.Fragment key={item.label}>
+              <Fragment key={item.label}>
                 <div
                   className="trust-strip-item group relative flex flex-col items-center md:items-start"
                   style={{ animationDelay: `${100 + i * 150}ms` }}
@@ -1382,7 +1382,7 @@ function BionicAIModelSection() {
                 {i < arr.length - 1 && (
                   <span aria-hidden="true" className="hidden md:block h-px w-8 bg-foreground/20" />
                 )}
-              </React.Fragment>
+              </Fragment>
             ))}
           </div>
         </div>
