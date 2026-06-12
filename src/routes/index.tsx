@@ -1281,10 +1281,10 @@ function BionicAIModelSection() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-no-repeat"
         style={{
-          backgroundImage: `url(/__l5e/assets-v1/f5d67ae3-c42a-4a0e-a06b-5d89560c7211/bg-bp-1.jpg)`,
+          backgroundImage: `url(/__l5e/assets-v1/e113983b-fd93-4205-8830-fa5407e05448/bg-mint-1.jpg)`,
           backgroundSize: "cover",
           backgroundPosition: "center center",
-          opacity: 0.5,
+          opacity: 0.6,
           WebkitMaskImage:
             "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
           maskImage:
