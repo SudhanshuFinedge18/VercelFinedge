@@ -1276,7 +1276,7 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-white"
     >
-      {/* Mint waves background */}
+      {/* Mint waves background — softly blended into the page */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -1285,8 +1285,23 @@ function BionicAIModelSection() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          opacity: 0.7,
+          opacity: 0.5,
+          WebkitMaskImage:
+            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
+          maskImage:
+            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
         }}
+      />
+      {/* Top + bottom fade to seamlessly merge with surrounding white */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
       />
 
 
