@@ -1341,7 +1341,7 @@ function BionicAIModelSection() {
             className="bionic-eco-fade mx-auto mt-5 max-w-2xl text-pretty text-[0.98rem] font-light leading-relaxed text-muted-foreground lg:text-[1.02rem]"
             style={{ animationDelay: "220ms" }}
           >
-            FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
+            FinEdge combines investment managers, intelligent technology, and AI to deliver better context, deeper insights, and more consistent portfolio guidance.
           </p>
           <style>{`
             @keyframes trustStripEnter {
