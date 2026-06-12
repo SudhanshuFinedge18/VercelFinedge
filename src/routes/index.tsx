@@ -5107,12 +5107,12 @@ function IndustryLeadersSection() {
       {/* Brand aura accents */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-25 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-peach) 0%, transparent 65%)" }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-1/4 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
+        className="pointer-events-none absolute -right-40 top-1/4 h-[480px] w-[480px] rounded-full opacity-25 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
       {/* Top + bottom fade into white — taller so the wash dissolves completely */}
