@@ -1486,7 +1486,7 @@ function BionicAIModelSection() {
                   </div>
                 </div>
                 <p className="relative z-10 mt-5 text-center text-[0.95rem] font-medium leading-relaxed text-[#0b1e18]/85">
-                  Absorbing and structuring data for meaningful outcomes.
+                  Connecting your goals, portfolio, and conversations so every decision has better context.
                 </p>
               </div>
             </div>
