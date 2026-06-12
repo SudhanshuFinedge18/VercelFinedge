@@ -4973,7 +4973,7 @@ import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
 import saurabhPhoto from "@/assets/leaders/saurabh-nanavati.png.asset.json";
 import linkedinLogo from "@/assets/linkedin.png.asset.json";
 import bionicWavesBg from "@/assets/bionic-waves-bg.png.asset.json";
-import bionicDotsBg from "@/assets/bionic-dots-bg.png.asset.json";
+import bionicDotsBg from "@/assets/bionic-dots-hd.jpg.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
