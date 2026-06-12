@@ -1420,8 +1420,18 @@ function BionicAIModelSection() {
               </div>
             </div>
 
-            {/* Spacer */}
-            <div className="flex-1 mx-2" />
+            {/* Connector: Hub ← Investment Manager */}
+            <div className="relative flex-1 mx-2 self-center h-px">
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(95,182,168,0.55) 0%, rgba(63,169,114,0.45) 50%, rgba(63,169,114,0) 100%)",
+                }}
+              />
+              <span aria-hidden className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
+            </div>
 
             {/* Investment Manager */}
             <div className="bionic-eco-fade relative z-10 w-[240px] xl:w-[260px] shrink-0 self-center" style={{ animationDelay: "440ms" }}>
