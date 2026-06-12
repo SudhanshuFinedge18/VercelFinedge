@@ -454,14 +454,15 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) {
-  // Vertical "slot-machine" word-stack storytelling fold. All lines exist
-  // in the DOM from first paint (SEO-friendly); the active line is centered
-  // and emphasized, the others dim above/below. The stack scrolls slowly
-  // through the narrative, and the scroll cue appears on the final line.
+  // Scroll-synchronised narrative fold. The section is taller than the viewport
+  // and pins a centered word-stack via `position: sticky`. As the user scrolls
+  // through the section, scroll progress directly drives which line is active,
+  // so fast scrolling advances highlights fast and slow scrolling advances
+  // them slowly — never out of sync with the page movement.
   const sectionRef = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
-  const [started, setStarted] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const finalFiredRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -472,59 +473,59 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
     return () => mq.removeEventListener?.("change", update);
   }, []);
 
+  const lines: string[] = [
+    "Investing has never been easier.",
+    "Information, tools, and access are everywhere.",
+    "Yet, creating wealth feels more difficult.",
+    "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
+  ];
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const el = sectionRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            // Replay the kinetic sequence every time the fold scrolls into view
-            setActive(0);
-            setStarted(true);
-          } else {
-            // Reset so the next entry replays from the first line
-            setStarted(false);
-            setActive(0);
-          }
-        }
-      },
-      { threshold: [0, 0.15, 0.5] },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
-  const lines: string[] = [
-    "Investing has never been easier.",
-    "Information, tools, and access are everywhere.",
-    "Yet, creating wealth feels more difficult.",
-    "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
-  ];
-
-  // Progressive focus: each line dwells ~2.2s, then focus moves to the next.
-  // All lines remain visible in place; only emphasis changes.
-  const STEP_MS = 2200;
-
-  useEffect(() => {
-    if (!started || reduceMotion) return;
-    // Loop continuously: dwell longer on the final line before restarting.
-    const isLast = active >= lines.length - 1;
-    const id = window.setTimeout(
-      () => {
-        setActive((a) => (a >= lines.length - 1 ? 0 : a + 1));
-      },
-      isLast ? STEP_MS * 1.6 : STEP_MS,
-    );
-    return () => window.clearTimeout(id);
-  }, [started, active, reduceMotion, lines.length]);
-
-  useEffect(() => {
-    if (reduceMotion || active === lines.length - 1) {
-      onFinalActive?.();
+    if (reduceMotion) {
+      setActive(lines.length - 1);
+      if (!finalFiredRef.current) {
+        finalFiredRef.current = true;
+        onFinalActive?.();
+      }
+      return;
     }
-  }, [active, reduceMotion, lines.length, onFinalActive]);
+
+    let raf = 0;
+    const compute = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const total = Math.max(1, rect.height - vh);
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      const progress = scrolled / total; // 0 → 1 across the section
+      const n = lines.length;
+      // Reserve the last ~12% of scroll as a brief settle window on the
+      // final line so the Bionic Model below can emerge without a dead zone.
+      const lineProgress = Math.min(1, progress / 0.88);
+      const idx = Math.min(n - 1, Math.floor(lineProgress * n));
+      setActive(idx);
+      if (idx >= n - 1 && !finalFiredRef.current) {
+        finalFiredRef.current = true;
+        onFinalActive?.();
+      }
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(compute);
+    };
+    compute();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [reduceMotion, lines.length, onFinalActive]);
 
 
   return (
@@ -532,6 +533,7 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
       ref={sectionRef}
       aria-label="Why investing still feels difficult"
       className="relative bg-white"
+      style={{ minHeight: reduceMotion ? "100vh" : "360vh" }}
     >
       {/* SEO: full narrative present in DOM from page load */}
       <div className="sr-only">
@@ -540,7 +542,7 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
         ))}
       </div>
 
-      <div className="relative flex min-h-screen w-full items-center justify-center px-5 sm:px-8">
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center px-5 sm:px-8">
         <div
           className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-8 sm:gap-10 lg:gap-12"
           aria-hidden="true"
@@ -570,7 +572,7 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
                     : "none",
                   transition: reduceMotion
                     ? "none"
-                    : "opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1), font-weight 600ms ease-out, text-shadow 900ms ease-out",
+                    : "opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1), font-weight 400ms ease-out, text-shadow 500ms ease-out",
                 }}
               >
                 {line}
@@ -582,11 +584,9 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
         {/* Scroll cue — appears once the final line is active */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
+          className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-500"
           style={{
             opacity: reduceMotion ? 1 : active === lines.length - 1 ? 1 : 0,
-            transitionDelay:
-              active === lines.length - 1 && !reduceMotion ? "1200ms" : "0ms",
           }}
         >
           <button
@@ -606,6 +606,7 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
     </section>
   );
 }
+
 
 
 /* ---------------- 3. Bionic Model ---------------- */
