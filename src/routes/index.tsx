@@ -1351,6 +1351,15 @@ function BionicAIModelSection() {
             .trust-strip-item:hover .trust-strip-underline { width: 100%; }
             .trust-strip-item .trust-strip-label { transition: transform 500ms cubic-bezier(0.16,1,0.3,1); }
             .trust-strip-item:hover .trust-strip-label { transform: translateY(-2px); }
+            .trust-strip-pill {
+              padding: 5px 16px;
+              border-radius: 100px;
+              transition: box-shadow 500ms cubic-bezier(0.16,1,0.3,1), background-color 500ms cubic-bezier(0.16,1,0.3,1);
+            }
+            .trust-strip-item:hover .trust-strip-pill {
+              box-shadow: 0 2px 16px -6px currentColor;
+              background-color: color-mix(in oklch, currentColor, transparent 88%);
+            }
             @media (prefers-reduced-motion: reduce) {
               .trust-strip-item { animation: none; opacity: 1; }
               .trust-strip-item .trust-strip-label,
