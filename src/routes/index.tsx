@@ -1274,43 +1274,9 @@ function BionicAIModelSection() {
   return (
     <section
       id="bionic-ai-model"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
+      className="relative overflow-hidden bg-white"
     >
-      {/* Subtle lavender ribbon background with edge fade */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-no-repeat"
-        style={{
-          backgroundImage: `url(/__l5e/assets-v1/f5d67ae3-c42a-4a0e-a06b-5d89560c7211/bg-bp-1.jpg)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center center",
-          opacity: 0.5,
-          WebkitMaskImage:
-            "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
-          maskImage:
-            "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
-        }}
-      />
 
-
-
-      {/* Soft ambient wash */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute left-1/2 top-[10%] h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-80 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(63,169,114,0.10) 0%, rgba(63,169,114,0) 70%)",
-          }}
-        />
-        <div
-          className="absolute left-1/2 bottom-[6%] h-[440px] w-[760px] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(47,107,86,0.08) 0%, rgba(47,107,86,0) 72%)",
-          }}
-        />
-      </div>
 
       <div
         ref={stageRef}
