@@ -5182,53 +5182,64 @@ function IndustryLeadersSection() {
             className="relative flex w-full justify-center"
           >
             <div className="flex flex-row items-center justify-center gap-3">
-              {INDUSTRY_LEADERS.map((l, i) => {
-                const isActive = i === active;
-                return (
-                  <button
-                    key={i}
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls="leader-quote-panel"
-                    onClick={() => setActive(i)}
-                    aria-label={`Show quote from ${l.name}`}
-                    className={[
-                      "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
-                      isActive
-                        ? "h-[140px] w-[110px] rounded-[1.2rem] p-1.5 ring-2 ring-primary/70 sm:h-[160px] sm:w-[128px] lg:h-[170px] lg:w-[136px]"
-                        : "h-[60px] w-[60px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[70px] lg:w-[70px]",
-                    ].join(" ")}
-                    style={
-                      isActive
-                        ? {
-                            boxShadow:
-                              "0 24px 60px -18px color-mix(in oklab, var(--secondary) 45%, transparent), 0 8px 24px -8px color-mix(in oklab, var(--primary) 30%, transparent)",
-                          }
-                        : {
-                            boxShadow:
-                              "0 4px 12px -4px color-mix(in oklab, var(--secondary) 25%, transparent)",
-                          }
-                    }
-                  >
-                    {l.photo && (
-                      <img
-                        src={l.photo}
-                        alt={l.name}
-                        loading="lazy"
-                        decoding="async"
-                        width={400}
-                        height={500}
-                        className={[
-                          "h-full w-full object-cover object-top transition-all duration-500",
-                          isActive
-                            ? "rounded-[1.1rem]"
-                            : "rounded-xl grayscale group-hover:grayscale-0",
-                        ].join(" ")}
-                      />
-                    )}
-                  </button>
-                );
-              })}
+              {(() => {
+                // Rotate the array so the active leader is centered.
+                // Using position-based keys keeps DOM nodes stable across clicks
+                // so width/size changes animate smoothly via CSS transitions.
+                const n = INDUSTRY_LEADERS.length;
+                const center = Math.floor(n / 2);
+                const ordered = INDUSTRY_LEADERS.map((_, slot) => {
+                  const sourceIndex = (active - center + slot + n) % n;
+                  return { leader: INDUSTRY_LEADERS[sourceIndex], sourceIndex, slot };
+                });
+                return ordered.map(({ leader: l, sourceIndex, slot }) => {
+                  const isActive = sourceIndex === active;
+                  return (
+                    <button
+                      key={slot}
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls="leader-quote-panel"
+                      onClick={() => setActive(sourceIndex)}
+                      aria-label={`Show quote from ${l.name}`}
+                      className={[
+                        "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
+                        isActive
+                          ? "h-[140px] w-[110px] rounded-[1.2rem] p-1.5 ring-2 ring-primary/70 sm:h-[160px] sm:w-[128px] lg:h-[170px] lg:w-[136px]"
+                          : "h-[60px] w-[60px] rounded-2xl p-1 opacity-60 hover:opacity-100 hover:scale-105 lg:h-[70px] lg:w-[70px]",
+                      ].join(" ")}
+                      style={
+                        isActive
+                          ? {
+                              boxShadow:
+                                "0 24px 60px -18px color-mix(in oklab, var(--secondary) 45%, transparent), 0 8px 24px -8px color-mix(in oklab, var(--primary) 30%, transparent)",
+                            }
+                          : {
+                              boxShadow:
+                                "0 4px 12px -4px color-mix(in oklab, var(--secondary) 25%, transparent)",
+                            }
+                      }
+                    >
+                      {l.photo && (
+                        <img
+                          src={l.photo}
+                          alt={l.name}
+                          loading="lazy"
+                          decoding="async"
+                          width={400}
+                          height={500}
+                          className={[
+                            "h-full w-full object-cover object-top transition-all duration-500",
+                            isActive
+                              ? "rounded-[1.1rem]"
+                              : "rounded-xl grayscale group-hover:grayscale-0",
+                          ].join(" ")}
+                        />
+                      )}
+                    </button>
+                  );
+                });
+              })()}
             </div>
           </div>
 
