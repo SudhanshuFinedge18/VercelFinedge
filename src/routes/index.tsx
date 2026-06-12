@@ -1616,8 +1616,8 @@ function BionicAICore() {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.40) 0%, rgba(70,160,130,0.22) 30%, rgba(47,107,86,0.08) 55%, rgba(47,107,86,0) 72%)",
-          filter: "blur(18px)",
+            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.14) 0%, rgba(70,160,130,0.08) 30%, rgba(47,107,86,0.03) 55%, rgba(47,107,86,0) 72%)",
+          filter: "blur(20px)",
         }}
       />
       {/* Luminous conic ring halo (like reference) */}
@@ -1626,8 +1626,8 @@ function BionicAICore() {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "conic-gradient(from 220deg, rgba(255,255,255,0.0) 0deg, rgba(120,200,170,0.95) 70deg, rgba(47,107,86,1) 150deg, rgba(180,230,205,0.95) 230deg, rgba(70,160,130,0.9) 310deg, rgba(255,255,255,0.0) 360deg)",
-          filter: "blur(6px)",
+            "conic-gradient(from 220deg, rgba(255,255,255,0.0) 0deg, rgba(120,200,170,0.45) 70deg, rgba(47,107,86,0.55) 150deg, rgba(180,230,205,0.45) 230deg, rgba(70,160,130,0.4) 310deg, rgba(255,255,255,0.0) 360deg)",
+          filter: "blur(8px)",
           mask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
           WebkitMask: "radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 80%)",
         }}
@@ -1638,15 +1638,15 @@ function BionicAICore() {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           boxShadow:
-            "0 0 18px 2px rgba(120,200,170,0.65), inset 0 0 12px rgba(47,107,86,0.35)",
-          border: "1px solid rgba(120,200,170,0.55)",
+            "0 0 12px 1px rgba(120,200,170,0.3), inset 0 0 8px rgba(47,107,86,0.15)",
+          border: "1px solid rgba(120,200,170,0.3)",
         }}
       />
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.25), 0 0 22px 2px rgba(47,107,86,0.30), 0 18px 40px -22px rgba(11,30,24,0.25)",
+            "0 0 0 1px rgba(47,107,86,0.15), 0 0 18px 2px rgba(47,107,86,0.12), 0 18px 40px -22px rgba(11,30,24,0.18)",
         }}
       >
         <div className="flex flex-col items-center text-center">
@@ -1698,9 +1698,9 @@ function BionicIntelCard({
       style={{
         animationDelay: `${delay}ms`,
         background:
-          "linear-gradient(155deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.74) 60%, rgba(255,255,255,0.62) 100%)",
-        border: `1px solid ${color}55`,
-        boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px ${color}1A inset, 0 18px 40px -22px ${color}55, 0 8px 22px -16px rgba(26,35,71,0.18)`,
+          "linear-gradient(155deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.95) 60%, rgba(255,255,255,0.92) 100%)",
+        border: `1px solid ${color}33`,
+        boxShadow: `0 1px 0 rgba(255,255,255,0.95) inset, 0 10px 28px -22px ${color}33, 0 6px 18px -16px rgba(26,35,71,0.12)`,
       }}
     >
       {/* Subtle gradient wash on hover */}
@@ -1708,7 +1708,7 @@ function BionicIntelCard({
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          background: `linear-gradient(160deg, color-mix(in oklab, ${color} 55%, transparent) 0%, color-mix(in oklab, ${color} 18%, transparent) 45%, transparent 100%)`,
+          background: `linear-gradient(160deg, color-mix(in oklab, ${color} 12%, transparent) 0%, color-mix(in oklab, ${color} 4%, transparent) 45%, transparent 100%)`,
         }}
       />
       {/* Soft outer glow on hover */}
@@ -1716,14 +1716,14 @@ function BionicIntelCard({
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          boxShadow: `0 24px 60px -18px color-mix(in oklab, ${color} 75%, transparent), inset 0 0 0 1.5px color-mix(in oklab, ${color} 65%, transparent)`,
+          boxShadow: `0 18px 44px -22px color-mix(in oklab, ${color} 28%, transparent), inset 0 0 0 1px color-mix(in oklab, ${color} 22%, transparent)`,
         }}
       />
       {/* corner sheen */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
-        style={{ background: `radial-gradient(circle, ${color}38 0%, ${color}00 70%)` }}
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-40 blur-2xl transition-opacity duration-300 group-hover:opacity-25"
+        style={{ background: `radial-gradient(circle, ${color}1A 0%, ${color}00 70%)` }}
       />
       {/* top accent line */}
       <span
