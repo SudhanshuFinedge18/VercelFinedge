@@ -1283,7 +1283,7 @@ function BionicAIModelSection() {
       title: "Conversation & Behaviour AI",
       desc: "Learns from interactions and behavioural patterns to help identify concerns early, improve communication, and strengthen long-term investing discipline.",
       Icon: MessageSquare,
-      iconSrc: aiConversationIcon,
+      iconSrc: aiConversationIcon.url,
     },
   ] as const;
 
