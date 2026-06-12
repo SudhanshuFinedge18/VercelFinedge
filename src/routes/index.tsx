@@ -1364,21 +1364,21 @@ function BionicAIModelSection() {
                 className="relative overflow-hidden rounded-[32px] border p-7"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(63,169,114,0.06) 0%, rgba(95,182,168,0.07) 100%)",
-                  borderColor: "rgba(47,107,86,0.18)",
+                    "linear-gradient(180deg, rgba(127,209,185,0.05) 0%, rgba(184,226,211,0.06) 100%)",
+                  borderColor: "rgba(95,182,168,0.32)",
                   boxShadow:
-                    "0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 50px -28px rgba(11,30,24,0.18)",
+                    "0 1px 0 rgba(255,255,255,0.95) inset, 0 14px 38px -24px rgba(11,30,24,0.14)",
                 }}
               >
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -top-24 -left-24 h-56 w-56 rounded-full blur-3xl"
-                  style={{ background: "rgba(95,182,168,0.22)" }}
+                  style={{ background: "rgba(127,209,185,0.16)" }}
                 />
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -bottom-24 -right-24 h-56 w-56 rounded-full blur-3xl"
-                  style={{ background: "rgba(63,169,114,0.18)" }}
+                  style={{ background: "rgba(184,226,211,0.18)" }}
                 />
 
                 <div className="relative z-10 mb-6 text-center">
