@@ -5113,7 +5113,7 @@ function IndustryLeadersSection() {
     if (paused) return;
     const id = setInterval(() => {
       setActive((a) => (a + 1) % INDUSTRY_LEADERS.length);
-    }, 6000);
+    }, 4000);
     return () => clearInterval(id);
   }, [paused]);
 
