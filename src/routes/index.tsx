@@ -144,7 +144,7 @@ function HomePage() {
         >
           <BionicAIModelSection />
         </div>
-        <ValuePropositionStrip />
+        
         <BridgeToFiveP />
         <FivePsFramework />
         <ProofIntroSection />
@@ -1308,6 +1308,21 @@ function BionicAIModelSection() {
           >
             FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
           </p>
+          <div
+            className="bionic-eco-fade mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 px-2 sm:gap-x-5"
+            style={{ animationDelay: "340ms" }}
+          >
+            {["Your Interest First", "Zero Sales Targets", "Conflict Free", "Collaborative Digital Environment"].map((label, i, arr) => (
+              <div key={label} className="flex items-center gap-x-3 sm:gap-x-5">
+                <span className="font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base">
+                  {label}
+                </span>
+                {i < arr.length - 1 && (
+                  <span aria-hidden="true" className="h-4 w-px bg-foreground/50" />
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* ── TOP CONNECTED SYSTEM — Ecosystem Hub ── */}
