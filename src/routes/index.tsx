@@ -31,6 +31,8 @@ import {
   Send,
   Link2,
   Handshake,
+  Heart,
+  ShieldCheck,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -1367,41 +1369,36 @@ function BionicAIModelSection() {
             }
           `}</style>
           <div
-            className="bionic-eco-fade mt-8 flex flex-col items-center justify-between gap-y-6 px-2 md:flex-row md:gap-x-2"
+            className="bionic-eco-fade mt-8 flex flex-wrap items-stretch justify-center gap-3 px-2 sm:gap-4 md:flex-nowrap"
             style={{ animationDelay: "340ms" }}
           >
             {[
-              { label: "Your Interest First", color: "oklch(0.78 0.12 165)" },
-              { label: "Zero Sales Targets", color: "oklch(0.74 0.11 290)" },
-              { label: "Conflict Free", color: "oklch(0.78 0.12 165)" },
-              { label: "Collaborative Digital Environment", color: "oklch(0.74 0.11 290)" },
-            ].map((item, i, arr) => (
-              <Fragment key={item.label}>
+              { label: "Your Interest", label2: "First", Icon: Heart },
+              { label: "Zero Sales", label2: "Targets", Icon: Target },
+              { label: "Conflict", label2: "Free", Icon: ShieldCheck },
+              { label: "Collaborative Digital", label2: "Environment", Icon: Users },
+            ].map((item, i) => {
+              const Icon = item.Icon;
+              return (
                 <div
-                  className="trust-strip-item group relative flex flex-col items-center md:items-start"
+                  key={item.label}
+                  className="trust-strip-item group flex flex-1 items-center gap-3 rounded-2xl border border-[#E5EAE7] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#2f6b56]/30 hover:shadow-[0_10px_30px_-12px_rgba(47,107,86,0.25)] sm:min-w-[210px]"
                   style={{ animationDelay: `${100 + i * 150}ms` }}
                 >
-                  <div
-                    className="trust-strip-pill"
-                    style={{
-                      color: item.color,
-                      backgroundColor: `color-mix(in oklch, ${item.color}, transparent 92%)`,
-                      border: `1px solid color-mix(in oklch, ${item.color}, transparent 82%)`,
-                    }}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="trust-strip-label font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base cursor-default">
-                        {item.label}
-                      </p>
-                    </div>
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EAF4EE] text-[#2f6b56] transition-colors duration-500 group-hover:bg-[#2f6b56] group-hover:text-white">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
-                  <div className="trust-strip-underline" style={{ backgroundColor: item.color }} />
+                  <div className="min-w-0 leading-tight">
+                    <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
+                      {item.label}
+                    </p>
+                    <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
+                      {item.label2}
+                    </p>
+                  </div>
                 </div>
-                {i < arr.length - 1 && (
-                  <span aria-hidden="true" className="hidden md:block h-2.5 w-px rounded-full bg-foreground/25 rotate-[20deg]" />
-                )}
-              </Fragment>
-            ))}
+              );
+            })}
           </div>
         </div>
 
