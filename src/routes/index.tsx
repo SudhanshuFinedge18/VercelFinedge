@@ -1282,8 +1282,9 @@ function BionicAIModelSection() {
         className="pointer-events-none absolute inset-0 bg-no-repeat"
         style={{
           backgroundImage: `url(${bionicWavesBg.url})`,
-          backgroundSize: "100% 100%",
-          backgroundPosition: "center",
+          backgroundSize: "100% 115%",
+          backgroundPosition: "center top",
+          opacity: 0.9,
         }}
       />
       {/* Soft ambient wash */}
