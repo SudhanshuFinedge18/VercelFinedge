@@ -1740,9 +1740,9 @@ function BionicAICore() {
             className="flex h-8 w-8 items-center justify-center rounded-full"
             style={{
               background:
-                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf6ef 40%, #cfe9d9 72%, #2f6b56 100%)",
+                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf7f1 40%, #b8e2d3 72%, #5fb6a8 100%)",
               boxShadow:
-                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.18), 0 8px 18px -8px rgba(47,107,86,0.5)",
+                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.12), 0 6px 14px -8px rgba(95,182,168,0.55)",
             }}
           >
             <Brain className="h-4 w-4 text-white" />
