@@ -5097,11 +5097,11 @@ function IndustryLeadersSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 30%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 100%)",
+            "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 22%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 16%, transparent) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 35%, black 55%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 35%, black 55%, transparent 100%)",
         }}
       />
       {/* Brand aura accents */}
