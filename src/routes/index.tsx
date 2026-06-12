@@ -5135,12 +5135,12 @@ function IndustryLeadersSection() {
           background:
             "linear-gradient(to bottom, color-mix(in oklab, var(--aura-mint) 30%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 32%, black 60%, transparent 92%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 32%, black 60%, transparent 92%)",
         }}
       />
-      {/* Brand aura accents */}
+      {/* Brand aura accents — kept well inside the section so they don't touch the bottom edge */}
       <div
         aria-hidden
         className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
@@ -5148,7 +5148,7 @@ function IndustryLeadersSection() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-1/4 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
+        className="pointer-events-none absolute -right-40 top-[18%] h-[460px] w-[460px] rounded-full opacity-35 blur-3xl"
         style={{ background: "radial-gradient(circle, var(--aura-sky) 0%, transparent 65%)" }}
       />
       {/* Top + bottom fade into white — taller so the wash dissolves completely */}
@@ -5159,8 +5159,8 @@ function IndustryLeadersSection() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56"
-        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.6) 55%, rgba(255,255,255,0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-72"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, #ffffff 30%, rgba(255,255,255,0.55) 65%, rgba(255,255,255,0) 100%)" }}
       />
 
 
