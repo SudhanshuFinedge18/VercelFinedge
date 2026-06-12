@@ -1276,17 +1276,18 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
     >
-      {/* Wave background pattern */}
+      {/* Dot wave background pattern */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-no-repeat"
         style={{
-          backgroundImage: `url(${bionicWavesBg.url})`,
-          backgroundSize: "100% 115%",
-          backgroundPosition: "center top",
-          opacity: 0.9,
+          backgroundImage: `url(${bionicDotsBg.url})`,
+          backgroundSize: "85% auto",
+          backgroundPosition: "center center",
+          opacity: 0.45,
         }}
       />
+
       {/* Soft ambient wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
@@ -4972,6 +4973,7 @@ import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
 import saurabhPhoto from "@/assets/leaders/saurabh-nanavati.png.asset.json";
 import linkedinLogo from "@/assets/linkedin.png.asset.json";
 import bionicWavesBg from "@/assets/bionic-waves-bg.png.asset.json";
+import bionicDotsBg from "@/assets/bionic-dots-bg.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
