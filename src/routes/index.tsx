@@ -46,6 +46,7 @@ import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
 import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
 import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
+import coreAiBrainIcon from "@/assets/core-ai-brain.png.asset.json";
 import aiAnalyticsIcon from "@/assets/ai-analytics.png";
 import aiRelationshipIcon from "@/assets/ai-relationship.png";
 import aiConversationIcon from "@/assets/ai-conversation.png";
