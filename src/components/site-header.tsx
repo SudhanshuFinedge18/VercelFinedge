@@ -3,13 +3,15 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import logoUrl from "@/assets/finedge-logo.png";
 
-const NAV = [
-  { label: "Why FinEdge", href: "https://www.finedge.in/why-finedge" },
-  { label: "Services", href: "https://www.finedge.in/services" },
-  { label: "Success Stories", href: "https://www.finedge.in/success-stories" },
+type NavItem = { label: string; href: string; internal?: boolean };
+
+const NAV: NavItem[] = [
+  { label: "Why FinEdge", href: "/why-finedge", internal: true },
+  { label: "Services", href: "/services", internal: true },
+  { label: "Success Stories", href: "/success-stories", internal: true },
   { label: "About Us", href: "https://www.finedge.in/about-us" },
   { label: "Blogs", href: "https://www.finedge.in/blogs" },
-  { label: "Careers", href: "https://www.finedge.in/careers" },
+  { label: "Careers", href: "/careers", internal: true },
   { label: "Contact Us", href: "https://www.finedge.in/contact-us" },
 ];
 
