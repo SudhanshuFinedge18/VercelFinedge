@@ -4783,7 +4783,7 @@ function GoogleReviewsSection() {
       />
       <meta itemProp="name" content="FinEdge" />
 
-      <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
