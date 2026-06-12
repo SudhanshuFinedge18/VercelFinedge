@@ -1352,7 +1352,7 @@ function BionicAIModelSection() {
                 className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(63,169,114,0) 0%, rgba(63,169,114,0.45) 50%, rgba(95,182,168,0.55) 100%)",
+                    "linear-gradient(90deg, rgba(95,182,168,0) 0%, rgba(95,182,168,0.45) 50%, rgba(95,182,168,0.55) 100%)",
                 }}
               />
               <span aria-hidden className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
@@ -1427,7 +1427,7 @@ function BionicAIModelSection() {
                 className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(95,182,168,0.55) 0%, rgba(63,169,114,0.45) 50%, rgba(63,169,114,0) 100%)",
+                    "linear-gradient(90deg, rgba(95,182,168,0.55) 0%, rgba(95,182,168,0.45) 50%, rgba(95,182,168,0) 100%)",
                 }}
               />
               <span aria-hidden className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
@@ -1461,7 +1461,7 @@ function BionicAIModelSection() {
               style={{
                 animationDelay: "560ms",
                 background:
-                  "linear-gradient(180deg, rgba(63,169,114,0.06) 0%, rgba(95,182,168,0.07) 100%)",
+                  "linear-gradient(180deg, rgba(95,182,168,0.06) 0%, rgba(95,182,168,0.07) 100%)",
                 borderColor: "rgba(47,107,86,0.18)",
               }}
             >
@@ -1505,7 +1505,7 @@ function BionicAIModelSection() {
               className="bionic-eco-thread absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(63,169,114,0.55) 0%, rgba(47,107,86,0.35) 60%, rgba(47,107,86,0) 100%)",
+                  "linear-gradient(180deg, rgba(95,182,168,0.55) 0%, rgba(47,107,86,0.35) 60%, rgba(47,107,86,0) 100%)",
               }}
             />
             <span aria-hidden className="bionic-flow-particle bionic-flow-t2b absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full" />
@@ -1537,15 +1537,15 @@ function BionicAIModelSection() {
             >
               <defs>
                 <linearGradient id="bionic-spoke-h" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="0%" stopColor="rgba(95,182,168,0.55)" />
                   <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
                 </linearGradient>
                 <linearGradient id="bionic-spoke-h-r" x1="1" y1="0" x2="0" y2="0">
-                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="0%" stopColor="rgba(95,182,168,0.55)" />
                   <stop offset="100%" stopColor="rgba(95,182,168,0.25)" />
                 </linearGradient>
                 <linearGradient id="bionic-spoke-v" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(63,169,114,0.55)" />
+                  <stop offset="0%" stopColor="rgba(95,182,168,0.55)" />
                   <stop offset="100%" stopColor="rgba(95,182,168,0.20)" />
                 </linearGradient>
               </defs>
@@ -1554,17 +1554,17 @@ function BionicAIModelSection() {
               <path d="M 500 182 L 500 290" fill="none" stroke="url(#bionic-spoke-v)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
               <path d="M 500 124 L 720 124" fill="none" stroke="url(#bionic-spoke-h-r)" strokeWidth="0.8" strokeLinecap="round" className="bionic-sys-line" />
               {/* Soft moving pulses along each spoke */}
-              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-l">
+              <circle r="2.2" fill="rgba(95,182,168,0.85)" className="bionic-spoke-pulse-l">
                 <animate attributeName="cx" values="500;280" dur="4.2s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="124;124" dur="4.2s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" repeatCount="indefinite" />
               </circle>
-              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-b">
+              <circle r="2.2" fill="rgba(95,182,168,0.85)" className="bionic-spoke-pulse-b">
                 <animate attributeName="cy" values="182;290" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
                 <animate attributeName="cx" values="500;500" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
               </circle>
-              <circle r="2.2" fill="rgba(63,169,114,0.85)" className="bionic-spoke-pulse-r">
+              <circle r="2.2" fill="rgba(95,182,168,0.85)" className="bionic-spoke-pulse-r">
                 <animate attributeName="cx" values="500;720" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="124;124" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
@@ -1630,8 +1630,8 @@ function BionicAIModelSection() {
 
         /* Flow particles travelling along connector lines */
         .bionic-flow-particle {
-          background: radial-gradient(circle, rgba(63,169,114,0.95) 0%, rgba(63,169,114,0.4) 60%, rgba(63,169,114,0) 100%);
-          box-shadow: 0 0 6px rgba(63,169,114,0.55);
+          background: radial-gradient(circle, rgba(95,182,168,0.95) 0%, rgba(95,182,168,0.4) 60%, rgba(95,182,168,0) 100%);
+          box-shadow: 0 0 6px rgba(95,182,168,0.55);
           opacity: 0;
           will-change: transform, opacity;
         }
