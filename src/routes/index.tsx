@@ -1556,7 +1556,7 @@ function BionicAIModelSection() {
               />
               <span
                 aria-hidden
-                className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
+                className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
               />
             </div>
 
@@ -1575,7 +1575,7 @@ function BionicAIModelSection() {
               />
               <span
                 aria-hidden
-                className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
+                className="bionic-flow-particle bionic-flow-r2l absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full"
               />
             </div>
 
@@ -1594,7 +1594,7 @@ function BionicAIModelSection() {
               />
               <span
                 aria-hidden
-                className="bionic-flow-particle bionic-flow-t2b-down absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
+                className="bionic-flow-particle bionic-flow-t2b absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
               />
             </div>
 
