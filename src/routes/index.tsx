@@ -1276,19 +1276,19 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
     >
-      {/* Subtle neural pathway background with soft edge fade */}
+      {/* Subtle lavender ribbon background with edge fade */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-no-repeat"
         style={{
-          backgroundImage: `url(/__l5e/assets-v1/5f85a85c-562d-4b47-b82d-b3ddfdcd68ca/bionic-neural-bg.jpg)`,
+          backgroundImage: `url(/__l5e/assets-v1/f5d67ae3-c42a-4a0e-a06b-5d89560c7211/bg-bp-1.jpg)`,
           backgroundSize: "cover",
           backgroundPosition: "center center",
-          opacity: 0.35,
+          opacity: 0.5,
           WebkitMaskImage:
-            "radial-gradient(ellipse 85% 80% at 50% 50%, black 50%, transparent 100%)",
+            "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
           maskImage:
-            "radial-gradient(ellipse 85% 80% at 50% 50%, black 50%, transparent 100%)",
+            "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
         }}
       />
 
