@@ -1503,7 +1503,7 @@ function BionicAIModelSection() {
           </div>
 
           {/* Desktop: AI core centered, three cards in a row below connected by spokes */}
-          <div className="relative hidden sm:block" style={{ height: 380 }}>
+          <div className="relative hidden sm:block" style={{ height: 440 }}>
             <svg
               aria-hidden
               className="pointer-events-none absolute inset-0 h-full w-full"
