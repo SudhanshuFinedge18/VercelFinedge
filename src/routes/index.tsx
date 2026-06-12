@@ -1284,9 +1284,16 @@ function BionicAIModelSection() {
           backgroundImage: `url(${bionicDotsBg.url})`,
           backgroundSize: "85% auto",
           backgroundPosition: "center center",
-          opacity: 0.45,
+          opacity: 0.18,
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
+          WebkitMaskComposite: "source-in",
+          maskComposite: "intersect",
         }}
       />
+
 
       {/* Soft ambient wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
