@@ -1351,6 +1351,15 @@ function BionicAIModelSection() {
             .trust-strip-item:hover .trust-strip-underline { width: 100%; }
             .trust-strip-item .trust-strip-label { transition: transform 500ms cubic-bezier(0.16,1,0.3,1); }
             .trust-strip-item:hover .trust-strip-label { transform: translateY(-2px); }
+            .trust-strip-pill {
+              padding: 5px 16px;
+              border-radius: 100px;
+              transition: box-shadow 500ms cubic-bezier(0.16,1,0.3,1), background-color 500ms cubic-bezier(0.16,1,0.3,1);
+            }
+            .trust-strip-item:hover .trust-strip-pill {
+              box-shadow: 0 2px 16px -6px currentColor;
+              background-color: color-mix(in oklch, currentColor, transparent 88%);
+            }
             @media (prefers-reduced-motion: reduce) {
               .trust-strip-item { animation: none; opacity: 1; }
               .trust-strip-item .trust-strip-label,
@@ -1372,10 +1381,19 @@ function BionicAIModelSection() {
                   className="trust-strip-item group relative flex flex-col items-center md:items-start"
                   style={{ animationDelay: `${100 + i * 150}ms` }}
                 >
-                  <div className="overflow-hidden">
-                    <p className="trust-strip-label font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base cursor-default">
-                      {item.label}
-                    </p>
+                  <div
+                    className="trust-strip-pill"
+                    style={{
+                      color: item.color,
+                      backgroundColor: `color-mix(in oklch, ${item.color}, transparent 92%)`,
+                      border: `1px solid color-mix(in oklch, ${item.color}, transparent 82%)`,
+                    }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="trust-strip-label font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base cursor-default">
+                        {item.label}
+                      </p>
+                    </div>
                   </div>
                   <div className="trust-strip-underline" style={{ backgroundColor: item.color }} />
                 </div>
