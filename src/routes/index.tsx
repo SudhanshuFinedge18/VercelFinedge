@@ -4943,6 +4943,7 @@ import avinashPhoto from "@/assets/leaders/avinash-satwalekar.png.asset.json";
 import nileshPhoto from "@/assets/leaders/nilesh-shah.png.asset.json";
 import saurabhPhoto from "@/assets/leaders/saurabh-nanavati.png.asset.json";
 import linkedinLogo from "@/assets/linkedin.png.asset.json";
+import bionicWavesBg from "@/assets/bionic-waves-bg.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type LeaderQuote = {
