@@ -1744,30 +1744,47 @@ function BionicAIModelSection() {
 function BionicAICore() {
   return (
     <div className="relative">
-      {/* Soft mint halo — single low-opacity radial bloom */}
+      {/* Outer ambient bloom — wide, very soft mint glow */}
       <div
         aria-hidden
-        className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(127,209,185,0.18) 0%, rgba(127,209,185,0.08) 45%, rgba(127,209,185,0) 72%)",
-          filter: "blur(16px)",
+            "radial-gradient(circle at 50% 50%, rgba(95,182,168,0.22) 0%, rgba(95,182,168,0.10) 40%, rgba(95,182,168,0) 72%)",
+          filter: "blur(18px)",
         }}
       />
-      {/* Defined mint ring — clean stroke around the core */}
+      {/* Faint outermost ring — barely-there contour */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[178px] w-[178px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          border: "1px solid rgba(95,182,168,0.18)",
+        }}
+      />
+      {/* Defined mint ring — gradient stroke for subtle highlight */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          border: "1.25px solid rgba(95,182,168,0.55)",
-          boxShadow: "0 0 0 6px rgba(127,209,185,0.08)",
+          background:
+            "conic-gradient(from 140deg, rgba(95,182,168,0.85) 0deg, rgba(127,209,185,0.45) 90deg, rgba(95,182,168,0.25) 180deg, rgba(127,209,185,0.55) 270deg, rgba(95,182,168,0.85) 360deg)",
+          padding: "1.5px",
+          WebkitMask:
+            "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+          maskComposite: "exclude",
+          boxShadow:
+            "0 0 0 6px rgba(127,209,185,0.06), 0 10px 30px -14px rgba(63,169,114,0.35)",
         }}
       />
       <div
-        className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
+        className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full"
         style={{
+          background:
+            "radial-gradient(circle at 50% 35%, #ffffff 0%, #f6fbf9 60%, #ecf6f1 100%)",
           boxShadow:
-            "0 0 0 1px rgba(95,182,168,0.18), 0 12px 28px -18px rgba(11,30,24,0.14)",
+            "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -10px 24px rgba(95,182,168,0.10), 0 0 0 1px rgba(95,182,168,0.22), 0 14px 30px -18px rgba(11,30,24,0.16)",
         }}
       >
         <div className="flex flex-col items-center text-center">
@@ -1776,9 +1793,9 @@ function BionicAICore() {
             className="flex h-8 w-8 items-center justify-center rounded-full"
             style={{
               background:
-                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf7f1 40%, #b8e2d3 72%, #5fb6a8 100%)",
+                "radial-gradient(circle at 35% 30%, #ffffff 0%, #eaf7f1 38%, #9ad6c2 72%, #3fa972 100%)",
               boxShadow:
-                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.12), 0 6px 14px -8px rgba(95,182,168,0.55)",
+                "inset 0 1px 3px rgba(255,255,255,0.9), inset 0 -6px 10px rgba(11,30,24,0.14), 0 8px 18px -8px rgba(63,169,114,0.55)",
             }}
           >
             <Brain className="h-4 w-4 text-white" />
