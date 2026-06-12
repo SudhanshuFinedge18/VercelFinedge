@@ -140,8 +140,8 @@ function HomePage() {
           aria-hidden={!bionicReady}
           style={{
             opacity: bionicReady ? 1 : 0,
-            transform: bionicReady ? "translateY(0)" : "translateY(12px)",
-            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            transform: bionicReady ? "translateY(0)" : "translateY(8px)",
+            transition: "opacity 420ms ease-out, transform 420ms ease-out",
             pointerEvents: bionicReady ? "auto" : "none",
           }}
         >
@@ -454,14 +454,22 @@ function HeroAura() {
 /* ---------------- 2. Problem ---------------- */
 
 function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) {
-  // Vertical "slot-machine" word-stack storytelling fold. All lines exist
-  // in the DOM from first paint (SEO-friendly); the active line is centered
-  // and emphasized, the others dim above/below. The stack scrolls slowly
-  // through the narrative, and the scroll cue appears on the final line.
+  // Scroll-progress driven storytelling fold. The section is taller than the
+  // viewport; an inner sticky stage stays pinned while the user scrolls. The
+  // active line is derived from scroll position, so it adapts to scroll speed
+  // and auto-completes if the user scrolls past quickly. A brief cinematic
+  // black flash fades in at the end before handing off to the Bionic Model.
   const sectionRef = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
-  const [started, setStarted] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+
+  const lines: string[] = [
+    "Investing has never been easier.",
+    "Information, tools, and access are everywhere.",
+    "Yet, creating wealth feels more difficult.",
+    "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
+  ];
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -474,64 +482,58 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (reduceMotion) {
+      setActive(lines.length - 1);
+      setProgress(1);
+      onFinalActive?.();
+      return;
+    }
     const el = sectionRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            // Replay the kinetic sequence every time the fold scrolls into view
-            setActive(0);
-            setStarted(true);
-          } else {
-            // Reset so the next entry replays from the first line
-            setStarted(false);
-            setActive(0);
-          }
-        }
-      },
-      { threshold: [0, 0.15, 0.5] },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    let raf = 0;
+    const compute = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = el.offsetHeight - vh;
+      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      const p = total > 0 ? scrolled / total : 0;
+      setProgress(p);
+      // Map progress → active line. Use a slightly compressed range so the
+      // last line settles before the end-of-section black flash begins.
+      const n = lines.length;
+      const eased = Math.min(1, p / 0.85);
+      const idx = Math.min(n - 1, Math.floor(eased * n));
+      setActive(idx);
+      if (idx >= n - 1) onFinalActive?.();
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(compute);
+    };
+    compute();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [reduceMotion, lines.length, onFinalActive]);
 
-  const lines: string[] = [
-    "Investing has never been easier.",
-    "Information, tools, and access are everywhere.",
-    "Yet, creating wealth feels more difficult.",
-    "That's why we built India's first AI-enabled bionic investing model built to deliver better investor outcomes.",
-  ];
-
-  // Progressive focus: each line dwells ~2.2s, then focus moves to the next.
-  // All lines remain visible in place; only emphasis changes.
-  const STEP_MS = 2200;
-
-  useEffect(() => {
-    if (!started || reduceMotion) return;
-    // Loop continuously: dwell longer on the final line before restarting.
-    const isLast = active >= lines.length - 1;
-    const id = window.setTimeout(
-      () => {
-        setActive((a) => (a >= lines.length - 1 ? 0 : a + 1));
-      },
-      isLast ? STEP_MS * 1.6 : STEP_MS,
-    );
-    return () => window.clearTimeout(id);
-  }, [started, active, reduceMotion, lines.length]);
-
-  useEffect(() => {
-    if (reduceMotion || active === lines.length - 1) {
-      onFinalActive?.();
-    }
-  }, [active, reduceMotion, lines.length, onFinalActive]);
-
+  // Cinematic black-flash opacity: ramps up briefly at the end of the fold.
+  const flashOpacity = reduceMotion
+    ? 0
+    : progress > 0.9
+      ? Math.min(1, (progress - 0.9) / 0.06)
+      : 0;
 
   return (
     <section
       ref={sectionRef}
       aria-label="Why investing still feels difficult"
       className="relative bg-white"
+      style={{ height: `${Math.max(220, lines.length * 70)}vh` }}
     >
       {/* SEO: full narrative present in DOM from page load */}
       <div className="sr-only">
@@ -540,7 +542,7 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
         ))}
       </div>
 
-      <div className="relative flex min-h-screen w-full items-center justify-center px-5 sm:px-8">
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-5 sm:px-8">
         <div
           className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-8 sm:gap-10 lg:gap-12"
           aria-hidden="true"
@@ -548,7 +550,6 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
           {lines.map((line, i) => {
             const isActive = !reduceMotion && i === active;
             const isPast = !reduceMotion && i < active;
-            // Past lines stay clearly readable; future lines are dim but visible.
             const opacity = reduceMotion ? 1 : isActive ? 1 : isPast ? 0.55 : 0.22;
             return (
               <p
@@ -570,7 +571,7 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
                     : "none",
                   transition: reduceMotion
                     ? "none"
-                    : "opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1), font-weight 600ms ease-out, text-shadow 900ms ease-out",
+                    : "opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1), font-weight 400ms ease-out, text-shadow 600ms ease-out",
                 }}
               >
                 {line}
@@ -582,11 +583,12 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
         {/* Scroll cue — appears once the final line is active */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-700"
+          className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2 text-muted-foreground transition-opacity duration-500"
           style={{
-            opacity: reduceMotion ? 1 : active === lines.length - 1 ? 1 : 0,
-            transitionDelay:
-              active === lines.length - 1 && !reduceMotion ? "1200ms" : "0ms",
+            opacity:
+              reduceMotion || active === lines.length - 1
+                ? Math.max(0, 1 - flashOpacity * 2)
+                : 0,
           }}
         >
           <button
@@ -602,10 +604,23 @@ function ProblemSection({ onFinalActive }: { onFinalActive?: () => void } = {}) 
             <ChevronsDown className="fold2-scroll-cue h-5 w-5" strokeWidth={2} />
           </button>
         </div>
+
+        {/* Cinematic black flash — brief premium hand-off into Bionic Model */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-black"
+          style={{
+            opacity: flashOpacity,
+            transition: "opacity 220ms ease-out",
+          }}
+        />
       </div>
     </section>
   );
 }
+
+
+
 
 
 /* ---------------- 3. Bionic Model ---------------- */
