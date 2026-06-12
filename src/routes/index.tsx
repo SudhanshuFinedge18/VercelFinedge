@@ -1633,13 +1633,13 @@ function BionicAIModelSection() {
 
             {/* U-shape: left + right beside brain, middle below */}
             <div className="absolute left-0 top-[60px] w-[28%] pl-[2%]">
-              <BionicIntelCard n={intel[0]} delay={1040} compact />
+              <BionicIntelCard n={intel[0]} delay={1040} compact active={autoIdx === 0} onHoverChange={setPaused} />
             </div>
             <div className="absolute right-0 top-[60px] w-[28%] pr-[2%]">
-              <BionicIntelCard n={intel[2]} delay={1260} compact />
+              <BionicIntelCard n={intel[2]} delay={1260} compact active={autoIdx === 2} onHoverChange={setPaused} />
             </div>
             <div className="absolute left-1/2 top-[280px] w-[28%] -translate-x-1/2">
-              <BionicIntelCard n={intel[1]} delay={1150} compact />
+              <BionicIntelCard n={intel[1]} delay={1150} compact active={autoIdx === 1} onHoverChange={setPaused} />
             </div>
           </div>
 
