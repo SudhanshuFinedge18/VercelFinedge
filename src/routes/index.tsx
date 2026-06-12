@@ -1604,11 +1604,30 @@ function BionicAIModelSection() {
 function BionicAICore() {
   return (
     <div className="relative">
+      {/* Ambient glow halo — brand-tinted, matches site palette */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(47,107,86,0.45) 0%, rgba(47,107,86,0.22) 28%, rgba(47,107,86,0.08) 55%, rgba(47,107,86,0) 72%)",
+          filter: "blur(14px)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 45%, rgba(120,180,150,0.55) 0%, rgba(47,107,86,0.30) 45%, rgba(47,107,86,0) 75%)",
+          filter: "blur(6px)",
+        }}
+      />
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(47,107,86,0.18), 0 18px 40px -22px rgba(11,30,24,0.25)",
+            "0 0 0 1px rgba(47,107,86,0.22), 0 0 24px 2px rgba(47,107,86,0.35), 0 0 60px 6px rgba(47,107,86,0.18), 0 18px 40px -22px rgba(11,30,24,0.25)",
         }}
       >
         <div className="flex flex-col items-center text-center">
@@ -1624,11 +1643,11 @@ function BionicAICore() {
           >
             <Brain className="h-4 w-4 text-white" />
           </span>
-          <div className="mt-1.5 font-display text-[0.8rem] font-semibold tracking-tight text-[#0B1220]">
-            Core AI&nbsp;{"\n"}Operating Brain
+          <div className="mt-1.5 font-display text-[0.8rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+            Core AI
           </div>
-          <div className="text-[0.65rem] font-medium tracking-tight text-muted-foreground">
-            &nbsp;
+          <div className="font-display text-[0.8rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+            Operating Brain
           </div>
         </div>
       </div>
