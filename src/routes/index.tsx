@@ -148,10 +148,8 @@ function HomePage() {
         >
           <BionicAIModelSection />
         </div>
-        
-        <BridgeToFiveP />
-        <FivePsFramework />
         <ProofIntroSection />
+
 
 
         <RecognitionsMarquee />
