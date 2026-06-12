@@ -49,7 +49,7 @@ import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 import coreAiBrainIcon from "@/assets/core-ai-brain.png.asset.json";
 import aiAnalyticsIcon from "@/assets/ai-analytics.png";
 import aiRelationshipIcon from "@/assets/ai-relationship.png";
-import aiConversationIcon from "@/assets/ai-conversation.png";
+import aiConversationIcon from "@/assets/conversation-behaviour.png.asset.json";
 
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
