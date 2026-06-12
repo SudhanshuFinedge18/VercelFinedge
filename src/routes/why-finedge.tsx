@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WireframePage } from "@/components/wireframe-page";
+import { FivePsFramework } from "@/components/five-ps-framework";
 
 export const Route = createFileRoute("/why-finedge")({
   head: () => ({
@@ -15,17 +16,24 @@ export const Route = createFileRoute("/why-finedge")({
 
 function WhyFinEdgePage() {
   return (
-    <WireframePage
-      eyebrow="Why FinEdge"
-      title="Why FinEdge"
-      sections={[
-        { label: "Hero / Positioning" },
-        { label: "The Bionic Investing Model" },
-        { label: "Human + AI + Technology" },
-        { label: "Differentiation Framework" },
-        { label: "Proof & Trust Signals" },
-        { label: "Closing CTA" },
-      ]}
-    />
+    <>
+      <WireframePage
+        eyebrow="Why FinEdge"
+        title="Why FinEdge"
+        sections={[
+          { label: "Hero / Positioning" },
+          { label: "The Bionic Investing Model" },
+          { label: "Human + AI + Technology" },
+        ]}
+      />
+      <FivePsFramework />
+      <WireframePage
+        sections={[
+          { label: "Differentiation Framework" },
+          { label: "Proof & Trust Signals" },
+          { label: "Closing CTA" },
+        ]}
+      />
+    </>
   );
 }
