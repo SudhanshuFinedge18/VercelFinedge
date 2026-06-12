@@ -1276,13 +1276,19 @@ function BionicAIModelSection() {
       id="bionic-ai-model"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5faf7] to-white"
     >
-      {/* Subtle mint mesh: layered radial blooms — no image, pure CSS for crisp rendering */}
+      {/* Subtle lavender ribbon background with edge fade */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 bg-no-repeat"
         style={{
-          background:
-            "radial-gradient(60% 50% at 20% 30%, rgba(95,182,168,0.10) 0%, rgba(95,182,168,0) 60%), radial-gradient(55% 45% at 80% 70%, rgba(63,169,114,0.09) 0%, rgba(63,169,114,0) 60%), radial-gradient(45% 40% at 50% 50%, rgba(127,209,185,0.07) 0%, rgba(127,209,185,0) 70%)",
+          backgroundImage: `url(/__l5e/assets-v1/f5d67ae3-c42a-4a0e-a06b-5d89560c7211/bg-bp-1.jpg)`,
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          opacity: 0.5,
+          WebkitMaskImage:
+            "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
+          maskImage:
+            "radial-gradient(ellipse 75% 70% at 50% 50%, black 40%, transparent 100%)",
         }}
       />
 
