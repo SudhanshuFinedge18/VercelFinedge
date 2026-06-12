@@ -1341,19 +1341,48 @@ function BionicAIModelSection() {
           >
             FinEdge combines dedicated investment managers, intelligent technology, and enterprise-wide AI deployment to bring better context, stronger structure, deeper insights, and more consistent portfolio guidance.
           </p>
+          <style>{`
+            @keyframes trustStripEnter {
+              from { opacity: 0; transform: translateY(8px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+            .trust-strip-item { opacity: 0; animation: trustStripEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+            .trust-strip-item .trust-strip-underline { height: 1px; width: 0; transition: width 500ms cubic-bezier(0.16,1,0.3,1); margin-top: 6px; }
+            .trust-strip-item:hover .trust-strip-underline { width: 100%; }
+            .trust-strip-item .trust-strip-label { transition: transform 500ms cubic-bezier(0.16,1,0.3,1); }
+            .trust-strip-item:hover .trust-strip-label { transform: translateY(-2px); }
+            @media (prefers-reduced-motion: reduce) {
+              .trust-strip-item { animation: none; opacity: 1; }
+              .trust-strip-item .trust-strip-label,
+              .trust-strip-item .trust-strip-underline { transition: none; }
+            }
+          `}</style>
           <div
-            className="bionic-eco-fade mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 px-2 sm:gap-x-5"
+            className="bionic-eco-fade mt-8 flex flex-col items-center justify-between gap-y-6 px-2 md:flex-row md:gap-x-2"
             style={{ animationDelay: "340ms" }}
           >
-            {["Your Interest First", "Zero Sales Targets", "Conflict Free", "Collaborative Digital Environment"].map((label, i, arr) => (
-              <div key={label} className="flex items-center gap-x-3 sm:gap-x-5">
-                <span className="font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base">
-                  {label}
-                </span>
+            {[
+              { label: "Your Interest First", color: "oklch(0.78 0.12 165)" },
+              { label: "Zero Sales Targets", color: "oklch(0.74 0.11 290)" },
+              { label: "Conflict Free", color: "oklch(0.78 0.12 165)" },
+              { label: "Collaborative Digital Environment", color: "oklch(0.74 0.11 290)" },
+            ].map((item, i, arr) => (
+              <Fragment key={item.label}>
+                <div
+                  className="trust-strip-item group relative flex flex-col items-center md:items-start"
+                  style={{ animationDelay: `${100 + i * 150}ms` }}
+                >
+                  <div className="overflow-hidden">
+                    <p className="trust-strip-label font-display text-sm font-medium tracking-tight text-[#0B1220] sm:text-base cursor-default">
+                      {item.label}
+                    </p>
+                  </div>
+                  <div className="trust-strip-underline" style={{ backgroundColor: item.color }} />
+                </div>
                 {i < arr.length - 1 && (
-                  <span aria-hidden="true" className="h-4 w-px bg-foreground/50" />
+                  <span aria-hidden="true" className="hidden md:block h-px w-8 bg-foreground/20" />
                 )}
-              </div>
+              </Fragment>
             ))}
           </div>
         </div>
