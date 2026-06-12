@@ -1504,15 +1504,15 @@ function BionicAIModelSection() {
               viewBox="0 0 1000 380"
               preserveAspectRatio="none"
             >
-              {/* U-shape spokes: brain center (500,96) → left card, bottom card, right card */}
-              <path d="M 500 96 Q 380 100 280 110" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 154 L 500 230" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 96 Q 620 100 720 110" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              {/* U-shape spokes: brain center (500,124) → left card, bottom card, right card */}
+              <path d="M 500 124 Q 380 124 280 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 182 L 500 240" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 124 Q 620 124 720 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
             </svg>
 
             {/* AI core — centered */}
             <div
-              className="bionic-eco-fade absolute left-1/2 top-[38px] z-10 -translate-x-1/2"
+              className="bionic-eco-fade absolute left-1/2 top-[66px] z-10 -translate-x-1/2"
               style={{ animationDelay: "860ms" }}
             >
               <BionicAICore />
