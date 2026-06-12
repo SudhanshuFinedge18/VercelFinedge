@@ -144,7 +144,7 @@ function HomePage() {
         >
           <BionicAIModelSection />
         </div>
-        <ValuePropositionStrip />
+        
         <BridgeToFiveP />
         <FivePsFramework />
         <ProofIntroSection />
