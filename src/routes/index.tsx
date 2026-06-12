@@ -1512,7 +1512,7 @@ function BionicAIModelSection() {
             >
               {/* U-shape spokes: brain center (500,124) → left card, bottom card, right card */}
               <path d="M 500 124 Q 380 124 280 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
-              <path d="M 500 182 L 500 240" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
+              <path d="M 500 182 L 500 290" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
               <path d="M 500 124 Q 620 124 720 124" fill="none" stroke="rgba(47,107,86,0.5)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" className="bionic-sys-line" />
             </svg>
 
