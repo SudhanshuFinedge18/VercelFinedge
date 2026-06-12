@@ -1747,19 +1747,19 @@ function BionicAICore() {
       {/* Outer ambient bloom — wide, very soft mint glow */}
       <div
         aria-hidden
-        className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="bionic-core-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(95,182,168,0.14) 0%, rgba(95,182,168,0.06) 45%, rgba(95,182,168,0) 72%)",
-          filter: "blur(20px)",
+            "radial-gradient(circle at 50% 50%, rgba(95,182,168,0.22) 0%, rgba(95,182,168,0.10) 40%, rgba(95,182,168,0) 72%)",
+          filter: "blur(18px)",
         }}
       />
       {/* Faint outermost ring — barely-there contour */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[176px] w-[176px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[178px] w-[178px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          border: "1px solid rgba(95,182,168,0.12)",
+          border: "1px solid rgba(95,182,168,0.18)",
         }}
       />
       {/* Defined mint ring — gradient stroke for subtle highlight */}
@@ -1768,17 +1768,16 @@ function BionicAICore() {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "conic-gradient(from 140deg, rgba(95,182,168,0.55) 0deg, rgba(127,209,185,0.28) 90deg, rgba(95,182,168,0.18) 180deg, rgba(127,209,185,0.35) 270deg, rgba(95,182,168,0.55) 360deg)",
-          padding: "1px",
+            "conic-gradient(from 140deg, rgba(95,182,168,0.85) 0deg, rgba(127,209,185,0.45) 90deg, rgba(95,182,168,0.25) 180deg, rgba(127,209,185,0.55) 270deg, rgba(95,182,168,0.85) 360deg)",
+          padding: "1.5px",
           WebkitMask:
             "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
           WebkitMaskComposite: "xor",
           maskComposite: "exclude",
           boxShadow:
-            "0 0 0 5px rgba(127,209,185,0.04), 0 8px 22px -16px rgba(63,169,114,0.22)",
+            "0 0 0 6px rgba(127,209,185,0.06), 0 10px 30px -14px rgba(63,169,114,0.35)",
         }}
       />
-
       <div
         className="relative flex h-[116px] w-[116px] items-center justify-center rounded-full"
         style={{
