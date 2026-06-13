@@ -248,7 +248,7 @@ function FeaturedInStrip() {
               >
                 <img
                   src={logo.src}
-                  alt={logo.name}
+                  alt={`${logo.name} logo`}
                   className="h-24 sm:h-28 lg:h-32 w-auto max-w-[320px] sm:max-w-[400px] lg:max-w-[480px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100"
                   loading="lazy"
                   draggable={false}
@@ -644,6 +644,7 @@ function BionicAIModelSection() {
       desc: "Monitors patterns, trends, and portfolio data continuously to surface insights that support smarter, more timely decision-making.",
       Icon: BarChart3,
       iconSrc: aiAnalyticsIcon,
+      iconAlt: "Analytics and predictive intelligence supporting portfolio insights and investment decisions",
     },
     {
       key: "relationship",
@@ -653,6 +654,7 @@ function BionicAIModelSection() {
       desc: "Deeper context and intelligent prioritisation, enabling more personalised guidance and consistent support.",
       Icon: Handshake,
       iconSrc: aiRelationshipIcon,
+      iconAlt: "Relationship intelligence enabling personalized investment guidance and communication",
     },
     {
       key: "conversation",
@@ -662,6 +664,7 @@ function BionicAIModelSection() {
       desc: "Learns from interactions and behavioural patterns to help identify concerns early, improve communication, and strengthen long-term investing discipline.",
       Icon: MessageSquare,
       iconSrc: aiConversationIcon.url,
+      iconAlt: "Conversation and behaviour AI supporting investor engagement and long-term discipline",
     },
   ] as const;
 
@@ -785,15 +788,16 @@ function BionicAIModelSection() {
             style={{ animationDelay: "340ms" }}
           >
             {[
-              { label: "Your Interest", label2: "First", Icon: Heart },
-              { label: "Zero Sales", label2: "Targets", Icon: Target },
-              { label: "Conflict", label2: "Free", Icon: ShieldCheck },
-              { label: "Collaborative Digital", label2: "Environment", Icon: Users },
+              { label: "Your Interest", label2: "First", Icon: Heart, alt: "Client-first investing approach focused on investor goals and long-term wealth creation" },
+              { label: "Zero Sales", label2: "Targets", Icon: Target, alt: "Conflict-free investment guidance without sales targets or product-driven incentives" },
+              { label: "Conflict", label2: "Free", Icon: ShieldCheck, alt: "Transparent investment process designed to align with investor interests" },
+              { label: "Collaborative Digital", label2: "Environment", Icon: Users, alt: "Collaborative digital investing environment connecting investors and investment managers" },
             ].map((item, i) => {
               const Icon = item.Icon;
               return (
                 <div
                   key={item.label}
+                  aria-label={item.alt}
                   className="trust-strip-item group relative overflow-hidden flex flex-1 items-center gap-3 rounded-2xl border border-[#E5EAE7] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 hover:-translate-y-1 hover:border-[#2f6b56]/30 hover:shadow-[0_14px_34px_-14px_rgba(47,107,86,0.30)] sm:min-w-[210px]"
                   style={{ animationDelay: `${180 + i * 140}ms` }}
                 >
@@ -1271,7 +1275,7 @@ function BionicAICore() {
             aria-hidden
             className="flex h-8 w-8 items-center justify-center"
           >
-            <img src={coreAiBrainIcon.url} alt="" className="h-7 w-7 object-contain" />
+            <img src={coreAiBrainIcon.url} alt="AI operating brain powering FinEdge's bionic investing model and decision support" className="h-7 w-7 object-contain" />
           </span>
           <div className="mt-1.5 font-display text-[0.8rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
             Core AI
@@ -1300,6 +1304,7 @@ function BionicIntelCard({
     desc: string;
     Icon: React.ComponentType<{ className?: string }>;
     iconSrc?: string;
+    iconAlt?: string;
   };
   delay: number;
   compact?: boolean;
@@ -1375,7 +1380,6 @@ function BionicIntelCard({
 
       {/* Icon */}
       <span
-        aria-hidden
         className={`relative mt-3 flex items-center justify-center rounded-xl ${compact ? "h-11 w-11" : "h-12 w-12"}`}
         style={{
           background: `linear-gradient(140deg, ${color}2E 0%, ${color}0F 100%)`,
@@ -1386,12 +1390,12 @@ function BionicIntelCard({
         {n.iconSrc ? (
           <img
             src={n.iconSrc}
-            alt=""
+            alt={n.iconAlt ?? ""}
             className={compact ? "h-6 w-6 object-contain" : "h-7 w-7 object-contain"}
             style={{ filter: `drop-shadow(0 1px 0 rgba(255,255,255,0.6))` }}
           />
         ) : (
-          <n.Icon className={compact ? "h-4 w-4" : "h-[18px] w-[18px]"} />
+          <n.Icon className={compact ? "h-4 w-4" : "h-[18px] w-[18px]"} aria-hidden="true" />
         )}
       </span>
 
@@ -1497,31 +1501,37 @@ const RECOGNITIONS = [
   {
     name: "ETBFSI FinNext Awards 2025",
     logo: etbfsiLogo.url,
+    alt: "ETBFSI FinNext Awards 2025 recognizing Dreams into Action (DiA) as a leading innovation in wealth planning",
     description: "Honoured DiA as the Most Innovative Wealth Planning Tool.",
   },
   {
     name: "Franklin Templeton",
     logo: franklinLogo.url,
+    alt: "Franklin Templeton recognition for FinEdge's innovation in investment platform and investor experience",
     description: "Advisor of the Year (2018) Most Innovative Investing Platform (2024)",
   },
   {
     name: "CNBCTV - 2018",
     logo: cnbcLogo.url,
+    alt: "CNBC TV18 recognition of FinEdge for excellence and innovation in wealth management and investing solutions",
     description: "Received the Jury Award for Financial Advisory.",
   },
   {
     name: "IIM Calcutta - 2019",
     logo: iimcLogo.url,
+    alt: "IIM Calcutta case study featuring FinEdge's bionic investing model and client-centric investment approach",
     description: "Our bionic investing model was featured as a case study in their curriculum.",
   },
   {
     name: "Great Place to Work - 2023",
     logo: gptwLogo.url,
+    alt: "Great Place to Work certification recognizing FinEdge as one of India's trusted workplaces",
     description: "Certified as one of India's most trusted workplaces.",
   },
   {
     name: "ET Edge - Bharat's Best to a Billion 2026",
     logo: etedgeLogo.url,
+    alt: "ET Edge Bharat's Best to a Billion recognition awarded to FinEdge as a high-growth Indian brand",
     description: "Recognised by ET Edge as a high growth brand.",
   },
 ];
@@ -1553,7 +1563,7 @@ function RecognitionsMarquee() {
                 className="group flex items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white px-4 sm:px-5 py-3 sm:py-3.5 w-[300px] sm:w-[340px] lg:w-[380px] shrink-0 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_-6px_rgba(20,30,60,0.12)] hover:border-[rgba(20,30,60,0.18)] cursor-pointer"
               >
                 <div className="flex h-14 w-14 sm:h-16 sm:w-16 lg:h-20 lg:w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 sm:p-2">
-                  <img src={item.logo} alt={item.name} className="max-h-full max-w-full object-contain rounded-lg" />
+                  <img src={item.logo} alt={item.alt} className="max-h-full max-w-full object-contain rounded-lg" />
                 </div>
                 <div className="flex min-w-0 flex-col justify-center">
                   <div className="text-sm sm:text-base font-semibold text-[#0B1220] leading-tight whitespace-normal">
@@ -2073,6 +2083,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     company: "Edelweiss Mutual Fund",
     linkedin: "https://www.linkedin.com/in/radhikagupta2/",
     photo: radhikaPhoto.url,
+    photoAlt: "Radhika Gupta, MD and CEO of Edelweiss Mutual Fund, sharing her perspective on FinEdge's client-first investing approach and commitment to investor outcomes",
     quote: [
       "FinEdge's commitment to delivering elite service and their focus on putting clients first, distinguishes them in the industry. By consistently prioritizing their clients and providing investment platforms that cater to individual financial goals, FinEdge empowers people to achieve their aspirations.",
     ],
@@ -2083,6 +2094,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     company: "DSP Mutual Fund",
     linkedin: "https://www.linkedin.com/in/kalpen-parekh-3a9a047/",
     photo: kalpenPhoto.url,
+    photoAlt: "Kalpen Parekh, MD and CEO of DSP Mutual Fund, recognizing FinEdge's human-centric investing model built around investor goals, aspirations, and long-term wealth creation",
     quote: [
       "Being digital is easy, building trust in digital is not. FinEdge has achieved this by bringing human touch in their interactions with investors around things that matter to consumers – their objectives & life purpose, their dreams, their anxieties and how money and right investing can help them achieve their goals.",
     ],
@@ -2093,6 +2105,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     company: "Franklin Templeton",
     linkedin: "https://www.linkedin.com/in/avinash-satwalekar-7732292/",
     photo: avinashPhoto.url,
+    photoAlt: "Avinash Satwalekar, President of Franklin Templeton India, discussing FinEdge's bionic Dreams into Action (DiA) platform and technology-enabled investing model",
     quote: [
       "The choice for FinEdge was never about 'Technology or Humans' but always 'Technology and Humans' or Hutech. This unique 'Bionic' business model christened as 'Dreams into Action (DiA)' investing platform, was a perfect answer for building a scalable, conversational, and personalized goal based financial planning culture in the country.",
     ],
@@ -2103,6 +2116,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     company: "Kotak Mutual Fund",
     linkedin: "https://www.linkedin.com/in/nilesh-shah-8831191b/",
     photo: nileshPhoto.url,
+    photoAlt: "Nilesh Shah, President and Managing Director of Kotak Mutual Fund, highlighting FinEdge's Dreams into Action platform and personalized investment experience",
     quote: [
       "The company's 'Dreams into Action' platform revolutionizes the investment process, making it accessible and interactive. Coupled with their top-notch team that provides hyper-customized financial solutions, they set an example for others in the industry.",
     ],
@@ -2113,6 +2127,7 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
     company: "Invesco Mutual Fund",
     linkedin: "https://www.linkedin.com/in/saurabh-nanavati-11a91a/",
     photo: saurabhPhoto.url,
+    photoAlt: "Saurabh Nanavati, Chief Executive Officer of Invesco Mutual Fund, recognizing FinEdge's client-centric approach and commitment to delivering superior investor experiences",
     quote: [
       "FinEdge's relentless commitment to excellence, their proprietary 'Dreams into Action' investing platform and outstanding client centric approach is helping them to deliver superior investment experience to clients and helping them achieve their financial goals.",
     ],
@@ -2244,7 +2259,7 @@ function IndustryLeadersSection() {
                       {l.photo && (
                         <img
                           src={l.photo}
-                          alt={l.name}
+                          alt={l.photoAlt ?? l.name}
                           loading="lazy"
                           decoding="async"
                           width={400}
@@ -2312,7 +2327,7 @@ function IndustryLeadersSection() {
                     >
                       <img
                         src={linkedinLogo.url}
-                        alt=""
+                        alt="LinkedIn logo"
                         width={16}
                         height={16}
                         loading="lazy"
