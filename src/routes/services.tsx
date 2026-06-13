@@ -691,7 +691,7 @@ function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="relative mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-2">
+        <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 sm:gap-8">
           {TESTIMONIALS.map((t, i) => (
             <TestimonialCard key={t.name} t={t} index={i} />
           ))}
