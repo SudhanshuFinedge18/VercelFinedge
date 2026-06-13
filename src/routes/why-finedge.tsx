@@ -80,49 +80,45 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Outer ambient halo — wide soft wash anchored just below the section */}
+      {/* Outer ambient wash — kept low so the shape reads as a U, not a dome */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "100%",
-          opacity: opacity * 0.9,
+          height: "46%",
+          opacity: opacity * 0.75,
           transition: "opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 95% 75% at 50% 115%, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.40) 25%, rgba(191,227,219,0.25) 45%, rgba(250,251,252,0) 70%)",
-          filter: "blur(8px)",
+            "linear-gradient(to top, rgba(167,224,206,0.24) 0%, rgba(200,211,240,0.14) 34%, rgba(250,251,252,0) 82%)",
+          filter: "blur(10px)",
         }}
       />
-      {/* U-shaped arc — the bright rim that curves up at the sides */}
-      <div
+      {/* U-shaped arc — a real bowl path, not a radial dome */}
+      <svg
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
+        className="pointer-events-none absolute inset-x-0 bottom-[-2rem] z-0 h-[48%] w-full overflow-visible"
+        viewBox="0 0 1200 360"
+        preserveAspectRatio="none"
         style={{
-          height: "100%",
           opacity: 0.8 + progress * 0.2,
           transform: `scale(${0.98 + progress * 0.06})`,
           transformOrigin: "50% 100%",
           transition: "transform 250ms ease-out, opacity 250ms ease-out",
-          background:
-            "radial-gradient(ellipse 80% 65% at 50% 118%, transparent 0%, transparent 55%, rgba(167,224,206,0.45) 62%, rgba(212,200,236,0.70) 70%, rgba(255,255,255,0.95) 76%, rgba(200,211,240,0.55) 82%, rgba(167,224,206,0.25) 88%, transparent 95%)",
-          filter: "blur(1.5px)",
         }}
-      />
-      {/* Crisp white highlight tracing the top of the U */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
-        style={{
-          height: "100%",
-          opacity: 0.7 + progress * 0.3,
-          transform: `scale(${0.98 + progress * 0.06})`,
-          transformOrigin: "50% 100%",
-          transition: "transform 250ms ease-out, opacity 250ms ease-out",
-          background:
-            "radial-gradient(ellipse 80% 65% at 50% 118%, transparent 0%, transparent 72%, rgba(255,255,255,0.95) 75%, rgba(255,255,255,0.35) 78%, transparent 82%)",
-          mixBlendMode: "screen",
-        }}
-      />
+      >
+        <defs>
+          <linearGradient id="wf-u-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="rgba(167,224,206,0)" />
+            <stop offset="18%" stopColor="rgba(167,224,206,0.72)" />
+            <stop offset="50%" stopColor="rgba(255,255,255,0.95)" />
+            <stop offset="82%" stopColor="rgba(212,200,236,0.72)" />
+            <stop offset="100%" stopColor="rgba(212,200,236,0)" />
+          </linearGradient>
+        </defs>
+        <path d="M -70 64 C 150 324 1050 324 1270 64" fill="none" stroke="url(#wf-u-gradient)" strokeWidth="82" strokeLinecap="round" opacity="0.30" filter="blur(22px)" />
+        <path d="M -70 64 C 150 324 1050 324 1270 64" fill="none" stroke="url(#wf-u-gradient)" strokeWidth="34" strokeLinecap="round" opacity="0.64" filter="blur(7px)" />
+        <path d="M -70 64 C 150 324 1050 324 1270 64" fill="none" stroke="rgba(255,255,255,0.92)" strokeWidth="5" strokeLinecap="round" opacity="0.72" />
+      </svg>
       {/* Top fade to white */}
       <div
         aria-hidden
