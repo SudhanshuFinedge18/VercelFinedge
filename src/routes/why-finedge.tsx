@@ -80,63 +80,47 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Outer ambient halo — wide soft wash */}
+      {/* Outer ambient halo — wide soft wash anchored just below the section */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "140%",
-          transform: `translateY(28%) scale(${scale})`,
-          transformOrigin: "50% 100%",
-          opacity: opacity * 0.85,
-          transition: "transform 250ms ease-out, opacity 250ms ease-out",
+          height: "100%",
+          opacity: opacity * 0.9,
+          transition: "opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 90% 80% at 50% 140%, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.40) 22%, rgba(191,227,219,0.28) 42%, rgba(250,251,252,0) 65%)",
-          filter: "blur(10px)",
+            "radial-gradient(ellipse 95% 75% at 50% 115%, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.40) 25%, rgba(191,227,219,0.25) 45%, rgba(250,251,252,0) 70%)",
+          filter: "blur(8px)",
         }}
       />
-      {/* U-shaped arc: bright rim curving along the bottom, opening upward */}
+      {/* U-shaped arc — the bright rim that curves up at the sides */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "150%",
-          transform: `translateY(32%) scale(${0.95 + progress * 0.12})`,
+          height: "100%",
+          opacity: 0.8 + progress * 0.2,
+          transform: `scale(${0.98 + progress * 0.06})`,
           transformOrigin: "50% 100%",
+          transition: "transform 250ms ease-out, opacity 250ms ease-out",
+          background:
+            "radial-gradient(ellipse 80% 65% at 50% 118%, transparent 0%, transparent 55%, rgba(167,224,206,0.45) 62%, rgba(212,200,236,0.70) 70%, rgba(255,255,255,0.95) 76%, rgba(200,211,240,0.55) 82%, rgba(167,224,206,0.25) 88%, transparent 95%)",
+          filter: "blur(1.5px)",
+        }}
+      />
+      {/* Crisp white highlight tracing the top of the U */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
+        style={{
+          height: "100%",
           opacity: 0.7 + progress * 0.3,
-          transition: "transform 250ms ease-out, opacity 250ms ease-out",
-          background:
-            "radial-gradient(ellipse 70% 70% at 50% 130%, transparent 0%, transparent 52%, rgba(167,224,206,0.55) 58%, rgba(212,200,236,0.70) 62%, rgba(255,255,255,0.90) 65%, rgba(200,211,240,0.55) 68%, rgba(167,224,206,0.30) 72%, transparent 80%)",
-          filter: "blur(2px)",
-        }}
-      />
-      {/* Thin crisp highlight along the U curve */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
-        style={{
-          height: "150%",
-          transform: `translateY(32%) scale(${0.95 + progress * 0.12})`,
+          transform: `scale(${0.98 + progress * 0.06})`,
           transformOrigin: "50% 100%",
-          opacity: 0.55 + progress * 0.35,
           transition: "transform 250ms ease-out, opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 70% 70% at 50% 130%, transparent 0%, transparent 62%, rgba(255,255,255,0.95) 64%, transparent 67%)",
+            "radial-gradient(ellipse 80% 65% at 50% 118%, transparent 0%, transparent 72%, rgba(255,255,255,0.95) 75%, rgba(255,255,255,0.35) 78%, transparent 82%)",
           mixBlendMode: "screen",
-          filter: "blur(0.5px)",
-        }}
-      />
-      {/* Inner valley shadow to deepen the U */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
-        style={{
-          height: "140%",
-          transform: `translateY(34%) scale(${0.95 + progress * 0.1})`,
-          transformOrigin: "50% 100%",
-          opacity: 0.5,
-          background:
-            "radial-gradient(ellipse 55% 55% at 50% 135%, rgba(220,225,240,0.45) 0%, rgba(220,225,240,0.20) 35%, transparent 60%)",
         }}
       />
       {/* Top fade to white */}
