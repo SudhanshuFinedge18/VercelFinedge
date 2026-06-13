@@ -696,7 +696,7 @@ function TestimonialsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Client Stories
+            
           </span>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
