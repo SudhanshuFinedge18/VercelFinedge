@@ -132,12 +132,28 @@ function WhyFinEdgeHero() {
           have to.
         </p>
 
-        <ul className="mt-10 flex max-w-2xl flex-col gap-3 text-base text-foreground/80 sm:text-[1.05rem]">
-          <li>Can a business be client-first and still profitable?</li>
-          <li>Can it scale while staying deeply personalised?</li>
-          <li>Can technology and AI enable empathy, not replace it?</li>
-          <li>Can growth happen without product targets driving behaviour?</li>
-        </ul>
+        <div className="mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+          <div className="flex items-center justify-center rounded-2xl border border-[rgba(127,209,185,0.22)] bg-[rgba(127,209,185,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
+            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
+              Can a business be client-first and still profitable?
+            </p>
+          </div>
+          <div className="flex items-center justify-center rounded-2xl border border-[rgba(200,211,240,0.28)] bg-[rgba(200,211,240,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
+            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
+              Can it scale while staying deeply personalised?
+            </p>
+          </div>
+          <div className="flex items-center justify-center rounded-2xl border border-[rgba(212,200,236,0.22)] bg-[rgba(212,200,236,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
+            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
+              Can technology and AI enable empathy, not replace it?
+            </p>
+          </div>
+          <div className="flex items-center justify-center rounded-2xl border border-[rgba(191,227,219,0.24)] bg-[rgba(191,227,219,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
+            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
+              Can growth happen without product targets driving behaviour?
+            </p>
+          </div>
+        </div>
 
         <p className="mt-10 max-w-2xl text-lg font-medium text-foreground sm:text-xl">
           We don't believe investors should have to choose.
