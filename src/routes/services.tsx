@@ -179,7 +179,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           ["--tw-ring-color" as any]: tint.iconRing,
         }}
       >
-        <Icon className="size-5" style={{ color: tint.iconFg }} aria-hidden />
+        <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
       </div>
 
       <div className="flex flex-col gap-2">
