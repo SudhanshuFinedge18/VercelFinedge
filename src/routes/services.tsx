@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
@@ -704,13 +706,70 @@ function TestimonialsSection() {
   );
 }
 
+type StatItem = {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  format?: "comma";
+  label: string;
+};
+
+const HERO_STATS: StatItem[] = [
+  { target: 45000, suffix: " Cr+", format: "comma", label: "Goals Under Management" },
+  { target: 20000, suffix: "+", format: "comma", label: "Investors" },
+  { target: 1800, suffix: "+", format: "comma", label: "Cities & 90+ Countries" },
+  { target: 1900, suffix: "+", format: "comma", label: "Google Reviews" },
+];
+
+function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const duration = 1800;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setValue(Math.round(stat.target * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, stat.target]);
+  const display =
+    stat.format === "comma" ? value.toLocaleString("en-IN") : String(value);
+  return (
+    <div className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl lg:text-[1.65rem]">
+      {stat.prefix ?? ""}
+      {display}
+      {stat.suffix ?? ""}
+    </div>
+  );
+}
+
 function ServicesHero() {
-  const stats = [
-    { value: "₹46,000 Cr+", label: "Assets Under Advice" },
-    { value: "20,000+", label: "Investors" },
-    { value: "1,300+", label: "Cities" },
-    { value: "1,900+", label: "Google Reviews" },
-  ];
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  const [statsActive, setStatsActive] = useState(false);
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setStatsActive(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24">
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
@@ -762,27 +821,27 @@ function ServicesHero() {
           </a>
         </div>
 
-        {/* Stat strip */}
+        {/* Stat strip — counts up when scrolled into view */}
         <div
-          className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-y-8 sm:mt-16 sm:grid-cols-4 sm:gap-y-0 opacity-0"
+          ref={stripRef}
+          className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-y-8 sm:mt-16 sm:grid-cols-4 sm:gap-y-0 opacity-0"
           style={{ animation: "service-card-in 1000ms 850ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          {stats.map((s, i) => (
+          {HERO_STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`relative px-3 text-center sm:px-4 ${
+              className={`relative px-3 text-center sm:px-5 ${
                 i > 0 ? "sm:border-l sm:border-border/70" : ""
               }`}
             >
-              <div className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {s.value}
-              </div>
-              <div className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <CountMetric stat={s} active={statsActive} />
+              <div className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 {s.label}
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
