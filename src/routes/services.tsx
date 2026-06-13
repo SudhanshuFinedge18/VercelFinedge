@@ -548,7 +548,7 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
             color: tint.iconFg,
           }}
         >
-          <Icon className="h-5 w-5" strokeWidth={1.6} />
+          <img src={iconSrc} alt="" className="h-7 w-7 object-contain" aria-hidden />
         </div>
         <div>
           <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
