@@ -859,9 +859,9 @@ function BionicAIModelSection() {
                   <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
                     &nbsp;
                   </span>
-                  <h3 className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
+                  <p className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
                     Shared Collaborative Environment
-                  </h3>
+                  </p>
                 </div>
 
                 <div className="relative z-10 grid grid-cols-2 gap-3">
