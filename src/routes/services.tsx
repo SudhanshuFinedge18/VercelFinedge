@@ -617,7 +617,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       }}
     >
       {/* Thumbnail */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-foreground/5">
+      <div className="relative aspect-square w-full overflow-hidden bg-foreground/5">
         <img
           src={t.image}
           alt={`${t.name} – ${t.title}`}
