@@ -259,7 +259,7 @@ function ServicesSection() {
             </p>
             <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
               How FinEdge Enables{" "}
-              <span className="italic text-secondary">Goal-Based Investing</span>
+              <span className="text-secondary">Goal-Based Investing</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Six services. One operating model. Human Expertise + AI Intelligence
@@ -444,7 +444,7 @@ function WhoShouldInvestSection() {
             </p>
             <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
               Who Should{" "}
-              <span className="italic text-secondary">Invest with Us</span>
+              <span className="text-secondary">Invest with Us</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Investors who want guidance, process and long-term discipline —
@@ -580,7 +580,7 @@ function GoalsSection() {
             
           </span>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            The Goals We Help You <em className="font-serif italic text-foreground/90">Plan and Invest For</em>
+            The Goals We Help You <em className="not-italic text-foreground/90">Plan and Invest For</em>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Every plan is built around the milestones that matter to you — not a generic portfolio template.
@@ -699,7 +699,7 @@ function TestimonialsSection() {
             Client Stories
           </span>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            What Clients Say <em className="font-serif italic text-foreground/90">About FinEdge</em>
+            What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Hear from FinEdge clients as they share how goal-based investing helped them stay focused, adapt to life changes, and build wealth with confidence.
