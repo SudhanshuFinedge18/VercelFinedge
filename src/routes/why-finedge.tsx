@@ -117,56 +117,92 @@ function WhyFinEdgeHero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 pb-32 pt-24 text-center sm:px-8 sm:pb-40 sm:pt-32 lg:pb-48 lg:pt-40">
-        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#2F6B56]/80">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20 lg:py-24">
+        <p
+          className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#2F6B56]/80 opacity-0"
+          style={{ animation: "wf-fade-up 700ms 80ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
           Why FinEdge
         </p>
 
-        <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.75rem]">
+        <h1
+          className="mt-5 max-w-4xl text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-5xl"
+          style={{ animation: "wf-fade-up 800ms 200ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
           Wealth management has always been built around{" "}
-          <span className="italic text-[#2F6B56]">trade-offs</span>
+          <span className="font-bold text-[#2F6B56]">trade-offs</span>
         </h1>
 
-        <p className="mt-7 max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">
-          Investors are often forced to choose between things they shouldn't
-          have to.
+        <p
+          className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 opacity-0 sm:text-lg"
+          style={{ animation: "wf-fade-up 800ms 500ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          Investors are often forced to choose between things they shouldn't have to.
         </p>
 
-        <div className="mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-          <div className="flex items-center justify-center rounded-2xl border border-[rgba(127,209,185,0.22)] bg-[rgba(127,209,185,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
-            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
-              Can a business be client-first and still profitable?
-            </p>
-          </div>
-          <div className="flex items-center justify-center rounded-2xl border border-[rgba(200,211,240,0.28)] bg-[rgba(200,211,240,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
-            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
-              Can it scale while staying deeply personalised?
-            </p>
-          </div>
-          <div className="flex items-center justify-center rounded-2xl border border-[rgba(212,200,236,0.22)] bg-[rgba(212,200,236,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
-            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
-              Can technology and AI enable empathy, not replace it?
-            </p>
-          </div>
-          <div className="flex items-center justify-center rounded-2xl border border-[rgba(191,227,219,0.24)] bg-[rgba(191,227,219,0.10)] px-6 py-5 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5">
-            <p className="text-sm leading-relaxed text-foreground/80 sm:text-[0.95rem]">
-              Can growth happen without product targets driving behaviour?
-            </p>
-          </div>
+        <div className="mt-9 grid w-full max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          {[
+            { q: "Can a business be client-first and still profitable?", border: "rgba(127,209,185,0.28)", bg: "rgba(127,209,185,0.10)" },
+            { q: "Can it scale while staying deeply personalised?", border: "rgba(200,211,240,0.34)", bg: "rgba(200,211,240,0.10)" },
+            { q: "Can technology and AI enable empathy, not replace it?", border: "rgba(212,200,236,0.28)", bg: "rgba(212,200,236,0.10)" },
+            { q: "Can growth happen without product targets driving behaviour?", border: "rgba(191,227,219,0.30)", bg: "rgba(191,227,219,0.12)" },
+          ].map((card, i) => (
+            <div
+              key={card.q}
+              className="flex items-center justify-center rounded-2xl border px-4 py-4 text-center opacity-0 shadow-[0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-16px_rgba(20,30,60,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_14px_30px_-16px_rgba(20,30,60,0.28)]"
+              style={{
+                borderColor: card.border,
+                background: card.bg,
+                animation: `wf-card-in 700ms ${800 + i * 140}ms cubic-bezier(0.22,1,0.36,1) both`,
+              }}
+            >
+              <p className="text-[0.85rem] leading-snug text-foreground/85 sm:text-[0.9rem]">
+                {card.q}
+              </p>
+            </div>
+          ))}
         </div>
 
-        <p className="mt-10 max-w-2xl text-lg font-medium text-foreground sm:text-xl">
+        <p
+          className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
+          style={{
+            animation: "wf-typewriter 1700ms 1500ms steps(48,end) both, wf-caret 800ms 1500ms steps(1) 4",
+            borderRight: "2px solid currentColor",
+            maxWidth: "100%",
+            width: "0",
+          }}
+        >
           We don't believe investors should have to choose.
         </p>
 
         <a
           href="#finedge-model"
-          className="group mt-12 inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background shadow-[0_10px_30px_-10px_rgba(20,30,60,0.35)] transition-transform hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-12px_rgba(20,30,60,0.4)]"
+          aria-label="Scroll to FinEdge model"
+          className="mt-6 grid h-10 w-10 place-items-center rounded-full border border-foreground/15 bg-white/60 text-foreground/70 opacity-0 shadow-sm backdrop-blur-sm transition-colors hover:text-foreground"
+          style={{ animation: "wf-fade-up 600ms 3300ms cubic-bezier(0.22,1,0.36,1) both, wf-bounce 1800ms 3900ms ease-in-out infinite" }}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+
+        <a
+          href="#finedge-model"
+          className="group mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background opacity-0 shadow-[0_10px_30px_-10px_rgba(20,30,60,0.35)] transition-transform hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-12px_rgba(20,30,60,0.4)]"
+          style={{ animation: "wf-fade-up 700ms 3600ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           Explore the FinEdge Model
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
+
+      <style>{`
+        @keyframes wf-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes wf-typewriter { from { width: 0; } to { width: 100%; } }
+        @keyframes wf-caret { 0%, 100% { border-right-color: currentColor; } 50% { border-right-color: transparent; } }
+        @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+      `}</style>
     </section>
   );
 }
