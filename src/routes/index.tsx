@@ -1673,10 +1673,13 @@ function ProofIntroSection() {
 
 /* ---------------- Google Reviews ---------------- */
 
-import vanshajPhoto from "@/assets/reviews/vanshaj.png.asset.json";
-import niharikaPhoto from "@/assets/reviews/niharika.png.asset.json";
-import dilnawazPhoto from "@/assets/reviews/dilnawaz.png.asset.json";
-import venkatPhoto from "@/assets/reviews/venkat.png.asset.json";
+import manmohanPhoto from "@/assets/reviews/manmohan.png.asset.json";
+import dilnawazKhanPhoto from "@/assets/reviews/dilnawaz-khan.png.asset.json";
+import anilRainaPhoto from "@/assets/reviews/anil-raina.png.asset.json";
+import premindaPhoto from "@/assets/reviews/preminda.png.asset.json";
+import biswajeetPhoto from "@/assets/reviews/biswajeet.png.asset.json";
+import rahulRanjanPhoto from "@/assets/reviews/rahul-ranjan.png.asset.json";
+import balkrishnaPhoto from "@/assets/reviews/balkrishna.png.asset.json";
 
 type GoogleReview = {
   name: string;
@@ -1684,64 +1687,72 @@ type GoogleReview = {
   body: string;
   accent: string; // avatar background tint
   photo: string;
+  link: string;
 };
 
 const GOOGLE_REVIEWS: GoogleReview[] = [
   {
-    name: "Niharika Sharma",
-    initials: "NS",
+    name: "Man Mohan Pareta",
+    initials: "MP",
     body:
-      "I've been managing my SIP investments through FinEdge for a while now and the experience has been excellent. A big part of that is thanks to my advisor,",
+      "FinEdge is an outstanding wealth management and investing platform. Their team of experts provide thoughtful, personalised advice tailored to individual needs. I have been associated with FinEdge for approximately 10 years and have consistently experienced exceptional service",
     accent: "oklch(0.92 0.08 165)",
-    photo: niharikaPhoto.url,
-  },
-  {
-    name: "Vanshaj Kumar",
-    initials: "VK",
-    body:
-      "Vibhuti Jyotishi has been my advisor for over two years, and her depth of knowledge is truly commendable. She possesses a strong command",
-    accent: "oklch(0.88 0.07 290)",
-    photo: vanshajPhoto.url,
+    photo: manmohanPhoto.url,
+    link: "https://www.google.com/maps/contrib/106414150286345121398/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
   },
   {
     name: "Dilnawaz Khan",
     initials: "DK",
     body:
-      "I've been a client of FinEdge for the past 7 years, and I've consistently received professional service from every advisor I've worked with. Currently, I'm being",
+      "I've been a client of FinEdge for the past 7 years, and I've consistently received professional service from every advisor I've worked with. Currently, I'm being advised by Archana Lamba. She is super proactive, knowledgeable, and always available",
+    accent: "oklch(0.88 0.07 290)",
+    photo: dilnawazKhanPhoto.url,
+    link: "https://www.google.com/maps/contrib/118335475186587955618/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
+  },
+  {
+    name: "Anil Raina",
+    initials: "AR",
+    body:
+      "I \"TRUST\" FinEdge for their recommendations and advise on investments, which is the main reason for being associated with this company. The team is professional, know their job and are always ready to respond to any of your queries. Thanks Vishakha and FinEdge for all your guidance",
     accent: "oklch(0.90 0.09 85)",
-    photo: dilnawazPhoto.url,
+    photo: anilRainaPhoto.url,
+    link: "https://www.google.com/maps/contrib/108922694186954020098/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
   },
   {
-    name: "venkat kumar",
-    initials: "VK",
+    name: "Preminda Langer",
+    initials: "PL",
     body:
-      "I have been associated with Finedge from past 10 years. I am fully satisfied with their service as financial advisor. They help you to plan your financial goals",
+      "For a pensioner, it is so important that our funds are preserved and nurtured so we can continue to live the life we planned and worked so hard for. FinEdge not only wisely advised us how to increase our nest-egg a few years before we retired but has continued to advise us",
     accent: "oklch(0.90 0.08 220)",
-    photo: venkatPhoto.url,
+    photo: premindaPhoto.url,
+    link: "https://www.google.com/maps/contrib/111027469131196452301/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
   },
   {
-    name: "Rohan Mehta",
-    initials: "RM",
+    name: "Biswajeet Mohanty",
+    initials: "BM",
     body:
-      "FinEdge has completely changed the way I think about long-term investing. Their goal-based planning is structured, transparent, and genuinely client-first",
+      "Excellent financial guidance and service! I've had a truly positive experience working with my financial advisor and FinEdge. She has managed my mutual funds and SIPs with great precision and care, always keeping my financial goals in focus",
     accent: "oklch(0.90 0.08 160)",
-    photo: niharikaPhoto.url,
+    photo: biswajeetPhoto.url,
+    link: "https://www.google.com/maps/contrib/112551819119091595871/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
   },
   {
-    name: "Ananya Iyer",
-    initials: "AI",
+    name: "Rahul Kumar Ranjan",
+    initials: "RR",
     body:
-      "What stands out is the discipline and process. My advisor reviews my portfolio regularly and explains every decision clearly without any pressure to transact",
+      "I started my investment with FinEdge around 7 years ago, with very limited or in fact no knowledge in investment. However, with the guidance, support and knowledge from the experts at FinEdge has helped me a lot in investing. They have been very professional and polite",
     accent: "oklch(0.90 0.08 40)",
-    photo: vanshajPhoto.url,
+    photo: rahulRanjanPhoto.url,
+    link: "https://www.google.com/maps/contrib/113228803554942547052/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
   },
   {
-    name: "Suresh Pillai",
-    initials: "SP",
+    name: "BalKrishna Kulkarni",
+    initials: "BK",
     body:
-      "Highly recommend FinEdge for serious long-term investors. Their team is knowledgeable, responsive, and focused on outcomes rather than products",
+      "I am investing with FinEdge for last 10 years or so. FinEdge has helped me achieve my financial targets and grow my wealth even during difficult times when the markets faced unprecedented recession. My current advisor Ms. Deepika is very responsive, knowledgeable and target oriented",
     accent: "oklch(0.90 0.08 260)",
-    photo: dilnawazPhoto.url,
+    photo: balkrishnaPhoto.url,
+    link: "https://www.google.com/maps/contrib/100089444258201140762/place/ChIJi1f7jB4DDTkR_nmNh_1v99k",
   },
 ];
 
@@ -1895,12 +1906,14 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         >
           {review.body}…
         </p>
-        <button
-          type="button"
+        <a
+          href={review.link}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
         >
           Read more <span aria-hidden>→</span>
-        </button>
+        </a>
       </div>
 
       {/* Author */}
