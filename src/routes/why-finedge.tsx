@@ -198,7 +198,6 @@ function WhyFinEdgeHero() {
         @keyframes wf-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-typewriter { from { width: 0; } to { width: 100%; } }
-        @keyframes wf-caret { 0%, 100% { border-right-color: currentColor; } 50% { border-right-color: transparent; } }
         @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
       `}</style>
     </section>
