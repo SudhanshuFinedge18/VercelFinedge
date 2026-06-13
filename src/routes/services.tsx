@@ -1,31 +1,272 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { WireframePage } from "@/components/wireframe-page";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import {
+  Target,
+  ClipboardList,
+  Sparkles,
+  LineChart,
+  Repeat,
+  Globe2,
+  type LucideIcon,
+} from "lucide-react";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — FinEdge" },
-      { name: "description", content: "Services — page in development." },
+      { title: "Services — How FinEdge Enables Goal-Based Investing" },
+      {
+        name: "description",
+        content:
+          "Goal-based investing, customised plans, the DiA platform, periodic portfolio reviews, behavioural coaching through market cycles, and NRI investing — the services that make up the FinEdge ecosystem.",
+      },
       { property: "og:title", content: "Services — FinEdge" },
-      { property: "og:description", content: "Services — page in development." },
+      {
+        property: "og:description",
+        content:
+          "How FinEdge enables goal-based investing through a Human + AI + Technology operating model.",
+      },
     ],
   }),
   component: ServicesPage,
 });
 
+type Service = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  tint: "mint" | "lavender" | "sky" | "peach";
+};
+
+const SERVICES: Service[] = [
+  {
+    title: "Goal Based Investing",
+    description:
+      "Every rupee anchored to a real-life goal — retirement, education, a home, financial independence.",
+    icon: Target,
+    tint: "mint",
+  },
+  {
+    title: "Customized Investment Plan",
+    description:
+      "A plan built around your income, risk capacity, time horizon and aspirations — not a model portfolio.",
+    icon: ClipboardList,
+    tint: "lavender",
+  },
+  {
+    title: "Dreams into Action (DiA) Platform",
+    description:
+      "The technology layer that turns conversations into goal-linked portfolios you can track end-to-end.",
+    icon: Sparkles,
+    tint: "sky",
+  },
+  {
+    title: "Periodic Portfolio Reviews",
+    description:
+      "Structured reviews that keep your portfolio aligned with your goals, life stage and the market context.",
+    icon: LineChart,
+    tint: "peach",
+  },
+  {
+    title: "Staying Invested Through Cycles",
+    description:
+      "Behavioural coaching and process discipline that help you stay invested when it matters most.",
+    icon: Repeat,
+    tint: "mint",
+  },
+  {
+    title: "NRI Investing",
+    description:
+      "Compliant, goal-led investing for NRIs across geographies — handled with the same depth of guidance.",
+    icon: Globe2,
+    tint: "lavender",
+  },
+];
+
+const TINT: Record<
+  Service["tint"],
+  { wash: string; iconBg: string; iconRing: string; iconFg: string; glow: string }
+> = {
+  mint: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-mint) 38%, transparent) 0%, color-mix(in oklab, var(--aura-mint) 10%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-mint) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-mint) 35%, transparent)",
+    iconFg: "var(--pop-mint)",
+    glow: "color-mix(in oklab, var(--pop-mint) 22%, transparent)",
+  },
+  lavender: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-lavender) 38%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 10%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-lavender) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-lavender) 35%, transparent)",
+    iconFg: "var(--pop-lavender)",
+    glow: "color-mix(in oklab, var(--pop-lavender) 22%, transparent)",
+  },
+  sky: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-sky) 42%, transparent) 0%, color-mix(in oklab, var(--aura-sky) 12%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-sky) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-sky) 35%, transparent)",
+    iconFg: "var(--pop-sky)",
+    glow: "color-mix(in oklab, var(--pop-sky) 22%, transparent)",
+  },
+  peach: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-peach) 38%, transparent) 0%, color-mix(in oklab, var(--aura-peach) 10%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-peach) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-peach) 35%, transparent)",
+    iconFg: "var(--pop-peach)",
+    glow: "color-mix(in oklab, var(--pop-peach) 22%, transparent)",
+  },
+};
+
+function ServiceCard({ service, index }: { service: Service; index: number }) {
+  const tint = TINT[service.tint];
+  const Icon = service.icon;
+  return (
+    <div
+      className="group relative isolate flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:p-7"
+      style={{
+        animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
+          index * 70
+        }ms both`,
+      }}
+    >
+      {/* Tinted hover wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.wash }}
+      />
+      {/* Corner glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-12 -top-12 -z-10 h-40 w-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.glow }}
+      />
+      {/* Top hairline accent */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-6 top-0 h-px scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
+        }}
+      />
+
+      <div
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
+        style={{
+          background: tint.iconBg,
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6)`,
+          // ring-1 with custom color via boxShadow
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          ["--tw-ring-color" as any]: tint.iconRing,
+        }}
+      >
+        <Icon className="size-5" style={{ color: tint.iconFg }} aria-hidden />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          {service.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+          {service.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+      {/* Soft ambient background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in oklab, var(--aura-mint) 22%, transparent) 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 90% 100%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 0%, transparent 60%)",
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl">
+        {/* Container — large rounded section, light glass, premium */}
+        <div
+          className="relative overflow-hidden rounded-[28px] border border-border bg-white/70 px-5 py-12 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+          style={{
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 80px -40px rgba(20,30,60,0.25), 0 8px 30px -18px rgba(20,30,60,0.18)",
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 100%)",
+          }}
+        >
+          {/* Subtle decorative auras inside container */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in oklab, var(--aura-mint) 60%, transparent) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-40 -right-32 h-96 w-96 rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in oklab, var(--aura-lavender) 60%, transparent) 0%, transparent 70%)",
+            }}
+          />
+
+          {/* Heading */}
+          <div className="relative mx-auto max-w-3xl text-center">
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
+              What we do
+            </p>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+              How FinEdge Enables{" "}
+              <span className="italic text-secondary">Goal-Based Investing</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Six services. One operating model. Human Expertise + AI Intelligence
+              + Technology Infrastructure — working together for long-term
+              investor outcomes.
+            </p>
+          </div>
+
+          {/* Cards grid */}
+          <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {SERVICES.map((s, i) => (
+              <ServiceCard key={s.title} service={s} index={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes service-card-in {
+          0%   { opacity: 0; transform: translateY(14px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [style*="service-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
 function ServicesPage() {
   return (
-    <WireframePage
-      eyebrow="Services"
-      title="Services"
-      sections={[
-        { label: "Hero / Service Overview" },
-        { label: "Goal-based Investing" },
-        { label: "Advisory & Guidance" },
-        { label: "Platform & Tools" },
-        { label: "Investor Journey" },
-        { label: "Closing CTA" },
-      ]}
-    />
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main>
+        <ServicesSection />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
