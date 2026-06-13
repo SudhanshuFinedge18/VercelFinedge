@@ -374,11 +374,13 @@ function AudienceCard({
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px ${tint.iconRing}`,
         }}
       >
-        <Icon
-          className="size-6 sm:size-7"
-          style={{ color: tint.iconFg }}
+        <img
+          src={iconSrc}
+          alt=""
+          className="size-8 object-contain sm:size-10"
           aria-hidden
         />
+
       </div>
     </div>
   );
