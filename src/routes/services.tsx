@@ -706,13 +706,70 @@ function TestimonialsSection() {
   );
 }
 
+type StatItem = {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  format?: "comma";
+  label: string;
+};
+
+const HERO_STATS: StatItem[] = [
+  { target: 45000, suffix: " Cr+", format: "comma", label: "Goals Under Management" },
+  { target: 20000, suffix: "+", format: "comma", label: "Investors" },
+  { target: 1800, suffix: "+", format: "comma", label: "Cities & 90+ Countries" },
+  { target: 1900, suffix: "+", format: "comma", label: "Google Reviews" },
+];
+
+function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const duration = 1800;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setValue(Math.round(stat.target * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, stat.target]);
+  const display =
+    stat.format === "comma" ? value.toLocaleString("en-IN") : String(value);
+  return (
+    <div className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl lg:text-[1.65rem]">
+      {stat.prefix ?? ""}
+      {display}
+      {stat.suffix ?? ""}
+    </div>
+  );
+}
+
 function ServicesHero() {
-  const stats = [
-    { value: "₹46,000 Cr+", label: "Assets Under Advice" },
-    { value: "20,000+", label: "Investors" },
-    { value: "1,300+", label: "Cities" },
-    { value: "1,900+", label: "Google Reviews" },
-  ];
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  const [statsActive, setStatsActive] = useState(false);
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setStatsActive(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24">
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
