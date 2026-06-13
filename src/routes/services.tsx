@@ -852,7 +852,7 @@ function ServicesHero() {
           className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary opacity-0"
           style={{ animation: "service-card-in 900ms 100ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          Services
+          {"\n"}
         </p>
         <h1
           className="mt-5 text-balance text-4xl font-semibold tracking-tight text-secondary sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] opacity-0"
