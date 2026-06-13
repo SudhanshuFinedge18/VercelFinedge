@@ -154,8 +154,12 @@ function Hero() {
       <HeroAura />
       <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pt-16 lg:pb-14 lg:pt-20">
         <h1 className="max-w-5xl text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.8rem]">
-          Investing powered by{" "}
-          <RotatingWords />
+          <span aria-hidden="true">
+            Investing powered by <RotatingWords />
+          </span>
+          <span className="sr-only">
+            Investing powered by human expertise, technology and artificial intelligence
+          </span>
         </h1>
 
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -790,12 +794,10 @@ function BionicAIModelSection() {
                     <Icon className="trust-strip-icon h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 leading-tight">
-                    <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
-                      {item.label}
-                    </p>
-                    <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
-                      {item.label2}
-                    </p>
+                    <h3 className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
+                      <span className="block">{item.label}</span>
+                      <span className="block">{item.label2}</span>
+                    </h3>
                   </div>
                 </div>
               );
@@ -857,9 +859,9 @@ function BionicAIModelSection() {
                   <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
                     &nbsp;
                   </span>
-                  <h3 className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
+                  <p className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
                     Shared Collaborative Environment
-                  </h3>
+                  </p>
                 </div>
 
                 <div className="relative z-10 grid grid-cols-2 gap-3">
@@ -941,9 +943,9 @@ function BionicAIModelSection() {
                 <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#2f6b56]/70">
                   &nbsp;
                 </span>
-                <h3 className="mt-1.5 text-[0.85rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
+                <p className="mt-1.5 text-[0.85rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
                   Shared Collaborative Environment
-                </h3>
+                </p>
               </div>
               <div className="grid grid-cols-1 gap-3">
                 <div className="flex items-center justify-center rounded-2xl border border-white bg-white/85 px-3 py-3 text-center shadow-sm">
@@ -1470,9 +1472,9 @@ function BionicSysCard({
           {eyebrow}
         </span>
       </div>
-      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+      <p className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
         {title}
-      </h3>
+      </p>
       {desc ? (
         <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
           {desc}
@@ -1595,9 +1597,9 @@ function FinalCTA() {
             aria-hidden
           />
           <div className="relative max-w-3xl">
-            <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <p className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               Every good investment journey starts with a conversation.
-            </h2>
+            </p>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
               Speak with us about your goals, priorities, and the investing decisions you want to make with greater clarity.
             </p>
