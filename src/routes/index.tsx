@@ -1503,12 +1503,14 @@ const RECOGNITIONS = [
     logo: etbfsiLogo.url,
     alt: "ETBFSI FinNext Awards 2025 recognizing Dreams into Action (DiA) as a leading innovation in wealth planning",
     description: "Honoured DiA as the Most Innovative Wealth Planning Tool.",
+    link: "https://www.finedge.in/blog/financial-planning/wealth-planning-platform-dia-et-bfsi-award",
   },
   {
     name: "Franklin Templeton",
     logo: franklinLogo.url,
     alt: "Franklin Templeton recognition for FinEdge's innovation in investment platform and investor experience",
     description: "Advisor of the Year (2018) Most Innovative Investing Platform (2024)",
+    link: "https://www.linkedin.com/posts/wealthtech-innovation-investing-ugcPost-7272167314202996736-XFSl/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADxHlxUBCduP-n8mSMmzk5o0M5AGfyCUOYM",
   },
   {
     name: "CNBCTV - 2018",
@@ -1521,18 +1523,21 @@ const RECOGNITIONS = [
     logo: iimcLogo.url,
     alt: "IIM Calcutta case study featuring FinEdge's bionic investing model and client-centric investment approach",
     description: "Our bionic investing model was featured as a case study in their curriculum.",
+    link: "https://www.iimcal.ac.in/iimc-case-research-centre-launches-%E2%80%9Cfinedge-bionic-advisory-for-digital-india%E2%80%9D-case-study",
   },
   {
     name: "Great Place to Work - 2023",
     logo: gptwLogo.url,
     alt: "Great Place to Work certification recognizing FinEdge as one of India's trusted workplaces",
     description: "Certified as one of India's most trusted workplaces.",
+    link: "https://www.finedge.in/finedge-great-place-to-work",
   },
   {
     name: "ET Edge - Bharat's Best to a Billion 2026",
     logo: etedgeLogo.url,
     alt: "ET Edge Bharat's Best to a Billion recognition awarded to FinEdge as a high-growth Indian brand",
     description: "Recognised by ET Edge as a high growth brand.",
+    link: "https://www.finedge.in/blog/mutual-funds/et-bharats-best-to-a-billion-finedge-recognition",
   },
 ];
 
@@ -1557,24 +1562,42 @@ function RecognitionsMarquee() {
           }}
         >
           <div className="recognitions-track flex w-max items-stretch gap-4 sm:gap-6 lg:gap-8">
-            {items.map((item, i) => (
-              <div
-                key={`${item.name}-${i}`}
-                className="group flex items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white px-4 sm:px-5 py-3 sm:py-3.5 w-[300px] sm:w-[340px] lg:w-[380px] shrink-0 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_-6px_rgba(20,30,60,0.12)] hover:border-[rgba(20,30,60,0.18)] cursor-pointer"
-              >
-                <div className="flex h-14 w-14 sm:h-16 sm:w-16 lg:h-20 lg:w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 sm:p-2">
-                  <img src={item.logo} alt={item.alt} className="max-h-full max-w-full object-contain rounded-lg" />
-                </div>
-                <div className="flex min-w-0 flex-col justify-center">
-                  <div className="text-sm sm:text-base font-semibold text-[#0B1220] leading-tight whitespace-normal">
-                    {item.name}
+            {items.map((item, i) => {
+              const cardBody = (
+                <>
+                  <div className="flex h-14 w-14 sm:h-16 sm:w-16 lg:h-20 lg:w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 sm:p-2">
+                    <img src={item.logo} alt={item.alt} className="max-h-full max-w-full object-contain rounded-lg" />
                   </div>
-                  <p className="mt-1 text-xs sm:text-[13px] leading-snug text-[#0B1220]/70 break-words line-clamp-2 overflow-hidden">
-                    {item.description}
-                  </p>
+                  <div className="flex min-w-0 flex-col justify-center">
+                    <div className="text-sm sm:text-base font-semibold text-[#0B1220] leading-tight whitespace-normal">
+                      {item.name}
+                    </div>
+                    <p className="mt-1 text-xs sm:text-[13px] leading-snug text-[#0B1220]/70 break-words line-clamp-2 overflow-hidden">
+                      {item.description}
+                    </p>
+                  </div>
+                </>
+              );
+              const cardClasses = "group flex items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[rgba(20,30,60,0.08)] bg-white px-4 sm:px-5 py-3 sm:py-3.5 w-[300px] sm:w-[340px] lg:w-[380px] shrink-0 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_-6px_rgba(20,30,60,0.12)] hover:border-[rgba(20,30,60,0.18)] cursor-pointer";
+              return item.link ? (
+                <a
+                  key={`${item.name}-${i}`}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${cardClasses} no-underline`}
+                >
+                  {cardBody}
+                </a>
+              ) : (
+                <div
+                  key={`${item.name}-${i}`}
+                  className={cardClasses}
+                >
+                  {cardBody}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
