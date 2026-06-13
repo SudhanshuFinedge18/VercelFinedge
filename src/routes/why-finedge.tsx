@@ -165,7 +165,7 @@ function WhyFinEdgeHero() {
         <p
           className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
           style={{
-            animation: "wf-typewriter 4200ms 5200ms steps(48,end) both",
+            animation: "wf-typewriter 4800ms 6800ms steps(48,end) both",
             maxWidth: "100%",
             width: "0",
           }}
@@ -175,7 +175,7 @@ function WhyFinEdgeHero() {
 
         <div
           className="mt-10 flex flex-col items-center gap-2 opacity-0"
-          style={{ animation: "wf-fade-up 900ms 7000ms cubic-bezier(0.22,1,0.36,1) both" }}
+          style={{ animation: "wf-fade-up 900ms 9200ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           <span className="text-[10px] font-medium uppercase tracking-[0.32em] text-foreground/55">
             Scroll
@@ -184,7 +184,7 @@ function WhyFinEdgeHero() {
             href="#finedge-model"
             aria-label="Scroll to FinEdge model"
             className="flex flex-col items-center text-foreground/40 transition-colors hover:text-foreground/80"
-            style={{ animation: "wf-bounce 2200ms 7800ms ease-in-out infinite" }}
+            style={{ animation: "wf-bounce 2200ms 10000ms ease-in-out infinite" }}
           >
             <svg width="22" height="14" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 3l7 6 7-6" />
