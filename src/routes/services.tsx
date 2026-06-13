@@ -3,13 +3,13 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
 import rituAsset from "@/assets/ritu-sirohi-hd.png.asset.json";
+import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
+import serviceIcon33 from "@/assets/service-icon-33.png.asset.json";
+import serviceIcon34 from "@/assets/service-icon-34.png.asset.json";
+import serviceIcon35 from "@/assets/service-icon-35.png.asset.json";
+import serviceIcon36 from "@/assets/service-icon-36.png.asset.json";
+import serviceIcon37 from "@/assets/service-icon-37.png.asset.json";
 import {
-  Target,
-  ClipboardList,
-  Sparkles,
-  LineChart,
-  Repeat,
-  Globe2,
   Compass,
   Flag,
   Hourglass,
@@ -22,6 +22,7 @@ import {
   Banknote,
   type LucideIcon,
 } from "lucide-react";
+
 
 
 export const Route = createFileRoute("/services")({
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/services")({
 type Service = {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconSrc: string;
   tint: "mint" | "lavender" | "sky" | "peach";
 };
 
@@ -56,45 +57,46 @@ const SERVICES: Service[] = [
     title: "Goal Based Investing",
     description:
       "Every rupee anchored to a real-life goal — retirement, education, a home, financial independence.",
-    icon: Target,
+    iconSrc: serviceIcon32.url,
     tint: "mint",
   },
   {
     title: "Customized Investment Plan",
     description:
       "A plan built around your income, risk capacity, time horizon and aspirations — not a model portfolio.",
-    icon: ClipboardList,
+    iconSrc: serviceIcon33.url,
     tint: "lavender",
   },
   {
     title: "Dreams into Action (DiA) Platform",
     description:
       "The technology layer that turns conversations into goal-linked portfolios you can track end-to-end.",
-    icon: Sparkles,
+    iconSrc: serviceIcon34.url,
     tint: "sky",
   },
   {
     title: "Periodic Portfolio Reviews",
     description:
       "Structured reviews that keep your portfolio aligned with your goals, life stage and the market context.",
-    icon: LineChart,
+    iconSrc: serviceIcon35.url,
     tint: "peach",
   },
   {
     title: "Staying Invested Through Cycles",
     description:
       "Behavioural coaching and process discipline that help you stay invested when it matters most.",
-    icon: Repeat,
+    iconSrc: serviceIcon36.url,
     tint: "mint",
   },
   {
     title: "NRI Investing",
     description:
       "Compliant, goal-led investing for NRIs across geographies — handled with the same depth of guidance.",
-    icon: Globe2,
+    iconSrc: serviceIcon37.url,
     tint: "lavender",
   },
 ];
+
 
 const TINT: Record<
   Service["tint"],
@@ -136,7 +138,7 @@ const TINT: Record<
 
 function ServiceCard({ service, index }: { service: Service; index: number }) {
   const tint = TINT[service.tint];
-  const Icon = service.icon;
+  const iconSrc = service.iconSrc;
   return (
     <div
       className="group relative isolate flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:p-7"
@@ -177,7 +179,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           ["--tw-ring-color" as any]: tint.iconRing,
         }}
       >
-        <Icon className="size-5" style={{ color: tint.iconFg }} aria-hidden />
+        <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
       </div>
 
       <div className="flex flex-col gap-2">
