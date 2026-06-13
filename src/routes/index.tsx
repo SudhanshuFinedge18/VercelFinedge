@@ -1906,12 +1906,14 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         >
           {review.body}…
         </p>
-        <button
-          type="button"
+        <a
+          href={review.link}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
         >
           Read more <span aria-hidden>→</span>
-        </button>
+        </a>
       </div>
 
       {/* Author */}
