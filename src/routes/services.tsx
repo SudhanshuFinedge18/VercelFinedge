@@ -15,6 +15,7 @@ import audienceIcon38 from "@/assets/audience-icon-38.png.asset.json";
 import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
 import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
 import goalRetirement from "@/assets/goal-retirement.png.asset.json";
+
 import goalEducation from "@/assets/goal-education.png.asset.json";
 import goalWealth from "@/assets/goal-wealth.png.asset.json";
 import goalEmergency from "@/assets/goal-emergency.png.asset.json";
