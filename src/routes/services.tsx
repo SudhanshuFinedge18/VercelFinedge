@@ -9,6 +9,11 @@ import serviceIcon34 from "@/assets/service-icon-34.png.asset.json";
 import serviceIcon35 from "@/assets/service-icon-35.png.asset.json";
 import serviceIcon36 from "@/assets/service-icon-36.png.asset.json";
 import serviceIcon37 from "@/assets/service-icon-37.png.asset.json";
+import audienceIcon38 from "@/assets/audience-icon-38.png.asset.json";
+import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
+import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
+import audienceIcon41 from "@/assets/audience-icon-41.png.asset.json";
+
 import {
   Compass,
   Flag,
@@ -277,7 +282,7 @@ function ServicesSection() {
 type Audience = {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconSrc: string;
   tint: "mint" | "lavender" | "sky" | "peach";
 };
 
@@ -286,31 +291,32 @@ const AUDIENCES: Audience[] = [
     title: "Investors Seeking Expert Guidance",
     description:
       "For those who value expert insight and a disciplined investing process rather than navigating markets alone or chasing the latest investment trends.",
-    icon: Compass,
+    iconSrc: audienceIcon38.url,
     tint: "mint",
   },
   {
     title: "Investors Planning Important Life Goals",
     description:
       "Individuals investing with purpose — whether for retirement, children's education, financial independence, or other meaningful life milestones.",
-    icon: Flag,
+    iconSrc: audienceIcon39.url,
     tint: "lavender",
   },
   {
     title: "Investors Who Value Long-Term Discipline",
     description:
       "People who understand that wealth creation takes time and believe in staying committed to their investments through market cycles.",
-    icon: Hourglass,
+    iconSrc: audienceIcon40.url,
     tint: "sky",
   },
   {
     title: "Global Indians Investing Back Home",
     description:
       "NRIs who wish to participate in India's growth story while working towards financial goals for themselves or their families in India.",
-    icon: Plane,
+    iconSrc: audienceIcon41.url,
     tint: "peach",
   },
 ];
+
 
 function AudienceCard({
   audience,
@@ -320,7 +326,7 @@ function AudienceCard({
   index: number;
 }) {
   const tint = TINT[audience.tint];
-  const Icon = audience.icon;
+  const iconSrc = audience.iconSrc;
   return (
     <div
       className="group relative isolate flex h-full min-h-[200px] items-start gap-6 overflow-hidden rounded-2xl border border-border bg-white p-7 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_28px_55px_-22px_rgba(20,30,60,0.25)] sm:p-9"
@@ -368,11 +374,13 @@ function AudienceCard({
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px ${tint.iconRing}`,
         }}
       >
-        <Icon
-          className="size-6 sm:size-7"
-          style={{ color: tint.iconFg }}
+        <img
+          src={iconSrc}
+          alt=""
+          className="size-8 object-contain sm:size-10"
           aria-hidden
         />
+
       </div>
     </div>
   );
