@@ -48,7 +48,7 @@ export const Route = createFileRoute("/services")({
 type Service = {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconSrc: string;
   tint: "mint" | "lavender" | "sky" | "peach";
 };
 
@@ -57,45 +57,46 @@ const SERVICES: Service[] = [
     title: "Goal Based Investing",
     description:
       "Every rupee anchored to a real-life goal — retirement, education, a home, financial independence.",
-    icon: Target,
+    iconSrc: serviceIcon32.url,
     tint: "mint",
   },
   {
     title: "Customized Investment Plan",
     description:
       "A plan built around your income, risk capacity, time horizon and aspirations — not a model portfolio.",
-    icon: ClipboardList,
+    iconSrc: serviceIcon33.url,
     tint: "lavender",
   },
   {
     title: "Dreams into Action (DiA) Platform",
     description:
       "The technology layer that turns conversations into goal-linked portfolios you can track end-to-end.",
-    icon: Sparkles,
+    iconSrc: serviceIcon34.url,
     tint: "sky",
   },
   {
     title: "Periodic Portfolio Reviews",
     description:
       "Structured reviews that keep your portfolio aligned with your goals, life stage and the market context.",
-    icon: LineChart,
+    iconSrc: serviceIcon35.url,
     tint: "peach",
   },
   {
     title: "Staying Invested Through Cycles",
     description:
       "Behavioural coaching and process discipline that help you stay invested when it matters most.",
-    icon: Repeat,
+    iconSrc: serviceIcon36.url,
     tint: "mint",
   },
   {
     title: "NRI Investing",
     description:
       "Compliant, goal-led investing for NRIs across geographies — handled with the same depth of guidance.",
-    icon: Globe2,
+    iconSrc: serviceIcon37.url,
     tint: "lavender",
   },
 ];
+
 
 const TINT: Record<
   Service["tint"],
