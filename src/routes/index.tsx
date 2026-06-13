@@ -1,38 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Target,
-  Globe2,
-  Briefcase,
-  Home,
-  UserCheck,
   Users,
-  UserCog,
-  ClipboardCheck,
-  MonitorSmartphone,
-  Linkedin,
-  BadgeCheck,
-  Building2,
-  Sparkles,
-  CalendarCheck,
-  Compass,
-  Flag,
-  Lightbulb,
-  Layers,
-  RefreshCw,
-  Cpu,
-  Trophy,
-  ChevronsDown,
   Brain,
   MessageSquare,
   BarChart3,
-  Send,
-  Link2,
   Handshake,
   Heart,
   ShieldCheck,
+  ChevronsDown,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -41,12 +19,6 @@ import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
 import gptwLogo from "@/assets/awards/gptw.png.asset.json";
-import journeyIcon01 from "@/assets/journey/journey-19.png.asset.json";
-import journeyIcon02 from "@/assets/journey/journey-20.png.asset.json";
-import journeyIcon03 from "@/assets/journey/journey-21-new.png.asset.json";
-import journeyIcon04 from "@/assets/journey/journey-22.png.asset.json";
-import journeyIcon05 from "@/assets/journey/journey-23.png.asset.json";
-import journeyIcon06 from "@/assets/journey/journey-24.png.asset.json";
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 import coreAiBrainIcon from "@/assets/core-ai-brain.png.asset.json";
 import aiAnalyticsIcon from "@/assets/ai-analytics.png";
