@@ -253,19 +253,11 @@ function ServicesSection() {
           />
 
           {/* Heading */}
-          <div className="relative mx-auto max-w-3xl text-center">
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
-              {"\n"}
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+          <div className="relative mx-auto max-w-5xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
               How FinEdge Enables{" "}
               <span className="text-secondary">Goal-Based Investing</span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Six services. One operating model. Human Expertise + AI Intelligence
-              + Technology Infrastructure — working together for long-term
-              investor outcomes.
-            </p>
           </div>
 
           {/* Cards grid */}
