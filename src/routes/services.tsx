@@ -781,11 +781,11 @@ function ServicesHero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24">
+    <section className="relative isolate overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24">
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
             "radial-gradient(ellipse 70% 60% at 15% 10%, color-mix(in oklab, var(--aura-mint) 26%, transparent) 0%, transparent 65%), radial-gradient(ellipse 60% 55% at 90% 20%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 0%, transparent 65%), radial-gradient(ellipse 80% 50% at 50% 100%, color-mix(in oklab, var(--aura-sky) 18%, transparent) 0%, transparent 70%)",
@@ -795,8 +795,8 @@ function ServicesHero() {
       {/* Revolving radar — visible but tasteful, behind content */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[46%] -z-10 -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
-        style={{ width: "min(960px, 95vw)", aspectRatio: "1 / 1" }}
+        className="pointer-events-none absolute left-1/2 top-[46%] z-[1] -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
+        style={{ width: "min(1040px, 98vw)", aspectRatio: "1 / 1", opacity: 0.72 }}
       >
         <style>{`
           @keyframes radar-spin { to { transform: rotate(360deg); } }
@@ -804,14 +804,14 @@ function ServicesHero() {
           @keyframes radar-pulse-ring-2 { 0% { transform: scale(0.55); opacity: 0.55; } 100% { transform: scale(1.02); opacity: 0; } }
         `}</style>
         {/* Concentric rings — stronger so they read on light bg */}
-        <div className="absolute inset-0 rounded-full border-2 border-secondary/15" />
-        <div className="absolute inset-[14%] rounded-full border-2 border-secondary/15" />
-        <div className="absolute inset-[28%] rounded-full border border-secondary/15" />
-        <div className="absolute inset-[44%] rounded-full border border-secondary/15" />
-        <div className="absolute inset-[60%] rounded-full border border-secondary/20" />
+        <div className="absolute inset-0 rounded-full border-2 border-secondary/25" />
+        <div className="absolute inset-[14%] rounded-full border-2 border-secondary/20" />
+        <div className="absolute inset-[28%] rounded-full border border-secondary/20" />
+        <div className="absolute inset-[44%] rounded-full border border-secondary/20" />
+        <div className="absolute inset-[60%] rounded-full border border-secondary/25" />
         {/* Cross hairs */}
-        <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-secondary/15" />
-        <div className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-secondary/15" />
+        <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-secondary/20" />
+        <div className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-secondary/20" />
         {/* Pulse rings */}
         <div
           className="absolute inset-0 rounded-full border-2 border-[color-mix(in_oklab,var(--aura-mint)_85%,transparent)]"
@@ -832,7 +832,7 @@ function ServicesHero() {
             maskImage:
               "radial-gradient(circle at center, black 0%, black 62%, transparent 75%)",
             animation: "radar-spin 7s linear infinite",
-            opacity: 0.85,
+            opacity: 0.95,
           }}
         />
         {/* Blip dots on the grid */}
@@ -846,7 +846,7 @@ function ServicesHero() {
 
 
 
-      <div className="relative mx-auto max-w-4xl text-center">
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
         <p
           className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary opacity-0"
           style={{ animation: "service-card-in 900ms 100ms cubic-bezier(0.22,1,0.36,1) both" }}
