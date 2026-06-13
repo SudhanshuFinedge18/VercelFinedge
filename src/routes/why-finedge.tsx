@@ -11,13 +11,13 @@ export const Route = createFileRoute("/why-finedge")({
       {
         name: "description",
         content:
-          "Wealth management has always been built around trade-offs. At FinEdge, we don't believe investors should have to choose between client-first values, scale, technology, and personalisation.",
+          "Wealth management has always been built around trade-offs. At FinEdge, we believe investors should not have to choose between client-first values, scale, technology, and personalisation.",
       },
       { property: "og:title", content: "Why FinEdge — A Human + AI + Technology Investing Ecosystem" },
       {
         property: "og:description",
         content:
-          "Wealth management has always been built around trade-offs. We don't believe investors should have to choose.",
+          "Wealth management has always been built around trade-offs. We believe investors should not have to choose.",
       },
     ],
   }),
@@ -152,7 +152,7 @@ function WhyFinEdgeHero() {
               style={{
                 borderColor: card.border,
                 background: card.bg,
-                animation: `wf-card-in 1100ms ${2200 + i * 350}ms cubic-bezier(0.22,1,0.36,1) both`,
+                animation: `wf-card-in 1100ms ${2200 + i * 600}ms cubic-bezier(0.22,1,0.36,1) both`,
               }}
             >
               <p className="text-[0.85rem] leading-snug text-foreground/85 sm:text-[0.9rem]">
@@ -165,13 +165,12 @@ function WhyFinEdgeHero() {
         <p
           className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
           style={{
-            animation: "wf-typewriter 2600ms 4200ms steps(48,end) both, wf-caret 900ms 4200ms steps(1) 7",
-            borderRight: "2px solid currentColor",
+            animation: "wf-typewriter 4200ms 5200ms steps(48,end) both",
             maxWidth: "100%",
             width: "0",
           }}
         >
-          We don't believe investors should have to choose.
+          We believe investors should not have to choose.
         </p>
 
         <div
