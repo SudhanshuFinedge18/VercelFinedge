@@ -398,7 +398,7 @@ function WhoShouldInvestSection() {
 
       <div className="mx-auto max-w-7xl">
         <div
-          className="relative overflow-hidden rounded-[28px] border border-border bg-white/70 px-5 py-12 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+          className="relative overflow-hidden rounded-[28px] border border-border bg-white px-5 py-12 sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
           style={{
             boxShadow:
               "0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 80px -40px rgba(20,30,60,0.25), 0 8px 30px -18px rgba(20,30,60,0.18)",
@@ -507,7 +507,7 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
   const Icon = goal.icon;
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white/80 p-6 shadow-[0_1px_0_rgba(255,255,255,0.6),0_12px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_24px_50px_-20px_rgba(20,30,60,0.28)] sm:p-7"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(255,255,255,0.6),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_24px_50px_-20px_rgba(20,30,60,0.28)] sm:p-7"
       style={{
         animation: `service-card-in 700ms ${index * 70}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
@@ -561,7 +561,7 @@ function GoalsSection() {
       />
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             Goals
           </span>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -618,7 +618,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
   const tint = TINT[t.accent];
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.6),0_18px_40px_-22px_rgba(20,30,60,0.22)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_30px_60px_-22px_rgba(20,30,60,0.30)]"
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_0_rgba(255,255,255,0.6),0_18px_40px_-22px_rgba(20,30,60,0.22)] transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_30px_60px_-22px_rgba(20,30,60,0.30)]"
       style={{
         animation: `service-card-in 700ms ${index * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
@@ -632,7 +632,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {/* badge */}
-        <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground/80 backdrop-blur">
+        <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground/80">
           <span
             className="h-1.5 w-1.5 rounded-full"
             style={{ background: tint.iconFg }}
@@ -644,7 +644,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
         <button
           type="button"
           aria-label={`Play ${t.name}'s story`}
-          className="absolute bottom-5 right-5 z-10 grid h-14 w-14 place-items-center rounded-full border border-white/70 bg-white/90 text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.45)] backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
+          className="absolute bottom-5 right-5 z-10 grid h-14 w-14 place-items-center rounded-full border border-border bg-white text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M8 5v14l11-7z" />
@@ -680,7 +680,7 @@ function TestimonialsSection() {
       />
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             Client Stories
           </span>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
