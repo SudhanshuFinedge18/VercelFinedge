@@ -12,6 +12,12 @@ import {
   Flag,
   Hourglass,
   Plane,
+  Sailboat,
+  GraduationCap,
+  TrendingUp,
+  LifeBuoy,
+  Home,
+  Banknote,
   type LucideIcon,
 } from "lucide-react";
 
