@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FivePsFramework } from "@/components/five-ps-framework";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/why-finedge")({
