@@ -781,7 +781,7 @@ function ServicesHero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24">
+    <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24" style={{ isolation: "isolate" }}>
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
       <div
         aria-hidden
