@@ -154,8 +154,12 @@ function Hero() {
       <HeroAura />
       <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pt-16 lg:pb-14 lg:pt-20">
         <h1 className="max-w-5xl text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.8rem]">
-          Investing powered by{" "}
-          <RotatingWords />
+          <span aria-hidden="true">
+            Investing powered by <RotatingWords />
+          </span>
+          <span className="sr-only">
+            Investing powered by human expertise, technology and artificial intelligence
+          </span>
         </h1>
 
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
