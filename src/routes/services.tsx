@@ -862,7 +862,7 @@ function ServicesHero() {
           <span className="text-secondary">Services</span>
         </h1>
         <p
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg opacity-0"
+          className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg opacity-0"
           style={{ animation: "service-card-in 1000ms 450ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           At FinEdge, investing is centered around your life goals retirement, education, or major milestones like buying a home. With personalized planning, regular portfolio reviews, and expert guidance, we help you stay disciplined through market cycles, supported by our DiA platform.
