@@ -1472,9 +1472,9 @@ function BionicSysCard({
           {eyebrow}
         </span>
       </div>
-      <h3 className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
+      <p className="mt-3 font-display text-[1.15rem] font-semibold leading-tight tracking-tight text-[#0B1220]">
         {title}
-      </h3>
+      </p>
       {desc ? (
         <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
           {desc}
