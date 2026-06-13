@@ -264,14 +264,195 @@ function ServicesSection() {
   );
 }
 
+type Audience = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  tint: "mint" | "lavender" | "sky" | "peach";
+};
+
+const AUDIENCES: Audience[] = [
+  {
+    title: "Investors Seeking Expert Guidance",
+    description:
+      "For those who value expert insight and a disciplined investing process rather than navigating markets alone or chasing the latest investment trends.",
+    icon: Compass,
+    tint: "mint",
+  },
+  {
+    title: "Investors Planning Important Life Goals",
+    description:
+      "Individuals investing with purpose — whether for retirement, children's education, financial independence, or other meaningful life milestones.",
+    icon: Flag,
+    tint: "lavender",
+  },
+  {
+    title: "Investors Who Value Long-Term Discipline",
+    description:
+      "People who understand that wealth creation takes time and believe in staying committed to their investments through market cycles.",
+    icon: Hourglass,
+    tint: "sky",
+  },
+  {
+    title: "Global Indians Investing Back Home",
+    description:
+      "NRIs who wish to participate in India's growth story while working towards financial goals for themselves or their families in India.",
+    icon: Plane,
+    tint: "peach",
+  },
+];
+
+function AudienceCard({
+  audience,
+  index,
+}: {
+  audience: Audience;
+  index: number;
+}) {
+  const tint = TINT[audience.tint];
+  const Icon = audience.icon;
+  return (
+    <div
+      className="group relative isolate flex h-full min-h-[200px] items-start gap-6 overflow-hidden rounded-2xl border border-border bg-white p-7 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_28px_55px_-22px_rgba(20,30,60,0.25)] sm:p-9"
+      style={{
+        animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
+          index * 90
+        }ms both`,
+      }}
+    >
+      {/* Tinted hover wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.wash }}
+      />
+      {/* Corner glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.glow }}
+      />
+      {/* Top hairline accent */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-7 top-0 h-px origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
+        }}
+      />
+
+      {/* Soft watermark number, bottom-right */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-1 right-4 select-none font-display text-[7rem] font-semibold leading-none tracking-tight text-foreground/[0.045] sm:text-[8.5rem]"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          {audience.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+          {audience.description}
+        </p>
+      </div>
+
+      <div
+        className="grid h-14 w-14 shrink-0 place-items-center rounded-xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 sm:h-16 sm:w-16"
+        style={{
+          background: tint.iconBg,
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px ${tint.iconRing}`,
+        }}
+      >
+        <Icon
+          className="size-6 sm:size-7"
+          style={{ color: tint.iconFg }}
+          aria-hidden
+        />
+      </div>
+    </div>
+  );
+}
+
+function WhoShouldInvestSection() {
+  return (
+    <section className="relative overflow-hidden px-4 pb-24 sm:px-6 sm:pb-32 lg:px-8">
+      {/* Soft ambient background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 10% 0%, color-mix(in oklab, var(--aura-sky) 22%, transparent) 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 100% 100%, color-mix(in oklab, var(--aura-peach) 22%, transparent) 0%, transparent 60%)",
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl">
+        <div
+          className="relative overflow-hidden rounded-[28px] border border-border bg-white/70 px-5 py-12 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+          style={{
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 80px -40px rgba(20,30,60,0.25), 0 8px 30px -18px rgba(20,30,60,0.18)",
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 100%)",
+          }}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-32 -bottom-32 h-80 w-80 rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in oklab, var(--aura-sky) 60%, transparent) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in oklab, var(--aura-peach) 60%, transparent) 0%, transparent 70%)",
+            }}
+          />
+
+          {/* Heading */}
+          <div className="relative mx-auto max-w-3xl text-center">
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
+              Who it's for
+            </p>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+              Who Should{" "}
+              <span className="italic text-secondary">Invest with Us</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Investors who want guidance, process and long-term discipline —
+              not a faster way to chase the next trend.
+            </p>
+          </div>
+
+          {/* 2x2 grid of large horizontal cards */}
+          <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 lg:grid-cols-2">
+            {AUDIENCES.map((a, i) => (
+              <AudienceCard key={a.title} audience={a} index={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
         <ServicesSection />
+        <WhoShouldInvestSection />
       </main>
       <SiteFooter />
     </div>
   );
+}
+
 }
