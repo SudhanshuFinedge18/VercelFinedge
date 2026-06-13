@@ -794,12 +794,10 @@ function BionicAIModelSection() {
                     <Icon className="trust-strip-icon h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 leading-tight">
-                    <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
-                      {item.label}
-                    </p>
-                    <p className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
-                      {item.label2}
-                    </p>
+                    <h3 className="font-display text-[15px] font-semibold tracking-tight text-[#0B1220] sm:text-base">
+                      <span className="block">{item.label}</span>
+                      <span className="block">{item.label2}</span>
+                    </h3>
                   </div>
                 </div>
               );
