@@ -399,7 +399,7 @@ function AudienceCard({
 
 function WhoShouldInvestSection() {
   return (
-    <section className="relative overflow-hidden px-4 pb-24 sm:px-6 sm:pb-32 lg:px-8">
+    <section className="relative overflow-hidden px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
       {/* Soft ambient background */}
       <div
         aria-hidden
@@ -565,7 +565,7 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
 
 function GoalsSection() {
   return (
-    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-28 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
