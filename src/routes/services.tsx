@@ -12,6 +12,12 @@ import {
   Flag,
   Hourglass,
   Plane,
+  Sailboat,
+  GraduationCap,
+  TrendingUp,
+  LifeBuoy,
+  Home,
+  Banknote,
   type LucideIcon,
 } from "lucide-react";
 
@@ -442,6 +448,140 @@ function WhoShouldInvestSection() {
   );
 }
 
+type Goal = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  tint: keyof typeof TINT;
+};
+
+const GOALS: Goal[] = [
+  {
+    title: "Retirement Planning",
+    description:
+      "Build a corpus that funds the life you want — long after the paycheques stop.",
+    icon: Sailboat,
+    tint: "mint",
+  },
+  {
+    title: "Child's Education Planning",
+    description:
+      "Plan ahead for school, college and beyond — without compromising other goals.",
+    icon: GraduationCap,
+    tint: "lavender",
+  },
+  {
+    title: "Wealth Creation",
+    description:
+      "Compound steadily over decades through a disciplined, process-led approach.",
+    icon: TrendingUp,
+    tint: "sky",
+  },
+  {
+    title: "Building an Emergency Fund",
+    description:
+      "Create a safety net that protects your long-term plan from short-term shocks.",
+    icon: LifeBuoy,
+    tint: "peach",
+  },
+  {
+    title: "Home Purchase",
+    description:
+      "Plan the down payment and timing so a home doesn't derail other priorities.",
+    icon: Home,
+    tint: "mint",
+  },
+  {
+    title: "Loan Repayment",
+    description:
+      "Pay down debt with a structured plan that balances liquidity and growth.",
+    icon: Banknote,
+    tint: "lavender",
+  },
+];
+
+function GoalCard({ goal, index }: { goal: Goal; index: number }) {
+  const tint = TINT[goal.tint];
+  const Icon = goal.icon;
+  return (
+    <article
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white/80 p-6 shadow-[0_1px_0_rgba(255,255,255,0.6),0_12px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_24px_50px_-20px_rgba(20,30,60,0.28)] sm:p-7"
+      style={{
+        animation: `service-card-in 700ms ${index * 70}ms cubic-bezier(0.22,1,0.36,1) both`,
+      }}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.wash }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-70"
+        style={{ background: tint.glow }}
+        aria-hidden
+      />
+      <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent" aria-hidden />
+
+      <div className="relative flex flex-col items-start gap-5">
+        <div
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 transition-transform duration-500 group-hover:scale-110"
+          style={{
+            background: tint.iconBg,
+            boxShadow: `inset 0 0 0 1px ${tint.iconRing}`,
+            color: tint.iconFg,
+          }}
+        >
+          <Icon className="h-5 w-5" strokeWidth={1.6} />
+        </div>
+        <div>
+          <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+            {goal.title}
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {goal.description}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function GoalsSection() {
+  return (
+    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(60% 50% at 80% 10%, rgba(127,209,185,0.10), transparent 60%), radial-gradient(55% 45% at 10% 90%, rgba(200,211,240,0.14), transparent 60%)",
+        }}
+      />
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+            Goals
+          </span>
+          <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            The Goals We Help You <em className="font-serif italic text-foreground/90">Plan and Invest For</em>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Every plan is built around the milestones that matter to you — not a generic portfolio template.
+          </p>
+        </div>
+
+        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {GOALS.map((g, i) => (
+            <GoalCard key={g.title} goal={g} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -449,6 +589,7 @@ function ServicesPage() {
       <main>
         <ServicesSection />
         <WhoShouldInvestSection />
+        <GoalsSection />
       </main>
       <SiteFooter />
     </div>
