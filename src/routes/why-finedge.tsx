@@ -80,59 +80,63 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Outer ambient halo */}
+      {/* Outer ambient halo — wide soft wash */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "120%",
-          transform: `translateY(14%) scale(${scale})`,
+          height: "140%",
+          transform: `translateY(28%) scale(${scale})`,
           transformOrigin: "50% 100%",
-          opacity: opacity * 0.9,
+          opacity: opacity * 0.85,
           transition: "transform 250ms ease-out, opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 75% 70% at 50% 105%, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.35) 25%, rgba(191,227,219,0.22) 48%, rgba(250,251,252,0) 72%)",
-          filter: "blur(8px)",
+            "radial-gradient(ellipse 90% 80% at 50% 140%, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.40) 22%, rgba(191,227,219,0.28) 42%, rgba(250,251,252,0) 65%)",
+          filter: "blur(10px)",
         }}
       />
-      {/* Bright inner dome core */}
+      {/* U-shaped arc: bright rim curving along the bottom, opening upward */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "100%",
-          transform: `translateY(20%) scale(${0.9 + progress * 0.2})`,
+          height: "150%",
+          transform: `translateY(32%) scale(${0.95 + progress * 0.12})`,
           transformOrigin: "50% 100%",
-          opacity: 0.75 + progress * 0.25,
+          opacity: 0.7 + progress * 0.3,
           transition: "transform 250ms ease-out, opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 42% 48% at 50% 100%, rgba(167,224,206,0.85) 0%, rgba(167,224,206,0.55) 18%, rgba(200,211,240,0.35) 40%, rgba(212,200,236,0.18) 60%, rgba(250,251,252,0) 78%)",
+            "radial-gradient(ellipse 70% 70% at 50% 130%, transparent 0%, transparent 52%, rgba(167,224,206,0.55) 58%, rgba(212,200,236,0.70) 62%, rgba(255,255,255,0.90) 65%, rgba(200,211,240,0.55) 68%, rgba(167,224,206,0.30) 72%, transparent 80%)",
           filter: "blur(2px)",
         }}
       />
-      {/* Arc rim highlight — defines the dome edge like the reference */}
+      {/* Thin crisp highlight along the U curve */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "100%",
-          transform: `translateY(18%) scale(${0.92 + progress * 0.16})`,
+          height: "150%",
+          transform: `translateY(32%) scale(${0.95 + progress * 0.12})`,
           transformOrigin: "50% 100%",
-          opacity: 0.6 + progress * 0.3,
+          opacity: 0.55 + progress * 0.35,
           transition: "transform 250ms ease-out, opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 50% 55% at 50% 100%, transparent 0%, transparent 58%, rgba(255,255,255,0.85) 62%, rgba(255,255,255,0.35) 64%, transparent 68%)",
+            "radial-gradient(ellipse 70% 70% at 50% 130%, transparent 0%, transparent 62%, rgba(255,255,255,0.95) 64%, transparent 67%)",
           mixBlendMode: "screen",
-          filter: "blur(1px)",
+          filter: "blur(0.5px)",
         }}
       />
-      {/* Floor wash to ground the dome */}
+      {/* Inner valley shadow to deepen the U */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-24"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
+          height: "140%",
+          transform: `translateY(34%) scale(${0.95 + progress * 0.1})`,
+          transformOrigin: "50% 100%",
+          opacity: 0.5,
           background:
-            "linear-gradient(to top, rgba(167,224,206,0.30) 0%, rgba(167,224,206,0) 100%)",
+            "radial-gradient(ellipse 55% 55% at 50% 135%, rgba(220,225,240,0.45) 0%, rgba(220,225,240,0.20) 35%, transparent 60%)",
         }}
       />
       {/* Top fade to white */}
