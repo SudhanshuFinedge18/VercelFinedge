@@ -1,83 +1,102 @@
 ## Goal
 
-`src/routes/index.tsx` is 5,267 lines but `HomePage` only renders 10 sections. The file still carries old layout experiments, hidden bionic-stage variants, unused outcome visuals, and an alternate `OperatingModel` fold — all dead code in the rendered HTML. Strip the file down to what's actually shipped, and tighten heading semantics.
+Align the homepage's semantic heading structure in `src/routes/index.tsx` with the spec: exactly one `<h1>`, the six listed `<h2>`s in order, and `<h3>`s reserved for the seven listed card titles only. No visual changes — only the HTML tag changes (classes/styling/animation preserved).
 
-## Sections to keep (the live homepage)
-
-These are the only components reachable from `HomePage` (lines 127–169):
+## Current state (from audit)
 
 ```text
-HomePage
-├── Hero                 → AnimatedCounter, RotatingWords, HeroAura, ROTATING_WORDS
-├── ProblemSection
-├── BionicAIModelSection → BionicAICore, BionicIntelCard, BionicSysCard
-├── ProofIntroSection
-├── RecognitionsMarquee  → RECOGNITIONS
-├── GoogleReviewsSection → ReviewsCarousel, ReviewCard, GOOGLE_REVIEWS
-├── IndustryLeadersSection → INDUSTRY_LEADERS
-├── FeaturedInStrip      → FEATURED_IN
-├── TrustCredentialsSection
-└── FinalCTA
+h1  line 156   Hero ("Investing powered by <RotatingWords />")
+h2  line 224   Featured In                                             ✓ keep
+h2  line 699   How Our Bionic Model Helps You Create a Better Portfolio ✓ keep
+h2  line 1525  Awards Won by Our Bionic Investment Platform             ✓ keep
+h2  line 1598  Every good investment journey starts with a conversation ✗ NOT in spec → demote
+h2  line 1819  Google Reviews from Our Clients                          ✓ keep
+h2  line 2163  AMC CEOs Take on FinEdge                                 ✓ keep
+h2  line 2384  Regulatory Information                                   ✓ keep
+
+h3  line 860   "Shared Collaborative Environment" (Bionic diagram hub)  ✗ demote
+h3  line 944   "Shared Collaborative Environment" (mobile variant)      ✗ demote
+h3  line 1388  BionicIntelCard title (Analytics / Relationship / Conv.) ✓ keep
+h3  line 1473  Industry leader quote card title (CEO names)             ✗ demote
 ```
 
-Everything else in the file is unreferenced from `HomePage` and gets removed.
+The four trust-strip items (Your Interest First / Zero Sales Targets / Conflict Free / Collaborative Digital Environment) at lines 775–779 are currently plain `<span>`s inside a div — they need to be promoted to `<h3>`.
 
-## Code to delete
+## Edits
 
-All the following are defined but never reached from `HomePage` (verified by grep — each is used only by other unused functions or not at all):
+### 1. Hero H1 (line 156)
 
-| Lines | Symbol(s) |
-|---|---|
-| 615–771 | `Reveal`, `BIONIC_LAYERS`, `BIONIC_OUTCOMES`, `BionicIcon`, `OutcomeIcon` |
-| 773–1221 | `BionicCore`, `BionicModuleCard`, `EcosystemBackground`, `OrbitalCore` |
-| 2120–2276 | `BionicPillarCard`, `BionicRelationshipCard`, `BionicPlatformCard` |
-| 2277–2767 | `OperatingModel`, `ValuePropositionStrip` (stop before `RECOGNITIONS` at 2768) |
-| 2849–2981 | `BionicCard`, `BionicCoreOrb` |
-| 2982–4343 | `BionicCenter`, `humanColor`/`structuredColor`/`intelColor`, `OutcomeFoundation`, `BionicStage`, `StageStep`, `StageLabel`, `StageNode`, `CoreOrb`, `BionicPanel`, `shadeColor`, `OUTCOME_ACCENTS`, `OutcomePillars`, `OutcomeCard`, `OutcomeVisualConcentric`, `OutcomeVisualMesh`, `OutcomeVisualHorizon`, `WhoFor`, `ProofTrust`, `FromTheDesk` (stop before `FinalCTA` at 4344) |
-| 4398–4425 | `SectionLead` (only consumed by the three deleted "Trust/WhoFor/FromTheDesk" sections) |
+Spec H1: **"Investing powered by human expertise, technology and artificial intelligence"**
 
-After deletion the file should shrink from ~5,267 lines to roughly ~3,000 lines, with no orphan headings/H2s/H3s sitting in unused JSX trees.
+Keep the `<RotatingWords />` visual animation (per earlier user instruction "this should be in animation"), but make the H1's accessible name match the canonical full phrase by wrapping the rotator visually and adding an `sr-only` span with the full text. Result:
 
-## Imports + types cleanup
+```tsx
+<h1 className="...">
+  <span aria-hidden="true">Investing powered by <RotatingWords /></span>
+  <span className="sr-only">
+    Investing powered by human expertise, technology and artificial intelligence
+  </span>
+</h1>
+```
 
-After removing the blocks above:
-- Walk the import list at the top of the file and remove any icon / asset / type / hook imports that are now unreferenced (e.g. icons only used inside `OperatingModel` or `BionicStage`, asset JSONs only consumed by removed visuals). Use a grep for each import to verify zero remaining uses before removing.
-- Remove any type aliases (e.g. `OutcomeAccent`, `LeaderQuote` is still used — keep it) that only the deleted code references.
-- Keep the four assets imported at lines 4479–4482 (used by `GOOGLE_REVIEWS`).
+This keeps the animation on screen, gives the H1 a stable, complete heading for SEO / screen readers / AI crawlers, and matches the spec exactly.
 
-## Heading hierarchy fix
+### 2. Demote FinalCTA heading (line 1598)
 
-After deletion the rendered DOM has exactly one `<h1>` (Hero, line 184). Audit the surviving section headings and make this adjustment:
+`"Every good investment journey starts with a conversation."` → change `<h2>` to `<p>` (or `<div role="text">`) with identical classes. No visual change.
 
-- **`RecognitionsMarquee`** (line 2807): currently `<h3>` but it's the only heading of its section. Promote to `<h2>` so each visible section has a top-level `<h2>`. Keep all classes/styling identical.
+### 3. Promote trust-strip labels to H3 (lines 775–810 area)
 
-Other visible sections already have correct `<h2>` section heads (`FeaturedInStrip`, `BionicAIModelSection`, `GoogleReviewsSection`, `IndustryLeadersSection`, `TrustCredentialsSection`, `FinalCTA`) and properly nested `<h3>` sub-items. `ProofIntroSection` is intentionally a transitional paragraph between folds (no heading) — leave as-is.
+Inside the `.trust-strip-item` block, the visible label currently lives in two `<span>`s ("Your Interest" / "First", etc.). Wrap the label pair in an `<h3 className="...">` (move the existing label classes onto the h3, keep visual layout). Result per item:
 
-Final hierarchy after cleanup:
+```tsx
+<h3 className="<existing label classes>">
+  {item.label}<br />{item.label2}
+</h3>
+```
+
+Effective H3 text values: "Your Interest First", "Zero Sales Targets", "Conflict Free", "Collaborative Digital Environment" — matches spec.
+
+### 4. Demote stray H3s
+
+- Lines 860 & 944 ("Shared Collaborative Environment" inside the Bionic diagram center): `<h3>` → `<p>` with identical classes.
+- Line 1473 (IndustryLeaders quote card leader name): `<h3>` → `<p>` (or `<div>`) with identical classes. Leader names are people inside a quote card, not section headings.
+
+### 5. No other changes
+
+- All H2 wording, styling, animation, and ordering is left untouched.
+- BionicIntelCard H3 at line 1388 stays exactly as is (renders the three intel-card titles).
+- No CSS changes, no copy changes outside the H1 sr-only fallback, no layout changes.
+
+## Final hierarchy after edit
 
 ```text
-h1  Hero headline
-  h2  FeaturedInStrip
-  h2  BionicAIModelSection
-    h3  hub roles (Client / Investment Manager)
-    h3  intelligence-card titles
-  h2  RecognitionsMarquee  ← promoted from h3
-  h2  GoogleReviewsSection
-  h2  IndustryLeadersSection
-  h2  FeaturedInStrip metrics  (already h2)
-  h2  TrustCredentialsSection
-  h2  FinalCTA
+h1  Investing powered by human expertise, technology and artificial intelligence
+  h2  How Our Bionic Model Helps You Create a Better Portfolio
+        h3  Analytics & Predictive Intelligence
+        h3  Relationship Intelligence
+        h3  Conversation & Behaviour AI
+        h3  Your Interest First
+        h3  Zero Sales Targets
+        h3  Conflict Free
+        h3  Collaborative Digital Environment
+  h2  Google Reviews from Our Clients
+  h2  AMC CEOs Take on FinEdge
+  h2  Awards Won by Our Bionic Investment Platform
+  h2  Featured In
+  h2  Regulatory Information
 ```
 
-## Out of scope
-
-- No copy, color, animation, or layout changes to the surviving sections.
-- No changes to `HomePage`'s render order or the `bionicReady` gate.
-- No edits to other route files, shared components, or styles.
+(Note: the actual render order on the page is Hero → Problem → Bionic AI Model → Proof intro → Recognitions → Google Reviews → Industry Leaders → Featured In → Trust Credentials → Final CTA. The spec's H2 list is a set, not an order — render order is unchanged.)
 
 ## Verification
 
-After the edit, confirm:
-1. `rg -n "<h1" src/routes/index.tsx` returns exactly one match (line in `Hero`).
-2. `rg -n "^function " src/routes/index.tsx` lists only the functions in the "Sections to keep" tree above (plus their leaf helpers).
-3. The preview at `/` renders identically — Hero, Problem, Bionic AI Model, Proof intro, Recognitions marquee, Google reviews, Industry leaders, Featured-in metrics, Trust credentials, Final CTA — with no console errors.
+1. `rg -n "<h1" src/routes/index.tsx` → exactly 1 match (Hero).
+2. `rg -n "<h2" src/routes/index.tsx` → exactly 6 matches, text matching the spec list.
+3. `rg -n "<h3" src/routes/index.tsx` → exactly 7 matches (3 BionicIntelCard via the single literal at 1388 + 4 trust-strip items); confirm each rendered title is one of the seven spec labels.
+4. Visual diff against current preview: no pixel-level changes expected.
+
+## Out of scope
+
+- Copy edits, layout changes, animation changes, color/style changes.
+- Any change to render order, component structure, or other route files.
