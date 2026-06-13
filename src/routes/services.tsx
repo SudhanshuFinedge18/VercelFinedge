@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import yasserAsset from "@/assets/yasser-khan.png.asset.json";
+import rituAsset from "@/assets/ritu-sirohi.png.asset.json";
 import {
   Target,
   ClipboardList,
@@ -587,7 +589,7 @@ type Testimonial = {
   title: string;
   description: string;
   badge: string;
-  gradient: string;
+  image: string;
   accent: keyof typeof TINT;
 };
 
@@ -598,8 +600,7 @@ const TESTIMONIALS: Testimonial[] = [
     description:
       "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalised, goal-based process and disciplined portfolio management.",
     badge: "NRI Investing",
-    gradient:
-      "linear-gradient(135deg, rgba(127,209,185,0.55) 0%, rgba(200,211,240,0.45) 50%, rgba(191,227,219,0.55) 100%)",
+    image: yasserAsset.url,
     accent: "mint",
   },
   {
@@ -608,8 +609,7 @@ const TESTIMONIALS: Testimonial[] = [
     description:
       "Ritu shares how FinEdge's customised guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
     badge: "Defence Families",
-    gradient:
-      "linear-gradient(135deg, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.50) 50%, rgba(127,209,185,0.45) 100%)",
+    image: rituAsset.url,
     accent: "lavender",
   },
 ];
@@ -624,21 +624,15 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       }}
     >
       {/* Thumbnail */}
-      <div
-        className="relative aspect-[16/10] w-full overflow-hidden"
-        style={{ background: t.gradient }}
-      >
-        {/* soft radial highlight */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 60% at 20% 10%, rgba(255,255,255,0.55), transparent 60%), radial-gradient(80% 80% at 80% 100%, rgba(255,255,255,0.25), transparent 70%)",
-          }}
-          aria-hidden
+      <div className="relative aspect-square w-full overflow-hidden bg-foreground/5">
+        <img
+          src={t.image}
+          alt={`${t.name} – ${t.title}`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {/* badge */}
-        <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground/80 backdrop-blur">
+        <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground/80 backdrop-blur">
           <span
             className="h-1.5 w-1.5 rounded-full"
             style={{ background: tint.iconFg }}
@@ -646,26 +640,18 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
           />
           {t.badge}
         </div>
-        {/* Client Story label */}
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] font-medium uppercase tracking-[0.32em] text-foreground/70">
-            Client Story
-          </span>
-          <span className="mt-2 font-serif text-3xl italic text-foreground/85 sm:text-4xl">
-            {t.name}
-          </span>
-        </div>
         {/* Play button */}
         <button
           type="button"
           aria-label={`Play ${t.name}'s story`}
-          className="absolute bottom-5 right-5 z-10 grid h-14 w-14 place-items-center rounded-full border border-white/70 bg-white/85 text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.45)] backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
+          className="absolute bottom-5 right-5 z-10 grid h-14 w-14 place-items-center rounded-full border border-white/70 bg-white/90 text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.45)] backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M8 5v14l11-7z" />
           </svg>
         </button>
       </div>
+
 
       {/* Body */}
       <div className="relative flex flex-1 flex-col gap-3 p-6 sm:p-7">
