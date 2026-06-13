@@ -15,6 +15,15 @@ import audienceIcon38 from "@/assets/audience-icon-38.png.asset.json";
 import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
 import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
 import audienceIcon41 from "@/assets/audience-icon-41.png.asset.json";
+import goalRetirement from "@/assets/goal-retirement.png.asset.json";
+
+
+import goalEducation from "@/assets/goal-education.png.asset.json";
+import goalWealth from "@/assets/goal-wealth.png.asset.json";
+import goalEmergency from "@/assets/goal-emergency.png.asset.json";
+import goalHome from "@/assets/goal-home.png.asset.json";
+import goalLoan from "@/assets/goal-loan.png.asset.json";
+
 
 import {
   Compass,
@@ -458,7 +467,7 @@ function WhoShouldInvestSection() {
 type Goal = {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconSrc: string;
   tint: keyof typeof TINT;
 };
 
@@ -467,49 +476,50 @@ const GOALS: Goal[] = [
     title: "Retirement Planning",
     description:
       "Build a corpus that funds the life you want — long after the paycheques stop.",
-    icon: Sailboat,
+    iconSrc: goalRetirement.url,
     tint: "mint",
   },
   {
     title: "Child's Education Planning",
     description:
       "Plan ahead for school, college and beyond — without compromising other goals.",
-    icon: GraduationCap,
+    iconSrc: goalEducation.url,
     tint: "lavender",
   },
   {
     title: "Wealth Creation",
     description:
       "Compound steadily over decades through a disciplined, process-led approach.",
-    icon: TrendingUp,
+    iconSrc: goalWealth.url,
     tint: "sky",
   },
   {
     title: "Building an Emergency Fund",
     description:
       "Create a safety net that protects your long-term plan from short-term shocks.",
-    icon: LifeBuoy,
+    iconSrc: goalEmergency.url,
     tint: "peach",
   },
   {
     title: "Home Purchase",
     description:
       "Plan the down payment and timing so a home doesn't derail other priorities.",
-    icon: Home,
+    iconSrc: goalHome.url,
     tint: "mint",
   },
   {
     title: "Loan Repayment",
     description:
       "Pay down debt with a structured plan that balances liquidity and growth.",
-    icon: Banknote,
+    iconSrc: goalLoan.url,
     tint: "lavender",
   },
 ];
 
 function GoalCard({ goal, index }: { goal: Goal; index: number }) {
   const tint = TINT[goal.tint];
-  const Icon = goal.icon;
+  const iconSrc = goal.iconSrc;
+
   return (
     <article
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(255,255,255,0.6),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_24px_50px_-20px_rgba(20,30,60,0.28)] sm:p-7"
@@ -538,7 +548,7 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
             color: tint.iconFg,
           }}
         >
-          <Icon className="h-5 w-5" strokeWidth={1.6} />
+          <img src={iconSrc} alt="" className="h-7 w-7 object-contain" aria-hidden />
         </div>
         <div>
           <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
