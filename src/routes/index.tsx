@@ -55,32 +55,73 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Organization",
+          "@type": "FinancialService",
+          "@id": "https://www.finedge.in/#organization",
           name: "FinEdge",
-          legalName: "Financial Edge Fintech Private Ltd.",
-          url: "https://www.finedge.in",
-          description: META_DESCRIPTION,
+          legalName: "Financial Edge Fintech Pvt. Ltd.",
+          url: "https://www.finedge.in/",
+          logo: "https://www.finedge.in/webapp_assets/images/logo.png",
+          image: "https://www.finedge.in/webapp_assets/images/logo.png",
+          description:
+            "Human Expertise + AI Intelligence + Technology Infrastructure for goal-based, long-term investing.",
+          foundingDate: "2011",
           email: "info@finedge.in",
           telephone: "+91-124-6619500",
-          foundingDate: "2011-10",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Plot no. 14, 3rd Floor, Sector – 44",
-            addressLocality: "Gurgaon",
+            addressLocality: "Gurugram",
+            addressRegion: "Haryana",
             postalCode: "122003",
             addressCountry: "IN",
           },
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              telephone: "+91-124-6619500",
+              email: "info@finedge.in",
+              contactType: "customer service",
+              areaServed: "IN",
+              availableLanguage: ["en", "hi"],
+            },
+          ],
+          founder: [
+            { "@type": "Person", name: "Harsh Gahlaut", jobTitle: "CEO" },
+            { "@type": "Person", name: "Mayank Bhatnagar", jobTitle: "COO" },
+          ],
           identifier: {
             "@type": "PropertyValue",
             propertyID: "AMFI ARN",
             value: "83676",
           },
+          areaServed: "IN",
           sameAs: [
-            "https://www.facebook.com/finedge",
-            "https://www.instagram.com/finedge",
-            "https://www.linkedin.com/company/finedge",
-            "https://www.youtube.com/@finedge",
+            "https://www.linkedin.com/company/finedge-official/",
+            "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
+            "https://www.instagram.com/finedge_official/",
+            "https://www.facebook.com/FinEdgeOfficial/",
+            "https://twitter.com/FinEdgeOfficial",
           ],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "FinEdge Services",
+            itemListElement: [
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Goal Based Investing" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Investment Planning" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Retirement Planning" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Portfolio Review" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Child's Education Planning" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "SIP Investing" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "NRI Investing" } },
+            ],
+          },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "4.7",
+            reviewCount: "2000",
+            bestRating: "5",
+            worstRating: "1",
+          },
         }),
       },
       {
@@ -88,11 +129,14 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
+          "@id": "https://www.finedge.in/#website",
+          url: "https://www.finedge.in/",
           name: "FinEdge",
-          url: "https://www.finedge.in",
+          publisher: { "@id": "https://www.finedge.in/#organization" },
         }),
       },
     ],
+
   }),
 });
 
@@ -1803,16 +1847,8 @@ function GoogleReviewsSection() {
   const aggregateRating = { ratingValue: "4.7", reviewCount: "2000" };
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "FinEdge",
-    url: "https://finedge.in",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: aggregateRating.ratingValue,
-      reviewCount: aggregateRating.reviewCount,
-      bestRating: "5",
-      worstRating: "1",
-    },
+    "@id": "https://www.finedge.in/#organization",
+    "@type": "FinancialService",
     review: GOOGLE_REVIEWS.map((r) => ({
       "@type": "Review",
       author: { "@type": "Person", name: r.name },
@@ -1826,6 +1862,7 @@ function GoogleReviewsSection() {
       publisher: { "@type": "Organization", name: "Google" },
     })),
   };
+
 
   const reviews = GOOGLE_REVIEWS;
   return (
