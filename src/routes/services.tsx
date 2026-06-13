@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import yasserAsset from "@/assets/yasser-khan.png.asset.json";
+import rituAsset from "@/assets/ritu-sirohi.png.asset.json";
 import {
   Target,
   ClipboardList,
