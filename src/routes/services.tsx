@@ -795,6 +795,7 @@ function ServicesHero() {
       {/* Revolving radar — visible but tasteful, behind content */}
       <div
         aria-hidden
+        data-radar="services-hero"
         className="pointer-events-none absolute left-1/2 top-[46%] z-[1] -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
         style={{ width: "min(1040px, 98vw)", aspectRatio: "1 / 1", opacity: 0.72 }}
       >
