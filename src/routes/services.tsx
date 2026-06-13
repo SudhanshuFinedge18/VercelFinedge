@@ -349,13 +349,6 @@ function AudienceCard({
         }}
       />
 
-      {/* Soft watermark number, bottom-right */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-1 right-4 select-none font-display text-[7rem] font-semibold leading-none tracking-tight text-foreground/[0.045] sm:text-[8.5rem]"
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
 
       <div className="flex min-w-0 flex-1 flex-col gap-2.5">
         <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
