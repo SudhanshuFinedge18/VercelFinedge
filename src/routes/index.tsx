@@ -250,6 +250,7 @@ function FeaturedInStrip() {
                   src={logo.src}
                   alt={`${logo.name} logo`}
                   className="h-24 sm:h-28 lg:h-32 w-auto max-w-[320px] sm:max-w-[400px] lg:max-w-[480px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100"
+                  style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
                   loading="lazy"
                   draggable={false}
                 />
