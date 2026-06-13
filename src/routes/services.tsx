@@ -446,10 +446,6 @@ function WhoShouldInvestSection() {
               Who Should{" "}
               <span className="text-secondary">Invest with Us</span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Investors who want guidance, process and long-term discipline —
-              not a faster way to chase the next trend.
-            </p>
           </div>
 
           {/* 2x2 grid of large horizontal cards */}
