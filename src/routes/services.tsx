@@ -282,7 +282,7 @@ function ServicesSection() {
 type Audience = {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconSrc: string;
   tint: "mint" | "lavender" | "sky" | "peach";
 };
 
@@ -291,31 +291,32 @@ const AUDIENCES: Audience[] = [
     title: "Investors Seeking Expert Guidance",
     description:
       "For those who value expert insight and a disciplined investing process rather than navigating markets alone or chasing the latest investment trends.",
-    icon: Compass,
+    iconSrc: audienceIcon38.url,
     tint: "mint",
   },
   {
     title: "Investors Planning Important Life Goals",
     description:
       "Individuals investing with purpose — whether for retirement, children's education, financial independence, or other meaningful life milestones.",
-    icon: Flag,
+    iconSrc: audienceIcon39.url,
     tint: "lavender",
   },
   {
     title: "Investors Who Value Long-Term Discipline",
     description:
       "People who understand that wealth creation takes time and believe in staying committed to their investments through market cycles.",
-    icon: Hourglass,
+    iconSrc: audienceIcon40.url,
     tint: "sky",
   },
   {
     title: "Global Indians Investing Back Home",
     description:
       "NRIs who wish to participate in India's growth story while working towards financial goals for themselves or their families in India.",
-    icon: Plane,
+    iconSrc: audienceIcon41.url,
     tint: "peach",
   },
 ];
+
 
 function AudienceCard({
   audience,
