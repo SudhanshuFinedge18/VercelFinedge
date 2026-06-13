@@ -577,7 +577,7 @@ function GoalsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Goals
+            
           </span>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             The Goals We Help You <em className="font-serif italic text-foreground/90">Plan and Invest For</em>
