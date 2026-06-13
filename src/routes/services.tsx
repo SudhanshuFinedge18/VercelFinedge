@@ -792,45 +792,57 @@ function ServicesHero() {
         }}
       />
 
-      {/* Revolving radar — subtle, behind content */}
+      {/* Revolving radar — visible but tasteful, behind content */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[42%] -z-10 -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
-        style={{ width: "min(880px, 92vw)", aspectRatio: "1 / 1", opacity: 0.55 }}
+        className="pointer-events-none absolute left-1/2 top-[46%] -z-10 -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
+        style={{ width: "min(960px, 95vw)", aspectRatio: "1 / 1" }}
       >
         <style>{`
           @keyframes radar-spin { to { transform: rotate(360deg); } }
-          @keyframes radar-pulse-ring { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1); opacity: 0; } }
+          @keyframes radar-pulse-ring { 0% { transform: scale(0.55); opacity: 0.7; } 100% { transform: scale(1.02); opacity: 0; } }
+          @keyframes radar-pulse-ring-2 { 0% { transform: scale(0.55); opacity: 0.55; } 100% { transform: scale(1.02); opacity: 0; } }
         `}</style>
-        {/* Concentric rings */}
-        <div className="absolute inset-0 rounded-full border border-border/40" />
-        <div className="absolute inset-[14%] rounded-full border border-border/35" />
-        <div className="absolute inset-[28%] rounded-full border border-border/30" />
-        <div className="absolute inset-[44%] rounded-full border border-border/25" />
+        {/* Concentric rings — stronger so they read on light bg */}
+        <div className="absolute inset-0 rounded-full border-2 border-secondary/15" />
+        <div className="absolute inset-[14%] rounded-full border-2 border-secondary/15" />
+        <div className="absolute inset-[28%] rounded-full border border-secondary/15" />
+        <div className="absolute inset-[44%] rounded-full border border-secondary/15" />
+        <div className="absolute inset-[60%] rounded-full border border-secondary/20" />
         {/* Cross hairs */}
-        <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-border/25" />
-        <div className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-border/25" />
-        {/* Pulse ring */}
+        <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-secondary/15" />
+        <div className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-secondary/15" />
+        {/* Pulse rings */}
         <div
-          className="absolute inset-0 rounded-full border border-[color-mix(in_oklab,var(--aura-mint)_55%,transparent)]"
-          style={{ animation: "radar-pulse-ring 4s ease-out infinite" }}
+          className="absolute inset-0 rounded-full border-2 border-[color-mix(in_oklab,var(--aura-mint)_85%,transparent)]"
+          style={{ animation: "radar-pulse-ring 3.6s ease-out infinite" }}
+        />
+        <div
+          className="absolute inset-0 rounded-full border border-[color-mix(in_oklab,var(--aura-sky)_70%,transparent)]"
+          style={{ animation: "radar-pulse-ring-2 3.6s ease-out infinite 1.8s" }}
         />
         {/* Sweeping beam */}
         <div
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "conic-gradient(from 0deg, transparent 0deg, color-mix(in oklab, var(--aura-mint) 60%, transparent) 30deg, color-mix(in oklab, var(--aura-sky) 35%, transparent) 60deg, transparent 90deg, transparent 360deg)",
+              "conic-gradient(from 0deg, transparent 0deg, color-mix(in oklab, var(--aura-mint) 90%, transparent) 25deg, color-mix(in oklab, var(--aura-sky) 60%, transparent) 55deg, transparent 95deg, transparent 360deg)",
             WebkitMaskImage:
-              "radial-gradient(circle at center, black 0%, black 58%, transparent 72%)",
+              "radial-gradient(circle at center, black 0%, black 62%, transparent 75%)",
             maskImage:
-              "radial-gradient(circle at center, black 0%, black 58%, transparent 72%)",
-            animation: "radar-spin 9s linear infinite",
+              "radial-gradient(circle at center, black 0%, black 62%, transparent 75%)",
+            animation: "radar-spin 7s linear infinite",
+            opacity: 0.85,
           }}
         />
+        {/* Blip dots on the grid */}
+        <div className="absolute left-[68%] top-[34%] h-1.5 w-1.5 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_90%,black)]" style={{ opacity: 0.65 }} />
+        <div className="absolute left-[28%] top-[62%] h-1.5 w-1.5 rounded-full bg-[color-mix(in_oklab,var(--aura-sky)_85%,black)]" style={{ opacity: 0.55 }} />
+        <div className="absolute left-[58%] top-[72%] h-1 w-1 rounded-full bg-secondary/50" />
         {/* Center dot */}
-        <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/40" />
+        <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/50 ring-2 ring-secondary/15" />
       </div>
+
 
 
 
