@@ -8,8 +8,13 @@ import {
   LineChart,
   Repeat,
   Globe2,
+  Compass,
+  Flag,
+  Hourglass,
+  Plane,
   type LucideIcon,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/services")({
   head: () => ({
