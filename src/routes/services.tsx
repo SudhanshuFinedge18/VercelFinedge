@@ -455,6 +455,7 @@ function ServicesPage() {
       <main>
         <ServicesSection />
         <WhoShouldInvestSection />
+        <GoalsSection />
       </main>
       <SiteFooter />
     </div>
