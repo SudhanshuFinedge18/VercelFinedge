@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import yasserAsset from "@/assets/yasser-khan.png.asset.json";
-import rituAsset from "@/assets/ritu-sirohi.png.asset.json";
+import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
+import rituAsset from "@/assets/ritu-sirohi-hd.png.asset.json";
 import {
   Target,
   ClipboardList,
@@ -617,7 +617,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       }}
     >
       {/* Thumbnail */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-foreground/5">
+      <div className="relative aspect-square w-full overflow-hidden bg-foreground/5">
         <img
           src={t.image}
           alt={`${t.name} – ${t.title}`}
