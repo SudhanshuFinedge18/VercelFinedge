@@ -213,15 +213,15 @@ import businessToday from "@/assets/press/business-today.png.asset.json";
 
 const FEATURED_IN = [
   { name: "Khaleej Times", src: khaleejTimes.url },
-  { name: "Business Standard", src: businessStandard.url },
+  { name: "Business Standard", src: businessStandard.url, scale: 1.05 },
   { name: "CNBC TV18", src: cnbcTv18.url },
-  { name: "Moneycontrol", src: moneycontrol.url },
-  { name: "BW Businessworld", src: bwBusinessworld.url },
+  { name: "Moneycontrol", src: moneycontrol.url, scale: 1.05 },
+  { name: "BW Businessworld", src: bwBusinessworld.url, scale: 1.05 },
   { name: "News18", src: news18.url },
   { name: "Mint", src: mintLogo.url },
   { name: "Financial Express", src: financialExpress.url },
-  { name: "The Economic Times", src: etLogo.url },
-  { name: "Business Today", src: businessToday.url },
+  { name: "The Economic Times", src: etLogo.url, scale: 0.9 },
+  { name: "Business Today", src: businessToday.url, scale: 0.9 },
 ];
 
 function FeaturedInStrip() {
