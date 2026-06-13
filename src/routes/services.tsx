@@ -9,6 +9,11 @@ import serviceIcon34 from "@/assets/service-icon-34.png.asset.json";
 import serviceIcon35 from "@/assets/service-icon-35.png.asset.json";
 import serviceIcon36 from "@/assets/service-icon-36.png.asset.json";
 import serviceIcon37 from "@/assets/service-icon-37.png.asset.json";
+import audienceIcon38 from "@/assets/audience-icon-38.png.asset.json";
+import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
+import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
+import audienceIcon41 from "@/assets/audience-icon-41.png.asset.json";
+
 import {
   Compass,
   Flag,
