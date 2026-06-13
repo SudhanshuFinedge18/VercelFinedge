@@ -582,6 +582,139 @@ function GoalsSection() {
 
 
 
+type Testimonial = {
+  name: string;
+  title: string;
+  description: string;
+  badge: string;
+  gradient: string;
+  accent: keyof typeof TINT;
+};
+
+const TESTIMONIALS: Testimonial[] = [
+  {
+    name: "Yasser Khan",
+    title: "Investing in India as an NRI",
+    description:
+      "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalised, goal-based process and disciplined portfolio management.",
+    badge: "NRI Investing",
+    gradient:
+      "linear-gradient(135deg, rgba(127,209,185,0.55) 0%, rgba(200,211,240,0.45) 50%, rgba(191,227,219,0.55) 100%)",
+    accent: "mint",
+  },
+  {
+    name: "Ritu Sirohi",
+    title: "Investing for Defence Families",
+    description:
+      "Ritu shares how FinEdge's customised guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
+    badge: "Defence Families",
+    gradient:
+      "linear-gradient(135deg, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.50) 50%, rgba(127,209,185,0.45) 100%)",
+    accent: "lavender",
+  },
+];
+
+function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
+  const tint = TINT[t.accent];
+  return (
+    <article
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.6),0_18px_40px_-22px_rgba(20,30,60,0.22)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_30px_60px_-22px_rgba(20,30,60,0.30)]"
+      style={{
+        animation: `service-card-in 700ms ${index * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
+      }}
+    >
+      {/* Thumbnail */}
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden"
+        style={{ background: t.gradient }}
+      >
+        {/* soft radial highlight */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 60% at 20% 10%, rgba(255,255,255,0.55), transparent 60%), radial-gradient(80% 80% at 80% 100%, rgba(255,255,255,0.25), transparent 70%)",
+          }}
+          aria-hidden
+        />
+        {/* badge */}
+        <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground/80 backdrop-blur">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: tint.iconFg }}
+            aria-hidden
+          />
+          {t.badge}
+        </div>
+        {/* Client Story label */}
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
+          <span className="text-[10px] font-medium uppercase tracking-[0.32em] text-foreground/70">
+            Client Story
+          </span>
+          <span className="mt-2 font-serif text-3xl italic text-foreground/85 sm:text-4xl">
+            {t.name}
+          </span>
+        </div>
+        {/* Play button */}
+        <button
+          type="button"
+          aria-label={`Play ${t.name}'s story`}
+          className="absolute bottom-5 right-5 z-10 grid h-14 w-14 place-items-center rounded-full border border-white/70 bg-white/85 text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.45)] backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Body */}
+      <div className="relative flex flex-1 flex-col gap-3 p-6 sm:p-7">
+        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          {t.name} <span className="text-foreground/40">–</span>{" "}
+          <span className="text-foreground/85">{t.title}</span>
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+          {t.description}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function TestimonialsSection() {
+  return (
+    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(55% 45% at 15% 10%, rgba(127,209,185,0.10), transparent 60%), radial-gradient(55% 45% at 85% 90%, rgba(212,200,236,0.14), transparent 60%)",
+        }}
+      />
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+            Client Stories
+          </span>
+          <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            What Clients Say <em className="font-serif italic text-foreground/90">About FinEdge</em>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Hear from FinEdge clients as they share how goal-based investing helped them stay focused, adapt to life changes, and build wealth with confidence.
+          </p>
+        </div>
+
+        <div className="relative mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-2">
+          {TESTIMONIALS.map((t, i) => (
+            <TestimonialCard key={t.name} t={t} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -590,6 +723,7 @@ function ServicesPage() {
         <ServicesSection />
         <WhoShouldInvestSection />
         <GoalsSection />
+        <TestimonialsSection />
       </main>
       <SiteFooter />
     </div>
