@@ -696,11 +696,96 @@ function TestimonialsSection() {
   );
 }
 
+function ServicesHero() {
+  const stats = [
+    { value: "₹46,000 Cr+", label: "Assets Under Advice" },
+    { value: "20,000+", label: "Investors" },
+    { value: "1,300+", label: "Cities" },
+    { value: "1,900+", label: "Google Reviews" },
+  ];
+  return (
+    <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24">
+      {/* Ambient atmospheric wash — soft green / blue / lavender */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 60% at 15% 10%, color-mix(in oklab, var(--aura-mint) 26%, transparent) 0%, transparent 65%), radial-gradient(ellipse 60% 55% at 90% 20%, color-mix(in oklab, var(--aura-lavender) 22%, transparent) 0%, transparent 65%), radial-gradient(ellipse 80% 50% at 50% 100%, color-mix(in oklab, var(--aura-sky) 18%, transparent) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-4xl text-center">
+        <p
+          className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary opacity-0"
+          style={{ animation: "service-card-in 900ms 100ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          Services
+        </p>
+        <h1
+          className="mt-5 text-balance text-4xl font-semibold tracking-tight text-secondary sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] opacity-0"
+          style={{ animation: "service-card-in 1000ms 250ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          Our Investment Services
+        </h1>
+        <p
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg opacity-0"
+          style={{ animation: "service-card-in 1000ms 450ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          At FinEdge, investing is personalised to meet your life goals through a
+          structured, disciplined, and long-term approach. With personal goal
+          planning, periodic portfolio reviews, and expert guidance, we help you
+          stay on track — powered by our smart, goal-based DiA platform and
+          FinEdge's Human + AI + Technology operating model.
+        </p>
+
+        <div
+          className="mt-9 flex justify-center opacity-0"
+          style={{ animation: "service-card-in 900ms 650ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          <a
+            href="#contact"
+            className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-peach)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
+          >
+            Start Your Goal-Based Investment Journey
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        {/* Stat strip */}
+        <div
+          className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-y-8 sm:mt-16 sm:grid-cols-4 sm:gap-y-0 opacity-0"
+          style={{ animation: "service-card-in 1000ms 850ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`relative px-3 text-center sm:px-4 ${
+                i > 0 ? "sm:border-l sm:border-border/70" : ""
+              }`}
+            >
+              <div className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                {s.value}
+              </div>
+              <div className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                {s.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
+        <ServicesHero />
         <ServicesSection />
         <WhoShouldInvestSection />
         <GoalsSection />
@@ -710,4 +795,5 @@ function ServicesPage() {
     </div>
   );
 }
+
 
