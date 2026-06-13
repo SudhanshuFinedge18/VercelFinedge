@@ -80,30 +80,59 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Dome / U-shaped gradient glow rising from the bottom */}
+      {/* Outer ambient halo */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
           height: "120%",
-          transform: `translateY(12%) scale(${scale})`,
+          transform: `translateY(14%) scale(${scale})`,
           transformOrigin: "50% 100%",
-          opacity,
+          opacity: opacity * 0.9,
           transition: "transform 250ms ease-out, opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 70% 65% at 50% 100%, rgba(127,209,185,0.55) 0%, rgba(127,209,185,0.30) 22%, rgba(200,211,240,0.42) 45%, rgba(212,200,236,0.32) 62%, rgba(250,251,252,0) 80%)",
-          filter: "blur(6px)",
+            "radial-gradient(ellipse 75% 70% at 50% 105%, rgba(212,200,236,0.55) 0%, rgba(200,211,240,0.35) 25%, rgba(191,227,219,0.22) 48%, rgba(250,251,252,0) 72%)",
+          filter: "blur(8px)",
         }}
       />
-      {/* Secondary softer wash for depth */}
+      {/* Bright inner dome core */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "90%",
-          opacity: 0.7,
+          height: "100%",
+          transform: `translateY(20%) scale(${0.9 + progress * 0.2})`,
+          transformOrigin: "50% 100%",
+          opacity: 0.75 + progress * 0.25,
+          transition: "transform 250ms ease-out, opacity 250ms ease-out",
           background:
-            "radial-gradient(ellipse 50% 50% at 50% 100%, rgba(191,227,219,0.45) 0%, rgba(200,211,240,0.25) 50%, rgba(255,255,255,0) 80%)",
+            "radial-gradient(ellipse 42% 48% at 50% 100%, rgba(167,224,206,0.85) 0%, rgba(167,224,206,0.55) 18%, rgba(200,211,240,0.35) 40%, rgba(212,200,236,0.18) 60%, rgba(250,251,252,0) 78%)",
+          filter: "blur(2px)",
+        }}
+      />
+      {/* Arc rim highlight — defines the dome edge like the reference */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
+        style={{
+          height: "100%",
+          transform: `translateY(18%) scale(${0.92 + progress * 0.16})`,
+          transformOrigin: "50% 100%",
+          opacity: 0.6 + progress * 0.3,
+          transition: "transform 250ms ease-out, opacity 250ms ease-out",
+          background:
+            "radial-gradient(ellipse 50% 55% at 50% 100%, transparent 0%, transparent 58%, rgba(255,255,255,0.85) 62%, rgba(255,255,255,0.35) 64%, transparent 68%)",
+          mixBlendMode: "screen",
+          filter: "blur(1px)",
+        }}
+      />
+      {/* Floor wash to ground the dome */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-24"
+        style={{
+          background:
+            "linear-gradient(to top, rgba(167,224,206,0.30) 0%, rgba(167,224,206,0) 100%)",
         }}
       />
       {/* Top fade to white */}
