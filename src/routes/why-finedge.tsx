@@ -80,45 +80,48 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Outer ambient wash — kept low so the shape reads as a U, not a dome */}
+      {/* Soft atmospheric U-shaped colour field — diffused green→white→lavender wash */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
         style={{
-          height: "46%",
-          opacity: opacity * 0.75,
+          height: "60%",
+          opacity: opacity * 0.9,
           transition: "opacity 250ms ease-out",
           background:
-            "linear-gradient(to top, rgba(167,224,206,0.24) 0%, rgba(200,211,240,0.14) 34%, rgba(250,251,252,0) 82%)",
-          filter: "blur(10px)",
+            "linear-gradient(to top, rgba(167,224,206,0.28) 0%, rgba(220,228,244,0.18) 40%, rgba(250,251,252,0) 88%)",
+          filter: "blur(20px)",
         }}
       />
-      {/* U-shaped arc — a real bowl path, not a radial dome */}
       <svg
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-[-2rem] z-0 h-[48%] w-full overflow-visible"
-        viewBox="0 0 1200 360"
+        className="pointer-events-none absolute inset-x-[-10%] bottom-[-6rem] z-0 h-[62%] w-[120%] overflow-visible"
+        viewBox="0 0 1200 400"
         preserveAspectRatio="none"
         style={{
-          opacity: 0.8 + progress * 0.2,
-          transform: `scale(${0.98 + progress * 0.06})`,
+          opacity: 0.85 + progress * 0.15,
+          transform: `scale(${0.98 + progress * 0.04})`,
           transformOrigin: "50% 100%",
-          transition: "transform 250ms ease-out, opacity 250ms ease-out",
+          transition: "transform 300ms ease-out, opacity 300ms ease-out",
+          filter: "blur(36px)",
         }}
       >
         <defs>
           <linearGradient id="wf-u-gradient" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="rgba(167,224,206,0)" />
-            <stop offset="18%" stopColor="rgba(167,224,206,0.72)" />
-            <stop offset="50%" stopColor="rgba(255,255,255,0.95)" />
-            <stop offset="82%" stopColor="rgba(212,200,236,0.72)" />
+            <stop offset="15%" stopColor="rgba(167,224,206,0.55)" />
+            <stop offset="50%" stopColor="rgba(232,236,246,0.55)" />
+            <stop offset="85%" stopColor="rgba(212,200,236,0.55)" />
             <stop offset="100%" stopColor="rgba(212,200,236,0)" />
           </linearGradient>
         </defs>
-        <path d="M -70 64 C 150 324 1050 324 1270 64" fill="none" stroke="url(#wf-u-gradient)" strokeWidth="82" strokeLinecap="round" opacity="0.30" filter="blur(22px)" />
-        <path d="M -70 64 C 150 324 1050 324 1270 64" fill="none" stroke="url(#wf-u-gradient)" strokeWidth="34" strokeLinecap="round" opacity="0.64" filter="blur(7px)" />
-        <path d="M -70 64 C 150 324 1050 324 1270 64" fill="none" stroke="rgba(255,255,255,0.92)" strokeWidth="5" strokeLinecap="round" opacity="0.72" />
+        {/* Filled bowl shape — gives the U colour-field, no visible outline */}
+        <path
+          d="M -120 80 C 180 380 1020 380 1320 80 L 1320 400 L -120 400 Z"
+          fill="url(#wf-u-gradient)"
+        />
       </svg>
+
       {/* Top fade to white */}
       <div
         aria-hidden
