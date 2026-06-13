@@ -792,6 +792,48 @@ function ServicesHero() {
         }}
       />
 
+      {/* Revolving radar — subtle, behind content */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[42%] -z-10 -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
+        style={{ width: "min(880px, 92vw)", aspectRatio: "1 / 1", opacity: 0.55 }}
+      >
+        <style>{`
+          @keyframes radar-spin { to { transform: rotate(360deg); } }
+          @keyframes radar-pulse-ring { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1); opacity: 0; } }
+        `}</style>
+        {/* Concentric rings */}
+        <div className="absolute inset-0 rounded-full border border-border/40" />
+        <div className="absolute inset-[14%] rounded-full border border-border/35" />
+        <div className="absolute inset-[28%] rounded-full border border-border/30" />
+        <div className="absolute inset-[44%] rounded-full border border-border/25" />
+        {/* Cross hairs */}
+        <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-border/25" />
+        <div className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-border/25" />
+        {/* Pulse ring */}
+        <div
+          className="absolute inset-0 rounded-full border border-[color-mix(in_oklab,var(--aura-mint)_55%,transparent)]"
+          style={{ animation: "radar-pulse-ring 4s ease-out infinite" }}
+        />
+        {/* Sweeping beam */}
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "conic-gradient(from 0deg, transparent 0deg, color-mix(in oklab, var(--aura-mint) 60%, transparent) 30deg, color-mix(in oklab, var(--aura-sky) 35%, transparent) 60deg, transparent 90deg, transparent 360deg)",
+            WebkitMaskImage:
+              "radial-gradient(circle at center, black 0%, black 58%, transparent 72%)",
+            maskImage:
+              "radial-gradient(circle at center, black 0%, black 58%, transparent 72%)",
+            animation: "radar-spin 9s linear infinite",
+          }}
+        />
+        {/* Center dot */}
+        <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/40" />
+      </div>
+
+
+
       <div className="relative mx-auto max-w-4xl text-center">
         <p
           className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary opacity-0"
