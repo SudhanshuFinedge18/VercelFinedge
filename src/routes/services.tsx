@@ -835,9 +835,10 @@ function ServicesHero() {
               }`}
             >
               <CountMetric stat={s} active={statsActive} />
-              <div className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <div className="mt-2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-[10.5px]">
                 {s.label}
               </div>
+
             </div>
           ))}
         </div>
