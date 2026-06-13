@@ -152,7 +152,7 @@ function WhyFinEdgeHero() {
               style={{
                 borderColor: card.border,
                 background: card.bg,
-                animation: `wf-card-in 1100ms ${2200 + i * 600}ms cubic-bezier(0.22,1,0.36,1) both`,
+                animation: `wf-card-in 1400ms ${2200 + i * 900}ms cubic-bezier(0.22,1,0.36,1) both`,
               }}
             >
               <p className="text-[0.85rem] leading-snug text-foreground/85 sm:text-[0.9rem]">
