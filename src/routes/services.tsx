@@ -3,13 +3,13 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
 import rituAsset from "@/assets/ritu-sirohi-hd.png.asset.json";
+import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
+import serviceIcon33 from "@/assets/service-icon-33.png.asset.json";
+import serviceIcon34 from "@/assets/service-icon-34.png.asset.json";
+import serviceIcon35 from "@/assets/service-icon-35.png.asset.json";
+import serviceIcon36 from "@/assets/service-icon-36.png.asset.json";
+import serviceIcon37 from "@/assets/service-icon-37.png.asset.json";
 import {
-  Target,
-  ClipboardList,
-  Sparkles,
-  LineChart,
-  Repeat,
-  Globe2,
   Compass,
   Flag,
   Hourglass,
@@ -22,6 +22,7 @@ import {
   Banknote,
   type LucideIcon,
 } from "lucide-react";
+
 
 
 export const Route = createFileRoute("/services")({
