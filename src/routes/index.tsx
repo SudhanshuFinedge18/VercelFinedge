@@ -1847,16 +1847,8 @@ function GoogleReviewsSection() {
   const aggregateRating = { ratingValue: "4.7", reviewCount: "2000" };
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "FinEdge",
-    url: "https://finedge.in",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: aggregateRating.ratingValue,
-      reviewCount: aggregateRating.reviewCount,
-      bestRating: "5",
-      worstRating: "1",
-    },
+    "@id": "https://www.finedge.in/#organization",
+    "@type": "FinancialService",
     review: GOOGLE_REVIEWS.map((r) => ({
       "@type": "Review",
       author: { "@type": "Person", name: r.name },
@@ -1870,6 +1862,7 @@ function GoogleReviewsSection() {
       publisher: { "@type": "Organization", name: "Google" },
     })),
   };
+
 
   const reviews = GOOGLE_REVIEWS;
   return (
