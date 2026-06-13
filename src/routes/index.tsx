@@ -206,6 +206,10 @@ import cnbcTv18 from "@/assets/press/cnbc-tv18.png.asset.json";
 import moneycontrol from "@/assets/press/moneycontrol.png.asset.json";
 import bwBusinessworld from "@/assets/press/bw-businessworld.png.asset.json";
 import news18 from "@/assets/press/news18.png.asset.json";
+import mintLogo from "@/assets/press/mint.png.asset.json";
+import financialExpress from "@/assets/press/financial-express.png.asset.json";
+import etLogo from "@/assets/press/et.png.asset.json";
+import businessToday from "@/assets/press/business-today.png.asset.json";
 
 const FEATURED_IN = [
   { name: "Khaleej Times", src: khaleejTimes.url },
@@ -214,6 +218,10 @@ const FEATURED_IN = [
   { name: "Moneycontrol", src: moneycontrol.url },
   { name: "BW Businessworld", src: bwBusinessworld.url },
   { name: "News18", src: news18.url },
+  { name: "Mint", src: mintLogo.url },
+  { name: "Financial Express", src: financialExpress.url },
+  { name: "The Economic Times", src: etLogo.url },
+  { name: "Business Today", src: businessToday.url },
 ];
 
 function FeaturedInStrip() {
