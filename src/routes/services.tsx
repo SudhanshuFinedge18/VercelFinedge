@@ -624,7 +624,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       }}
     >
       {/* Thumbnail */}
-      <div className="relative aspect-square w-full overflow-hidden bg-foreground/5">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-foreground/5">
         <img
           src={t.image}
           alt={`${t.name} – ${t.title}`}
@@ -632,7 +632,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {/* badge */}
-        <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground/80">
+        <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-white px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-foreground/80">
           <span
             className="h-1.5 w-1.5 rounded-full"
             style={{ background: tint.iconFg }}
@@ -644,9 +644,9 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
         <button
           type="button"
           aria-label={`Play ${t.name}'s story`}
-          className="absolute bottom-5 right-5 z-10 grid h-14 w-14 place-items-center rounded-full border border-border bg-white text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
+          className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-border bg-white text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M8 5v14l11-7z" />
           </svg>
         </button>
@@ -654,12 +654,12 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
 
 
       {/* Body */}
-      <div className="relative flex flex-1 flex-col gap-3 p-6 sm:p-7">
-        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+      <div className="relative flex flex-1 flex-col gap-2 p-5">
+        <h3 className="text-base font-semibold tracking-tight text-foreground">
           {t.name} <span className="text-foreground/40">–</span>{" "}
           <span className="text-foreground/85">{t.title}</span>
         </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {t.description}
         </p>
       </div>
@@ -691,7 +691,7 @@ function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="relative mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-2">
+        <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 sm:gap-8">
           {TESTIMONIALS.map((t, i) => (
             <TestimonialCard key={t.name} t={t} index={i} />
           ))}
