@@ -2072,6 +2072,7 @@ type LeaderQuote = {
   company: string;
   linkedin?: string;
   photo?: string;
+  photoAlt?: string;
   /** Array of text segments. Mark highlighted parts with { hl: true }. */
   quote: Array<string | { hl: true; text: string }>;
 };
