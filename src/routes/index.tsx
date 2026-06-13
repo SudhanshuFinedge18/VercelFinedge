@@ -1597,9 +1597,9 @@ function FinalCTA() {
             aria-hidden
           />
           <div className="relative max-w-3xl">
-            <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <p className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               Every good investment journey starts with a conversation.
-            </h2>
+            </p>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
               Speak with us about your goals, priorities, and the investing decisions you want to make with greater clarity.
             </p>
