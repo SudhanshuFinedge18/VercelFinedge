@@ -326,7 +326,7 @@ function AudienceCard({
   index: number;
 }) {
   const tint = TINT[audience.tint];
-  const Icon = audience.icon;
+  const iconSrc = audience.iconSrc;
   return (
     <div
       className="group relative isolate flex h-full min-h-[200px] items-start gap-6 overflow-hidden rounded-2xl border border-border bg-white p-7 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_28px_55px_-22px_rgba(20,30,60,0.25)] sm:p-9"
