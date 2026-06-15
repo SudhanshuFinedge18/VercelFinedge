@@ -271,7 +271,7 @@ function WhyFinEdgeHero() {
             width: "0",
           }}
         >
-          We believe investors should not have to choose.
+          FinEdge was built to break the restrictive choices investors face.
         </p>
 
         <div
