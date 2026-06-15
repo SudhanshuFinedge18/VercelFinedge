@@ -237,11 +237,11 @@ function WhyFinEdgeHero() {
 
           <ol ref={cardsRef} className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
             {[
-              { q: "Hyper-customisation or scale?", icon: "users" },
-              { q: "Human expertise or technology & AI?", icon: "brain" },
-              { q: "Collaboration or convenience?", icon: "handshake" },
-              { q: "Advice-free or conflict-free?", icon: "shield" },
-              { q: "Goal-led or product-led?", icon: "target" },
+              { q: "Hyper-customisation or scale?", img: icon1.url },
+              { q: "Human expertise or technology & AI?", img: icon2.url },
+              { q: "Collaboration or convenience?", img: icon3.url },
+              { q: "Advice-free or conflict-free?", img: icon4.url },
+              { q: "Goal-led or product-led?", img: icon5.url },
             ].map((item, i) => (
               <li
                 key={item.q}
@@ -254,10 +254,10 @@ function WhyFinEdgeHero() {
                 }}
               >
                 <div
-                  className="relative flex h-14 w-14 items-center justify-center rounded-xl border bg-white text-[#2F6B56] shadow-[0_1px_0_rgba(255,255,255,0.7),0_10px_24px_-14px_rgba(20,60,40,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
+                  className="relative flex h-14 w-14 items-center justify-center rounded-xl border bg-white shadow-[0_1px_0_rgba(255,255,255,0.7),0_10px_24px_-14px_rgba(20,60,40,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
                   style={{ borderColor: "rgba(47,107,86,0.22)" }}
                 >
-                  <TradeOffIcon name={item.icon} />
+                  <img src={item.img} alt="" className="h-8 w-8 object-contain" />
                 </div>
                 <p className="mt-5 max-w-[16rem] text-[0.95rem] font-medium leading-snug text-foreground/85">
                   {item.q}
