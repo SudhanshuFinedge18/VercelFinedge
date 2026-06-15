@@ -345,51 +345,141 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Circuit pattern — tiled SVG that blends into the background */}
-      <div
+      {/* Ambient background composition — circuit traces (TL), hexagons (TR), wave field (bottom) */}
+      <svg
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+        viewBox="0 0 1600 1000"
+        preserveAspectRatio="xMidYMid slice"
         style={{
-          backgroundImage: `url("data:image/svg+xml;utf8,${encodeURIComponent(
-            `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'>
-              <g fill='none' stroke='%232F6B56' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round' opacity='0.55'>
-                <path d='M0 40 H60 L80 60 H140 L160 40 H220'/>
-                <path d='M0 110 H40 L60 90 H120 L140 110 H220'/>
-                <path d='M0 180 H80 L100 160 H180 L200 180 H220'/>
-                <path d='M40 0 V30 L60 50 V90'/>
-                <path d='M110 0 V40 L130 60 V120'/>
-                <path d='M180 0 V40 L160 60 V110'/>
-                <path d='M70 220 V190 L90 170 V130'/>
-                <path d='M150 220 V190 L170 170 V120'/>
-              </g>
-              <g fill='%232F6B56' opacity='0.6'>
-                <circle cx='60' cy='50' r='2.2'/>
-                <circle cx='140' cy='110' r='2.2'/>
-                <circle cx='80' cy='60' r='2.2'/>
-                <circle cx='160' cy='40' r='2.2'/>
-                <circle cx='40' cy='110' r='2.2'/>
-                <circle cx='130' cy='60' r='2.2'/>
-                <circle cx='170' cy='170' r='2.2'/>
-                <circle cx='90' cy='170' r='2.2'/>
-                <circle cx='100' cy='160' r='2.2'/>
-                <circle cx='180' cy='180' r='2.2'/>
-              </g>
-              <g fill='none' stroke='%232F6B56' stroke-width='0.9' opacity='0.5'>
-                <rect x='105' y='95' width='14' height='10' rx='1.5'/>
-                <rect x='55' y='155' width='18' height='8' rx='1.5'/>
-                <rect x='165' y='65' width='12' height='12' rx='1.5'/>
-              </g>
-            </svg>`
-          )}")`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "220px 220px",
-          opacity: 0.22,
           maskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 55%, rgba(0,0,0,0.95), rgba(0,0,0,0.55) 60%, rgba(0,0,0,0) 100%)",
+            "radial-gradient(ellipse 95% 90% at 50% 55%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0) 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 55%, rgba(0,0,0,0.95), rgba(0,0,0,0.55) 60%, rgba(0,0,0,0) 100%)",
+            "radial-gradient(ellipse 95% 90% at 50% 55%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0) 100%)",
         }}
-      />
+      >
+        <defs>
+          <linearGradient id="wf-trace" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2F6B56" stopOpacity="0" />
+            <stop offset="20%" stopColor="#2F6B56" stopOpacity="0.55" />
+            <stop offset="80%" stopColor="#2F6B56" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#2F6B56" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="wf-hex" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#2F6B56" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#2F6B56" stopOpacity="0.15" />
+          </linearGradient>
+          <linearGradient id="wf-wave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2F6B56" stopOpacity="0" />
+            <stop offset="35%" stopColor="#2F6B56" stopOpacity="0.55" />
+            <stop offset="65%" stopColor="#2F6B56" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#2F6B56" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Circuit traces — top-left cluster */}
+        <g
+          stroke="url(#wf-trace)"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+          opacity="0.6"
+        >
+          <path d="M0 120 H140 L180 160 H320 L360 120 H520" />
+          <path d="M0 180 H90 L130 220 H260 L300 180 H460" />
+          <path d="M0 240 H60 L100 280 H220" />
+          <path d="M0 310 H180 L220 270 H360 L400 310 H540" />
+          <path d="M0 380 H120 L160 340 H300" />
+          <path d="M0 450 H80 L120 490 H240 L280 450 H420" />
+          <path d="M60 0 V90 L100 130 V190" />
+          <path d="M180 0 V60 L220 100 V160" />
+          <path d="M300 0 V100 L340 140 V210" />
+          <path d="M420 0 V70 L460 110 V180" />
+        </g>
+        {/* nodes + chips on the trace cluster */}
+        <g fill="#2F6B56" opacity="0.65">
+          <circle cx="100" cy="130" r="3" />
+          <circle cx="220" cy="100" r="3" />
+          <circle cx="340" cy="140" r="3" />
+          <circle cx="180" cy="160" r="2.6" />
+          <circle cx="300" cy="180" r="2.6" />
+          <circle cx="130" cy="220" r="2.6" />
+          <circle cx="260" cy="220" r="2.6" />
+          <circle cx="220" cy="270" r="2.6" />
+          <circle cx="360" cy="310" r="2.6" />
+          <circle cx="160" cy="340" r="2.6" />
+          <circle cx="120" cy="490" r="2.6" />
+          <circle cx="280" cy="450" r="2.6" />
+        </g>
+        <g fill="none" stroke="#2F6B56" strokeWidth="1" opacity="0.5">
+          <rect x="200" y="245" width="34" height="14" rx="2" />
+          <rect x="370" y="125" width="22" height="22" rx="2" />
+          <rect x="80" y="410" width="40" height="12" rx="2" />
+        </g>
+
+        {/* Hexagon honeycomb — top-right */}
+        <g
+          stroke="url(#wf-hex)"
+          strokeWidth="1.1"
+          fill="none"
+          opacity="0.7"
+          transform="translate(1080 40)"
+        >
+          {/* Each hex is a regular polygon r=42, flat-top oriented */}
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(84 48)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(168 0)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(252 48)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(336 0)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(168 96)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(252 144)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(84 144)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(336 96)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(420 48)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(168 192)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(336 192)" />
+          <polygon points="42,0 84,24 84,72 42,96 0,72 0,24" transform="translate(252 240)" />
+        </g>
+
+        {/* Wave field — bottom band of flowing lines */}
+        <g
+          stroke="url(#wf-wave)"
+          strokeWidth="0.8"
+          fill="none"
+          opacity="0.55"
+        >
+          {Array.from({ length: 28 }).map((_, i) => {
+            const offset = i * 8;
+            return (
+              <path
+                key={i}
+                d={`M -50 ${720 + offset} C 280 ${600 + offset}, 720 ${940 + offset}, 1100 ${720 + offset} S 1500 ${640 + offset}, 1700 ${780 + offset}`}
+              />
+            );
+          })}
+        </g>
+
+        {/* secondary, denser wave swoosh — left bottom for richness */}
+        <g
+          stroke="#2F6B56"
+          strokeWidth="0.6"
+          fill="none"
+          opacity="0.28"
+        >
+          {Array.from({ length: 22 }).map((_, i) => {
+            const offset = i * 6;
+            return (
+              <path
+                key={`b-${i}`}
+                d={`M -80 ${820 + offset} C 200 ${720 + offset}, 540 ${1000 + offset}, 900 ${820 + offset}`}
+              />
+            );
+          })}
+        </g>
+      </svg>
+
+      {/* Atmospheric colour wash to keep it merged with the canvas */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 z-0"
