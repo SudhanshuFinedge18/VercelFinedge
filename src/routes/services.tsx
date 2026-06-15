@@ -788,27 +788,51 @@ function ServicesHero() {
           @keyframes radar-pulse-ring { 0% { transform: scale(0.5); opacity: 0.55; } 100% { transform: scale(1.02); opacity: 0; } }
           @keyframes radar-pulse-ring-2 { 0% { transform: scale(0.5); opacity: 0.45; } 100% { transform: scale(1.02); opacity: 0; } }
         `}</style>
-        <div className="absolute inset-0 rounded-full border border-secondary/20" />
-        <div className="absolute inset-[10%] rounded-full border border-secondary/18" />
-        <div className="absolute inset-[22%] rounded-full border border-secondary/16" />
-        <div className="absolute inset-[36%] rounded-full border border-secondary/15" />
-        <div className="absolute inset-[52%] rounded-full border border-secondary/15" />
-        <div className="absolute inset-[68%] rounded-full border border-secondary/20" />
-        <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-secondary/12" />
-        <div className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-secondary/12" />
         <div
-          className="absolute inset-0 rounded-full border-2 border-[color-mix(in_oklab,var(--aura-mint)_75%,transparent)]"
-          style={{ animation: "radar-pulse-ring 4s ease-out infinite" }}
+          className="absolute inset-0 rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 22%, transparent)" }}
         />
         <div
-          className="absolute inset-0 rounded-full border border-[color-mix(in_oklab,var(--aura-sky)_60%,transparent)]"
-          style={{ animation: "radar-pulse-ring-2 4s ease-out infinite 2s" }}
+          className="absolute inset-[10%] rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 18%, transparent)" }}
+        />
+        <div
+          className="absolute inset-[22%] rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 16%, transparent)" }}
+        />
+        <div
+          className="absolute inset-[36%] rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 15%, transparent)" }}
+        />
+        <div
+          className="absolute inset-[52%] rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 15%, transparent)" }}
+        />
+        <div
+          className="absolute inset-[68%] rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 22%, transparent)" }}
+        />
+        <div
+          className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2"
+          style={{ background: "color-mix(in oklab, var(--aura-mint) 12%, transparent)" }}
+        />
+        <div
+          className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2"
+          style={{ background: "color-mix(in oklab, var(--aura-mint) 12%, transparent)" }}
+        />
+        <div
+          className="absolute inset-0 rounded-full border-2"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 75%, transparent)", animation: "radar-pulse-ring 4s ease-out infinite" }}
+        />
+        <div
+          className="absolute inset-0 rounded-full border"
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 60%, transparent)", animation: "radar-pulse-ring-2 4s ease-out infinite 2s" }}
         />
         <div
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "conic-gradient(from 0deg, transparent 0deg, color-mix(in oklab, var(--aura-mint) 85%, transparent) 28deg, color-mix(in oklab, var(--aura-sky) 55%, transparent) 58deg, transparent 92deg, transparent 360deg)",
+              "conic-gradient(from 0deg, transparent 0deg, color-mix(in oklab, var(--aura-mint) 85%, transparent) 28deg, color-mix(in oklab, var(--aura-mint) 55%, transparent) 58deg, transparent 92deg, transparent 360deg)",
             WebkitMaskImage:
               "radial-gradient(circle at center, black 0%, black 64%, transparent 76%)",
             maskImage:
@@ -818,9 +842,9 @@ function ServicesHero() {
           }}
         />
         <div className="absolute left-[32%] top-[36%] h-1.5 w-1.5 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_90%,black)]" style={{ opacity: 0.6 }} />
-        <div className="absolute left-[24%] top-[66%] h-1.5 w-1.5 rounded-full bg-[color-mix(in_oklab,var(--aura-sky)_85%,black)]" style={{ opacity: 0.5 }} />
-        <div className="absolute left-[44%] top-[74%] h-1 w-1 rounded-full bg-secondary/50" />
-        <div className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/70 ring-2 ring-secondary/20" />
+        <div className="absolute left-[24%] top-[66%] h-1.5 w-1.5 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_85%,black)]" style={{ opacity: 0.5 }} />
+        <div className="absolute left-[44%] top-[74%] h-1 w-1 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_50%,transparent)]" />
+        <div className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_70%,transparent)]" style={{ boxShadow: "0 0 0 2px color-mix(in oklab, var(--aura-mint) 20%, transparent)" }} />
       </div>
 
 
