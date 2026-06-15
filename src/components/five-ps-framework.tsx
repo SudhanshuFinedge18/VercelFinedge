@@ -101,7 +101,7 @@ export function FivePsFramework() {
         <OrbitalDesktop inView={inView} />
 
         {/* Mobile stacked layout */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:hidden">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
           <div className="sm:col-span-2 flex justify-center">
             <div
               className="relative flex h-32 w-32 items-center justify-center rounded-full text-center"
@@ -169,13 +169,14 @@ function MobileCard({
 /* ---------------- Desktop orbital ---------------- */
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
-  const W = 860;
+  const W = 780;
   const H = 580;
   const CX = W / 2;
   const CY = H / 2;
-  const R = 190;
-  const HUB_R = 76;
-  const CARD_W = 188;
+  const R = 175;
+  const HUB_R = 68;
+  const CARD_W = 176;
+  const CARD_H = 210;
 
   const positions = ANGLES_DEG.map((deg) => {
     const rad = (deg * Math.PI) / 180;
@@ -214,9 +215,10 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
   });
 
   return (
-    <div className="relative mt-8 hidden md:block">
+    <div className="relative mt-8 hidden lg:block">
       <div
-        className="relative mx-auto w-full max-w-[860px]"
+        data-fiveps-canvas
+        className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
         {/* Curved dotted arcs connecting adjacent cards */}
@@ -258,10 +260,16 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
 
         {/* Central hub */}
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          data-fiveps-hub
+          className="absolute"
           style={{
+            left: CX - HUB_R,
+            top: CY - HUB_R,
+            width: HUB_R * 2,
+            height: HUB_R * 2,
             opacity: inView ? 1 : 0,
-            transform: `translate(-50%, -50%) scale(${inView ? 1 : 0.9})`,
+            transform: `scale(${inView ? 1 : 0.9})`,
+            transformOrigin: "center",
             transition: "opacity 800ms ease-out, transform 800ms ease-out",
           }}
         >
@@ -285,10 +293,8 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             }}
           />
           <div
-            className="relative flex items-center justify-center rounded-full text-center"
+            className="relative flex h-full w-full items-center justify-center rounded-full text-center"
             style={{
-              width: HUB_R * 2,
-              height: HUB_R * 2,
               background:
                 "radial-gradient(circle at 32% 28%, #3a7e68, #143b2d 72%)",
               boxShadow:
@@ -313,6 +319,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           const Icon = p.Icon;
           return (
             <article
+              data-fiveps-card
               key={p.n}
               className="group absolute"
               style={{
@@ -327,7 +334,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
                 className="relative rounded-2xl border border-border bg-white px-4 pb-4 pt-7 text-center transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
                   width: CARD_W,
-                  minHeight: 190,
+                  height: CARD_H,
                   boxShadow:
                     "0 12px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
                 }}
@@ -357,7 +364,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
                   {p.title}
                 </h3>
                 <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
-                <p className="mx-auto mt-2 text-[12px] leading-[1.55] text-muted-foreground">
+                <p className="mx-auto mt-2 text-[11.25px] leading-[1.42] text-muted-foreground">
                   {p.body}
                 </p>
               </div>
