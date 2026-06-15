@@ -287,6 +287,15 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
+/* Slow, subtle heading slide from the left */
+@keyframes heading-slide-left {
+  0%   { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="heading-slide-left"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 .problem-chip { opacity: 0; transform: translate(var(--chip-dx, 0px), 10px) scale(0.9); }
 .clarity-card { opacity: 0; transform: translateY(8px); }
 
