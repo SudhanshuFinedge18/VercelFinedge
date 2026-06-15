@@ -790,35 +790,35 @@ function ServicesHero() {
         `}</style>
         <div
           className="absolute inset-0 rounded-full border"
-          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 22%, transparent)" }}
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 35%, transparent)" }}
         />
         <div
           className="absolute inset-[10%] rounded-full border"
-          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 18%, transparent)" }}
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 30%, transparent)" }}
         />
         <div
           className="absolute inset-[22%] rounded-full border"
-          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 16%, transparent)" }}
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 28%, transparent)" }}
         />
         <div
           className="absolute inset-[36%] rounded-full border"
-          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 15%, transparent)" }}
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 26%, transparent)" }}
         />
         <div
           className="absolute inset-[52%] rounded-full border"
-          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 15%, transparent)" }}
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 26%, transparent)" }}
         />
         <div
           className="absolute inset-[68%] rounded-full border"
-          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 22%, transparent)" }}
+          style={{ borderColor: "color-mix(in oklab, var(--aura-mint) 35%, transparent)" }}
         />
         <div
           className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2"
-          style={{ background: "color-mix(in oklab, var(--aura-mint) 12%, transparent)" }}
+          style={{ background: "color-mix(in oklab, var(--aura-mint) 35%, transparent)" }}
         />
         <div
           className="absolute top-1/2 left-0 right-0 h-px -translate-y-1/2"
-          style={{ background: "color-mix(in oklab, var(--aura-mint) 12%, transparent)" }}
+          style={{ background: "color-mix(in oklab, var(--aura-mint) 35%, transparent)" }}
         />
         <div
           className="absolute inset-0 rounded-full border-2"
