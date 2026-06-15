@@ -211,6 +211,26 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 }
 
 function ServicesSection() {
+  const headingRef = useRef<HTMLDivElement | null>(null);
+  const [headingVisible, setHeadingVisible] = useState(false);
+  useEffect(() => {
+    const el = headingRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setHeadingVisible(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
       {/* Soft ambient background */}
