@@ -265,7 +265,7 @@ function TestimonialsSection() {
     <section className="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-28 lg:px-8">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20 bg-no-repeat bg-cover bg-center opacity-[0.18]"
+        className="pointer-events-none absolute inset-0 -z-20 bg-no-repeat bg-cover bg-center opacity-[0.35]"
         style={{ backgroundImage: `url(${circuitBg.url})` }}
       />
       <div
