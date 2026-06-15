@@ -345,6 +345,21 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
+      {/* Circuit background — fold 1 */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 bg-no-repeat bg-cover bg-center opacity-[0.35]"
+        style={{ backgroundImage: `url(${circuitBg.url})` }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(60% 50% at 20% 20%, rgba(127,209,185,0.18), transparent 55%), radial-gradient(60% 50% at 80% 80%, rgba(212,200,236,0.20), transparent 55%), linear-gradient(to bottom, rgba(250,251,252,0.75), rgba(250,251,252,0.45))",
+        }}
+      />
+
       {/* Soft atmospheric U-shaped colour field — diffused green→white→lavender wash */}
       <div
         aria-hidden
