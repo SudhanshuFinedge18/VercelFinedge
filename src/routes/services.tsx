@@ -859,7 +859,7 @@ function ServicesHero() {
         </p>
         <h1
           className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] opacity-0"
-          style={{ animation: "heading-slide-left 1200ms 250ms cubic-bezier(0.22,1,0.36,1) both" }}
+          style={{ animation: "service-card-in 1000ms 250ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           <span className="text-black">Our Investment</span>{" "}
           <span className="text-secondary">Services</span>
