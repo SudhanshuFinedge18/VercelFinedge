@@ -141,42 +141,58 @@ function WhyFinEdgeHero() {
         </p>
 
         <h1
-          className="mt-5 max-w-4xl text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-5xl"
+          className="mt-5 max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
           style={{ animation: "wf-fade-up 1200ms 600ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          Wealth management has always been built around{" "}
+          Because wealth management has always been built around{" "}
           <span className="font-bold text-[#2F6B56]">trade-offs</span>
         </h1>
 
-        <p
-          className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 opacity-0 sm:text-lg"
+        <div
+          className="relative mt-14 w-full max-w-6xl opacity-0"
           style={{ animation: "wf-fade-up 1200ms 1300ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          Investors are often forced to choose between things they shouldn't have to.
-        </p>
+          {/* Dashed connector line — desktop only */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px lg:block"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(47,107,86,0.45) 50%, transparent 0%)",
+              backgroundSize: "10px 1px",
+              backgroundRepeat: "repeat-x",
+            }}
+          />
 
-        <div className="mt-9 grid w-full max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-          {[
-            { q: "Can a business be client-first and still profitable?", border: "rgba(127,209,185,0.28)", bg: "rgba(127,209,185,0.10)" },
-            { q: "Can it scale while staying deeply personalised?", border: "rgba(200,211,240,0.34)", bg: "rgba(200,211,240,0.10)" },
-            { q: "Can technology and AI enable empathy, not replace it?", border: "rgba(212,200,236,0.28)", bg: "rgba(212,200,236,0.10)" },
-            { q: "Can growth happen without product targets driving behaviour?", border: "rgba(191,227,219,0.30)", bg: "rgba(191,227,219,0.12)" },
-          ].map((card, i) => (
-            <div
-              key={card.q}
-              className="flex items-center justify-center rounded-2xl border px-4 py-4 text-center opacity-0 shadow-[0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-16px_rgba(20,30,60,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_14px_30px_-16px_rgba(20,30,60,0.28)]"
-              style={{
-                borderColor: card.border,
-                background: card.bg,
-                animation: `wf-card-in 1400ms ${2200 + i * 900}ms cubic-bezier(0.22,1,0.36,1) both`,
-              }}
-            >
-              <p className="text-[0.85rem] leading-snug text-foreground/85 sm:text-[0.9rem]">
-                {card.q}
-              </p>
-            </div>
-          ))}
+          <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
+            {[
+              { q: "Hyper-customisation or scale?", icon: "users" },
+              { q: "Human expertise or technology & AI?", icon: "brain" },
+              { q: "Collaboration or convenience?", icon: "handshake" },
+              { q: "Advice-free or conflict-free?", icon: "shield" },
+              { q: "Goal-led or product-led?", icon: "target" },
+            ].map((item, i) => (
+              <li
+                key={item.q}
+                className="relative flex flex-col items-center text-center opacity-0"
+                style={{
+                  animation: `wf-card-in 900ms ${2000 + i * 280}ms cubic-bezier(0.22,1,0.36,1) both`,
+                }}
+              >
+                <div
+                  className="relative flex h-14 w-14 items-center justify-center rounded-xl border bg-white text-[#2F6B56] shadow-[0_1px_0_rgba(255,255,255,0.7),0_10px_24px_-14px_rgba(20,60,40,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
+                  style={{ borderColor: "rgba(47,107,86,0.22)" }}
+                >
+                  <TradeOffIcon name={item.icon} />
+                </div>
+                <p className="mt-5 max-w-[16rem] text-[0.95rem] font-medium leading-snug text-foreground/85">
+                  {item.q}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
+
 
         <p
           className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
