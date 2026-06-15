@@ -345,11 +345,50 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ background: "#FAFBFC" }}
     >
-      {/* Circuit background — fold 1 (above scrims so it stays visible) */}
+      {/* Circuit pattern — tiled SVG that blends into the background */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] bg-no-repeat bg-cover bg-center opacity-[0.55] mix-blend-multiply"
-        style={{ backgroundImage: `url(${circuitBg.url})` }}
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          backgroundImage: `url("data:image/svg+xml;utf8,${encodeURIComponent(
+            `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'>
+              <g fill='none' stroke='%232F6B56' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round' opacity='0.55'>
+                <path d='M0 40 H60 L80 60 H140 L160 40 H220'/>
+                <path d='M0 110 H40 L60 90 H120 L140 110 H220'/>
+                <path d='M0 180 H80 L100 160 H180 L200 180 H220'/>
+                <path d='M40 0 V30 L60 50 V90'/>
+                <path d='M110 0 V40 L130 60 V120'/>
+                <path d='M180 0 V40 L160 60 V110'/>
+                <path d='M70 220 V190 L90 170 V130'/>
+                <path d='M150 220 V190 L170 170 V120'/>
+              </g>
+              <g fill='%232F6B56' opacity='0.6'>
+                <circle cx='60' cy='50' r='2.2'/>
+                <circle cx='140' cy='110' r='2.2'/>
+                <circle cx='80' cy='60' r='2.2'/>
+                <circle cx='160' cy='40' r='2.2'/>
+                <circle cx='40' cy='110' r='2.2'/>
+                <circle cx='130' cy='60' r='2.2'/>
+                <circle cx='170' cy='170' r='2.2'/>
+                <circle cx='90' cy='170' r='2.2'/>
+                <circle cx='100' cy='160' r='2.2'/>
+                <circle cx='180' cy='180' r='2.2'/>
+              </g>
+              <g fill='none' stroke='%232F6B56' stroke-width='0.9' opacity='0.5'>
+                <rect x='105' y='95' width='14' height='10' rx='1.5'/>
+                <rect x='55' y='155' width='18' height='8' rx='1.5'/>
+                <rect x='165' y='65' width='12' height='12' rx='1.5'/>
+              </g>
+            </svg>`
+          )}")`,
+          backgroundRepeat: "repeat",
+          backgroundSize: "220px 220px",
+          opacity: 0.22,
+          maskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 55%, rgba(0,0,0,0.95), rgba(0,0,0,0.55) 60%, rgba(0,0,0,0) 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 55%, rgba(0,0,0,0.95), rgba(0,0,0,0.55) 60%, rgba(0,0,0,0) 100%)",
+        }}
       />
       <div
         aria-hidden
