@@ -471,6 +471,8 @@ function WhyFinEdgePage() {
         <div id="finedge-model" />
         <FivePsFramework />
 
+        <TestimonialsSection />
+
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
           <div className="space-y-6">
             {POST_SECTIONS.map((label, i) => (
