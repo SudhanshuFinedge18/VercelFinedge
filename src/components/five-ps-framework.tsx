@@ -150,14 +150,14 @@ export function FivePsFramework() {
 /* ---------------- Desktop orbital ---------------- */
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
-  // Container dimensions tuned to fit within one fold
-  const W = 1120;
-  const H = 560;
+  // Container dimensions tuned to fit within one fold — tighter orbit
+  const W = 820;
+  const H = 480;
   const CX = W / 2;
   const CY = H / 2;
-  const RX = 460; // horizontal orbit radius
-  const RY = 230; // vertical orbit radius (ellipse, so layout reads wider than tall)
-  const HUB_R = 92;
+  const RX = 320; // horizontal orbit radius
+  const RY = 195; // vertical orbit radius
+  const HUB_R = 78;
 
   const positions = ANGLES_DEG.map((deg) => {
     const rad = (deg * Math.PI) / 180;
@@ -301,7 +301,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               }}
             >
               <div
-                className="relative w-[230px] rounded-2xl border border-border bg-card p-5 transition-all duration-300 ease-out hover:-translate-y-1.5"
+                className="relative w-[200px] rounded-2xl border border-border bg-card p-4 transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
                   boxShadow:
                     "0 10px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
