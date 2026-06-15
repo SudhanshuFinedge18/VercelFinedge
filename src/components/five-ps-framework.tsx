@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Users, User, Target, Settings, Monitor } from "lucide-react";
 
 /* ---------------- 5P Investing Framework — Orbital Layout ---------------- */
 
@@ -7,31 +8,35 @@ const FIVE_PS = [
     n: "01",
     title: "People",
     body: "Expert-led guidance from dedicated Investment Managers.",
+    Icon: Users,
   },
   {
     n: "02",
     title: "Personalisation",
     body: "Portfolios aligned to your life, goals, timelines, cash flows, and risk comfort.",
+    Icon: User,
   },
   {
     n: "03",
     title: "Purpose",
     body: "Goal-based investing brings clarity, commitment, and better decisions.",
+    Icon: Target,
   },
   {
     n: "04",
     title: "Process",
     body: "A disciplined review and decision framework helps reduce noise, emotional reactions, and impulsive action.",
+    Icon: Settings,
   },
   {
     n: "05",
     title: "Platform",
     body: "Technology that enables visibility, collaboration, continuity, and intelligent support throughout the investing journey.",
+    Icon: Monitor,
   },
 ];
 
-// Five evenly spaced angles around the hub, starting at the top (-90deg).
-// 0=top, 1=top-right, 2=bottom-right, 3=bottom-left, 4=top-left
+// 0=top, 1=upper-right, 2=lower-right, 3=lower-left, 4=upper-left
 const ANGLES_DEG = [-90, -18, 54, 126, 198];
 
 export function FivePsFramework() {
@@ -97,7 +102,6 @@ export function FivePsFramework() {
 
         {/* Mobile / tablet stacked layout */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:hidden">
-          {/* Hub card on mobile */}
           <div className="sm:col-span-2 flex justify-center">
             <div
               className="relative flex h-32 w-32 items-center justify-center rounded-full text-center"
@@ -118,28 +122,7 @@ export function FivePsFramework() {
           </div>
 
           {FIVE_PS.map((p, i) => (
-            <article
-              key={p.n}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(47,107,86,0.35)]"
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? "translateY(0)" : "translateY(20px)",
-                transitionDelay: `${i * 100}ms`,
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2F6B56]" />
-                <div className="text-[11px] font-medium tracking-[0.22em] text-muted-foreground">
-                  {p.n}
-                </div>
-              </div>
-              <h3 className="mt-2 font-display text-lg font-semibold tracking-tight text-foreground">
-                {p.title}
-              </h3>
-              <p className="mt-2 text-[13px] leading-[1.55] text-muted-foreground">
-                {p.body}
-              </p>
-            </article>
+            <MobileCard key={p.n} p={p} i={i} inView={inView} />
           ))}
         </div>
       </div>
@@ -147,87 +130,130 @@ export function FivePsFramework() {
   );
 }
 
+function MobileCard({
+  p,
+  i,
+  inView,
+}: {
+  p: (typeof FIVE_PS)[number];
+  i: number;
+  inView: boolean;
+}) {
+  const Icon = p.Icon;
+  return (
+    <article
+      className="group relative overflow-visible rounded-2xl border border-border bg-card p-5 pt-7 text-center transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(47,107,86,0.35)]"
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "translateY(0)" : "translateY(20px)",
+        transitionDelay: `${i * 100}ms`,
+      }}
+    >
+      <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2F6B56] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white shadow-md">
+        {p.n}
+      </span>
+      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F2EC]">
+        <Icon className="h-5 w-5 text-[#2F6B56]" strokeWidth={1.8} />
+      </div>
+      <h3 className="mt-3 font-display text-base font-semibold tracking-tight text-foreground">
+        {p.title}
+      </h3>
+      <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
+      <p className="mx-auto mt-2.5 max-w-[220px] text-[12.5px] leading-[1.55] text-muted-foreground">
+        {p.body}
+      </p>
+    </article>
+  );
+}
+
 /* ---------------- Desktop orbital ---------------- */
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
-  // True circular layout — hub centered, 5 cards evenly spaced on a circle
-  const W = 720;
-  const H = 560;
+  const W = 880;
+  const H = 600;
   const CX = W / 2;
   const CY = H / 2;
-  const R = 215; // circular orbit radius (RX = RY)
-  const HUB_R = 72;
+  const R = 245;
+  const HUB_R = 78;
+  const CARD_W = 188;
 
   const positions = ANGLES_DEG.map((deg) => {
     const rad = (deg * Math.PI) / 180;
     return {
       x: CX + R * Math.cos(rad),
       y: CY + R * Math.sin(rad),
+      deg,
+    };
+  });
+
+  // Build curved arc paths between adjacent cards around the perimeter
+  const arcs = positions.map((pos, i) => {
+    const next = positions[(i + 1) % positions.length];
+    // Tangent offset on the orbit circle so the dotted arc sits just outside the cards
+    const ARC_R = R + 30;
+    const a1 = (pos.deg * Math.PI) / 180;
+    const a2Raw = (next.deg * Math.PI) / 180;
+    // Ensure we always sweep the short way clockwise
+    let a2 = a2Raw;
+    if (a2 < a1) a2 += Math.PI * 2;
+    // Pull endpoints in slightly from the exact card center so dots land on card edge
+    const TRIM = 0.22; // radians
+    const s1 = a1 + TRIM;
+    const s2 = a2 - TRIM;
+    const x1 = CX + ARC_R * Math.cos(s1);
+    const y1 = CY + ARC_R * Math.sin(s1);
+    const x2 = CX + ARC_R * Math.cos(s2);
+    const y2 = CY + ARC_R * Math.sin(s2);
+    return {
+      d: `M ${x1} ${y1} A ${ARC_R} ${ARC_R} 0 0 1 ${x2} ${y2}`,
+      dots: [
+        { x: x1, y: y1 },
+        { x: x2, y: y2 },
+      ],
     };
   });
 
   return (
-    <div className="relative mt-8 hidden lg:block">
+    <div className="relative mt-6 hidden lg:block">
       <div
         className="relative mx-auto"
         style={{ width: W, height: H, maxWidth: "100%" }}
       >
-        {/* Orbital dotted circles */}
+        {/* Curved dotted arcs connecting adjacent cards */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
-          <circle
-            cx={CX}
-            cy={CY}
-            r={R}
-            fill="none"
-            stroke="#2F6B56"
-            strokeOpacity="0.22"
-            strokeWidth="1"
-            strokeDasharray="2 6"
-          />
-          <circle
-            cx={CX}
-            cy={CY}
-            r={R * 0.7}
-            fill="none"
-            stroke="#2F6B56"
-            strokeOpacity="0.14"
-            strokeWidth="1"
-            strokeDasharray="2 6"
-          />
-          {/* Connector lines from hub to each card */}
-          {positions.map((pos, i) => {
-            const dx = pos.x - CX;
-            const dy = pos.y - CY;
-            const len = Math.hypot(dx, dy);
-            const ux = dx / len;
-            const uy = dy / len;
-            const startX = CX + ux * (HUB_R + 6);
-            const startY = CY + uy * (HUB_R + 6);
-            const endX = pos.x - ux * 70;
-            const endY = pos.y - uy * 70;
-            return (
-              <line
-                key={i}
-                x1={startX}
-                y1={startY}
-                x2={endX}
-                y2={endY}
-                stroke="#2F6B56"
-                strokeOpacity="0.22"
-                strokeWidth="1"
+          {arcs.map((arc, i) => (
+            <g
+              key={i}
+              style={{
+                opacity: inView ? 1 : 0,
+                transition: `opacity 700ms ease-out ${300 + i * 120}ms`,
+              }}
+            >
+              <path
+                d={arc.d}
+                fill="none"
+                stroke="#7FD1B9"
+                strokeOpacity="0.7"
+                strokeWidth="1.25"
                 strokeDasharray="2 5"
-                style={{
-                  opacity: inView ? 1 : 0,
-                  transition: `opacity 700ms ease-out ${300 + i * 120}ms`,
-                }}
+                strokeLinecap="round"
               />
-            );
-          })}
+              {arc.dots.map((dot, j) => (
+                <circle
+                  key={j}
+                  cx={dot.x}
+                  cy={dot.y}
+                  r={3.5}
+                  fill="#2F6B56"
+                />
+              ))}
+            </g>
+          ))}
         </svg>
 
         {/* Central hub */}
@@ -244,8 +270,18 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(127,209,185,0.35) 0%, rgba(127,209,185,0) 70%)",
+                "radial-gradient(circle, rgba(127,209,185,0.32) 0%, rgba(127,209,185,0) 70%)",
               animation: "fp-hub-pulse 4.5s ease-in-out infinite",
+            }}
+          />
+          {/* Soft ring around hub */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              width: HUB_R * 2 + 30,
+              height: HUB_R * 2 + 30,
+              background: "rgba(127,209,185,0.18)",
             }}
           />
           <div
@@ -260,19 +296,21 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             }}
           >
             <div className="text-white">
-              <div className="font-display text-2xl font-semibold leading-none tracking-tight">
+              <div className="font-display text-3xl font-bold leading-none tracking-tight">
                 5P
               </div>
-              <div className="mt-1.5 text-[10px] font-medium tracking-[0.28em] text-white/75">
+              <div className="mt-2 text-[10px] font-medium tracking-[0.3em] text-white/80">
                 FRAMEWORK
               </div>
+              <div className="mx-auto mt-2 h-[2px] w-8 rounded-full bg-[#7FD1B9]" />
             </div>
           </div>
         </div>
 
-        {/* Cards — all centered on their orbital point for true circular flow */}
+        {/* Cards */}
         {FIVE_PS.map((p, i) => {
           const pos = positions[i];
+          const Icon = p.Icon;
           return (
             <article
               key={p.n}
@@ -286,10 +324,11 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               }}
             >
               <div
-                className="relative w-[180px] rounded-2xl border border-border bg-card p-3.5 transition-all duration-300 ease-out hover:-translate-y-1.5"
+                className="relative rounded-2xl border border-border bg-white px-4 pb-4 pt-7 text-center transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
+                  width: CARD_W,
                   boxShadow:
-                    "0 10px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
+                    "0 12px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
                 }}
               >
                 <span
@@ -300,16 +339,24 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
                       "0 20px 50px -18px rgba(47,107,86,0.45), inset 0 0 0 1px rgba(47,107,86,0.35)",
                   }}
                 />
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2F6B56]" />
-                  <div className="text-[10.5px] font-medium tracking-[0.22em] text-muted-foreground">
-                    {p.n}
-                  </div>
+                {/* Number badge */}
+                <span
+                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2F6B56] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white"
+                  style={{
+                    boxShadow: "0 6px 14px -6px rgba(47,107,86,0.6)",
+                  }}
+                >
+                  {p.n}
+                </span>
+                {/* Icon */}
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F2EC]">
+                  <Icon className="h-5 w-5 text-[#2F6B56]" strokeWidth={1.8} />
                 </div>
-                <h3 className="mt-1.5 font-display text-[17px] font-semibold tracking-tight text-foreground">
+                <h3 className="mt-2.5 font-display text-[16px] font-semibold tracking-tight text-foreground">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-[12.5px] leading-[1.55] text-muted-foreground">
+                <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
+                <p className="mx-auto mt-2 text-[12px] leading-[1.55] text-muted-foreground">
                   {p.body}
                 </p>
               </div>
