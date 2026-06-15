@@ -843,7 +843,7 @@ function ServicesPage() {
         <ServicesSection />
         <WhoShouldInvestSection />
         <GoalsSection />
-        <TestimonialsSection />
+        
       </main>
       <SiteFooter />
     </div>
