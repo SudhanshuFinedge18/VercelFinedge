@@ -151,13 +151,13 @@ export function FivePsFramework() {
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
   // Container dimensions tuned to fit within one fold — tighter orbit
-  const W = 820;
-  const H = 480;
+  const W = 720;
+  const H = 440;
   const CX = W / 2;
   const CY = H / 2;
-  const RX = 320; // horizontal orbit radius
-  const RY = 195; // vertical orbit radius
-  const HUB_R = 78;
+  const RX = 260; // horizontal orbit radius
+  const RY = 165; // vertical orbit radius
+  const HUB_R = 70;
 
   const positions = ANGLES_DEG.map((deg) => {
     const rad = (deg * Math.PI) / 180;
