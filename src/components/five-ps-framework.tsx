@@ -261,12 +261,14 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         {/* Central hub */}
         <div
           data-fiveps-hub
-          className="absolute left-1/2 top-1/2"
+          className="absolute"
           style={{
+            left: CX - HUB_R,
+            top: CY - HUB_R,
             width: HUB_R * 2,
             height: HUB_R * 2,
             opacity: inView ? 1 : 0,
-            transform: `translate(-50%, -50%) scale(${inView ? 1 : 0.9})`,
+            transform: `scale(${inView ? 1 : 0.9})`,
             transformOrigin: "center",
             transition: "opacity 800ms ease-out, transform 800ms ease-out",
           }}
