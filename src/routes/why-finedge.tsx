@@ -206,18 +206,11 @@ function WhyFinEdgeHero() {
       />
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20 lg:py-24">
-        <p
-          className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#2F6B56]/80 opacity-0"
-          style={{ animation: "wf-fade-up 1100ms 200ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
-          Why FinEdge
-        </p>
-
         <h1
-          className="mt-5 max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
+          className="max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
           style={{ animation: "wf-fade-up 1200ms 600ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          Because wealth management has always been built around{" "}
+          Most investing platforms are forced to choose between these{" "}
           <span className="font-bold text-[#2F6B56]">trade-offs</span>
         </h1>
 
