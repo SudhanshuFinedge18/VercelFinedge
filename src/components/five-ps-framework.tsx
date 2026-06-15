@@ -150,63 +150,57 @@ export function FivePsFramework() {
 /* ---------------- Desktop orbital ---------------- */
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
-  // Container dimensions tuned to fit within one fold — tighter orbit
+  // True circular layout — hub centered, 5 cards evenly spaced on a circle
   const W = 720;
-  const H = 440;
+  const H = 560;
   const CX = W / 2;
   const CY = H / 2;
-  const RX = 260; // horizontal orbit radius
-  const RY = 165; // vertical orbit radius
-  const HUB_R = 70;
+  const R = 215; // circular orbit radius (RX = RY)
+  const HUB_R = 72;
 
   const positions = ANGLES_DEG.map((deg) => {
     const rad = (deg * Math.PI) / 180;
     return {
-      x: CX + RX * Math.cos(rad),
-      y: CY + RY * Math.sin(rad),
+      x: CX + R * Math.cos(rad),
+      y: CY + R * Math.sin(rad),
     };
   });
 
   return (
-    <div className="relative mt-10 hidden lg:block">
+    <div className="relative mt-8 hidden lg:block">
       <div
         className="relative mx-auto"
         style={{ width: W, height: H, maxWidth: "100%" }}
       >
-        {/* Orbital dotted lines */}
+        {/* Orbital dotted circles */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
-          {/* Outer ellipse */}
-          <ellipse
+          <circle
             cx={CX}
             cy={CY}
-            rx={RX}
-            ry={RY}
+            r={R}
             fill="none"
             stroke="#2F6B56"
             strokeOpacity="0.22"
             strokeWidth="1"
             strokeDasharray="2 6"
           />
-          {/* Inner ellipse */}
-          <ellipse
+          <circle
             cx={CX}
             cy={CY}
-            rx={RX * 0.72}
-            ry={RY * 0.72}
+            r={R * 0.7}
             fill="none"
             stroke="#2F6B56"
             strokeOpacity="0.14"
             strokeWidth="1"
             strokeDasharray="2 6"
           />
-          {/* Connector lines from hub to each card anchor */}
+          {/* Connector lines from hub to each card */}
           {positions.map((pos, i) => {
-            // shorten line so it doesn't poke through the hub or the card
             const dx = pos.x - CX;
             const dy = pos.y - CY;
             const len = Math.hypot(dx, dy);
@@ -214,8 +208,8 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             const uy = dy / len;
             const startX = CX + ux * (HUB_R + 6);
             const startY = CY + uy * (HUB_R + 6);
-            const endX = pos.x - ux * 22;
-            const endY = pos.y - uy * 22;
+            const endX = pos.x - ux * 70;
+            const endY = pos.y - uy * 70;
             return (
               <line
                 key={i}
@@ -245,7 +239,6 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             transition: "opacity 800ms ease-out, transform 800ms ease-out",
           }}
         >
-          {/* Soft ambient glow */}
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -277,17 +270,9 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           </div>
         </div>
 
-        {/* Cards */}
+        {/* Cards — all centered on their orbital point for true circular flow */}
         {FIVE_PS.map((p, i) => {
           const pos = positions[i];
-          const angle = ANGLES_DEG[i];
-          // Determine card anchor side so the card sits naturally around the orbit
-          // Top card: centered above point; right cards: anchor left edge; left cards: anchor right edge
-          let translate = "translate(-50%, -50%)";
-          if (angle === -90) translate = "translate(-50%, -100%)"; // top, sit above
-          else if (angle === -18 || angle === 54) translate = "translate(0, -50%)"; // right side
-          else if (angle === 126 || angle === 198) translate = "translate(-100%, -50%)"; // left side
-
           return (
             <article
               key={p.n}
@@ -295,19 +280,18 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               style={{
                 left: pos.x,
                 top: pos.y,
-                transform: translate,
+                transform: "translate(-50%, -50%)",
                 opacity: inView ? 1 : 0,
-                transition: `opacity 700ms ease-out ${500 + i * 140}ms, transform 500ms ease-out`,
+                transition: `opacity 700ms ease-out ${500 + i * 140}ms`,
               }}
             >
               <div
-                className="relative w-[188px] rounded-2xl border border-border bg-card p-3.5 transition-all duration-300 ease-out hover:-translate-y-1.5"
+                className="relative w-[180px] rounded-2xl border border-border bg-card p-3.5 transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
                   boxShadow:
                     "0 10px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
                 }}
               >
-                {/* Hover green glow */}
                 <span
                   aria-hidden
                   className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
