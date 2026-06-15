@@ -273,7 +273,18 @@ function ServicesSection() {
           />
 
           {/* Heading */}
-          <div className="relative mx-auto max-w-5xl text-center">
+          <div
+            ref={headingRef}
+            className="relative mx-auto max-w-5xl text-center"
+            style={
+              headingVisible
+                ? {
+                    animation:
+                      "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both",
+                  }
+                : { opacity: 0 }
+            }
+          >
             <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
               How FinEdge Enables{" "}
               <span className="text-secondary">Goal-Based Investing</span>
@@ -294,8 +305,13 @@ function ServicesSection() {
           0%   { opacity: 0; transform: translateY(14px); }
           100% { opacity: 1; transform: translateY(0); }
         }
+        @keyframes heading-slide-in {
+          0%   { opacity: 0; transform: translateX(-40px); }
+          100% { opacity: 1; transform: translateX(0); }
+        }
         @media (prefers-reduced-motion: reduce) {
           [style*="service-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+          [style*="heading-slide-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
         }
       `}</style>
     </section>
