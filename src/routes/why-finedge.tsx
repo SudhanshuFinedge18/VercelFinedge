@@ -105,7 +105,9 @@ function TradeOffIcon({ name }: { name: string }) {
 
 function WhyFinEdgeHero() {
   const ref = useRef<HTMLElement | null>(null);
+  const cardsRef = useRef<HTMLOListElement | null>(null);
   const [progress, setProgress] = useState(0);
+  const [cardsVisible, setCardsVisible] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -124,6 +126,22 @@ function WhyFinEdgeHero() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
+  }, []);
+
+  useEffect(() => {
+    const el = cardsRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCardsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const scale = 0.82 + progress * 0.38;
