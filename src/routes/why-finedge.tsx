@@ -264,14 +264,15 @@ function WhyFinEdgeHero() {
 
 
         <p
-          className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
+          className="mt-10 inline-block overflow-hidden whitespace-normal text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
           style={{
             animation: "wf-typewriter 4800ms 6800ms steps(48,end) both",
             maxWidth: "100%",
             width: "0",
           }}
         >
-          We believe investors should not have to choose.
+          FinEdge was built to break the restrictive choices investors face.
+          {"\n\n\n"}
         </p>
 
         <div
