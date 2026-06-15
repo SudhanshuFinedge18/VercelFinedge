@@ -185,7 +185,7 @@ const TESTIMONIALS: Testimonial[] = [
 function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
   return (
     <article
-      className="group relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-[#0a1a12] shadow-2xl ring-1 ring-white/10 cursor-pointer transition-all duration-500 hover:-translate-y-1"
+      className="group relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-[#0a1a12] shadow-2xl ring-1 ring-white/10 cursor-pointer transition-all duration-500 hover:-translate-y-1"
       style={{
         animation: `service-card-in 700ms ${index * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
@@ -204,7 +204,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       </div>
 
       {/* Top header */}
-      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6 sm:p-8">
+      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between p-4 sm:p-5">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
           <span
             className="h-1.5 w-1.5 rounded-full bg-[#34d399]"
@@ -215,18 +215,18 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
             {t.badge}
           </span>
         </div>
-        <div className="flex items-center gap-0.5 text-lg font-bold tracking-tight text-[#a3e635]">
+        <div className="flex items-center gap-0.5 text-base font-bold tracking-tight text-[#a3e635]">
           FIN<span className="text-white">EDGE</span>
         </div>
       </div>
 
       {/* Central narrative */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center sm:p-8">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#a3e635] opacity-90 drop-shadow-sm">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center p-4 text-center sm:p-5">
+        <span className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#a3e635] opacity-90 drop-shadow-sm">
           Client Story
         </span>
         <h3
-          className="mb-10 mt-1 text-4xl italic leading-tight text-white drop-shadow-2xl sm:text-5xl"
+          className="mb-4 mt-1 text-2xl italic leading-tight text-white drop-shadow-2xl sm:text-3xl"
           style={{ fontFamily: "'Lora', Georgia, serif" }}
         >
           {t.tagline}
@@ -236,21 +236,21 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
         <button
           type="button"
           aria-label={`Play ${t.name}'s story`}
-          className="pointer-events-auto relative mt-4 grid h-16 w-16 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-xl transition-all duration-500 group-hover:-translate-y-1 group-hover:border-white/50"
+          className="pointer-events-auto relative mt-2 grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-xl transition-all duration-500 group-hover:-translate-y-1 group-hover:border-white/50"
           style={{ boxShadow: "0 0 40px rgba(0,0,0,0.3)" }}
         >
           <span className="absolute inset-0 animate-pulse rounded-full bg-white/5" aria-hidden />
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white drop-shadow-md" aria-hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 text-white drop-shadow-md" aria-hidden>
             <path d="M8 5v14l11-7z" />
           </svg>
         </button>
       </div>
 
       {/* Bottom profile identifier */}
-      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0a1a12] via-[#0a1a12]/80 to-transparent p-6 pt-24 sm:p-8 sm:pt-28">
-        <div className="flex flex-col gap-0.5 border-l-2 border-[#a3e635] pl-5 transition-transform duration-500 group-hover:translate-x-1">
-          <h4 className="text-xl font-medium tracking-tight text-white sm:text-2xl">{t.name}</h4>
-          <p className="text-xs font-medium tracking-wide text-[#a3e635]/80">{t.title}</p>
+      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0a1a12] via-[#0a1a12]/80 to-transparent p-4 pt-16 sm:p-5 sm:pt-20">
+        <div className="flex flex-col gap-0.5 border-l-2 border-[#a3e635] pl-4 transition-transform duration-500 group-hover:translate-x-1">
+          <h4 className="text-lg font-medium tracking-tight text-white sm:text-xl">{t.name}</h4>
+          <p className="text-[11px] font-medium tracking-wide text-[#a3e635]/80">{t.title}</p>
         </div>
       </div>
 
@@ -262,7 +262,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
 
 function TestimonialsSection() {
   return (
-    <section className="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-28 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-20 bg-no-repeat bg-cover bg-center opacity-[0.35]"
@@ -276,7 +276,7 @@ function TestimonialsSection() {
             "radial-gradient(55% 45% at 15% 10%, rgba(127,209,185,0.10), transparent 60%), radial-gradient(55% 45% at 85% 90%, rgba(212,200,236,0.14), transparent 60%), linear-gradient(to bottom, hsl(var(--background)/0.7), hsl(var(--background)/0.55))",
         }}
       />
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
@@ -286,7 +286,7 @@ function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 sm:gap-8">
+        <div className="relative mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6">
           {TESTIMONIALS.map((t, i) => (
             <TestimonialCard key={t.name} t={t} index={i} />
           ))}
