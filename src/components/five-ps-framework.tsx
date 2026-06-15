@@ -263,8 +263,11 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           data-fiveps-hub
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{
+            width: HUB_R * 2,
+            height: HUB_R * 2,
             opacity: inView ? 1 : 0,
             transform: `translate(-50%, -50%) scale(${inView ? 1 : 0.9})`,
+            transformOrigin: "center",
             transition: "opacity 800ms ease-out, transform 800ms ease-out",
           }}
         >
@@ -288,10 +291,8 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             }}
           />
           <div
-            className="relative flex items-center justify-center rounded-full text-center"
+            className="relative flex h-full w-full items-center justify-center rounded-full text-center"
             style={{
-              width: HUB_R * 2,
-              height: HUB_R * 2,
               background:
                 "radial-gradient(circle at 32% 28%, #3a7e68, #143b2d 72%)",
               boxShadow:
