@@ -3,6 +3,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FivePsFramework } from "@/components/five-ps-framework";
 import { useEffect, useRef, useState } from "react";
+import icon1 from "@/assets/tradeoff_42.png.asset.json";
+import icon2 from "@/assets/tradeoff_43.png.asset.json";
+import icon3 from "@/assets/tradeoff_44.png.asset.json";
+import icon4 from "@/assets/tradeoff_45.png.asset.json";
+import icon5 from "@/assets/tradeoff_46.png.asset.json";
 
 export const Route = createFileRoute("/why-finedge")({
   head: () => ({
