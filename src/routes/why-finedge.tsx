@@ -262,7 +262,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
 
 function TestimonialsSection() {
   return (
-    <section className="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-28 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-20 bg-no-repeat bg-cover bg-center opacity-[0.35]"
@@ -276,7 +276,7 @@ function TestimonialsSection() {
             "radial-gradient(55% 45% at 15% 10%, rgba(127,209,185,0.10), transparent 60%), radial-gradient(55% 45% at 85% 90%, rgba(212,200,236,0.14), transparent 60%), linear-gradient(to bottom, hsl(var(--background)/0.7), hsl(var(--background)/0.55))",
         }}
       />
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
@@ -286,7 +286,7 @@ function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 sm:gap-8">
+        <div className="relative mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6">
           {TESTIMONIALS.map((t, i) => (
             <TestimonialCard key={t.name} t={t} index={i} />
           ))}
