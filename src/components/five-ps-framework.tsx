@@ -170,10 +170,10 @@ function MobileCard({
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
   const W = 780;
-  const H = 580;
+  const H = 620;
   const CX = W / 2;
   const CY = H / 2;
-  const R = 175;
+  const R = 200;
   const HUB_R = 68;
   const CARD_W = 176;
   const CARD_H = 210;
