@@ -134,19 +134,8 @@ function WhyFinEdgeHero() {
   }, []);
 
   useEffect(() => {
-    const el = cardsRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setCardsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const t = setTimeout(() => setCardsVisible(true), 1800);
+    return () => clearTimeout(t);
   }, []);
 
   const scale = 0.82 + progress * 0.38;
