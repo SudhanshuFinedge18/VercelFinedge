@@ -151,6 +151,7 @@ const TINT: Record<
 type Testimonial = {
   name: string;
   title: string;
+  tagline: string;
   description: string;
   badge: string;
   image: string;
@@ -161,6 +162,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     name: "Yasser Khan",
     title: "Investing in India as an NRI",
+    tagline: "Global Vision",
     description:
       "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalised, goal-based process and disciplined portfolio management.",
     badge: "NRI Investing",
@@ -170,6 +172,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     name: "Ritu Sirohi",
     title: "Investing for Defence Families",
+    tagline: "Service & Stability",
     description:
       "Ritu shares how FinEdge's customised guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
     badge: "Defence Families",
@@ -179,53 +182,79 @@ const TESTIMONIALS: Testimonial[] = [
 ];
 
 function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
-  const tint = TINT[t.accent];
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_0_rgba(255,255,255,0.6),0_18px_40px_-22px_rgba(20,30,60,0.22)] transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_30px_60px_-22px_rgba(20,30,60,0.30)]"
+      className="group relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-[#0a1a12] shadow-2xl ring-1 ring-white/10 cursor-pointer transition-all duration-500 hover:-translate-y-1"
       style={{
         animation: `service-card-in 700ms ${index * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
     >
-      {/* Thumbnail */}
-      <div className="relative aspect-square w-full overflow-hidden bg-foreground/5">
+      {/* Background portrait */}
+      <div className="absolute inset-0">
         <img
           src={t.image}
           alt={`${t.name} – ${t.title}`}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
         />
-        {/* badge */}
-        <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-white px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-foreground/80">
+        {/* Premium scrims */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a12] via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a1a12]/40 via-transparent to-transparent opacity-60" />
+      </div>
+
+      {/* Top header */}
+      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6 sm:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
           <span
-            className="h-1.5 w-1.5 rounded-full"
-            style={{ background: tint.iconFg }}
+            className="h-1.5 w-1.5 rounded-full bg-[#34d399]"
+            style={{ boxShadow: "0 0 8px rgba(52,211,153,0.6)" }}
             aria-hidden
           />
-          {t.badge}
+          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+            {t.badge}
+          </span>
         </div>
-        {/* Play button */}
+        <div className="flex items-center gap-0.5 text-lg font-bold tracking-tight text-[#a3e635]">
+          FIN<span className="text-white">EDGE</span>
+        </div>
+      </div>
+
+      {/* Central narrative */}
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center sm:p-8">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#a3e635] opacity-90 drop-shadow-sm">
+          Client Story
+        </span>
+        <h3
+          className="mb-10 mt-1 text-4xl italic leading-tight text-white drop-shadow-2xl sm:text-5xl"
+          style={{ fontFamily: "'Lora', Georgia, serif" }}
+        >
+          {t.tagline}
+        </h3>
+
+        {/* Play affordance */}
         <button
           type="button"
           aria-label={`Play ${t.name}'s story`}
-          className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-border bg-white text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
+          className="pointer-events-auto relative mt-4 grid h-16 w-16 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-xl transition-all duration-500 group-hover:-translate-y-1 group-hover:border-white/50"
+          style={{ boxShadow: "0 0 40px rgba(0,0,0,0.3)" }}
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <span className="absolute inset-0 animate-pulse rounded-full bg-white/5" aria-hidden />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white drop-shadow-md" aria-hidden>
             <path d="M8 5v14l11-7z" />
           </svg>
         </button>
       </div>
 
-      {/* Body */}
-      <div className="relative flex flex-1 flex-col gap-2 p-5">
-        <h3 className="text-base font-semibold tracking-tight text-foreground">
-          {t.name} <span className="text-foreground/40">–</span>{" "}
-          <span className="text-foreground/85">{t.title}</span>
-        </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {t.description}
-        </p>
+      {/* Bottom profile identifier */}
+      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0a1a12] via-[#0a1a12]/80 to-transparent p-6 pt-24 sm:p-8 sm:pt-28">
+        <div className="flex flex-col gap-0.5 border-l-2 border-[#a3e635] pl-5 transition-transform duration-500 group-hover:translate-x-1">
+          <h4 className="text-xl font-medium tracking-tight text-white sm:text-2xl">{t.name}</h4>
+          <p className="text-xs font-medium tracking-wide text-[#a3e635]/80">{t.title}</p>
+        </div>
       </div>
+
+      {/* Aesthetic frame */}
+      <div className="pointer-events-none absolute inset-0 rounded-2xl border border-white/5" />
     </article>
   );
 }
