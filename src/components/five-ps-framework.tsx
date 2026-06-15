@@ -301,7 +301,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               }}
             >
               <div
-                className="relative w-[230px] rounded-2xl border border-border bg-card p-5 transition-all duration-300 ease-out hover:-translate-y-1.5"
+                className="relative w-[200px] rounded-2xl border border-border bg-card p-4 transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
                   boxShadow:
                     "0 10px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
