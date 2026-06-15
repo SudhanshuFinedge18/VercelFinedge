@@ -237,7 +237,7 @@ function WhyFinEdgeHero() {
             }}
           />
 
-          <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
+          <ol ref={cardsRef} className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
             {[
               { q: "Hyper-customisation or scale?", icon: "users" },
               { q: "Human expertise or technology & AI?", icon: "brain" },
@@ -247,9 +247,12 @@ function WhyFinEdgeHero() {
             ].map((item, i) => (
               <li
                 key={item.q}
-                className="relative flex flex-col items-center text-center opacity-0"
+                className="relative flex flex-col items-center text-center"
                 style={{
-                  animation: `wf-card-in 900ms ${2000 + i * 280}ms cubic-bezier(0.22,1,0.36,1) both`,
+                  opacity: cardsVisible ? undefined : 0,
+                  animation: cardsVisible
+                    ? `wf-card-in 900ms ${i * 280}ms cubic-bezier(0.22,1,0.36,1) both`
+                    : undefined,
                 }}
               >
                 <div
