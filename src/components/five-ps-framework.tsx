@@ -97,11 +97,11 @@ export function FivePsFramework() {
           </p>
         </div>
 
-        {/* Desktop orbital layout */}
+        {/* Orbital layout */}
         <OrbitalDesktop inView={inView} />
 
-        {/* Mobile / tablet stacked layout */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:hidden">
+        {/* Mobile stacked layout */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:hidden">
           <div className="sm:col-span-2 flex justify-center">
             <div
               className="relative flex h-32 w-32 items-center justify-center rounded-full text-center"
@@ -169,12 +169,12 @@ function MobileCard({
 /* ---------------- Desktop orbital ---------------- */
 
 function OrbitalDesktop({ inView }: { inView: boolean }) {
-  const W = 880;
-  const H = 600;
+  const W = 860;
+  const H = 580;
   const CX = W / 2;
   const CY = H / 2;
-  const R = 245;
-  const HUB_R = 78;
+  const R = 190;
+  const HUB_R = 76;
   const CARD_W = 188;
 
   const positions = ANGLES_DEG.map((deg) => {
@@ -190,7 +190,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
   const arcs = positions.map((pos, i) => {
     const next = positions[(i + 1) % positions.length];
     // Tangent offset on the orbit circle so the dotted arc sits just outside the cards
-    const ARC_R = R + 30;
+                    const ARC_R = R + 56;
     const a1 = (pos.deg * Math.PI) / 180;
     const a2Raw = (next.deg * Math.PI) / 180;
     // Ensure we always sweep the short way clockwise
@@ -214,10 +214,10 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
   });
 
   return (
-    <div className="relative mt-6 hidden lg:block">
+    <div className="relative mt-8 hidden md:block">
       <div
-        className="relative mx-auto"
-        style={{ width: W, height: H, maxWidth: "100%" }}
+        className="relative mx-auto w-full max-w-[860px]"
+        style={{ aspectRatio: `${W} / ${H}` }}
       >
         {/* Curved dotted arcs connecting adjacent cards */}
         <svg
@@ -316,8 +316,8 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               key={p.n}
               className="group absolute"
               style={{
-                left: pos.x,
-                top: pos.y,
+                left: `${(pos.x / W) * 100}%`,
+                top: `${(pos.y / H) * 100}%`,
                 transform: "translate(-50%, -50%)",
                 opacity: inView ? 1 : 0,
                 transition: `opacity 700ms ease-out ${500 + i * 140}ms`,
@@ -327,6 +327,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
                 className="relative rounded-2xl border border-border bg-white px-4 pb-4 pt-7 text-center transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
                   width: CARD_W,
+                  minHeight: 190,
                   boxShadow:
                     "0 12px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
                 }}
