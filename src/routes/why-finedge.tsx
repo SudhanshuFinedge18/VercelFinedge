@@ -8,6 +8,8 @@ import icon2 from "@/assets/tradeoff_43.png.asset.json";
 import icon3 from "@/assets/tradeoff_44.png.asset.json";
 import icon4 from "@/assets/tradeoff_45.png.asset.json";
 import icon5 from "@/assets/tradeoff_46.png.asset.json";
+import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
+import rituAsset from "@/assets/ritu-sirohi-hd.png.asset.json";
 
 export const Route = createFileRoute("/why-finedge")({
   head: () => ({
@@ -106,6 +108,166 @@ function TradeOffIcon({ name }: { name: string }) {
         </svg>
       );
   }
+}
+
+const TINT: Record<
+  "mint" | "lavender" | "sky" | "peach",
+  { wash: string; iconBg: string; iconRing: string; iconFg: string; glow: string }
+> = {
+  mint: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-mint) 38%, transparent) 0%, color-mix(in oklab, var(--aura-mint) 10%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-mint) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-mint) 35%, transparent)",
+    iconFg: "var(--pop-mint)",
+    glow: "color-mix(in oklab, var(--pop-mint) 22%, transparent)",
+  },
+  lavender: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-lavender) 38%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 10%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-lavender) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-lavender) 35%, transparent)",
+    iconFg: "var(--pop-lavender)",
+    glow: "color-mix(in oklab, var(--pop-lavender) 22%, transparent)",
+  },
+  sky: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-sky) 42%, transparent) 0%, color-mix(in oklab, var(--aura-sky) 12%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-sky) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-sky) 35%, transparent)",
+    iconFg: "var(--pop-sky)",
+    glow: "color-mix(in oklab, var(--pop-sky) 22%, transparent)",
+  },
+  peach: {
+    wash:
+      "linear-gradient(160deg, color-mix(in oklab, var(--aura-peach) 38%, transparent) 0%, color-mix(in oklab, var(--aura-peach) 10%, transparent) 45%, transparent 100%)",
+    iconBg: "color-mix(in oklab, var(--aura-peach) 55%, white)",
+    iconRing: "color-mix(in oklab, var(--pop-peach) 35%, transparent)",
+    iconFg: "var(--pop-peach)",
+    glow: "color-mix(in oklab, var(--pop-peach) 22%, transparent)",
+  },
+};
+
+type Testimonial = {
+  name: string;
+  title: string;
+  description: string;
+  badge: string;
+  image: string;
+  accent: keyof typeof TINT;
+};
+
+const TESTIMONIALS: Testimonial[] = [
+  {
+    name: "Yasser Khan",
+    title: "Investing in India as an NRI",
+    description:
+      "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalised, goal-based process and disciplined portfolio management.",
+    badge: "NRI Investing",
+    image: yasserAsset.url,
+    accent: "mint",
+  },
+  {
+    name: "Ritu Sirohi",
+    title: "Investing for Defence Families",
+    description:
+      "Ritu shares how FinEdge's customised guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
+    badge: "Defence Families",
+    image: rituAsset.url,
+    accent: "lavender",
+  },
+];
+
+function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
+  const tint = TINT[t.accent];
+  return (
+    <article
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_0_rgba(255,255,255,0.6),0_18px_40px_-22px_rgba(20,30,60,0.22)] transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_30px_60px_-22px_rgba(20,30,60,0.30)]"
+      style={{
+        animation: `service-card-in 700ms ${index * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
+      }}
+    >
+      {/* Thumbnail */}
+      <div className="relative aspect-square w-full overflow-hidden bg-foreground/5">
+        <img
+          src={t.image}
+          alt={`${t.name} – ${t.title}`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        {/* badge */}
+        <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-white px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-foreground/80">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: tint.iconFg }}
+            aria-hidden
+          />
+          {t.badge}
+        </div>
+        {/* Play button */}
+        <button
+          type="button"
+          aria-label={`Play ${t.name}'s story`}
+          className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-border bg-white text-foreground shadow-[0_10px_30px_-10px_rgba(20,30,60,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:bg-white"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Body */}
+      <div className="relative flex flex-1 flex-col gap-2 p-5">
+        <h3 className="text-base font-semibold tracking-tight text-foreground">
+          {t.name} <span className="text-foreground/40">–</span>{" "}
+          <span className="text-foreground/85">{t.title}</span>
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {t.description}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function TestimonialsSection() {
+  return (
+    <section className="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-28 lg:px-8">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(55% 45% at 15% 10%, rgba(127,209,185,0.10), transparent 60%), radial-gradient(55% 45% at 85% 90%, rgba(212,200,236,0.14), transparent 60%)",
+        }}
+      />
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Hear from FinEdge clients as they share how goal-based investing helped them stay focused, adapt to life changes, and build wealth with confidence.
+          </p>
+        </div>
+
+        <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 sm:gap-8">
+          {TESTIMONIALS.map((t, i) => (
+            <TestimonialCard key={t.name} t={t} index={i} />
+          ))}
+        </div>
+      </div>
+      <style>{`
+        @keyframes service-card-in {
+          0%   { opacity: 0; transform: translateY(14px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [style*="service-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+        }
+      `}</style>
+    </section>
+  );
 }
 
 function WhyFinEdgeHero() {
@@ -308,6 +470,8 @@ function WhyFinEdgePage() {
 
         <div id="finedge-model" />
         <FivePsFramework />
+
+        <TestimonialsSection />
 
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
           <div className="space-y-6">
