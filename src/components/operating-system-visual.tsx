@@ -149,14 +149,13 @@ function CoreOrb() {
 }
 
 function MobilePillar({ p }: { p: Pillar }) {
-  const Icon = p.Icon;
   return (
     <div className="flex flex-col items-center text-center">
       <div
         className="grid h-14 w-14 place-items-center rounded-full border-2 bg-white"
         style={{ borderColor: GREEN }}
       >
-        <Icon className="h-6 w-6" style={{ color: GREEN }} strokeWidth={1.8} />
+        <img src={p.icon} alt={p.title} className="h-7 w-7 object-contain" />
       </div>
       <h3 className="mt-3 text-lg font-bold text-black">{p.title}</h3>
       <p className="mt-2 max-w-[240px] text-sm leading-relaxed text-black/75">
