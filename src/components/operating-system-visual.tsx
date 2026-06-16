@@ -384,7 +384,7 @@ function PillarNode({
           boxShadow: "0 4px 14px -6px rgba(43,168,74,0.25)",
         }}
       >
-        <Icon className="h-6 w-6" style={{ color: GREEN }} strokeWidth={1.8} />
+        <img src={pillar.icon} alt={pillar.title} className="h-7 w-7 object-contain" />
       </div>
 
       {/* Text */}
