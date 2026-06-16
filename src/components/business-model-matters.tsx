@@ -65,11 +65,11 @@ export function BusinessModelMattersSection() {
         {/* Connected 3-column composition */}
         <div
           className="relative mt-12 grid grid-cols-1 items-stretch gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-0"
-          style={{ animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           {/* LEFT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-r-none lg:border-r-0 lg:py-12"
+            style={{ animation: "bmm-in-left 700ms cubic-bezier(0.22,1,0.36,1) both" }}
           >
             <div
               aria-hidden
