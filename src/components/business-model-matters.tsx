@@ -161,7 +161,7 @@ export function BusinessModelMattersSection() {
             />
             <div className="relative flex h-full flex-col">
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/70">
-                Key Insight
+                {"\n"}
               </span>
               <h3 className="mt-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                 Why This Matters
