@@ -1,43 +1,50 @@
 import { useEffect, useRef, useState } from "react";
-import { Users, User, Target, Settings, Monitor } from "lucide-react";
+import { Users, User, Target, Settings, Monitor, type LucideIcon } from "lucide-react";
 
-/* ---------------- 5P Investing Framework — Orbital Layout ---------------- */
+/* ---------------- Operating System Visual ---------------- */
 
-const FIVE_PS = [
-  {
-    n: "01",
+const GREEN = "#1B9E4B";
+const GREEN_SOFT = "#7FD1A4";
+
+type Pillar = {
+  key: string;
+  title: string;
+  body: string;
+  Icon: LucideIcon;
+};
+
+const PILLARS: Record<string, Pillar> = {
+  people: {
+    key: "people",
     title: "People",
     body: "Expert-led guidance from dedicated Investment Managers.",
     Icon: Users,
   },
-  {
-    n: "02",
+  personalisation: {
+    key: "personalisation",
     title: "Personalisation",
     body: "Portfolios aligned to your life, goals, timelines, cash flows, and risk comfort.",
     Icon: User,
   },
-  {
-    n: "03",
+  purpose: {
+    key: "purpose",
     title: "Purpose",
     body: "Goal-based investing brings clarity, commitment, and better decisions.",
     Icon: Target,
   },
-  {
-    n: "04",
+  process: {
+    key: "process",
     title: "Process",
-    body: "A disciplined review and decision framework helps reduce noise, emotional reactions, and impulsive action.",
+    body: "A disciplined review and decision framework helps reduce noise, emotions, and impulsive action.",
     Icon: Settings,
   },
-  {
-    n: "05",
+  platform: {
+    key: "platform",
     title: "Platform",
     body: "Technology that enables visibility, collaboration, continuity, and intelligent support throughout the investing journey.",
     Icon: Monitor,
   },
-];
-
-// 0=top, 1=upper-right, 2=lower-right, 3=lower-left, 4=upper-left
-const ANGLES_DEG = [-90, -18, 54, 126, 198];
+};
 
 export function FivePsFramework() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -70,23 +77,9 @@ export function FivePsFramework() {
     <section
       ref={sectionRef}
       id="five-ps"
-      className="relative scroll-mt-24"
-      style={{ background: "transparent" }}
+      className="relative scroll-mt-24 bg-white"
     >
-      {/* Decorative wash — soft radial tint, no hard top edge */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 50% 55%, rgba(127,209,185,0.06), transparent 70%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-        }}
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-16">
+      <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
         {/* Header */}
         <div
           className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
@@ -95,44 +88,37 @@ export function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(20px)",
           }}
         >
-          <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
-            Our 5P Investing Framework
+          <h2 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-black sm:text-4xl lg:text-[2.4rem]">
+            Our <span style={{ color: GREEN }}>Operating System</span>
           </h2>
-          <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            Our bionic model, powered by the 5P investing framework, keeps every
-            investment plan goal-led, personalised, process-driven, and aligned
-            to the <span className="highlight-pulse">client's best interests</span>, with{" "}
-            <span className="highlight-pulse">no sales targets</span> and{" "}
-            <span className="highlight-pulse">no product pushing</span>.
+          <p className="mt-3 text-[15px] leading-relaxed text-neutral-700 sm:text-base">
+            Five pillars working together as one integrated system.
           </p>
         </div>
 
-        {/* Orbital layout */}
-        <OrbitalDesktop inView={inView} />
+        {/* Desktop diagram */}
+        <OperatingSystemDiagram inView={inView} />
 
-        {/* Mobile stacked layout */}
+        {/* Mobile fallback */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
           <div className="sm:col-span-2 flex justify-center">
             <div
-              className="relative flex h-32 w-32 items-center justify-center rounded-full text-center"
+              className="flex h-36 w-36 flex-col items-center justify-center rounded-full bg-white text-center"
               style={{
-                background:
-                  "radial-gradient(circle at 30% 30%, #2F6B56, #143b2d 70%)",
                 boxShadow:
-                  "0 18px 40px -16px rgba(47,107,86,0.55), inset 0 0 0 1px rgba(255,255,255,0.08)",
+                  "0 8px 28px -10px rgba(27,158,75,0.18), inset 0 0 0 1px rgba(27,158,75,0.18)",
               }}
             >
-              <div className="text-white">
-                <div className="font-display text-xl font-semibold leading-none">5P</div>
-                <div className="mt-1 text-[9px] font-medium tracking-[0.22em] text-white/70">
-                  FRAMEWORK
-                </div>
+              <div className="font-display text-lg font-bold" style={{ color: GREEN }}>
+                FinEdge
+              </div>
+              <div className="mt-1 text-[10px] font-bold tracking-[0.18em] text-black">
+                OPERATING SYSTEM
               </div>
             </div>
           </div>
-
-          {FIVE_PS.map((p, i) => (
-            <MobileCard key={p.n} p={p} i={i} inView={inView} />
+          {Object.values(PILLARS).map((p) => (
+            <MobileCard key={p.key} p={p} />
           ))}
         </div>
       </div>
@@ -140,316 +126,298 @@ export function FivePsFramework() {
   );
 }
 
-function MobileCard({
-  p,
-  i,
-  inView,
-}: {
-  p: (typeof FIVE_PS)[number];
-  i: number;
-  inView: boolean;
-}) {
+function MobileCard({ p }: { p: Pillar }) {
   const Icon = p.Icon;
   return (
-    <article
-      className="group relative overflow-visible rounded-2xl border border-border bg-card p-5 pt-7 text-center transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(47,107,86,0.35)]"
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? "translateY(0)" : "translateY(20px)",
-        transitionDelay: `${i * 100}ms`,
-      }}
-    >
-      <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2F6B56] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white shadow-md">
-        {p.n}
-      </span>
-      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F2EC]">
-        <Icon className="h-5 w-5 text-[#2F6B56]" strokeWidth={1.8} />
+    <article className="rounded-2xl border border-neutral-200 bg-white p-5 text-center">
+      <div
+        className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
+        style={{ border: `1.5px solid ${GREEN}` }}
+      >
+        <Icon className="h-5 w-5" style={{ color: GREEN }} strokeWidth={1.8} />
       </div>
-      <h3 className="mt-3 font-display text-base font-semibold tracking-tight text-foreground">
-        {p.title}
-      </h3>
-      <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
-      <p className="mx-auto mt-2.5 max-w-[220px] text-[12.5px] leading-[1.55] text-muted-foreground">
-        {p.body}
-      </p>
+      <h3 className="mt-3 font-display text-base font-bold text-black">{p.title}</h3>
+      <p className="mt-2 text-[13px] leading-[1.5] text-neutral-600">{p.body}</p>
     </article>
   );
 }
 
-/* ---------------- Desktop orbital ---------------- */
+/* ---------------- Desktop diagram ---------------- */
 
-function OrbitalDesktop({ inView }: { inView: boolean }) {
-  const W = 780;
-  const H = 720;
+function OperatingSystemDiagram({ inView }: { inView: boolean }) {
+  const W = 1200;
+  const H = 820;
   const CX = W / 2;
-  const CY = H / 2;
-  const R = 255;
-  const HUB_R = 68;
-  const CARD_W = 176;
-  const CARD_H = 210;
+  const CY = H / 2 + 10;
+  const HUB_R = 175;
 
-  const positions = ANGLES_DEG.map((deg) => {
-    const rad = (deg * Math.PI) / 180;
-    return {
-      x: CX + R * Math.cos(rad),
-      y: CY + R * Math.sin(rad),
-      deg,
-    };
-  });
+  // Icon node positions
+  const nodes = {
+    people:         { x: CX,        y: 130, side: "top" as const },
+    personalisation:{ x: CX + 305,  y: 320, side: "right" as const },
+    purpose:        { x: CX + 305,  y: 660, side: "right" as const },
+    process:        { x: CX - 305,  y: 660, side: "left" as const },
+    platform:       { x: CX - 305,  y: 320, side: "left" as const },
+  };
 
-  // Reference-style overlapping orbital connector paths behind the cards only.
-  const orbits = [
-    { cx: CX, cy: CY - 78, rx: 322, ry: 182, rotate: 0, opacity: 0.42, speed: 9.5 },
-    { cx: CX, cy: CY + 8, rx: 288, ry: 142, rotate: 0, opacity: 0.34, speed: 8.2 },
-    { cx: CX - 122, cy: CY + 18, rx: 170, ry: 312, rotate: -16, opacity: 0.38, speed: 10.5 },
-    { cx: CX + 122, cy: CY + 18, rx: 170, ry: 312, rotate: 16, opacity: 0.38, speed: 10.5 },
-    { cx: CX, cy: CY + 12, rx: 118, ry: 272, rotate: 0, opacity: 0.3, speed: 7.8 },
+  // Connector paths from hub edge to each node, with right-angle bends like the reference
+  const connectors = [
+    // people (top) — straight down to hub
+    `M ${nodes.people.x} ${nodes.people.y + 36} L ${CX} ${CY - HUB_R}`,
+    // personalisation (upper right) — out, across, into hub
+    `M ${nodes.personalisation.x - 36} ${nodes.personalisation.y} L ${CX + HUB_R + 40} ${nodes.personalisation.y} L ${CX + HUB_R + 40} ${CY - 30} L ${CX + HUB_R} ${CY - 30}`,
+    // purpose (lower right)
+    `M ${nodes.purpose.x - 36} ${nodes.purpose.y} L ${CX + HUB_R + 40} ${nodes.purpose.y} L ${CX + HUB_R + 40} ${CY + 30} L ${CX + HUB_R} ${CY + 30}`,
+    // process (lower left)
+    `M ${nodes.process.x + 36} ${nodes.process.y} L ${CX - HUB_R - 40} ${nodes.process.y} L ${CX - HUB_R - 40} ${CY + 30} L ${CX - HUB_R} ${CY + 30}`,
+    // platform (upper left)
+    `M ${nodes.platform.x + 36} ${nodes.platform.y} L ${CX - HUB_R - 40} ${nodes.platform.y} L ${CX - HUB_R - 40} ${CY - 30} L ${CX - HUB_R} ${CY - 30}`,
+  ];
+
+  // Outer dashed ring (faint)
+  const RING_R = 360;
+
+  const items: Array<{
+    key: keyof typeof nodes;
+    pillar: Pillar;
+    delay: number;
+  }> = [
+    { key: "people",          pillar: PILLARS.people,          delay: 0 },
+    { key: "personalisation", pillar: PILLARS.personalisation, delay: 120 },
+    { key: "purpose",         pillar: PILLARS.purpose,         delay: 240 },
+    { key: "process",         pillar: PILLARS.process,         delay: 360 },
+    { key: "platform",        pillar: PILLARS.platform,        delay: 480 },
   ];
 
   return (
-    <div className="relative mt-8 hidden lg:block">
+    <div className="relative mt-10 hidden lg:block">
       <div
-        data-fiveps-canvas
-        className="relative mx-auto w-full max-w-[780px]"
-        style={{ aspectRatio: `${W} / ${H}` }}
+        className="relative mx-auto w-full"
+        style={{ maxWidth: W, aspectRatio: `${W} / ${H}` }}
       >
-        {/* Overlapping orbital rings — ecosystem effect */}
         <svg
           aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
-          {orbits.map((o, i) => (
-            <ellipse
-              key={`orbit-${i}`}
-              cx={o.cx}
-              cy={o.cy}
-              rx={o.rx}
-              ry={o.ry}
-              fill="none"
-              stroke="#7FD1B9"
-              strokeOpacity={o.opacity}
-              strokeWidth="1"
-              strokeDasharray="2.5 8"
-              strokeLinecap="round"
-              transform={`rotate(${o.rotate} ${o.cx} ${o.cy})`}
+          {/* Faint outer ring */}
+          <circle
+            cx={CX}
+            cy={CY}
+            r={RING_R}
+            fill="none"
+            stroke={GREEN_SOFT}
+            strokeOpacity="0.45"
+            strokeWidth="1"
+            strokeDasharray="3 6"
+            style={{
+              opacity: inView ? 1 : 0,
+              transition: "opacity 900ms ease-out 200ms",
+            }}
+          />
+
+          {/* Dashed connectors with terminal dots */}
+          {connectors.map((d, i) => (
+            <g
+              key={`c-${i}`}
               style={{
                 opacity: inView ? 1 : 0,
-                transition: `opacity 900ms ease-out ${200 + i * 120}ms`,
-                animation: `fp-dash-flow ${o.speed}s linear infinite`,
-                animationDelay: `${i * -0.85}s`,
+                transition: `opacity 800ms ease-out ${300 + i * 110}ms`,
               }}
-            />
+            >
+              <path
+                d={d}
+                fill="none"
+                stroke={GREEN}
+                strokeOpacity="0.75"
+                strokeWidth="1.5"
+                strokeDasharray="4 6"
+                strokeLinecap="round"
+              />
+              {/* small dot at hub end */}
+              <circle
+                cx={d.split(" ").slice(-2)[0]}
+                cy={d.split(" ").slice(-1)[0]}
+                r="3.5"
+                fill={GREEN}
+              />
+            </g>
           ))}
         </svg>
 
-        {/* Hub-to-card hairline connectors — fine, refined, radial fade */}
-        <svg
-          aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="xMidYMid meet"
-        >
-          <defs>
-            <radialGradient
-              id="fp-connector-radial"
-              cx={CX}
-              cy={CY}
-              r={R - 40}
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#2F6B56" stopOpacity="0" />
-              <stop offset="18%" stopColor="#2F6B56" stopOpacity="0.55" />
-              <stop offset="55%" stopColor="#7FD1B9" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="fp-particle" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-              <stop offset="40%" stopColor="#C7EBDD" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          {positions.map((pos, i) => {
-            const rad = (pos.deg * Math.PI) / 180;
-            const x1 = CX + (HUB_R + 4) * Math.cos(rad);
-            const y1 = CY + (HUB_R + 4) * Math.sin(rad);
-            const x2 = CX + (R - 78) * Math.cos(rad);
-            const y2 = CY + (R - 78) * Math.sin(rad);
-            return (
-              <g
-                key={`connector-${i}`}
-                style={{
-                  opacity: inView ? 1 : 0,
-                  transition: `opacity 1100ms ease-out ${650 + i * 160}ms`,
-                }}
-              >
-                <line
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  stroke="url(#fp-connector-radial)"
-                  strokeWidth="0.75"
-                  strokeLinecap="round"
-                />
-                {/* Soft traveling light — premium, subtle */}
-                <circle
-                  r="2.4"
-                  fill="url(#fp-particle)"
-                  style={{
-                    offsetPath: `path('M ${x1} ${y1} L ${x2} ${y2}')`,
-                    // @ts-expect-error vendor CSS prop
-                    WebkitOffsetPath: `path('M ${x1} ${y1} L ${x2} ${y2}')`,
-                    animation: `fp-particle-travel 7s cubic-bezier(0.45,0,0.55,1) infinite`,
-                    animationDelay: `${i * 1.1}s`,
-                  }}
-                />
-              </g>
-            );
-          })}
-        </svg>
-
-
-
         {/* Central hub */}
         <div
-          data-fiveps-hub
           className="absolute"
           style={{
-            left: CX - HUB_R,
-            top: CY - HUB_R,
+            left: `${(CX / W) * 100}%`,
+            top: `${(CY / H) * 100}%`,
+            transform: "translate(-50%, -50%)",
             width: HUB_R * 2,
             height: HUB_R * 2,
             opacity: inView ? 1 : 0,
-            transform: `scale(${inView ? 1 : 0.9})`,
-            transformOrigin: "center",
-            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            transition: "opacity 800ms ease-out 200ms",
           }}
         >
+          {/* outer soft halo */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="absolute inset-0 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(127,209,185,0.32) 0%, rgba(127,209,185,0) 70%)",
-              animation: "fp-hub-pulse 4.5s ease-in-out infinite",
+                "radial-gradient(circle at 50% 50%, rgba(27,158,75,0.08) 0%, rgba(27,158,75,0.0) 70%)",
             }}
           />
-          {/* Soft ring around hub */}
+          {/* layered concentric rings */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="absolute rounded-full"
             style={{
-              width: HUB_R * 2 + 30,
-              height: HUB_R * 2 + 30,
-              background: "rgba(127,209,185,0.18)",
+              inset: -22,
+              border: `1px solid rgba(27,158,75,0.10)`,
+              background: "rgba(255,255,255,0.6)",
             }}
           />
           <div
-            className="relative flex h-full w-full items-center justify-center rounded-full text-center"
+            aria-hidden
+            className="absolute rounded-full"
             style={{
-              background:
-                "radial-gradient(circle at 32% 28%, #3a7e68, #143b2d 72%)",
+              inset: -10,
+              border: `1px solid rgba(27,158,75,0.14)`,
+              background: "white",
+            }}
+          />
+          {/* inner disc */}
+          <div
+            className="relative flex h-full w-full flex-col items-center justify-center rounded-full bg-white text-center"
+            style={{
               boxShadow:
-                "0 24px 60px -22px rgba(47,107,86,0.55), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -20px 40px rgba(0,0,0,0.25)",
+                "0 18px 50px -22px rgba(27,158,75,0.25), inset 0 0 0 1px rgba(27,158,75,0.18)",
             }}
           >
-            <div className="text-white">
-              <div className="font-display text-3xl font-bold leading-none tracking-tight">
-                5P
-              </div>
-              <div className="mt-2 text-[10px] font-medium tracking-[0.3em] text-white/80">
-                FRAMEWORK
-              </div>
-              <div className="mx-auto mt-2 h-[2px] w-8 rounded-full bg-[#7FD1B9]" />
+            <div
+              className="font-display text-[26px] font-bold leading-none tracking-tight"
+              style={{ color: GREEN }}
+            >
+              FinEdge<span className="align-super text-[10px]">™</span>
             </div>
+            <div className="mt-4 font-display text-[15px] font-extrabold leading-tight tracking-[0.06em] text-black">
+              OPERATING
+              <br />
+              SYSTEM
+            </div>
+            <div className="mx-auto mt-3 h-[2px] w-7 rounded-full" style={{ background: GREEN }} />
+            <p className="mt-3 px-6 text-[12.5px] leading-[1.45] text-neutral-700">
+              Built to Put
+              <br />
+              Investor Outcomes
+              <br />
+              First
+            </p>
           </div>
         </div>
 
-        {/* Cards */}
-        {FIVE_PS.map((p, i) => {
-          const pos = positions[i];
-          const Icon = p.Icon;
-          return (
-            <article
-              data-fiveps-card
-              key={p.n}
-              className="group absolute"
-              style={{
-                left: `${(pos.x / W) * 100}%`,
-                top: `${(pos.y / H) * 100}%`,
-                transform: "translate(-50%, -50%)",
-                opacity: inView ? 1 : 0,
-                transition: `opacity 700ms ease-out ${500 + i * 140}ms`,
-              }}
-            >
+        {/* Pillar nodes */}
+        {items.map(({ key, pillar, delay }) => {
+          const pos = nodes[key];
+          const Icon = pillar.Icon;
+          const isRight = pos.side === "right";
+          const isLeft = pos.side === "left";
+          const isTop = pos.side === "top";
+
+          // Layout per side
+          if (isTop) {
+            return (
               <div
-                className="relative rounded-2xl border border-border bg-white px-4 pb-4 pt-7 text-center transition-all duration-300 ease-out hover:-translate-y-1.5"
+                key={key}
+                className="absolute flex items-start gap-4"
                 style={{
-                  width: CARD_W,
-                  height: CARD_H,
-                  boxShadow:
-                    "0 12px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
+                  left: `${(pos.x / W) * 100}%`,
+                  top: `${(pos.y / H) * 100}%`,
+                  transform: "translate(-50%, -50%)",
+                  opacity: inView ? 1 : 0,
+                  transition: `opacity 700ms ease-out ${400 + delay}ms, transform 700ms ease-out ${400 + delay}ms`,
                 }}
               >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  style={{
-                    boxShadow:
-                      "0 20px 50px -18px rgba(47,107,86,0.45), inset 0 0 0 1px rgba(47,107,86,0.35)",
-                  }}
-                />
-                {/* Number badge */}
-                <span
-                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2F6B56] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white"
-                  style={{
-                    boxShadow: "0 6px 14px -6px rgba(47,107,86,0.6)",
-                  }}
-                >
-                  {p.n}
-                </span>
-                {/* Icon */}
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F2EC]">
-                  <Icon className="h-5 w-5 text-[#2F6B56]" strokeWidth={1.8} />
+                <IconCircle Icon={Icon} />
+                <div className="max-w-[210px] pt-1 text-left">
+                  <h3 className="font-display text-[18px] font-bold leading-tight text-black">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.55] text-neutral-700">
+                    {pillar.body}
+                  </p>
                 </div>
-                <h3 className="mt-2.5 font-display text-[16px] font-semibold tracking-tight text-foreground">
-                  {p.title}
+              </div>
+            );
+          }
+
+          if (isRight) {
+            return (
+              <div
+                key={key}
+                className="absolute flex items-start gap-4"
+                style={{
+                  left: `${(pos.x / W) * 100}%`,
+                  top: `${(pos.y / H) * 100}%`,
+                  transform: "translate(0, -50%)",
+                  opacity: inView ? 1 : 0,
+                  transition: `opacity 700ms ease-out ${400 + delay}ms`,
+                }}
+              >
+                <IconCircle Icon={Icon} />
+                <div className="max-w-[210px] pt-1 text-left">
+                  <h3 className="font-display text-[18px] font-bold leading-tight text-black">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.55] text-neutral-700">
+                    {pillar.body}
+                  </p>
+                </div>
+              </div>
+            );
+          }
+
+          // left side
+          return (
+            <div
+              key={key}
+              className="absolute flex items-start gap-4"
+              style={{
+                right: `${((W - pos.x) / W) * 100}%`,
+                top: `${(pos.y / H) * 100}%`,
+                transform: "translate(0, -50%)",
+                opacity: inView ? 1 : 0,
+                transition: `opacity 700ms ease-out ${400 + delay}ms`,
+              }}
+            >
+              <div className="max-w-[210px] pt-1 text-right">
+                <h3 className="font-display text-[18px] font-bold leading-tight text-black">
+                  {pillar.title}
                 </h3>
-                <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
-                <p className="mx-auto mt-2 text-[11.25px] leading-[1.42] text-muted-foreground">
-                  {p.body}
+                <p className="mt-1.5 text-[12.5px] leading-[1.55] text-neutral-700">
+                  {pillar.body}
                 </p>
               </div>
-            </article>
+              <IconCircle Icon={Icon} />
+            </div>
           );
         })}
       </div>
+    </div>
+  );
+}
 
-      <style>{`
-        @keyframes fp-hub-pulse {
-          0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
-          50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
-        }
-        @keyframes fp-dash-flow {
-          to { stroke-dashoffset: -36; }
-        }
-        @keyframes fp-ring-spin {
-          to { transform: rotate(360deg); }
-        }
-        @keyframes fp-particle-travel {
-          0%   { offset-distance: 0%;   opacity: 0; }
-          12%  { opacity: 1; }
-          88%  { opacity: 1; }
-          100% { offset-distance: 100%; opacity: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          [data-fiveps-canvas] * {
-            animation: none !important;
-          }
-        }
-      `}</style>
+function IconCircle({ Icon }: { Icon: LucideIcon }) {
+  return (
+    <div
+      className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-white"
+      style={{
+        border: `1.5px solid ${GREEN}`,
+        boxShadow: "0 6px 18px -10px rgba(27,158,75,0.30)",
+      }}
+    >
+      <Icon className="h-7 w-7" style={{ color: GREEN }} strokeWidth={1.75} />
     </div>
   );
 }
