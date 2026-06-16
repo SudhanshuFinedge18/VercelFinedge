@@ -235,9 +235,36 @@ export function BusinessModelMattersSection() {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
-        @keyframes bmm-border-cycle {
-          0%, 24% { opacity: 1; }
-          25%, 100% { opacity: 0; }
+        @property --bmm-angle {
+          syntax: '<angle>';
+          initial-value: 0deg;
+          inherits: false;
+        }
+        .bmm-trace {
+          padding: 1.5px;
+          background: conic-gradient(
+            from var(--bmm-angle),
+            color-mix(in oklab, var(--bmm-accent) 85%, transparent) 0deg,
+            color-mix(in oklab, var(--bmm-accent) 55%, transparent) 30deg,
+            transparent 90deg,
+            transparent 360deg
+          );
+          -webkit-mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+          -webkit-mask-composite: xor;
+                  mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+                  mask-composite: exclude;
+          opacity: 0;
+          animation: bmm-trace-cycle 12s linear infinite;
+        }
+        @keyframes bmm-trace-cycle {
+          0%   { --bmm-angle: 0deg;   opacity: 1; }
+          24%  { --bmm-angle: 360deg; opacity: 1; }
+          25%  { --bmm-angle: 360deg; opacity: 0; }
+          100% { --bmm-angle: 360deg; opacity: 0; }
         }
         @keyframes bmm-card-rotate {
           0%, 100% { transform: translateY(-2px) rotate(0deg); }
