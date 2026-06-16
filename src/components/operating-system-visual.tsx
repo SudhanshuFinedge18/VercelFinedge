@@ -213,18 +213,6 @@ function Diagram() {
         preserveAspectRatio="xMidYMid meet"
         aria-hidden
       >
-        {/* Outer dashed orbital ellipse */}
-        <ellipse
-          cx={CX}
-          cy={CY}
-          rx={320}
-          ry={235}
-          fill="none"
-          stroke={GREEN_SOFT}
-          strokeOpacity={0.55}
-          strokeWidth={1.2}
-          strokeDasharray="4 7"
-        />
         {/* Inner soft ring around core */}
         <circle
           cx={CX}
