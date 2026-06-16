@@ -76,7 +76,16 @@ export function FivePsFramework() {
           "radial-gradient(60% 50% at 50% 40%, rgba(127,209,185,0.08), transparent 65%), #FAFBFC",
       }}
     >
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-16">
+      {/* Subtle bridge from the wave section above — dissolves the fold boundary */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 sm:h-52"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(127,209,185,0.055) 0%, rgba(167,224,206,0.035) 30%, rgba(212,200,236,0.025) 55%, transparent 100%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:py-16">
         {/* Header */}
         <div
           className="mx-auto max-w-3xl text-center transition-all duration-700 ease-out"
