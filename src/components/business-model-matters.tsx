@@ -268,6 +268,7 @@ export function BusinessModelMattersSection() {
           .bmm-qcard:hover { animation: none !important; }
           .bmm-center [style*="bmm-border-rotate"] { animation: none !important; }
           .bmm-qcard [style*="bmm-border-rotate"] { animation: none !important; }
+          .bmm-qcard [style*="bmm-border-cycle"] { animation: none !important; }
         }
       `}</style>
     </section>
