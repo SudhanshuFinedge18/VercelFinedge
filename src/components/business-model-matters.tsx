@@ -60,58 +60,137 @@ export function BusinessModelMattersSection() {
         style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
       />
 
-      <div
-        className="mx-auto max-w-5xl"
-        style={{ animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both" }}
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-          {QUESTIONS.map((q, i) => (
+      <div className="mx-auto max-w-7xl">
+
+        {/* Connected 3-column composition */}
+        <div
+          className="relative mt-12 grid grid-cols-1 items-stretch gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-0"
+          style={{ animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          {/* LEFT panel — slightly recessed */}
+          <article
+            className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-r-none lg:border-r-0 lg:py-12"
+          >
             <div
-              key={q.title}
-              className="group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-60 blur-3xl"
               style={{
-                animation: `bmm-in 600ms ${160 + i * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
+                background:
+                  "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 35%, transparent), transparent 70%)",
               }}
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{
-                  background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
-                }}
-              />
-              <div className="flex items-start gap-3">
-                <div
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-                  style={{
-                    background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
-                    border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
-                  }}
-                >
-                  <img
-                    src={q.icon}
-                    alt=""
-                    className="h-6 w-6 object-contain"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                    <span>Q{i + 1}</span>
-                    <span
+            />
+            <div className="relative flex h-full flex-col justify-center">
+              <h3 className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+                This is Why the Business Model Behind Your Investments Matters
+              </h3>
+            </div>
+          </article>
+
+          {/* CENTER panel — elevated, in front */}
+          <article
+            className="relative z-10 overflow-hidden rounded-2xl border p-7 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
+            style={{
+              borderColor:
+                "color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border)))",
+              background:
+                "linear-gradient(180deg, color-mix(in oklab, var(--pop-mint) 8%, hsl(var(--card))), hsl(var(--card)))",
+              boxShadow:
+                "0 30px 60px -20px color-mix(in oklab, var(--pop-mint) 30%, transparent), 0 12px 30px -12px rgba(0,0,0,0.10)",
+            }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
+              }}
+            />
+            <div className="relative">
+              <div className="text-center">
+                <h3 className="text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+                  The Questions Every Investor Should Ask
+                </h3>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                {QUESTIONS.map((q, i) => (
+                  <div
+                    key={q.title}
+                    className="group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
+                    style={{
+                      animation: `bmm-in 600ms ${160 + i * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
+                    }}
+                  >
+                    <div
                       aria-hidden
-                      className="h-px w-6"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                       style={{
-                        background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
+                        background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
                       }}
                     />
+                    <div className="flex items-start gap-3">
+                      <div
+                        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                        style={{
+                          background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
+                          border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
+                        }}
+                      >
+                        <img
+                          src={q.icon}
+                          alt=""
+                          className="h-6 w-6 object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                          <span>Q{i + 1}</span>
+                          <span
+                            aria-hidden
+                            className="h-px w-6"
+                            style={{
+                              background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
+                            }}
+                          />
+                        </div>
+                        <h4 className="mt-1.5 text-[15px] font-semibold leading-snug text-foreground sm:text-base">
+                          {q.title}
+                        </h4>
+                      </div>
+                    </div>
                   </div>
-                  <h4 className="mt-1.5 text-[15px] font-semibold leading-snug text-foreground sm:text-base">
-                    {q.title}
-                  </h4>
-                </div>
+                ))}
               </div>
             </div>
-          ))}
+          </article>
+
+          {/* RIGHT panel — slightly recessed */}
+          <article
+            className="relative overflow-hidden rounded-2xl p-7 sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:py-12"
+            style={{
+              background:
+                "linear-gradient(160deg, color-mix(in oklab, var(--pop-mint) 12%, hsl(var(--card))), color-mix(in oklab, var(--pop-lavender) 6%, hsl(var(--card))))",
+            }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full opacity-60 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 40%, transparent), transparent 70%)",
+              }}
+            />
+            <div className="relative flex h-full flex-col justify-center">
+              <div className="space-y-4 text-[15px] font-semibold leading-relaxed text-foreground">
+                <p>
+                  When you're trusting someone with your money and your future,
+                  conflict-free investing is not an option.
+                </p>
+                <p>It's critical to long-term investing success.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
