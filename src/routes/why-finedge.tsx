@@ -5,6 +5,7 @@ import { FivePsFramework } from "@/components/five-ps-framework";
 import { GlobalReachSection } from "@/components/global-reach";
 import { BusinessModelMattersSection } from "@/components/business-model-matters";
 import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
+import { OperatingSystemVisual } from "@/components/operating-system-visual";
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -748,6 +749,8 @@ function WhyFinEdgePage() {
 
         <div id="testimonials" />
         <TestimonialsSection />
+
+        <OperatingSystemVisual />
 
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
           <div className="space-y-6">
