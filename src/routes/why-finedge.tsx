@@ -645,6 +645,8 @@ function WhyFinEdgePage() {
       <main>
         <WhyFinEdgeHero />
 
+        <BusinessModelMattersSection />
+
         <div id="finedge-model" />
         <FivePsFramework />
 
