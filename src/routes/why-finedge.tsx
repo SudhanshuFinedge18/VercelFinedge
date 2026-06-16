@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { FivePsFramework } from "@/components/five-ps-framework";
 import { GlobalReachSection } from "@/components/global-reach";
 import { BusinessModelMattersSection } from "@/components/business-model-matters";
+import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
 import { useEffect, useRef, useState } from "react";
 import icon1 from "@/assets/tradeoff_42.png.asset.json";
 import icon2 from "@/assets/tradeoff_43.png.asset.json";
