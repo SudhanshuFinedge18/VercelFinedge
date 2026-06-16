@@ -197,6 +197,17 @@ export function BusinessModelMattersSection() {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes bmm-in-left {
+          from { opacity: 0; transform: translateX(-32px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes bmm-in-right {
+          from { opacity: 0; transform: translateX(32px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        .bmm-center:hover {
+          box-shadow: 0 40px 80px -20px color-mix(in oklab, var(--pop-mint) 45%, transparent), 0 18px 40px -12px rgba(0,0,0,0.14) !important;
+        }
         @media (prefers-reduced-motion: reduce) {
           [style*="bmm-in"] { animation: none !important; }
         }
