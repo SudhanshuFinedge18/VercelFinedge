@@ -259,7 +259,7 @@ export function GlobalReachSection() {
         {/* Left: copy + globe */}
         <div className="order-2 lg:order-1">
           <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-foreground/55">
-            Global Reach
+            {""}
           </span>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             One investing ecosystem,{" "}
