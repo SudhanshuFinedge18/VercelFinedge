@@ -88,7 +88,7 @@ export function BusinessModelMattersSection() {
 
           {/* CENTER panel — elevated, in front */}
           <article
-            className="bmm-center group/center relative z-10 overflow-hidden rounded-2xl border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
+            className="bmm-center group/center relative z-10 rounded-2xl border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
             style={{
               borderColor:
                 "color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border)))",
