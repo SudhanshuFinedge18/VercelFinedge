@@ -75,7 +75,7 @@ export function BusinessModelMattersSection() {
         <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-7">
           {/* LEFT: Intro panel */}
           <article
-            className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md sm:p-8 lg:col-span-4"
+            className="group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md sm:p-8 lg:col-span-4"
             style={{
               animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both",
             }}
@@ -88,11 +88,11 @@ export function BusinessModelMattersSection() {
                   "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 35%, transparent), transparent 70%)",
               }}
             />
-            <div className="relative">
+            <div className="relative text-center">
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
                 Intro
               </span>
-              <h3 className="mt-3 text-center text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+              <h3 className="mt-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                 This is Why the Business Model Behind Your Investments Matters
               </h3>
             </div>
