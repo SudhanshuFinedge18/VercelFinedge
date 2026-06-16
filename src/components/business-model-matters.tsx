@@ -60,18 +60,6 @@ export function BusinessModelMattersSection() {
           <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground backdrop-blur">
             <Sparkles className="h-3 w-3" style={{ color: "var(--pop-mint)" }} />
           </span>
-          <h2
-            id="bmm-heading"
-            className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
-          >
-            Why the Business Model{" "}
-            <em className="not-italic text-foreground/90">Behind Your Investments</em>{" "}
-            Matters
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            The way an investment business is built often shapes the experience
-            and outcomes investors receive.
-          </p>
         </div>
 
         {/* Connected 3-column composition */}
@@ -179,10 +167,8 @@ export function BusinessModelMattersSection() {
 
           {/* RIGHT panel — slightly recessed */}
           <article
-            className="relative overflow-hidden rounded-2xl border p-7 shadow-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:border-l-0 lg:py-12"
+            className="relative overflow-hidden rounded-2xl p-7 sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:py-12"
             style={{
-              borderColor:
-                "color-mix(in oklab, var(--pop-mint) 28%, hsl(var(--border)))",
               background:
                 "linear-gradient(160deg, color-mix(in oklab, var(--pop-mint) 12%, hsl(var(--card))), color-mix(in oklab, var(--pop-lavender) 6%, hsl(var(--card))))",
             }}
