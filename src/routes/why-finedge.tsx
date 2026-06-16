@@ -198,7 +198,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
           src={t.image}
           alt={`${t.name} – ${t.title}`}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover object-top opacity-70 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
         />
         {/* Premium scrims */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a12] via-transparent to-black/30" />
