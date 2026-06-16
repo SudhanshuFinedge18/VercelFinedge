@@ -234,7 +234,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           ))}
         </svg>
 
-        {/* Hub-to-card connector lines */}
+        {/* Hub-to-card hairline connectors — fine, refined, radial fade */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -242,36 +242,60 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           preserveAspectRatio="xMidYMid meet"
         >
           <defs>
-            <linearGradient id="fp-connector" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7FD1B9" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0.05" />
-            </linearGradient>
+            <radialGradient
+              id="fp-connector-radial"
+              cx={CX}
+              cy={CY}
+              r={R - 40}
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#2F6B56" stopOpacity="0" />
+              <stop offset="18%" stopColor="#2F6B56" stopOpacity="0.55" />
+              <stop offset="55%" stopColor="#7FD1B9" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="fp-particle" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="40%" stopColor="#C7EBDD" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0" />
+            </radialGradient>
           </defs>
           {positions.map((pos, i) => {
             const rad = (pos.deg * Math.PI) / 180;
-            // start just outside the hub, end just before the card
-            const x1 = CX + (HUB_R + 6) * Math.cos(rad);
-            const y1 = CY + (HUB_R + 6) * Math.sin(rad);
-            const x2 = CX + (R - 70) * Math.cos(rad);
-            const y2 = CY + (R - 70) * Math.sin(rad);
+            const x1 = CX + (HUB_R + 4) * Math.cos(rad);
+            const y1 = CY + (HUB_R + 4) * Math.sin(rad);
+            const x2 = CX + (R - 78) * Math.cos(rad);
+            const y2 = CY + (R - 78) * Math.sin(rad);
             return (
-              <line
+              <g
                 key={`connector-${i}`}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke="url(#fp-connector)"
-                strokeWidth="1"
-                strokeDasharray="3 5"
-                strokeLinecap="round"
                 style={{
                   opacity: inView ? 1 : 0,
-                  transition: `opacity 800ms ease-out ${600 + i * 140}ms`,
-                  animation: `fp-dash-flow 9s linear infinite`,
-                  animationDelay: `${i * -0.7}s`,
+                  transition: `opacity 1100ms ease-out ${650 + i * 160}ms`,
                 }}
-              />
+              >
+                <line
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke="url(#fp-connector-radial)"
+                  strokeWidth="0.75"
+                  strokeLinecap="round"
+                />
+                {/* Soft traveling light — premium, subtle */}
+                <circle
+                  r="2.4"
+                  fill="url(#fp-particle)"
+                  style={{
+                    offsetPath: `path('M ${x1} ${y1} L ${x2} ${y2}')`,
+                    // @ts-expect-error vendor CSS prop
+                    WebkitOffsetPath: `path('M ${x1} ${y1} L ${x2} ${y2}')`,
+                    animation: `fp-particle-travel 7s cubic-bezier(0.45,0,0.55,1) infinite`,
+                    animationDelay: `${i * 1.1}s`,
+                  }}
+                />
+              </g>
             );
           })}
         </svg>
