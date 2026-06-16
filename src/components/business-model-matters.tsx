@@ -158,7 +158,7 @@ export function BusinessModelMattersSection() {
                             color-mix(in oklab, ${q.accent} 25%, hsl(var(--border))) 100%
                           ) border-box
                         `,
-                        animation: `bmm-border-rotate 6s ${i * 1.5}s linear infinite`,
+                        animation: `bmm-border-rotate 6s ${i * 6}s linear infinite, bmm-border-cycle 24s ${i * 6}s linear infinite`,
                       }}
                     />
                     <div className="relative z-10 overflow-hidden rounded-xl p-5">
@@ -246,6 +246,10 @@ export function BusinessModelMattersSection() {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
+        @keyframes bmm-border-cycle {
+          0%, 24% { opacity: 1; }
+          25%, 100% { opacity: 0; }
+        }
         @keyframes bmm-card-rotate {
           0%, 100% { transform: translateY(-2px) rotate(0deg); }
           25% { transform: translateY(-3px) rotate(0.5deg); }
@@ -264,6 +268,7 @@ export function BusinessModelMattersSection() {
           .bmm-qcard:hover { animation: none !important; }
           .bmm-center [style*="bmm-border-rotate"] { animation: none !important; }
           .bmm-qcard [style*="bmm-border-rotate"] { animation: none !important; }
+          .bmm-qcard [style*="bmm-border-cycle"] { animation: none !important; }
         }
       `}</style>
     </section>
