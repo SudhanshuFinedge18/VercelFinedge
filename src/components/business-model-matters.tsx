@@ -31,12 +31,12 @@ export function BusinessModelMattersSection() {
   return (
     <section
       aria-labelledby="bmm-heading"
-      className="relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="relative isolate px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       {/* Mint waves background — dissolves fully into the page on all sides */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-0 -top-48 -bottom-64"
+        className="pointer-events-none absolute -inset-x-0 -top-48 -bottom-64 z-0"
         style={{
           backgroundImage: `url(/__l5e/assets-v1/1dc8dfbc-6471-4dcf-9e93-0d462fd794ea/bionic-waves-mint.png)`,
           backgroundSize: "cover",
@@ -52,7 +52,7 @@ export function BusinessModelMattersSection() {
       {/* Top atmospheric fade — pure white → transparent (matches page bg, no band) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-24 h-80"
+        className="pointer-events-none absolute inset-x-0 -top-24 z-0 h-80"
         style={{
           background:
             "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.85) 28%, rgba(255,255,255,0.45) 58%, rgba(255,255,255,0) 100%)",
@@ -61,20 +61,19 @@ export function BusinessModelMattersSection() {
       {/* Bottom atmospheric fade — pure white → transparent, extra tall */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-32 h-[28rem]"
+        className="pointer-events-none absolute inset-x-0 -bottom-32 z-0 h-[28rem]"
         style={{
           background:
             "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.92) 14%, rgba(255,255,255,0.70) 30%, rgba(255,255,255,0.40) 52%, rgba(255,255,255,0.15) 74%, rgba(255,255,255,0) 100%)",
         }}
       />
 
-      <div className="mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-7xl">
         {/* Section heading */}
         <div className="text-center">
           <h2
             id="bmm-heading"
-            className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
-            style={{ color: "#000000" }}
+            className="text-balance text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
           >
             Behind Every Investing Experience Is A Business Model
           </h2>
