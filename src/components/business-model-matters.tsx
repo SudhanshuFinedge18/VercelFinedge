@@ -118,7 +118,7 @@ export function BusinessModelMattersSection() {
                 {QUESTIONS.map((q, i) => (
                   <div
                     key={q.title}
-                    className="group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
+                    className="bmm-qcard group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm"
                     style={{
                       animation: `bmm-in 550ms ${600 + i * 220}ms cubic-bezier(0.22,1,0.36,1) both`,
                     }}
@@ -208,8 +208,22 @@ export function BusinessModelMattersSection() {
         .bmm-center:hover {
           box-shadow: 0 40px 80px -20px color-mix(in oklab, var(--pop-mint) 45%, transparent), 0 18px 40px -12px rgba(0,0,0,0.14) !important;
         }
+        @keyframes bmm-card-rotate {
+          0%, 100% { transform: translateY(-2px) rotate(0deg); }
+          25% { transform: translateY(-3px) rotate(0.5deg); }
+          75% { transform: translateY(-3px) rotate(-0.5deg); }
+        }
+        .bmm-qcard {
+          transition: border-color 500ms, box-shadow 500ms;
+        }
+        .bmm-qcard:hover {
+          animation: bmm-card-rotate 2.4s ease-in-out infinite;
+          border-color: hsl(var(--border));
+          box-shadow: 0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
         @media (prefers-reduced-motion: reduce) {
           [style*="bmm-in"] { animation: none !important; }
+          .bmm-qcard:hover { animation: none !important; }
         }
       `}</style>
     </section>
