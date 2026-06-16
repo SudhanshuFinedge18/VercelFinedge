@@ -16,7 +16,7 @@ type Pillar = {
   key: string;
   title: string;
   body: string;
-  Icon: typeof Users;
+  icon: string;
   /** Position around the central core in CSS percentages */
   pos: "top" | "right-top" | "right-bottom" | "left-top" | "left-bottom";
 };
@@ -26,35 +26,35 @@ const PILLARS: Pillar[] = [
     key: "people",
     title: "People",
     body: "Expert-led guidance from dedicated Investment Managers.",
-    Icon: Users,
+    icon: peopleIcon.url,
     pos: "top",
   },
   {
     key: "personalisation",
     title: "Personalisation",
     body: "Portfolios aligned to your life, goals, timelines, cash flows, and risk comfort.",
-    Icon: User,
+    icon: personalisationIcon.url,
     pos: "right-top",
   },
   {
     key: "purpose",
     title: "Purpose",
     body: "Goal-based investing brings clarity, commitment, and better decisions.",
-    Icon: Target,
+    icon: purposeIcon.url,
     pos: "right-bottom",
   },
   {
     key: "process",
     title: "Process",
     body: "A disciplined review and decision framework helps reduce noise, emotions, and impulsive action.",
-    Icon: Settings,
+    icon: processIcon.url,
     pos: "left-bottom",
   },
   {
     key: "platform",
     title: "Platform",
     body: "Technology that enables visibility, collaboration, continuity, and intelligent support throughout the investing journey.",
-    Icon: Monitor,
+    icon: platformIcon.url,
     pos: "left-top",
   },
 ];
