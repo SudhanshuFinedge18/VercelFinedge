@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+
 import icon1 from "@/assets/wfe-icon-1.png.asset.json";
 import icon2 from "@/assets/wfe-icon-2.png.asset.json";
 import icon3 from "@/assets/wfe-icon-3.png.asset.json";
@@ -55,12 +55,6 @@ export function BusinessModelMattersSection() {
       />
 
       <div className="mx-auto max-w-7xl">
-        {/* Section heading */}
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground backdrop-blur">
-            <Sparkles className="h-3 w-3" style={{ color: "var(--pop-mint)" }} />
-          </span>
-        </div>
 
         {/* Connected 3-column composition */}
         <div
