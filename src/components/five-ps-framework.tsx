@@ -187,25 +187,14 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
-  // Straight radial connectors from hub edge toward each card (reference style)
-  const hubConnectors = positions.map((pos) => {
-    const dx = pos.x - CX;
-    const dy = pos.y - CY;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    const ux = dx / dist;
-    const uy = dy / dist;
-    const startR = HUB_R + 8;
-    const endR = R - 30;
-    return {
-      x1: CX + ux * startR,
-      y1: CY + uy * startR,
-      x2: CX + ux * endR,
-      y2: CY + uy * endR,
-    };
-  });
-
-  // Single dotted orbital ring passing through card centers
-  const ringR = R;
+  // Overlapping orbital ellipses behind the cards (ecosystem effect)
+  const orbits = [
+    { rx: R + 10, ry: R - 30, rotate: 0 },
+    { rx: R + 10, ry: R - 30, rotate: 60 },
+    { rx: R + 10, ry: R - 30, rotate: 120 },
+    { rx: R - 10, ry: R - 70, rotate: 30 },
+    { rx: R - 10, ry: R - 70, rotate: 90 },
+  ];
 
   return (
     <div className="relative mt-8 hidden lg:block">
@@ -214,59 +203,36 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
-        {/* Dotted orbital ring + straight radial connectors */}
+        {/* Overlapping orbital rings — ecosystem effect */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
-          {/* Orbital ring */}
-          <circle
-            cx={CX}
-            cy={CY}
-            r={ringR}
-            fill="none"
-            stroke="#7FD1B9"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-            strokeDasharray="2 7"
-            strokeLinecap="round"
-            style={{
-              opacity: inView ? 1 : 0,
-              transition: "opacity 900ms ease-out 200ms",
-              animation: "fp-ring-spin 60s linear infinite",
-              transformOrigin: `${CX}px ${CY}px`,
-            }}
-          />
-
-          {/* Radial connectors */}
-          {hubConnectors.map((line, i) => (
-            <g
-              key={`hub-conn-${i}`}
+          {orbits.map((o, i) => (
+            <ellipse
+              key={`orbit-${i}`}
+              cx={CX}
+              cy={CY}
+              rx={o.rx}
+              ry={o.ry}
+              fill="none"
+              stroke="#7FD1B9"
+              strokeOpacity="0.38"
+              strokeWidth="1"
+              strokeDasharray="2 7"
+              strokeLinecap="round"
+              transform={`rotate(${o.rotate} ${CX} ${CY})`}
               style={{
                 opacity: inView ? 1 : 0,
-                transition: `opacity 800ms ease-out ${300 + i * 110}ms`,
+                transition: `opacity 900ms ease-out ${200 + i * 120}ms`,
               }}
-            >
-              <line
-                x1={line.x1}
-                y1={line.y1}
-                x2={line.x2}
-                y2={line.y2}
-                stroke="#7FD1B9"
-                strokeOpacity="0.5"
-                strokeWidth="1"
-                strokeDasharray="3 6"
-                strokeLinecap="round"
-                style={{
-                  animation: `fp-dash-flow 5s linear infinite`,
-                  animationDelay: `${i * 0.35}s`,
-                }}
-              />
-            </g>
+            />
           ))}
         </svg>
+
+
 
         {/* Central hub */}
         <div
