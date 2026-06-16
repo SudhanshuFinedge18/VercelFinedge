@@ -115,7 +115,7 @@ export function BusinessModelMattersSection() {
                     color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 100%
                   ) border-box
                 `,
-                animation: "bmm-border-rotate 5s linear infinite",
+                animation: "bmm-border-rotate 7s linear infinite",
               }}
             />
             <div className="relative z-10 overflow-hidden rounded-2xl h-full">
@@ -149,7 +149,7 @@ export function BusinessModelMattersSection() {
                       className="bmm-trace pointer-events-none absolute inset-0 rounded-xl"
                       style={{
                         ["--bmm-accent" as string]: q.accent,
-                        animationDelay: `${-i * 3}s`,
+                        animationDelay: `${-i * 4}s`,
                       }}
                     />
                     <div className="relative flex items-start gap-3">
@@ -258,7 +258,7 @@ export function BusinessModelMattersSection() {
             linear-gradient(#000 0 0);
                   mask-composite: exclude;
           opacity: 0;
-          animation: bmm-trace-cycle 12s linear infinite;
+          animation: bmm-trace-cycle 16s linear infinite;
         }
         @keyframes bmm-trace-cycle {
           0%   { --bmm-angle: 0deg;   opacity: 1; }
