@@ -251,10 +251,6 @@ export function BusinessModelMattersSection() {
           25% { transform: translateY(-3px) rotate(0.5deg); }
           75% { transform: translateY(-3px) rotate(-0.5deg); }
         }
-        @keyframes bmm-accent-glow {
-          0%, 25% { opacity: 1; }
-          30%, 100% { opacity: 0; }
-        }
         .bmm-qcard {
           transition: border-color 500ms, box-shadow 500ms;
         }
@@ -266,8 +262,8 @@ export function BusinessModelMattersSection() {
         @media (prefers-reduced-motion: reduce) {
           [style*="bmm-in"] { animation: none !important; }
           .bmm-qcard:hover { animation: none !important; }
-          [style*="bmm-accent-glow"] { animation: none !important; }
           .bmm-center [style*="bmm-border-rotate"] { animation: none !important; }
+          .bmm-qcard [style*="bmm-border-rotate"] { animation: none !important; }
         }
       `}</style>
     </section>
