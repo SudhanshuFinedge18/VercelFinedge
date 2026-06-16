@@ -65,11 +65,11 @@ export function BusinessModelMattersSection() {
         {/* Connected 3-column composition */}
         <div
           className="relative mt-12 grid grid-cols-1 items-stretch gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-0"
-          style={{ animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           {/* LEFT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-r-none lg:border-r-0 lg:py-12"
+            style={{ animation: "bmm-in-left 700ms cubic-bezier(0.22,1,0.36,1) both" }}
           >
             <div
               aria-hidden
@@ -88,7 +88,7 @@ export function BusinessModelMattersSection() {
 
           {/* CENTER panel — elevated, in front */}
           <article
-            className="relative z-10 overflow-hidden rounded-2xl border p-7 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
+            className="bmm-center group/center relative z-10 overflow-hidden rounded-2xl border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
             style={{
               borderColor:
                 "color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border)))",
@@ -96,6 +96,7 @@ export function BusinessModelMattersSection() {
                 "linear-gradient(180deg, color-mix(in oklab, var(--pop-mint) 8%, hsl(var(--card))), hsl(var(--card)))",
               boxShadow:
                 "0 30px 60px -20px color-mix(in oklab, var(--pop-mint) 30%, transparent), 0 12px 30px -12px rgba(0,0,0,0.10)",
+              animation: "bmm-in 600ms 250ms cubic-bezier(0.22,1,0.36,1) both",
             }}
           >
             <div
@@ -119,7 +120,7 @@ export function BusinessModelMattersSection() {
                     key={q.title}
                     className="group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
                     style={{
-                      animation: `bmm-in 600ms ${160 + i * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
+                      animation: `bmm-in 550ms ${600 + i * 220}ms cubic-bezier(0.22,1,0.36,1) both`,
                     }}
                   >
                     <div
@@ -168,6 +169,7 @@ export function BusinessModelMattersSection() {
           {/* RIGHT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:border-l-0 lg:py-12"
+            style={{ animation: "bmm-in-right 700ms 1500ms cubic-bezier(0.22,1,0.36,1) both" }}
           >
             <div
               aria-hidden
@@ -194,6 +196,17 @@ export function BusinessModelMattersSection() {
         @keyframes bmm-in {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bmm-in-left {
+          from { opacity: 0; transform: translateX(-32px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes bmm-in-right {
+          from { opacity: 0; transform: translateX(32px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        .bmm-center:hover {
+          box-shadow: 0 40px 80px -20px color-mix(in oklab, var(--pop-mint) 45%, transparent), 0 18px 40px -12px rgba(0,0,0,0.14) !important;
         }
         @media (prefers-reduced-motion: reduce) {
           [style*="bmm-in"] { animation: none !important; }
