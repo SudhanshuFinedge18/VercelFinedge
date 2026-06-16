@@ -218,10 +218,10 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               rx={o.rx}
               ry={o.ry}
               fill="none"
-              stroke="#7FD1B9"
+              stroke="#5CB89A"
               strokeOpacity={o.opacity}
-              strokeWidth="1"
-              strokeDasharray="2.5 8"
+              strokeWidth="1.5"
+              strokeDasharray="3 7"
               strokeLinecap="round"
               transform={`rotate(${o.rotate} ${o.cx} ${o.cy})`}
               style={{
