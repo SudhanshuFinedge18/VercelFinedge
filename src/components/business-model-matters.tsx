@@ -1,23 +1,27 @@
-import { ShieldCheck, Target, UserCog, Workflow, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import icon1 from "@/assets/wfe-icon-1.png.asset.json";
+import icon2 from "@/assets/wfe-icon-2.png.asset.json";
+import icon3 from "@/assets/wfe-icon-3.png.asset.json";
+import icon4 from "@/assets/wfe-icon-4.png.asset.json";
 
 const QUESTIONS = [
   {
-    icon: ShieldCheck,
+    icon: icon1.url,
     title: "How are your interests protected?",
     accent: "var(--pop-mint)",
   },
   {
-    icon: Target,
+    icon: icon2.url,
     title: "Are investment decisions driven by goals or products?",
     accent: "var(--pop-lavender)",
   },
   {
-    icon: UserCog,
+    icon: icon3.url,
     title: "Is your plan truly personalised or one-size-fits-all?",
     accent: "var(--pop-sky)",
   },
   {
-    icon: Workflow,
+    icon: icon4.url,
     title: "Is advice transactional or process-driven?",
     accent: "var(--pop-peach)",
   },
