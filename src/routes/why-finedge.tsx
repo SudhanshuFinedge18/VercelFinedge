@@ -547,11 +547,8 @@ function WhyFinEdgeHero() {
           <span className="font-bold text-[#2F6B56]">trade-offs</span>
         </h1>
 
-        <div
-          className="relative mt-14 w-full max-w-6xl opacity-0"
-          style={{ animation: "wf-fade-up 1200ms 1300ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
-          {/* Dashed connector line — desktop only */}
+        <div className="relative mt-14 w-full max-w-6xl">
+          {/* Dashed connector line — desktop only, grows left → right with the cards */}
           <div
             aria-hidden
             className="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px lg:block"
@@ -560,6 +557,11 @@ function WhyFinEdgeHero() {
                 "linear-gradient(to right, rgba(47,107,86,0.45) 50%, transparent 0%)",
               backgroundSize: "10px 1px",
               backgroundRepeat: "repeat-x",
+              transformOrigin: "left center",
+              transform: cardsVisible ? undefined : "scaleX(0)",
+              animation: cardsVisible
+                ? "wf-line-grow 3400ms 120ms cubic-bezier(0.22,1,0.36,1) both"
+                : undefined,
             }}
           />
 
@@ -633,6 +635,7 @@ function WhyFinEdgeHero() {
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-typewriter { from { width: 0; } to { width: 100%; } }
         @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+        @keyframes wf-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       `}</style>
     </section>
   );
