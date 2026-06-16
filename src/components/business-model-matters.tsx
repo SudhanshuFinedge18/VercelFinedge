@@ -130,6 +130,15 @@ export function BusinessModelMattersSection() {
                         background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
                       }}
                     />
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
+                        opacity: 0,
+                        animation: `bmm-accent-glow 6s ${2.5 + i * 1.5}s ease-in-out infinite`,
+                      }}
+                    />
                     <div className="flex items-start gap-3">
                       <div
                         className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
@@ -213,6 +222,10 @@ export function BusinessModelMattersSection() {
           25% { transform: translateY(-3px) rotate(0.5deg); }
           75% { transform: translateY(-3px) rotate(-0.5deg); }
         }
+        @keyframes bmm-accent-glow {
+          0%, 25% { opacity: 1; }
+          30%, 100% { opacity: 0; }
+        }
         .bmm-qcard {
           transition: border-color 500ms, box-shadow 500ms;
         }
@@ -224,6 +237,7 @@ export function BusinessModelMattersSection() {
         @media (prefers-reduced-motion: reduce) {
           [style*="bmm-in"] { animation: none !important; }
           .bmm-qcard:hover { animation: none !important; }
+          [style*="bmm-accent-glow"] { animation: none !important; }
         }
       `}</style>
     </section>
