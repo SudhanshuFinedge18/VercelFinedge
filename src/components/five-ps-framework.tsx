@@ -436,6 +436,9 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
           50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
         }
+        @keyframes fp-dash-flow {
+          to { stroke-dashoffset: -36; }
+        }
       `}</style>
     </div>
   );
