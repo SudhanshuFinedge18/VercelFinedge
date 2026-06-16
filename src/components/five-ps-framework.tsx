@@ -187,13 +187,11 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
-  // Reference-style overlapping orbital connector paths behind the cards only.
+  // Quiet ambient ellipses — two hairlines, no dashes, no animation.
+  // This is structural background, not decoration.
   const orbits = [
-    { cx: CX, cy: CY - 78, rx: 322, ry: 182, rotate: 0, opacity: 0.42, speed: 9.5 },
-    { cx: CX, cy: CY + 8, rx: 288, ry: 142, rotate: 0, opacity: 0.34, speed: 8.2 },
-    { cx: CX - 122, cy: CY + 18, rx: 170, ry: 312, rotate: -16, opacity: 0.38, speed: 10.5 },
-    { cx: CX + 122, cy: CY + 18, rx: 170, ry: 312, rotate: 16, opacity: 0.38, speed: 10.5 },
-    { cx: CX, cy: CY + 12, rx: 118, ry: 272, rotate: 0, opacity: 0.3, speed: 7.8 },
+    { cx: CX, cy: CY - 24, rx: 312, ry: 188, rotate: 0, opacity: 0.18 },
+    { cx: CX, cy: CY + 12, rx: 264, ry: 156, rotate: 0, opacity: 0.12 },
   ];
 
   return (
@@ -203,13 +201,20 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
-        {/* Overlapping orbital rings — ecosystem effect */}
+        {/* Ambient orbital hairlines */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
+          <defs>
+            <linearGradient id="fp-orbit-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#7FD1B9" stopOpacity="0" />
+              <stop offset="50%" stopColor="#2F6B56" stopOpacity="1" />
+              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           {orbits.map((o, i) => (
             <ellipse
               key={`orbit-${i}`}
@@ -218,17 +223,13 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               rx={o.rx}
               ry={o.ry}
               fill="none"
-              stroke="#7FD1B9"
+              stroke="url(#fp-orbit-fade)"
               strokeOpacity={o.opacity}
-              strokeWidth="1"
-              strokeDasharray="2.5 8"
-              strokeLinecap="round"
+              strokeWidth="0.6"
               transform={`rotate(${o.rotate} ${o.cx} ${o.cy})`}
               style={{
                 opacity: inView ? 1 : 0,
-                transition: `opacity 900ms ease-out ${200 + i * 120}ms`,
-                animation: `fp-dash-flow ${o.speed}s linear infinite`,
-                animationDelay: `${i * -0.85}s`,
+                transition: `opacity 1200ms ease-out ${200 + i * 140}ms`,
               }}
             />
           ))}
