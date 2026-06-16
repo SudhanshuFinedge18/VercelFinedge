@@ -246,6 +246,10 @@ export function BusinessModelMattersSection() {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
+        @keyframes bmm-border-cycle {
+          0%, 24% { opacity: 1; }
+          25%, 100% { opacity: 0; }
+        }
         @keyframes bmm-card-rotate {
           0%, 100% { transform: translateY(-2px) rotate(0deg); }
           25% { transform: translateY(-3px) rotate(0.5deg); }
