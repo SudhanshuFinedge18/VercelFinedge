@@ -108,7 +108,7 @@ export function BusinessModelMattersSection() {
             />
             <div className="relative">
               <div className="text-center">
-                <h3 className="text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+              <h3 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
                   {"\n"}
                 </h3>
               </div>
