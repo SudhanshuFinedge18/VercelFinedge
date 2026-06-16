@@ -287,22 +287,22 @@ function Diagram() {
         }}
       >
         <div
-          className="font-display text-4xl font-bold leading-none"
+          className="font-display text-3xl font-bold leading-none"
           style={{ color: GREEN }}
         >
-          FinEdge<sup className="text-sm">™</sup>
+          FinEdge<sup className="text-xs">™</sup>
         </div>
-        <div className="mt-5 text-[17px] font-bold tracking-wide text-black">
+        <div className="mt-3 text-[15px] font-bold tracking-wide text-black">
           OPERATING
         </div>
-        <div className="text-[17px] font-bold tracking-wide text-black">
+        <div className="text-[15px] font-bold tracking-wide text-black">
           SYSTEM
         </div>
         <div
-          className="mx-auto mt-3 h-[2px] w-8 rounded-full"
+          className="mx-auto mt-2 h-[2px] w-6 rounded-full"
           style={{ background: GREEN }}
         />
-        <div className="mt-3 text-[13px] leading-snug text-black/80">
+        <div className="mt-2 text-[12px] leading-snug text-black/80">
           Built to Put<br />Investor Outcomes<br />First
         </div>
       </div>
