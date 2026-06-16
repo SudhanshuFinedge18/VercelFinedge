@@ -313,47 +313,50 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             width: HUB_R * 2,
             height: HUB_R * 2,
             opacity: inView ? 1 : 0,
-            transform: `scale(${inView ? 1 : 0.9})`,
+            transform: `scale(${inView ? 1 : 0.94})`,
             transformOrigin: "center",
-            transition: "opacity 800ms ease-out, transform 800ms ease-out",
+            transition: "opacity 900ms ease-out, transform 900ms ease-out",
           }}
         >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(127,209,185,0.32) 0%, rgba(127,209,185,0) 70%)",
-              animation: "fp-hub-pulse 4.5s ease-in-out infinite",
-            }}
-          />
-          {/* Soft ring around hub */}
+          {/* Soft outer halo — single, quiet */}
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
-              width: HUB_R * 2 + 30,
-              height: HUB_R * 2 + 30,
-              background: "rgba(127,209,185,0.18)",
+              width: HUB_R * 2 + 80,
+              height: HUB_R * 2 + 80,
+              background:
+                "radial-gradient(circle, rgba(127,209,185,0.22) 0%, rgba(127,209,185,0) 65%)",
+              animation: "fp-hub-pulse 6s ease-in-out infinite",
+            }}
+          />
+          {/* Fine hairline ring */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              width: HUB_R * 2 + 22,
+              height: HUB_R * 2 + 22,
+              border: "1px solid rgba(47,107,86,0.14)",
             }}
           />
           <div
             className="relative flex h-full w-full items-center justify-center rounded-full text-center"
             style={{
               background:
-                "radial-gradient(circle at 32% 28%, #3a7e68, #143b2d 72%)",
+                "radial-gradient(circle at 32% 26%, #427e69 0%, #1d4d3d 55%, #0f3528 100%)",
               boxShadow:
-                "0 24px 60px -22px rgba(47,107,86,0.55), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -20px 40px rgba(0,0,0,0.25)",
+                "0 20px 44px -22px rgba(20,55,42,0.55), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(0,0,0,0.25)",
             }}
           >
             <div className="text-white">
-              <div className="font-display text-3xl font-bold leading-none tracking-tight">
+              <div className="font-display text-[28px] font-semibold leading-none tracking-tight">
                 5P
               </div>
-              <div className="mt-2 text-[10px] font-medium tracking-[0.3em] text-white/80">
+              <div className="mt-2 text-[9px] font-medium tracking-[0.32em] text-white/70">
                 FRAMEWORK
               </div>
-              <div className="mx-auto mt-2 h-[2px] w-8 rounded-full bg-[#7FD1B9]" />
+              <div className="mx-auto mt-2 h-px w-7 bg-[#7FD1B9]/80" />
             </div>
           </div>
         </div>
