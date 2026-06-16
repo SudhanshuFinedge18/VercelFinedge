@@ -1,4 +1,8 @@
-import { Users, User, Target, Settings, Monitor } from "lucide-react";
+import peopleIcon from "@/assets/os-pillars/people.png.asset.json";
+import personalisationIcon from "@/assets/os-pillars/personalisation.png.asset.json";
+import purposeIcon from "@/assets/os-pillars/purpose.png.asset.json";
+import processIcon from "@/assets/os-pillars/process.png.asset.json";
+import platformIcon from "@/assets/os-pillars/platform.png.asset.json";
 
 /* ---------------- Operating System Visual — Fold Six ----------------
    Replicates the reference "OPERATING SYSTEM VISUAL" diagram:
