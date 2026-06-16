@@ -138,55 +138,59 @@ export function BusinessModelMattersSection() {
                 {QUESTIONS.map((q, i) => (
                   <div
                     key={q.title}
-                    className="bmm-qcard group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm"
+                    className="bmm-qcard group relative rounded-xl border border-border/70 bg-background/70 shadow-sm"
                     style={{
                       animation: `bmm-in 550ms ${600 + i * 220}ms cubic-bezier(0.22,1,0.36,1) both`,
                     }}
                   >
+                    {/* Full-border rotating highlight per card */}
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      className="pointer-events-none absolute inset-[-1px] z-0 rounded-xl"
                       style={{
-                        background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
+                        border: "1px solid transparent",
+                        background: `
+                          linear-gradient(transparent, transparent) padding-box,
+                          conic-gradient(from 0deg,
+                            color-mix(in oklab, ${q.accent} 25%, hsl(var(--border))) 0%,
+                            color-mix(in oklab, ${q.accent} 25%, hsl(var(--border))) 88%,
+                            color-mix(in oklab, ${q.accent} 70%, transparent) 96%,
+                            color-mix(in oklab, ${q.accent} 25%, hsl(var(--border))) 100%
+                          ) border-box
+                        `,
+                        animation: `bmm-border-rotate 6s ${i * 1.5}s linear infinite`,
                       }}
                     />
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
-                        opacity: 0,
-                        animation: `bmm-accent-glow 6s ${2.5 + i * 1.5}s ease-in-out infinite`,
-                      }}
-                    />
-                    <div className="flex items-start gap-3">
-                      <div
-                        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-                        style={{
-                          background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
-                          border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
-                        }}
-                      >
-                        <img
-                          src={q.icon}
-                          alt=""
-                          className="h-6 w-6 object-contain"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                          <span>Q{i + 1}</span>
-                          <span
-                            aria-hidden
-                            className="h-px w-6"
-                            style={{
-                              background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
-                            }}
+                    <div className="relative z-10 overflow-hidden rounded-xl p-5">
+                      <div className="flex items-start gap-3">
+                        <div
+                          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                          style={{
+                            background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
+                            border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
+                          }}
+                        >
+                          <img
+                            src={q.icon}
+                            alt=""
+                            className="h-6 w-6 object-contain"
                           />
                         </div>
-                        <h4 className="mt-1.5 text-[15px] font-bold leading-snug text-foreground sm:text-base">
-                          {q.title}
-                        </h4>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                            <span>Q{i + 1}</span>
+                            <span
+                              aria-hidden
+                              className="h-px w-6"
+                              style={{
+                                background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
+                              }}
+                            />
+                          </div>
+                          <h4 className="mt-1.5 text-[15px] font-bold leading-snug text-foreground sm:text-base">
+                            {q.title}
+                          </h4>
+                        </div>
                       </div>
                     </div>
                   </div>
