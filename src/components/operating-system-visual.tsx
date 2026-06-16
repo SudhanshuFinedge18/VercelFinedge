@@ -166,23 +166,23 @@ function MobilePillar({ p }: { p: Pillar }) {
 
 function Diagram() {
   // Canvas size
-  const W = 1180;
-  const H = 760;
+  const W = 880;
+  const H = 560;
   const CX = W / 2;
   const CY = H / 2;
 
   // Pillar icon positions
-  const ICON_R = 38; // radius of the icon circle
+  const ICON_R = 28; // radius of the icon circle
   const positions: Record<Pillar["pos"], { x: number; y: number }> = {
-    top: { x: CX, y: 110 },
-    "right-top": { x: CX + 280, y: 240 },
-    "right-bottom": { x: CX + 280, y: 560 },
-    "left-top": { x: CX - 280, y: 240 },
-    "left-bottom": { x: CX - 280, y: 560 },
+    top: { x: CX, y: 82 },
+    "right-top": { x: CX + 210, y: 180 },
+    "right-bottom": { x: CX + 210, y: 420 },
+    "left-top": { x: CX - 210, y: 180 },
+    "left-bottom": { x: CX - 210, y: 420 },
   };
 
   // Core circle radius
-  const CORE_R = 175;
+  const CORE_R = 130;
 
   // For each pillar, compute the connection point on the core (toward icon)
   const coreConnect = (pos: { x: number; y: number }) => {
