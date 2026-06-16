@@ -9,8 +9,9 @@ import icon2 from "@/assets/tradeoff_43.png.asset.json";
 import icon3 from "@/assets/tradeoff_44.png.asset.json";
 import icon4 from "@/assets/tradeoff_45.png.asset.json";
 import icon5 from "@/assets/tradeoff_46.png.asset.json";
-import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
-import rituAsset from "@/assets/ritu-sirohi-hd.png.asset.json";
+import yasserAsset from "@/assets/testimonials/yasser-client.png.asset.json";
+import rituAsset from "@/assets/testimonials/ritu-client.png.asset.json";
+import finedgeLogoNew from "@/assets/finedge-logo-new.png.asset.json";
 import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 
 export const Route = createFileRoute("/why-finedge")({
