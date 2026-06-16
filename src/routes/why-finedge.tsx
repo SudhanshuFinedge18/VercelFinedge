@@ -635,6 +635,7 @@ function WhyFinEdgeHero() {
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-typewriter { from { width: 0; } to { width: 100%; } }
         @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+        @keyframes wf-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       `}</style>
     </section>
   );
