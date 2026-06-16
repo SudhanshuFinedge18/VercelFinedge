@@ -31,7 +31,7 @@ export function BusinessModelMattersSection() {
   return (
     <section
       aria-labelledby="bmm-heading"
-      className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       {/* Mint waves background — dissolved into the canvas via mask; no hard box edge */}
       <div
