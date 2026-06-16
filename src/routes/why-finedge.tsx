@@ -652,6 +652,8 @@ function WhyFinEdgePage() {
         <div id="finedge-model" />
         <FivePsFramework />
 
+        <GlobalReachSection />
+
         <TestimonialsSection />
 
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
