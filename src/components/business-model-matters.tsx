@@ -158,7 +158,7 @@ export function BusinessModelMattersSection() {
                             color-mix(in oklab, ${q.accent} 25%, hsl(var(--border))) 100%
                           ) border-box
                         `,
-                        animation: `bmm-border-rotate 6s ${i * 1.5}s linear infinite`,
+                        animation: `bmm-border-rotate 6s ${i * 6}s linear infinite, bmm-border-cycle 24s ${i * 6}s linear infinite`,
                       }}
                     />
                     <div className="relative z-10 overflow-hidden rounded-xl p-5">
