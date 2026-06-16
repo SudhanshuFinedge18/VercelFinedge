@@ -255,7 +255,7 @@ export function GlobalReachSection() {
         }}
       />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left: copy + globe */}
         <div className="order-2 lg:order-1">
           <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-foreground/55">
@@ -270,7 +270,7 @@ export function GlobalReachSection() {
             their wealth journey with human expertise, AI intelligence, and technology.
           </p>
 
-          <div className="mt-8 lg:mt-10">
+          <div className="mt-6 lg:mt-8">
             <Globe />
           </div>
         </div>
