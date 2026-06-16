@@ -73,7 +73,7 @@ export function BusinessModelMattersSection() {
         <div className="text-center">
           <h2
             id="bmm-heading"
-            className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]"
+            className="text-balance text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-[2.6rem]"
           >
             Behind Every Investing Experience Is A Business Model
           </h2>
@@ -100,13 +100,13 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center gap-4">
-              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+              <p className="text-[15px] font-bold leading-relaxed text-foreground">
                 What gets prioritised?
               </p>
-              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+              <p className="text-[15px] font-normal leading-relaxed text-foreground">
                 Products, transactions, convenience, or investor outcomes?
               </p>
-              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+              <p className="text-[15px] font-normal leading-relaxed text-foreground">
                 The answer often lies in the business model itself.
               </p>
             </div>
@@ -228,12 +228,14 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center">
-              <div className="space-y-4 text-[15px] font-semibold leading-relaxed text-foreground">
-                <p>
+              <div className="space-y-4 text-[15px] leading-relaxed text-foreground">
+                <p className="font-bold">
                   When you're trusting someone with your money and your future,
                   conflict-free investing is not an option.
                 </p>
-                <p>It's critical to long-term investing success.</p>
+                <p className="font-normal">
+                  It's critical to long-term investing success.
+                </p>
               </div>
             </div>
           </article>
