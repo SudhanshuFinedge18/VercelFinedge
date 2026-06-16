@@ -100,13 +100,13 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center gap-4">
-              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+              <p className="text-[15px] font-bold leading-relaxed text-foreground">
                 What gets prioritised?
               </p>
-              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+              <p className="text-[15px] font-normal leading-relaxed text-foreground">
                 Products, transactions, convenience, or investor outcomes?
               </p>
-              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+              <p className="text-[15px] font-normal leading-relaxed text-foreground">
                 The answer often lies in the business model itself.
               </p>
             </div>
