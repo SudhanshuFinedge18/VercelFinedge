@@ -17,13 +17,16 @@ export function InvestorOutcomesBanner() {
             product targets.
           </h2>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center rounded-full border border-border/80 bg-card/80 px-4 py-2 text-sm font-medium text-foreground shadow-sm backdrop-blur-sm"
-              >
-                {tag}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-y-3 text-sm font-medium text-foreground sm:text-base">
+            {tags.map((tag, i) => (
+              <span key={tag} className="flex items-center">
+                {i > 0 && (
+                  <span
+                    aria-hidden
+                    className="mx-4 h-5 w-px bg-border sm:mx-6"
+                  />
+                )}
+                <span>{tag}</span>
               </span>
             ))}
           </div>
