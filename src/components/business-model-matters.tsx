@@ -33,38 +33,38 @@ export function BusinessModelMattersSection() {
       aria-labelledby="bmm-heading"
       className="relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      {/* Mint waves background — dissolved into the canvas via mask; no hard box edge */}
+      {/* Mint waves background — dissolves fully into the page on all sides */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-0 -top-24 -bottom-40"
+        className="pointer-events-none absolute -inset-x-0 -top-48 -bottom-64"
         style={{
           backgroundImage: `url(/__l5e/assets-v1/1dc8dfbc-6471-4dcf-9e93-0d462fd794ea/bionic-waves-mint.png)`,
           backgroundSize: "cover",
           backgroundPosition: "center 40%",
           backgroundRepeat: "no-repeat",
-          opacity: 0.38,
+          opacity: 0.32,
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 6%, black 58%, transparent 92%)",
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0.35) 82%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 6%, black 58%, transparent 92%)",
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0.35) 82%, transparent 100%)",
         }}
       />
-      {/* Top atmospheric fade */}
+      {/* Top atmospheric fade — pure white → transparent (matches page bg, no band) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-72"
+        className="pointer-events-none absolute inset-x-0 -top-24 h-80"
         style={{
           background:
-            "linear-gradient(to bottom, #FAFBFC 0%, rgba(250,251,252,0.92) 18%, rgba(250,251,252,0.60) 40%, rgba(250,251,252,0.22) 65%, rgba(250,251,252,0) 85%)",
+            "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.85) 28%, rgba(255,255,255,0.45) 58%, rgba(255,255,255,0) 100%)",
         }}
       />
-      {/* Bottom atmospheric fade — extra tall, multi-stop dissolve */}
+      {/* Bottom atmospheric fade — pure white → transparent, extra tall */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-96"
+        className="pointer-events-none absolute inset-x-0 -bottom-32 h-[28rem]"
         style={{
           background:
-            "linear-gradient(to top, #FAFBFC 0%, rgba(250,251,252,0.92) 12%, rgba(250,251,252,0.72) 24%, rgba(250,251,252,0.45) 42%, rgba(250,251,252,0.20) 62%, rgba(250,251,252,0.06) 78%, rgba(250,251,252,0) 92%)",
+            "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.92) 14%, rgba(255,255,255,0.70) 30%, rgba(255,255,255,0.40) 52%, rgba(255,255,255,0.15) 74%, rgba(255,255,255,0) 100%)",
         }}
       />
 
