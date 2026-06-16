@@ -187,13 +187,13 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
-  // Overlapping orbital ellipses behind the cards (ecosystem effect)
+  // Reference-style overlapping orbital connector paths behind the cards only.
   const orbits = [
-    { rx: R + 10, ry: R - 30, rotate: 0 },
-    { rx: R + 10, ry: R - 30, rotate: 60 },
-    { rx: R + 10, ry: R - 30, rotate: 120 },
-    { rx: R - 10, ry: R - 70, rotate: 30 },
-    { rx: R - 10, ry: R - 70, rotate: 90 },
+    { cx: CX, cy: CY - 78, rx: 322, ry: 182, rotate: 0, opacity: 0.42, speed: 9.5 },
+    { cx: CX, cy: CY + 8, rx: 288, ry: 142, rotate: 0, opacity: 0.34, speed: 8.2 },
+    { cx: CX - 122, cy: CY + 18, rx: 170, ry: 312, rotate: -16, opacity: 0.38, speed: 10.5 },
+    { cx: CX + 122, cy: CY + 18, rx: 170, ry: 312, rotate: 16, opacity: 0.38, speed: 10.5 },
+    { cx: CX, cy: CY + 12, rx: 118, ry: 272, rotate: 0, opacity: 0.3, speed: 7.8 },
   ];
 
   return (
@@ -213,20 +213,22 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           {orbits.map((o, i) => (
             <ellipse
               key={`orbit-${i}`}
-              cx={CX}
-              cy={CY}
+              cx={o.cx}
+              cy={o.cy}
               rx={o.rx}
               ry={o.ry}
               fill="none"
               stroke="#7FD1B9"
-              strokeOpacity="0.38"
+              strokeOpacity={o.opacity}
               strokeWidth="1"
-              strokeDasharray="2 7"
+              strokeDasharray="2.5 8"
               strokeLinecap="round"
-              transform={`rotate(${o.rotate} ${CX} ${CY})`}
+              transform={`rotate(${o.rotate} ${o.cx} ${o.cy})`}
               style={{
                 opacity: inView ? 1 : 0,
                 transition: `opacity 900ms ease-out ${200 + i * 120}ms`,
+                animation: `fp-dash-flow ${o.speed}s linear infinite`,
+                animationDelay: `${i * -0.85}s`,
               }}
             />
           ))}
