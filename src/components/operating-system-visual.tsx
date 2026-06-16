@@ -61,25 +61,24 @@ export function OperatingSystemVisual() {
       id="operating-system"
       className="relative scroll-mt-24 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-[2.5rem]">
-            <span className="text-black">OPTION 5: </span>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl lg:text-[2rem]">
             <span style={{ color: GREEN }}>OPERATING SYSTEM VISUAL</span>
           </h2>
-          <p className="mt-4 text-base text-black/80 sm:text-lg">
+          <p className="mt-2 text-sm text-black/80 sm:text-base">
             Five pillars working together as one integrated system.
           </p>
         </div>
 
         {/* Desktop diagram */}
-        <div className="relative mx-auto mt-12 hidden lg:block" style={{ maxWidth: 1180 }}>
+        <div className="relative mx-auto mt-8 hidden lg:block" style={{ maxWidth: 880 }}>
           <Diagram />
         </div>
 
         {/* Mobile / tablet stacked layout */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:hidden">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
           <div className="sm:col-span-2 flex justify-center">
             <CoreOrb />
           </div>
@@ -94,7 +93,7 @@ export function OperatingSystemVisual() {
 
 function CoreOrb() {
   return (
-    <div className="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
+    <div className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
       {/* Outer soft rings */}
       <div
         aria-hidden
@@ -122,22 +121,22 @@ function CoreOrb() {
         }}
       >
         <div
-          className="font-display text-2xl font-bold leading-none"
+          className="font-display text-xl font-bold leading-none"
           style={{ color: GREEN }}
         >
-          FinEdge<sup className="text-[10px]">™</sup>
+          FinEdge<sup className="text-[9px]">™</sup>
         </div>
-        <div className="mt-3 text-[13px] font-bold tracking-wide text-black">
+        <div className="mt-2 text-[12px] font-bold tracking-wide text-black">
           OPERATING
         </div>
-        <div className="text-[13px] font-bold tracking-wide text-black">
+        <div className="text-[12px] font-bold tracking-wide text-black">
           SYSTEM
         </div>
         <div
-          className="mx-auto mt-2 h-[2px] w-6 rounded-full"
+          className="mx-auto mt-1.5 h-[2px] w-5 rounded-full"
           style={{ background: GREEN }}
         />
-        <div className="mt-2 px-3 text-[11px] leading-snug text-black/75">
+        <div className="mt-1.5 px-3 text-[10px] leading-snug text-black/75">
           Built to Put<br />Investor Outcomes<br />First
         </div>
       </div>
@@ -167,23 +166,23 @@ function MobilePillar({ p }: { p: Pillar }) {
 
 function Diagram() {
   // Canvas size
-  const W = 1180;
-  const H = 760;
+  const W = 880;
+  const H = 560;
   const CX = W / 2;
   const CY = H / 2;
 
   // Pillar icon positions
-  const ICON_R = 38; // radius of the icon circle
+  const ICON_R = 28; // radius of the icon circle
   const positions: Record<Pillar["pos"], { x: number; y: number }> = {
-    top: { x: CX, y: 110 },
-    "right-top": { x: CX + 280, y: 240 },
-    "right-bottom": { x: CX + 280, y: 560 },
-    "left-top": { x: CX - 280, y: 240 },
-    "left-bottom": { x: CX - 280, y: 560 },
+    top: { x: CX, y: 82 },
+    "right-top": { x: CX + 210, y: 180 },
+    "right-bottom": { x: CX + 210, y: 420 },
+    "left-top": { x: CX - 210, y: 180 },
+    "left-bottom": { x: CX - 210, y: 420 },
   };
 
   // Core circle radius
-  const CORE_R = 175;
+  const CORE_R = 130;
 
   // For each pillar, compute the connection point on the core (toward icon)
   const coreConnect = (pos: { x: number; y: number }) => {
@@ -218,8 +217,8 @@ function Diagram() {
         <ellipse
           cx={CX}
           cy={CY}
-          rx={430}
-          ry={320}
+          rx={320}
+          ry={235}
           fill="none"
           stroke={GREEN_SOFT}
           strokeOpacity={0.55}
@@ -230,7 +229,7 @@ function Diagram() {
         <circle
           cx={CX}
           cy={CY}
-          r={CORE_R + 24}
+          r={CORE_R + 22}
           fill="none"
           stroke={GREEN_SOFT}
           strokeOpacity={0.3}
@@ -288,22 +287,22 @@ function Diagram() {
         }}
       >
         <div
-          className="font-display text-4xl font-bold leading-none"
+          className="font-display text-3xl font-bold leading-none"
           style={{ color: GREEN }}
         >
-          FinEdge<sup className="text-sm">™</sup>
+          FinEdge<sup className="text-xs">™</sup>
         </div>
-        <div className="mt-5 text-[17px] font-bold tracking-wide text-black">
+        <div className="mt-3 text-[15px] font-bold tracking-wide text-black">
           OPERATING
         </div>
-        <div className="text-[17px] font-bold tracking-wide text-black">
+        <div className="text-[15px] font-bold tracking-wide text-black">
           SYSTEM
         </div>
         <div
-          className="mx-auto mt-3 h-[2px] w-8 rounded-full"
+          className="mx-auto mt-2 h-[2px] w-6 rounded-full"
           style={{ background: GREEN }}
         />
-        <div className="mt-3 text-[13px] leading-snug text-black/80">
+        <div className="mt-2 text-[12px] leading-snug text-black/80">
           Built to Put<br />Investor Outcomes<br />First
         </div>
       </div>
@@ -359,24 +358,24 @@ function PillarNode({
   let textStyle: React.CSSProperties;
   if (isTop) {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 14}px)`,
+      left: `calc(${leftPct}% + ${iconR + 12}px)`,
       top: `calc(${topPct}% - ${iconR - 4}px)`,
       textAlign: "left",
-      width: 240,
+      width: 200,
     };
   } else if (isLeft) {
     textStyle = {
-      right: `calc(${100 - leftPct}% + ${iconR + 14}px)`,
-      top: `calc(${topPct}% - 14px)`,
+      right: `calc(${100 - leftPct}% + ${iconR + 12}px)`,
+      top: `calc(${topPct}% - 12px)`,
       textAlign: "right",
-      width: 240,
+      width: 200,
     };
   } else {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 14}px)`,
-      top: `calc(${topPct}% - 14px)`,
+      left: `calc(${leftPct}% + ${iconR + 12}px)`,
+      top: `calc(${topPct}% - 12px)`,
       textAlign: "left",
-      width: 240,
+      width: 200,
     };
   }
 
@@ -394,13 +393,13 @@ function PillarNode({
           boxShadow: "0 4px 14px -6px rgba(43,168,74,0.25)",
         }}
       >
-        <Icon className="h-7 w-7" style={{ color: GREEN }} strokeWidth={1.8} />
+        <Icon className="h-6 w-6" style={{ color: GREEN }} strokeWidth={1.8} />
       </div>
 
       {/* Text */}
       <div className="absolute" style={textStyle}>
-        <h3 className="text-[20px] font-bold text-black">{pillar.title}</h3>
-        <p className="mt-2 text-[13.5px] leading-[1.55] text-black/80">
+        <h3 className="text-[17px] font-bold text-black">{pillar.title}</h3>
+        <p className="mt-1.5 text-[12px] leading-[1.55] text-black/80">
           {pillar.body}
         </p>
       </div>
