@@ -92,7 +92,7 @@ export function BusinessModelMattersSection() {
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
                 Intro
               </span>
-              <h3 className="mt-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+              <h3 className="mt-3 text-center text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                 This is Why the Business Model Behind Your Investments Matters
               </h3>
               <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-muted-foreground">
@@ -110,56 +110,6 @@ export function BusinessModelMattersSection() {
                   investment business can directly influence the advice,
                   guidance, and experience investors receive.
                 </p>
-              </div>
-
-              {/* Subtle illustration */}
-              <div
-                aria-hidden
-                className="relative mt-7 h-32 overflow-hidden rounded-xl border border-border/60"
-                style={{
-                  background:
-                    "linear-gradient(135deg, color-mix(in oklab, var(--pop-mint) 10%, hsl(var(--background))), color-mix(in oklab, var(--pop-lavender) 10%, hsl(var(--background))))",
-                }}
-              >
-                <svg
-                  viewBox="0 0 320 120"
-                  className="absolute inset-0 h-full w-full"
-                  preserveAspectRatio="none"
-                >
-                  <defs>
-                    <linearGradient id="bmm-line" x1="0" x2="1" y1="0" y2="0">
-                      <stop offset="0%" stopColor="color-mix(in oklab, var(--pop-mint) 85%, transparent)" />
-                      <stop offset="100%" stopColor="color-mix(in oklab, var(--pop-lavender) 85%, transparent)" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0,95 C60,80 90,40 140,50 C190,60 220,20 280,30 L320,28"
-                    fill="none"
-                    stroke="url(#bmm-line)"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    style={{ animation: "bmm-draw 2.4s ease-out both" }}
-                  />
-                  {[
-                    { cx: 40, cy: 88 },
-                    { cx: 140, cy: 50 },
-                    { cx: 220, cy: 33 },
-                    { cx: 300, cy: 29 },
-                  ].map((p, i) => (
-                    <circle
-                      key={i}
-                      cx={p.cx}
-                      cy={p.cy}
-                      r="4"
-                      fill="hsl(var(--background))"
-                      stroke="color-mix(in oklab, var(--pop-mint) 80%, transparent)"
-                      strokeWidth="2"
-                      style={{
-                        animation: `bmm-pop 600ms ${0.6 + i * 0.18}s cubic-bezier(0.22,1,0.36,1) both`,
-                      }}
-                    />
-                  ))}
-                </svg>
               </div>
             </div>
           </article>
