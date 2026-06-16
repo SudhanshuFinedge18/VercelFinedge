@@ -124,7 +124,7 @@ export function BusinessModelMattersSection() {
                       color: q.accent as string,
                     }}
                   >
-                    <q.icon className="h-5 w-5" strokeWidth={1.8} />
+                    <img src={q.icon} alt="" className="h-6 w-6 object-contain" />
                   </div>
                   <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
                     <span>Q{i + 1}</span>
