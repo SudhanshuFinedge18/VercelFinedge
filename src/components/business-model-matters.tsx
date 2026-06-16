@@ -95,22 +95,6 @@ export function BusinessModelMattersSection() {
               <h3 className="mt-3 text-center text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                 This is Why the Business Model Behind Your Investments Matters
               </h3>
-              <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-muted-foreground">
-                <p>
-                  Most investors focus on returns, products, or market performance.
-                </p>
-                <p>
-                  But few stop to ask:{" "}
-                  <span className="font-medium italic text-foreground/85">
-                    How is the business behind my investments actually designed?
-                  </span>
-                </p>
-                <p>
-                  Because the structure, incentives, and philosophy of an
-                  investment business can directly influence the advice,
-                  guidance, and experience investors receive.
-                </p>
-              </div>
             </div>
           </article>
 
