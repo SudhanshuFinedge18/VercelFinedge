@@ -73,7 +73,8 @@ export function BusinessModelMattersSection() {
         <div className="text-center">
           <h2
             id="bmm-heading"
-            className="text-balance text-3xl font-extrabold text-black tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+            className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+            style={{ color: "#000000" }}
           >
             Behind Every Investing Experience Is A Business Model
           </h2>
