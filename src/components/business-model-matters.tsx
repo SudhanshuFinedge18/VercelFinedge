@@ -89,9 +89,6 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative text-center">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                Intro
-              </span>
               <h3 className="mt-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                 This is Why the Business Model Behind Your Investments Matters
               </h3>
