@@ -19,14 +19,16 @@ export function InvestorOutcomesBanner() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-y-3 text-sm font-medium text-foreground sm:text-base">
             {tags.map((tag, i) => (
-              <span key={tag} className="flex items-center">
+              <span key={tag} className="group flex items-center">
                 {i > 0 && (
                   <span
                     aria-hidden
-                    className="mx-4 h-5 w-px bg-border sm:mx-6"
+                    className="mx-4 h-5 w-px bg-border transition-colors duration-300 group-hover:bg-foreground/40 sm:mx-6"
                   />
                 )}
-                <span>{tag}</span>
+                <span className="cursor-default transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:text-black">
+                  {tag}
+                </span>
               </span>
             ))}
           </div>
