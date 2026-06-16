@@ -193,6 +193,7 @@ export function BusinessModelMattersSection() {
                 ))}
               </div>
             </div>
+          </div>
           </article>
 
           {/* RIGHT panel — slightly recessed */}
