@@ -33,25 +33,31 @@ export function BusinessModelMattersSection() {
       aria-labelledby="bmm-heading"
       className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      {/* Ambient background */}
+      {/* Mint waves background — same as Google Reviews section */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(60% 50% at 12% 0%, color-mix(in oklab, var(--pop-mint) 14%, transparent), transparent 60%), radial-gradient(55% 45% at 90% 100%, color-mix(in oklab, var(--pop-lavender) 16%, transparent), transparent 60%), linear-gradient(to bottom, hsl(var(--background)), color-mix(in oklab, var(--pop-mint) 4%, hsl(var(--background))))",
+          backgroundImage: `url(/__l5e/assets-v1/1dc8dfbc-6471-4dcf-9e93-0d462fd794ea/bionic-waves-mint.png)`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          opacity: 0.5,
+          WebkitMaskImage:
+            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
+          maskImage:
+            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.5]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 0)",
-          backgroundSize: "28px 28px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
       />
 
       <div className="mx-auto max-w-7xl">
