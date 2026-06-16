@@ -391,6 +391,9 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         @keyframes fp-dash-flow {
           to { stroke-dashoffset: -36; }
         }
+        @keyframes fp-ring-spin {
+          to { transform: rotate(360deg); }
+        }
       `}</style>
     </div>
   );
