@@ -168,7 +168,6 @@ export function BusinessModelMattersSection() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                          <span>Q{i + 1}</span>
                           <span
                             aria-hidden
                             className="h-px w-6"
