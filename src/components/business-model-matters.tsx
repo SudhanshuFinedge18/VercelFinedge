@@ -73,10 +73,9 @@ export function BusinessModelMattersSection() {
         <div className="text-center">
           <h2
             id="bmm-heading"
-            className="text-balance text-3xl tracking-tight sm:text-4xl lg:text-[2.6rem]"
+            className="text-balance text-3xl font-bold text-black tracking-tight sm:text-4xl lg:text-[2.6rem]"
           >
-            <span className="font-bold text-black">Behind Every</span>{" "}
-            <span className="font-normal text-foreground">Investing Experience Is A Business Model</span>
+            Behind Every Investing Experience Is A Business Model
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             This is why the business model behind your investments matters
