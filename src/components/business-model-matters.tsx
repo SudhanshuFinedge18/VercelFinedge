@@ -238,6 +238,10 @@ export function BusinessModelMattersSection() {
         .bmm-center:hover {
           box-shadow: 0 40px 80px -20px color-mix(in oklab, var(--pop-mint) 45%, transparent), 0 18px 40px -12px rgba(0,0,0,0.14) !important;
         }
+        @keyframes bmm-border-rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
         @keyframes bmm-card-rotate {
           0%, 100% { transform: translateY(-2px) rotate(0deg); }
           25% { transform: translateY(-3px) rotate(0.5deg); }
