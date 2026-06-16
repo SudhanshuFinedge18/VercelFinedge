@@ -234,6 +234,48 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           ))}
         </svg>
 
+        {/* Hub-to-card connector lines */}
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <defs>
+            <linearGradient id="fp-connector" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#7FD1B9" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0.05" />
+            </linearGradient>
+          </defs>
+          {positions.map((pos, i) => {
+            const rad = (pos.deg * Math.PI) / 180;
+            // start just outside the hub, end just before the card
+            const x1 = CX + (HUB_R + 6) * Math.cos(rad);
+            const y1 = CY + (HUB_R + 6) * Math.sin(rad);
+            const x2 = CX + (R - 70) * Math.cos(rad);
+            const y2 = CY + (R - 70) * Math.sin(rad);
+            return (
+              <line
+                key={`connector-${i}`}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke="url(#fp-connector)"
+                strokeWidth="1"
+                strokeDasharray="3 5"
+                strokeLinecap="round"
+                style={{
+                  opacity: inView ? 1 : 0,
+                  transition: `opacity 800ms ease-out ${600 + i * 140}ms`,
+                  animation: `fp-dash-flow 9s linear infinite`,
+                  animationDelay: `${i * -0.7}s`,
+                }}
+              />
+            );
+          })}
+        </svg>
+
 
 
         {/* Central hub */}
