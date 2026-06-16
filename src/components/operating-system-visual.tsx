@@ -1,4 +1,8 @@
-import { Users, User, Target, Settings, Monitor } from "lucide-react";
+import peopleIcon from "@/assets/os-pillars/people.png.asset.json";
+import personalisationIcon from "@/assets/os-pillars/personalisation.png.asset.json";
+import purposeIcon from "@/assets/os-pillars/purpose.png.asset.json";
+import processIcon from "@/assets/os-pillars/process.png.asset.json";
+import platformIcon from "@/assets/os-pillars/platform.png.asset.json";
 
 /* ---------------- Operating System Visual — Fold Six ----------------
    Replicates the reference "OPERATING SYSTEM VISUAL" diagram:
@@ -12,7 +16,7 @@ type Pillar = {
   key: string;
   title: string;
   body: string;
-  Icon: typeof Users;
+  icon: string;
   /** Position around the central core in CSS percentages */
   pos: "top" | "right-top" | "right-bottom" | "left-top" | "left-bottom";
 };
@@ -22,35 +26,35 @@ const PILLARS: Pillar[] = [
     key: "people",
     title: "People",
     body: "Expert-led guidance from dedicated Investment Managers.",
-    Icon: Users,
+    icon: peopleIcon.url,
     pos: "top",
   },
   {
     key: "personalisation",
     title: "Personalisation",
     body: "Portfolios aligned to your life, goals, timelines, cash flows, and risk comfort.",
-    Icon: User,
+    icon: personalisationIcon.url,
     pos: "right-top",
   },
   {
     key: "purpose",
     title: "Purpose",
     body: "Goal-based investing brings clarity, commitment, and better decisions.",
-    Icon: Target,
+    icon: purposeIcon.url,
     pos: "right-bottom",
   },
   {
     key: "process",
     title: "Process",
     body: "A disciplined review and decision framework helps reduce noise, emotions, and impulsive action.",
-    Icon: Settings,
+    icon: processIcon.url,
     pos: "left-bottom",
   },
   {
     key: "platform",
     title: "Platform",
     body: "Technology that enables visibility, collaboration, continuity, and intelligent support throughout the investing journey.",
-    Icon: Monitor,
+    icon: platformIcon.url,
     pos: "left-top",
   },
 ];
@@ -145,14 +149,13 @@ function CoreOrb() {
 }
 
 function MobilePillar({ p }: { p: Pillar }) {
-  const Icon = p.Icon;
   return (
     <div className="flex flex-col items-center text-center">
       <div
         className="grid h-14 w-14 place-items-center rounded-full border-2 bg-white"
         style={{ borderColor: GREEN }}
       >
-        <Icon className="h-6 w-6" style={{ color: GREEN }} strokeWidth={1.8} />
+        <img src={p.icon} alt={p.title} className="h-7 w-7 object-contain" />
       </div>
       <h3 className="mt-3 text-lg font-bold text-black">{p.title}</h3>
       <p className="mt-2 max-w-[240px] text-sm leading-relaxed text-black/75">
@@ -329,7 +332,7 @@ function PillarNode({
   H: number;
   iconR: number;
 }) {
-  const Icon = pillar.Icon;
+  
 
   // Layout: where does the text block sit relative to the icon?
   // top: title to the right of icon, body under title
@@ -381,7 +384,7 @@ function PillarNode({
           boxShadow: "0 4px 14px -6px rgba(43,168,74,0.25)",
         }}
       >
-        <Icon className="h-6 w-6" style={{ color: GREEN }} strokeWidth={1.8} />
+        <img src={pillar.icon} alt={pillar.title} className="h-7 w-7 object-contain" />
       </div>
 
       {/* Text */}
