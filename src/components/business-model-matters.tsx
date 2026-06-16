@@ -159,7 +159,7 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center">
-              <div className="space-y-4 text-[15px] leading-relaxed text-foreground/80">
+              <div className="space-y-4 text-[15px] font-bold leading-relaxed text-foreground">
                 <p>
                   When you're trusting someone with your money and your future, conflict-free investing is not an option.
                 </p>
