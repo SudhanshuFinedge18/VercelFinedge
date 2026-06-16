@@ -9,8 +9,9 @@ import icon2 from "@/assets/tradeoff_43.png.asset.json";
 import icon3 from "@/assets/tradeoff_44.png.asset.json";
 import icon4 from "@/assets/tradeoff_45.png.asset.json";
 import icon5 from "@/assets/tradeoff_46.png.asset.json";
-import yasserAsset from "@/assets/yasser-khan-hd.png.asset.json";
-import rituAsset from "@/assets/ritu-sirohi-hd.png.asset.json";
+import yasserAsset from "@/assets/testimonials/yasser-client.png.asset.json";
+import rituAsset from "@/assets/testimonials/ritu-client.png.asset.json";
+import finedgeLogoNew from "@/assets/finedge-logo-new.png.asset.json";
 import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 
 export const Route = createFileRoute("/why-finedge")({
@@ -197,7 +198,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
           src={t.image}
           alt={`${t.name} – ${t.title}`}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover object-top opacity-70 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
         />
         {/* Premium scrims */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a12] via-transparent to-black/30" />
@@ -205,21 +206,15 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       </div>
 
       {/* Top header */}
-      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between p-4 sm:p-5">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[#34d399]"
-            style={{ boxShadow: "0 0 8px rgba(52,211,153,0.6)" }}
-            aria-hidden
-          />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
-            {t.badge}
-          </span>
-        </div>
-        <div className="flex items-center gap-0.5 text-base font-bold tracking-tight text-[#a3e635]">
-          FIN<span className="text-white">EDGE</span>
-        </div>
+      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-end p-4 sm:p-5">
+        <img
+          src={finedgeLogoNew.url}
+          alt="FinEdge"
+          className="h-6 w-auto drop-shadow-md sm:h-7"
+          loading="lazy"
+        />
       </div>
+
 
       {/* Central narrative */}
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center p-4 text-center sm:p-5">
