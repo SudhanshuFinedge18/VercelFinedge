@@ -298,18 +298,23 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
                 d={arc.d}
                 fill="none"
                 stroke="#7FD1B9"
-                strokeOpacity="0.7"
-                strokeWidth="1.25"
-                strokeDasharray="2 5"
+                strokeOpacity="0.45"
+                strokeWidth="1"
+                strokeDasharray="2 6"
                 strokeLinecap="round"
+                style={{
+                  animation: `fp-dash-flow 8s linear infinite`,
+                  animationDelay: `${i * 0.5}s`,
+                }}
               />
               {arc.dots.map((dot, j) => (
                 <circle
                   key={j}
                   cx={dot.x}
                   cy={dot.y}
-                  r={3.5}
-                  fill="#2F6B56"
+                  r={2}
+                  fill="#7FD1B9"
+                  fillOpacity="0.7"
                 />
               ))}
             </g>
