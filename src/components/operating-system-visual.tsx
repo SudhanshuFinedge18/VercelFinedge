@@ -61,25 +61,24 @@ export function OperatingSystemVisual() {
       id="operating-system"
       className="relative scroll-mt-24 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-[2.5rem]">
-            <span className="text-black">OPTION 5: </span>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl lg:text-[2rem]">
             <span style={{ color: GREEN }}>OPERATING SYSTEM VISUAL</span>
           </h2>
-          <p className="mt-4 text-base text-black/80 sm:text-lg">
+          <p className="mt-2 text-sm text-black/80 sm:text-base">
             Five pillars working together as one integrated system.
           </p>
         </div>
 
         {/* Desktop diagram */}
-        <div className="relative mx-auto mt-12 hidden lg:block" style={{ maxWidth: 1180 }}>
+        <div className="relative mx-auto mt-8 hidden lg:block" style={{ maxWidth: 880 }}>
           <Diagram />
         </div>
 
         {/* Mobile / tablet stacked layout */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:hidden">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
           <div className="sm:col-span-2 flex justify-center">
             <CoreOrb />
           </div>
