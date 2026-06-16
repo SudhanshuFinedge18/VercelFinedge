@@ -88,7 +88,7 @@ export function BusinessModelMattersSection() {
 
           {/* CENTER panel — elevated, in front */}
           <article
-            className="bmm-center group/center relative z-10 overflow-hidden rounded-2xl border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
+            className="bmm-center group/center relative z-10 rounded-2xl border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
             style={{
               borderColor:
                 "color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border)))",
@@ -99,14 +99,34 @@ export function BusinessModelMattersSection() {
               animation: "bmm-in 600ms 250ms cubic-bezier(0.22,1,0.36,1) both",
             }}
           >
+            {/* Full-border rotating highlight */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              className="pointer-events-none absolute inset-[-1px] z-0"
               style={{
-                background:
-                  "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
+                borderRadius: "inherit",
+                border: "1px solid transparent",
+                background: `
+                  linear-gradient(transparent, transparent) padding-box,
+                  conic-gradient(from 0deg,
+                    color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 0%,
+                    color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 90%,
+                    color-mix(in oklab, var(--pop-mint) 55%, transparent) 96%,
+                    color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 100%
+                  ) border-box
+                `,
+                animation: "bmm-border-rotate 5s linear infinite",
               }}
             />
+            <div className="relative z-10 overflow-hidden rounded-2xl h-full">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
+                }}
+              />
             <div className="relative">
               <div className="text-center">
               <h3 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
@@ -173,6 +193,7 @@ export function BusinessModelMattersSection() {
                 ))}
               </div>
             </div>
+          </div>
           </article>
 
           {/* RIGHT panel — slightly recessed */}
@@ -217,6 +238,10 @@ export function BusinessModelMattersSection() {
         .bmm-center:hover {
           box-shadow: 0 40px 80px -20px color-mix(in oklab, var(--pop-mint) 45%, transparent), 0 18px 40px -12px rgba(0,0,0,0.14) !important;
         }
+        @keyframes bmm-border-rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
         @keyframes bmm-card-rotate {
           0%, 100% { transform: translateY(-2px) rotate(0deg); }
           25% { transform: translateY(-3px) rotate(0.5deg); }
@@ -238,6 +263,7 @@ export function BusinessModelMattersSection() {
           [style*="bmm-in"] { animation: none !important; }
           .bmm-qcard:hover { animation: none !important; }
           [style*="bmm-accent-glow"] { animation: none !important; }
+          .bmm-center [style*="bmm-border-rotate"] { animation: none !important; }
         }
       `}</style>
     </section>
