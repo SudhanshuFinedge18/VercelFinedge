@@ -187,11 +187,13 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
-  // Quiet ambient ellipses — two hairlines, no dashes, no animation.
-  // This is structural background, not decoration.
+  // Reference-style overlapping orbital connector paths behind the cards only.
   const orbits = [
-    { cx: CX, cy: CY - 24, rx: 312, ry: 188, rotate: 0, opacity: 0.18 },
-    { cx: CX, cy: CY + 12, rx: 264, ry: 156, rotate: 0, opacity: 0.12 },
+    { cx: CX, cy: CY - 78, rx: 322, ry: 182, rotate: 0, opacity: 0.42, speed: 9.5 },
+    { cx: CX, cy: CY + 8, rx: 288, ry: 142, rotate: 0, opacity: 0.34, speed: 8.2 },
+    { cx: CX - 122, cy: CY + 18, rx: 170, ry: 312, rotate: -16, opacity: 0.38, speed: 10.5 },
+    { cx: CX + 122, cy: CY + 18, rx: 170, ry: 312, rotate: 16, opacity: 0.38, speed: 10.5 },
+    { cx: CX, cy: CY + 12, rx: 118, ry: 272, rotate: 0, opacity: 0.3, speed: 7.8 },
   ];
 
   return (
@@ -201,20 +203,13 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
-        {/* Ambient orbital hairlines */}
+        {/* Overlapping orbital rings — ecosystem effect */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
-          <defs>
-            <linearGradient id="fp-orbit-fade" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7FD1B9" stopOpacity="0" />
-              <stop offset="50%" stopColor="#2F6B56" stopOpacity="1" />
-              <stop offset="100%" stopColor="#7FD1B9" stopOpacity="0" />
-            </linearGradient>
-          </defs>
           {orbits.map((o, i) => (
             <ellipse
               key={`orbit-${i}`}
@@ -223,13 +218,17 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               rx={o.rx}
               ry={o.ry}
               fill="none"
-              stroke="url(#fp-orbit-fade)"
+              stroke="#7FD1B9"
               strokeOpacity={o.opacity}
-              strokeWidth="0.6"
+              strokeWidth="1"
+              strokeDasharray="2.5 8"
+              strokeLinecap="round"
               transform={`rotate(${o.rotate} ${o.cx} ${o.cy})`}
               style={{
                 opacity: inView ? 1 : 0,
-                transition: `opacity 1200ms ease-out ${200 + i * 140}ms`,
+                transition: `opacity 900ms ease-out ${200 + i * 120}ms`,
+                animation: `fp-dash-flow ${o.speed}s linear infinite`,
+                animationDelay: `${i * -0.85}s`,
               }}
             />
           ))}
@@ -313,50 +312,47 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
             width: HUB_R * 2,
             height: HUB_R * 2,
             opacity: inView ? 1 : 0,
-            transform: `scale(${inView ? 1 : 0.94})`,
+            transform: `scale(${inView ? 1 : 0.9})`,
             transformOrigin: "center",
-            transition: "opacity 900ms ease-out, transform 900ms ease-out",
+            transition: "opacity 800ms ease-out, transform 800ms ease-out",
           }}
         >
-          {/* Soft outer halo — single, quiet */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
-              width: HUB_R * 2 + 80,
-              height: HUB_R * 2 + 80,
               background:
-                "radial-gradient(circle, rgba(127,209,185,0.22) 0%, rgba(127,209,185,0) 65%)",
-              animation: "fp-hub-pulse 6s ease-in-out infinite",
+                "radial-gradient(circle, rgba(127,209,185,0.32) 0%, rgba(127,209,185,0) 70%)",
+              animation: "fp-hub-pulse 4.5s ease-in-out infinite",
             }}
           />
-          {/* Fine hairline ring */}
+          {/* Soft ring around hub */}
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
-              width: HUB_R * 2 + 22,
-              height: HUB_R * 2 + 22,
-              border: "1px solid rgba(47,107,86,0.14)",
+              width: HUB_R * 2 + 30,
+              height: HUB_R * 2 + 30,
+              background: "rgba(127,209,185,0.18)",
             }}
           />
           <div
             className="relative flex h-full w-full items-center justify-center rounded-full text-center"
             style={{
               background:
-                "radial-gradient(circle at 32% 26%, #427e69 0%, #1d4d3d 55%, #0f3528 100%)",
+                "radial-gradient(circle at 32% 28%, #3a7e68, #143b2d 72%)",
               boxShadow:
-                "0 20px 44px -22px rgba(20,55,42,0.55), inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(0,0,0,0.25)",
+                "0 24px 60px -22px rgba(47,107,86,0.55), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -20px 40px rgba(0,0,0,0.25)",
             }}
           >
             <div className="text-white">
-              <div className="font-display text-[28px] font-semibold leading-none tracking-tight">
+              <div className="font-display text-3xl font-bold leading-none tracking-tight">
                 5P
               </div>
-              <div className="mt-2 text-[9px] font-medium tracking-[0.32em] text-white/70">
+              <div className="mt-2 text-[10px] font-medium tracking-[0.3em] text-white/80">
                 FRAMEWORK
               </div>
-              <div className="mx-auto mt-2 h-px w-7 bg-[#7FD1B9]/80" />
+              <div className="mx-auto mt-2 h-[2px] w-8 rounded-full bg-[#7FD1B9]" />
             </div>
           </div>
         </div>
@@ -379,49 +375,40 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               }}
             >
               <div
-                className="relative rounded-[18px] bg-white px-5 pb-5 pt-8 text-center transition-all duration-500 ease-out hover:-translate-y-1"
+                className="relative rounded-2xl border border-border bg-white px-4 pb-4 pt-7 text-center transition-all duration-300 ease-out hover:-translate-y-1.5"
                 style={{
                   width: CARD_W,
                   height: CARD_H,
                   boxShadow:
-                    "0 1px 0 rgba(20,30,60,0.04), 0 1px 2px rgba(20,30,60,0.04), 0 14px 32px -24px rgba(20,50,40,0.22), inset 0 0 0 1px rgba(20,50,40,0.06)",
+                    "0 12px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
                 }}
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 rounded-[18px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{
                     boxShadow:
-                      "0 22px 48px -26px rgba(47,107,86,0.4), inset 0 0 0 1px rgba(47,107,86,0.22)",
+                      "0 20px 50px -18px rgba(47,107,86,0.45), inset 0 0 0 1px rgba(47,107,86,0.35)",
                   }}
                 />
-                {/* Number badge — refined monogram */}
+                {/* Number badge */}
                 <span
-                  className="absolute left-1/2 top-0 flex h-6 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full font-display text-[10px] font-semibold tracking-[0.18em] text-[#1d4d3d]"
+                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2F6B56] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white"
                   style={{
-                    background: "#ffffff",
-                    boxShadow:
-                      "0 0 0 1px rgba(47,107,86,0.18), 0 2px 6px -2px rgba(20,50,40,0.12)",
+                    boxShadow: "0 6px 14px -6px rgba(47,107,86,0.6)",
                   }}
                 >
                   {p.n}
                 </span>
                 {/* Icon */}
-                <div
-                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 35% 30%, #F1F8F4 0%, #DCEDE3 100%)",
-                    boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.10)",
-                  }}
-                >
-                  <Icon className="h-[18px] w-[18px] text-[#2F6B56]" strokeWidth={1.6} />
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F2EC]">
+                  <Icon className="h-5 w-5 text-[#2F6B56]" strokeWidth={1.8} />
                 </div>
-                <h3 className="mt-3.5 font-display text-[15.5px] font-semibold tracking-tight text-foreground">
+                <h3 className="mt-2.5 font-display text-[16px] font-semibold tracking-tight text-foreground">
                   {p.title}
                 </h3>
-                <div className="mx-auto mt-2 h-px w-6 bg-[#7FD1B9]" />
-                <p className="mx-auto mt-2.5 text-[11.5px] leading-[1.5] text-muted-foreground">
+                <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
+                <p className="mx-auto mt-2 text-[11.25px] leading-[1.42] text-muted-foreground">
                   {p.body}
                 </p>
               </div>
