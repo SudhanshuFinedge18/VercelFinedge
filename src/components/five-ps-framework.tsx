@@ -189,11 +189,11 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
 
   // Reference-style overlapping orbital connector paths behind the cards only.
   const orbits = [
-    { cx: CX, cy: CY - 78, rx: 322, ry: 182, rotate: 0, opacity: 0.42, speed: 9.5 },
-    { cx: CX, cy: CY + 8, rx: 288, ry: 142, rotate: 0, opacity: 0.34, speed: 8.2 },
-    { cx: CX - 122, cy: CY + 18, rx: 170, ry: 312, rotate: -16, opacity: 0.38, speed: 10.5 },
-    { cx: CX + 122, cy: CY + 18, rx: 170, ry: 312, rotate: 16, opacity: 0.38, speed: 10.5 },
-    { cx: CX, cy: CY + 12, rx: 118, ry: 272, rotate: 0, opacity: 0.3, speed: 7.8 },
+    { cx: CX, cy: CY - 78, rx: 322, ry: 182, rotate: 0, opacity: 0.72, speed: 9.5 },
+    { cx: CX, cy: CY + 8, rx: 288, ry: 142, rotate: 0, opacity: 0.58, speed: 8.2 },
+    { cx: CX - 122, cy: CY + 18, rx: 170, ry: 312, rotate: -16, opacity: 0.64, speed: 10.5 },
+    { cx: CX + 122, cy: CY + 18, rx: 170, ry: 312, rotate: 16, opacity: 0.64, speed: 10.5 },
+    { cx: CX, cy: CY + 12, rx: 118, ry: 272, rotate: 0, opacity: 0.52, speed: 7.8 },
   ];
 
   return (
