@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FivePsFramework } from "@/components/five-ps-framework";
+import { GlobalReachSection } from "@/components/global-reach";
 import { useEffect, useRef, useState } from "react";
 import icon1 from "@/assets/tradeoff_42.png.asset.json";
 import icon2 from "@/assets/tradeoff_43.png.asset.json";
@@ -650,6 +651,8 @@ function WhyFinEdgePage() {
 
         <div id="finedge-model" />
         <FivePsFramework />
+
+        <GlobalReachSection />
 
         <TestimonialsSection />
 
