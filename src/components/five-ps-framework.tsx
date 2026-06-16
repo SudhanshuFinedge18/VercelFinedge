@@ -214,6 +214,23 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
+  // Build subtle radial connector lines from hub edge toward each card
+  const hubConnectors = positions.map((pos) => {
+    const dx = pos.x - CX;
+    const dy = pos.y - CY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const ux = dx / dist;
+    const uy = dy / dist;
+    // Start just outside the hub ring (hub radius + soft ring padding)
+    const startR = HUB_R + 18;
+    const endR = R - 22; // stop before the card center so line stays behind card
+    const x1 = CX + ux * startR;
+    const y1 = CY + uy * startR;
+    const x2 = CX + ux * endR;
+    const y2 = CY + uy * endR;
+    return { x1, y1, x2, y2 };
+  });
+
   return (
     <div className="relative mt-8 hidden lg:block">
       <div
@@ -221,6 +238,33 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
+        {/* Subtle radial connector lines from hub to each card */}
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="xMidYMid meet"
+        >
+          {hubConnectors.map((line, i) => (
+            <line
+              key={`hub-conn-${i}`}
+              x1={line.x1}
+              y1={line.y1}
+              x2={line.x2}
+              y2={line.y2}
+              stroke="#7FD1B9"
+              strokeOpacity="0.25"
+              strokeWidth="1"
+              strokeDasharray="3 5"
+              strokeLinecap="round"
+              style={{
+                opacity: inView ? 1 : 0,
+                transition: `opacity 700ms ease-out ${200 + i * 100}ms`,
+              }}
+            />
+          ))}
+        </svg>
+
         {/* Curved dotted arcs connecting adjacent cards */}
         <svg
           aria-hidden
