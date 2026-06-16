@@ -93,7 +93,7 @@ export function OperatingSystemVisual() {
 
 function CoreOrb() {
   return (
-    <div className="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
+    <div className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
       {/* Outer soft rings */}
       <div
         aria-hidden
@@ -121,22 +121,22 @@ function CoreOrb() {
         }}
       >
         <div
-          className="font-display text-2xl font-bold leading-none"
+          className="font-display text-xl font-bold leading-none"
           style={{ color: GREEN }}
         >
-          FinEdge<sup className="text-[10px]">™</sup>
+          FinEdge<sup className="text-[9px]">™</sup>
         </div>
-        <div className="mt-3 text-[13px] font-bold tracking-wide text-black">
+        <div className="mt-2 text-[12px] font-bold tracking-wide text-black">
           OPERATING
         </div>
-        <div className="text-[13px] font-bold tracking-wide text-black">
+        <div className="text-[12px] font-bold tracking-wide text-black">
           SYSTEM
         </div>
         <div
-          className="mx-auto mt-2 h-[2px] w-6 rounded-full"
+          className="mx-auto mt-1.5 h-[2px] w-5 rounded-full"
           style={{ background: GREEN }}
         />
-        <div className="mt-2 px-3 text-[11px] leading-snug text-black/75">
+        <div className="mt-1.5 px-3 text-[10px] leading-snug text-black/75">
           Built to Put<br />Investor Outcomes<br />First
         </div>
       </div>
