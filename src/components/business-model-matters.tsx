@@ -1,4 +1,4 @@
-import { ShieldCheck, Target, UserCog, Workflow, Sparkles, ArrowRight } from "lucide-react";
+import { ShieldCheck, Target, UserCog, Workflow, Sparkles } from "lucide-react";
 
 const QUESTIONS = [
   {
@@ -159,34 +159,12 @@ export function BusinessModelMattersSection() {
                   "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 40%, transparent), transparent 70%)",
               }}
             />
-            <div className="relative flex h-full flex-col">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/70">
-                {"\n"}
-              </span>
-              <h3 className="mt-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
-                Why This Matters
-              </h3>
-              <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-foreground/80">
+            <div className="relative flex h-full flex-col justify-center">
+              <div className="space-y-4 text-[15px] leading-relaxed text-foreground/80">
                 <p>
-                  When you're trusting someone with your money and your future,
-                  <span className="font-semibold text-foreground">
-                    {" "}conflict-free investing is not an option.
-                  </span>
+                  When you're trusting someone with your money and your future, conflict-free investing is not an option.
                 </p>
                 <p>It's critical to long-term investing success.</p>
-              </div>
-
-              <div className="mt-auto pt-6">
-                <div
-                  className="flex items-center gap-2 text-sm font-medium"
-                  style={{ color: "color-mix(in oklab, var(--pop-mint) 70%, var(--foreground))" }}
-                >
-                  <span>See how FinEdge solves this</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-                    strokeWidth={2}
-                  />
-                </div>
               </div>
             </div>
           </article>
