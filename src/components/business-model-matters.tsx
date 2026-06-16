@@ -258,7 +258,7 @@ export function BusinessModelMattersSection() {
             linear-gradient(#000 0 0);
                   mask-composite: exclude;
           opacity: 0;
-          animation: bmm-trace-cycle 12s linear infinite;
+          animation: bmm-trace-cycle 16s linear infinite;
         }
         @keyframes bmm-trace-cycle {
           0%   { --bmm-angle: 0deg;   opacity: 1; }
