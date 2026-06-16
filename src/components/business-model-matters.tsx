@@ -149,7 +149,7 @@ export function BusinessModelMattersSection() {
                       className="bmm-trace pointer-events-none absolute inset-0 rounded-xl"
                       style={{
                         ["--bmm-accent" as string]: q.accent,
-                        animationDelay: `${-i * 3}s`,
+                        animationDelay: `${-i * 4}s`,
                       }}
                     />
                     <div className="relative flex items-start gap-3">
