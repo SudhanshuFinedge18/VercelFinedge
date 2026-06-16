@@ -33,7 +33,7 @@ export function BusinessModelMattersSection() {
       aria-labelledby="bmm-heading"
       className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      {/* Ambient background — consistent with rest of page */}
+      {/* Ambient background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -74,14 +74,14 @@ export function BusinessModelMattersSection() {
           </p>
         </div>
 
-        {/* Three-column layout */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-7">
-          {/* LEFT: Intro panel */}
+        {/* Connected 3-column composition */}
+        <div
+          className="relative mt-12 grid grid-cols-1 items-stretch gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-0"
+          style={{ animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both" }}
+        >
+          {/* LEFT panel — slightly recessed */}
           <article
-            className="group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md sm:p-8 lg:col-span-4"
-            style={{
-              animation: "bmm-in 700ms cubic-bezier(0.22,1,0.36,1) both",
-            }}
+            className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-r-none lg:border-r-0 lg:py-12"
           >
             <div
               aria-hidden
@@ -91,67 +91,100 @@ export function BusinessModelMattersSection() {
                   "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 35%, transparent), transparent 70%)",
               }}
             />
-            <div className="relative text-center">
-              <h3 className="mt-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+            <div className="relative flex h-full flex-col justify-center">
+              <h3 className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                 This is Why the Business Model Behind Your Investments Matters
               </h3>
             </div>
           </article>
 
-          {/* CENTER: 2x2 question cards */}
-          <div className="lg:col-span-5">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-              {QUESTIONS.map((q, i) => (
-                <article
-                  key={q.title}
-                  className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-6 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-border hover:shadow-md"
-                  style={{
-                    animation: `bmm-in 700ms ${120 + i * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
-                  }}
-                >
+          {/* CENTER panel — elevated, in front */}
+          <article
+            className="relative z-10 overflow-hidden rounded-2xl border p-7 sm:p-9 lg:col-span-6 lg:-mx-2 lg:py-14"
+            style={{
+              borderColor:
+                "color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border)))",
+              background:
+                "linear-gradient(180deg, color-mix(in oklab, var(--pop-mint) 8%, hsl(var(--card))), hsl(var(--card)))",
+              boxShadow:
+                "0 30px 60px -20px color-mix(in oklab, var(--pop-mint) 30%, transparent), 0 12px 30px -12px rgba(0,0,0,0.10)",
+            }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
+              }}
+            />
+            <div className="relative">
+              <div className="text-center">
+                <h3 className="text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+                  The Questions Every Investor Should Ask
+                </h3>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                {QUESTIONS.map((q, i) => (
                   <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    key={q.title}
+                    className="group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
                     style={{
-                      background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
-                    }}
-                  />
-                  <div
-                    className="grid h-11 w-11 place-items-center rounded-xl"
-                    style={{
-                      background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
-                      border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
-                      color: q.accent as string,
+                      animation: `bmm-in 600ms ${160 + i * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
                     }}
                   >
-                    <img src={q.icon} alt="" className="h-6 w-6 object-contain" />
-                  </div>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                    <span>Q{i + 1}</span>
-                    <span
+                    <div
                       aria-hidden
-                      className="h-px w-6"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                       style={{
-                        background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
+                        background: `linear-gradient(90deg, transparent, ${q.accent}, transparent)`,
                       }}
                     />
+                    <div className="flex items-start gap-3">
+                      <div
+                        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                        style={{
+                          background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
+                          border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
+                        }}
+                      >
+                        <img
+                          src={q.icon}
+                          alt=""
+                          className="h-6 w-6 object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                          <span>Q{i + 1}</span>
+                          <span
+                            aria-hidden
+                            className="h-px w-6"
+                            style={{
+                              background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
+                            }}
+                          />
+                        </div>
+                        <h4 className="mt-1.5 text-[15px] font-semibold leading-snug text-foreground sm:text-base">
+                          {q.title}
+                        </h4>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="mt-2 text-[17px] font-semibold leading-snug text-foreground sm:text-lg">
-                    {q.title}
-                  </h3>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          </article>
 
-          {/* RIGHT: Key insight */}
+          {/* RIGHT panel — slightly recessed */}
           <article
-            className="group relative overflow-hidden rounded-2xl border p-7 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md sm:p-8 lg:col-span-3"
+            className="relative overflow-hidden rounded-2xl border p-7 shadow-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:border-l-0 lg:py-12"
             style={{
-              animation: "bmm-in 700ms 240ms cubic-bezier(0.22,1,0.36,1) both",
-              borderColor: "color-mix(in oklab, var(--pop-mint) 35%, hsl(var(--border)))",
+              borderColor:
+                "color-mix(in oklab, var(--pop-mint) 28%, hsl(var(--border)))",
               background:
-                "linear-gradient(160deg, color-mix(in oklab, var(--pop-mint) 14%, hsl(var(--card))), color-mix(in oklab, var(--pop-lavender) 8%, hsl(var(--card))))",
+                "linear-gradient(160deg, color-mix(in oklab, var(--pop-mint) 12%, hsl(var(--card))), color-mix(in oklab, var(--pop-lavender) 6%, hsl(var(--card))))",
             }}
           >
             <div
@@ -163,9 +196,10 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center">
-              <div className="space-y-4 text-[15px] font-bold leading-relaxed text-foreground">
+              <div className="space-y-4 text-[15px] font-semibold leading-relaxed text-foreground">
                 <p>
-                  When you're trusting someone with your money and your future, conflict-free investing is not an option.
+                  When you're trusting someone with your money and your future,
+                  conflict-free investing is not an option.
                 </p>
                 <p>It's critical to long-term investing success.</p>
               </div>
@@ -179,16 +213,8 @@ export function BusinessModelMattersSection() {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes bmm-draw {
-          from { stroke-dasharray: 600; stroke-dashoffset: 600; }
-          to { stroke-dasharray: 600; stroke-dashoffset: 0; }
-        }
-        @keyframes bmm-pop {
-          from { opacity: 0; transform: scale(0.4); transform-origin: center; }
-          to { opacity: 1; transform: scale(1); }
-        }
         @media (prefers-reduced-motion: reduce) {
-          [style*="bmm-in"], [style*="bmm-draw"], [style*="bmm-pop"] { animation: none !important; }
+          [style*="bmm-in"] { animation: none !important; }
         }
       `}</style>
     </section>
