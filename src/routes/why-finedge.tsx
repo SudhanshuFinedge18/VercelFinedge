@@ -1,10 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FivePsFramework } from "@/components/five-ps-framework";
 import { GlobalReachSection } from "@/components/global-reach";
 import { BusinessModelMattersSection } from "@/components/business-model-matters";
 import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { useEffect, useRef, useState } from "react";
 import icon1 from "@/assets/tradeoff_42.png.asset.json";
 import icon2 from "@/assets/tradeoff_43.png.asset.json";
@@ -642,21 +650,103 @@ function WhyFinEdgeHero() {
   );
 }
 
+const PAGE_SECTIONS = [
+  { label: "Trade-Offs", id: "trade-offs" },
+  { label: "Business Model", id: "business-model" },
+  { label: "Outcomes", id: "outcomes" },
+  { label: "The Model", id: "finedge-model" },
+  { label: "Global Reach", id: "global-reach" },
+  { label: "Stories", id: "testimonials" },
+];
+
+function PageBreadcrumbs() {
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      let current: string | null = null;
+      for (const s of PAGE_SECTIONS) {
+        const el = document.getElementById(s.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 120) {
+            current = s.id;
+          }
+        }
+      }
+      setActiveId(current);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div className="sticky top-16 z-40 border-b border-border/60 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:px-8 sm:py-2.5">
+        <Breadcrumb>
+          <BreadcrumbList className="gap-1.5 sm:gap-2">
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link to="/" className="text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm">
+                  Home
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage className="text-xs font-medium text-foreground sm:text-sm">
+                Why FinEdge
+              </BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <nav aria-label="Page sections" className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:ml-auto">
+          {PAGE_SECTIONS.map((s) => {
+            const isActive = activeId === s.id;
+            return (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className={`text-xs transition-colors ${
+                  isActive
+                    ? "font-semibold text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {s.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 function WhyFinEdgePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <PageBreadcrumbs />
       <main>
+        <div id="trade-offs" />
         <WhyFinEdgeHero />
 
+        <div id="business-model" />
         <BusinessModelMattersSection />
+
+        <div id="outcomes" />
         <InvestorOutcomesBanner />
 
         <div id="finedge-model" />
         <FivePsFramework />
 
+        <div id="global-reach" />
         <GlobalReachSection />
 
+        <div id="testimonials" />
         <TestimonialsSection />
 
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
