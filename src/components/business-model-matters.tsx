@@ -80,7 +80,7 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center">
-              <h3 className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+              <h3 className="text-xl font-medium leading-snug text-foreground sm:text-2xl">
                 This is Why the Business Model Behind Your Investments Matters
               </h3>
             </div>
@@ -154,7 +154,7 @@ export function BusinessModelMattersSection() {
                             }}
                           />
                         </div>
-                        <h4 className="mt-1.5 text-[15px] font-semibold leading-snug text-foreground sm:text-base">
+                        <h4 className="mt-1.5 text-[15px] font-bold leading-snug text-foreground sm:text-base">
                           {q.title}
                         </h4>
                       </div>
@@ -182,7 +182,7 @@ export function BusinessModelMattersSection() {
               }}
             />
             <div className="relative flex h-full flex-col justify-center">
-              <div className="space-y-4 text-[15px] font-semibold leading-relaxed text-foreground">
+              <div className="space-y-4 text-[15px] font-medium leading-relaxed text-foreground">
                 <p>
                   When you're trusting someone with your money and your future,
                   conflict-free investing is not an option.
