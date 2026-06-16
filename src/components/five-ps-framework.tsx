@@ -428,6 +428,17 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         @keyframes fp-ring-spin {
           to { transform: rotate(360deg); }
         }
+        @keyframes fp-particle-travel {
+          0%   { offset-distance: 0%;   opacity: 0; }
+          12%  { opacity: 1; }
+          88%  { opacity: 1; }
+          100% { offset-distance: 100%; opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-fiveps-canvas] * {
+            animation: none !important;
+          }
+        }
       `}</style>
     </div>
   );
