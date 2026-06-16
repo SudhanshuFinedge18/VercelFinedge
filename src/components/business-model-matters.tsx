@@ -208,8 +208,22 @@ export function BusinessModelMattersSection() {
         .bmm-center:hover {
           box-shadow: 0 40px 80px -20px color-mix(in oklab, var(--pop-mint) 45%, transparent), 0 18px 40px -12px rgba(0,0,0,0.14) !important;
         }
+        @keyframes bmm-card-rotate {
+          0%, 100% { transform: translateY(-2px) rotate(0deg); }
+          25% { transform: translateY(-3px) rotate(0.5deg); }
+          75% { transform: translateY(-3px) rotate(-0.5deg); }
+        }
+        .bmm-qcard {
+          transition: border-color 500ms, box-shadow 500ms;
+        }
+        .bmm-qcard:hover {
+          animation: bmm-card-rotate 2.4s ease-in-out infinite;
+          border-color: hsl(var(--border));
+          box-shadow: 0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
         @media (prefers-reduced-motion: reduce) {
           [style*="bmm-in"] { animation: none !important; }
+          .bmm-qcard:hover { animation: none !important; }
         }
       `}</style>
     </section>
