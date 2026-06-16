@@ -33,7 +33,7 @@ export function BusinessModelMattersSection() {
       aria-labelledby="bmm-heading"
       className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      {/* Mint waves background — same as Google Reviews section */}
+      {/* Mint waves background — softly merged into the page canvas */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -42,22 +42,24 @@ export function BusinessModelMattersSection() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          opacity: 0.5,
-          WebkitMaskImage:
-            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
-          maskImage:
-            "radial-gradient(ellipse 110% 80% at 50% 50%, black 35%, transparent 95%)",
+          opacity: 0.42,
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-40"
-        style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-56"
+        style={{
+          background:
+            "linear-gradient(to bottom, #FAFBFC 0%, #FAFBFC 35%, rgba(250,251,252,0.55) 70%, rgba(250,251,252,0) 100%)",
+        }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
-        style={{ background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56"
+        style={{
+          background:
+            "linear-gradient(to top, #FAFBFC 0%, #FAFBFC 35%, rgba(250,251,252,0.55) 70%, rgba(250,251,252,0) 100%)",
+        }}
       />
 
       <div className="mx-auto max-w-7xl">
