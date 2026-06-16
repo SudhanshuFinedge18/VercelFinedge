@@ -332,7 +332,7 @@ function PillarNode({
   H: number;
   iconR: number;
 }) {
-  const Icon = pillar.Icon;
+  
 
   // Layout: where does the text block sit relative to the icon?
   // top: title to the right of icon, body under title
