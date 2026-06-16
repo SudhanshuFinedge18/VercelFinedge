@@ -214,21 +214,29 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
-  // Build subtle radial connector lines from hub edge toward each card
+  // Build curved connector paths from just outside the hub to each card
   const hubConnectors = positions.map((pos) => {
     const dx = pos.x - CX;
     const dy = pos.y - CY;
     const dist = Math.sqrt(dx * dx + dy * dy);
     const ux = dx / dist;
     const uy = dy / dist;
-    // Start just outside the hub ring (hub radius + soft ring padding)
-    const startR = HUB_R + 18;
-    const endR = R - 22; // stop before the card center so line stays behind card
+    // Perpendicular (rotate 90deg)
+    const px = -uy;
+    const py = ux;
+    const startR = HUB_R + 14;
+    const endR = R - 24;
     const x1 = CX + ux * startR;
     const y1 = CY + uy * startR;
     const x2 = CX + ux * endR;
     const y2 = CY + uy * endR;
-    return { x1, y1, x2, y2 };
+    // Control point: midpoint offset perpendicularly for a gentle curve
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const curve = 38; // curvature magnitude
+    const cx = mx + px * curve;
+    const cy = my + py * curve;
+    return { d: `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, x1, y1, x2, y2 };
   });
 
   return (
@@ -238,7 +246,7 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
-        {/* Subtle radial connector lines from hub to each card */}
+        {/* Curved connector paths from hub to each card with animated flow */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -246,22 +254,28 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
           preserveAspectRatio="xMidYMid meet"
         >
           {hubConnectors.map((line, i) => (
-            <line
+            <g
               key={`hub-conn-${i}`}
-              x1={line.x1}
-              y1={line.y1}
-              x2={line.x2}
-              y2={line.y2}
-              stroke="#7FD1B9"
-              strokeOpacity="0.25"
-              strokeWidth="1"
-              strokeDasharray="3 5"
-              strokeLinecap="round"
               style={{
                 opacity: inView ? 1 : 0,
-                transition: `opacity 700ms ease-out ${200 + i * 100}ms`,
+                transition: `opacity 800ms ease-out ${200 + i * 110}ms`,
               }}
-            />
+            >
+              <path
+                d={line.d}
+                fill="none"
+                stroke="#7FD1B9"
+                strokeOpacity="0.55"
+                strokeWidth="1.1"
+                strokeDasharray="3 6"
+                strokeLinecap="round"
+                style={{
+                  animation: `fp-dash-flow 6s linear infinite`,
+                  animationDelay: `${i * 0.4}s`,
+                }}
+              />
+              <circle cx={line.x1} cy={line.y1} r={2.5} fill="#7FD1B9" fillOpacity="0.85" />
+            </g>
           ))}
         </svg>
 
@@ -421,6 +435,9 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         @keyframes fp-hub-pulse {
           0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
           50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
+        }
+        @keyframes fp-dash-flow {
+          to { stroke-dashoffset: -36; }
         }
       `}</style>
     </div>
