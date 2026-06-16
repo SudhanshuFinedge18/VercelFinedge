@@ -379,40 +379,49 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
               }}
             >
               <div
-                className="relative rounded-2xl border border-border bg-white px-4 pb-4 pt-7 text-center transition-all duration-300 ease-out hover:-translate-y-1.5"
+                className="relative rounded-[18px] bg-white px-5 pb-5 pt-8 text-center transition-all duration-500 ease-out hover:-translate-y-1"
                 style={{
                   width: CARD_W,
                   height: CARD_H,
                   boxShadow:
-                    "0 12px 30px -18px rgba(20,30,60,0.18), 0 0 0 1px rgba(20,30,60,0.04)",
+                    "0 1px 0 rgba(20,30,60,0.04), 0 1px 2px rgba(20,30,60,0.04), 0 14px 32px -24px rgba(20,50,40,0.22), inset 0 0 0 1px rgba(20,50,40,0.06)",
                 }}
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 rounded-[18px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{
                     boxShadow:
-                      "0 20px 50px -18px rgba(47,107,86,0.45), inset 0 0 0 1px rgba(47,107,86,0.35)",
+                      "0 22px 48px -26px rgba(47,107,86,0.4), inset 0 0 0 1px rgba(47,107,86,0.22)",
                   }}
                 />
-                {/* Number badge */}
+                {/* Number badge — refined monogram */}
                 <span
-                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2F6B56] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white"
+                  className="absolute left-1/2 top-0 flex h-6 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full font-display text-[10px] font-semibold tracking-[0.18em] text-[#1d4d3d]"
                   style={{
-                    boxShadow: "0 6px 14px -6px rgba(47,107,86,0.6)",
+                    background: "#ffffff",
+                    boxShadow:
+                      "0 0 0 1px rgba(47,107,86,0.18), 0 2px 6px -2px rgba(20,50,40,0.12)",
                   }}
                 >
                   {p.n}
                 </span>
                 {/* Icon */}
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F2EC]">
-                  <Icon className="h-5 w-5 text-[#2F6B56]" strokeWidth={1.8} />
+                <div
+                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 35% 30%, #F1F8F4 0%, #DCEDE3 100%)",
+                    boxShadow: "inset 0 0 0 1px rgba(47,107,86,0.10)",
+                  }}
+                >
+                  <Icon className="h-[18px] w-[18px] text-[#2F6B56]" strokeWidth={1.6} />
                 </div>
-                <h3 className="mt-2.5 font-display text-[16px] font-semibold tracking-tight text-foreground">
+                <h3 className="mt-3.5 font-display text-[15.5px] font-semibold tracking-tight text-foreground">
                   {p.title}
                 </h3>
-                <div className="mx-auto mt-1.5 h-[2px] w-7 rounded-full bg-[#7FD1B9]" />
-                <p className="mx-auto mt-2 text-[11.25px] leading-[1.42] text-muted-foreground">
+                <div className="mx-auto mt-2 h-px w-6 bg-[#7FD1B9]" />
+                <p className="mx-auto mt-2.5 text-[11.5px] leading-[1.5] text-muted-foreground">
                   {p.body}
                 </p>
               </div>
