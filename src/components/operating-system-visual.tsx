@@ -217,8 +217,8 @@ function Diagram() {
         <ellipse
           cx={CX}
           cy={CY}
-          rx={430}
-          ry={320}
+          rx={320}
+          ry={235}
           fill="none"
           stroke={GREEN_SOFT}
           strokeOpacity={0.55}
@@ -229,7 +229,7 @@ function Diagram() {
         <circle
           cx={CX}
           cy={CY}
-          r={CORE_R + 24}
+          r={CORE_R + 22}
           fill="none"
           stroke={GREEN_SOFT}
           strokeOpacity={0.3}
