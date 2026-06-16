@@ -99,14 +99,34 @@ export function BusinessModelMattersSection() {
               animation: "bmm-in 600ms 250ms cubic-bezier(0.22,1,0.36,1) both",
             }}
           >
+            {/* Full-border rotating highlight */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              className="pointer-events-none absolute inset-[-1px] z-0"
               style={{
-                background:
-                  "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
+                borderRadius: "inherit",
+                border: "1px solid transparent",
+                background: `
+                  linear-gradient(transparent, transparent) padding-box,
+                  conic-gradient(from 0deg,
+                    color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 0%,
+                    color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 90%,
+                    color-mix(in oklab, var(--pop-mint) 55%, transparent) 96%,
+                    color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 100%
+                  ) border-box
+                `,
+                animation: "bmm-border-rotate 5s linear infinite",
               }}
             />
+            <div className="relative z-10 overflow-hidden rounded-2xl h-full">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
+                }}
+              />
             <div className="relative">
               <div className="text-center">
               <h3 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
