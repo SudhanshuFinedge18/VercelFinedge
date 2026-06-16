@@ -69,10 +69,22 @@ export function BusinessModelMattersSection() {
       />
 
       <div className="mx-auto max-w-7xl">
+        {/* Section heading */}
+        <div className="text-center">
+          <h2
+            id="bmm-heading"
+            className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]"
+          >
+            Behind Every Investing Experience Is A Business Model
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            This is why the business model behind your investments matters
+          </p>
+        </div>
 
         {/* Connected 3-column composition */}
         <div
-          className="relative mt-12 grid grid-cols-1 items-stretch gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-0"
+          className="relative mt-10 grid grid-cols-1 items-stretch gap-6 sm:mt-12 lg:mt-14 lg:grid-cols-12 lg:gap-0"
         >
           {/* LEFT panel — slightly recessed */}
           <article
@@ -87,10 +99,16 @@ export function BusinessModelMattersSection() {
                   "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 35%, transparent), transparent 70%)",
               }}
             />
-            <div className="relative flex h-full flex-col justify-center">
-              <h3 className="text-xl font-medium leading-snug text-foreground sm:text-2xl">
-                This is Why the Business Model Behind Your Investments Matters
-              </h3>
+            <div className="relative flex h-full flex-col justify-center gap-4">
+              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+                What gets prioritised?
+              </p>
+              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+                Products, transactions, convenience, or investor outcomes?
+              </p>
+              <p className="text-[15px] font-semibold leading-relaxed text-foreground">
+                The answer often lies in the business model itself.
+              </p>
             </div>
           </article>
 
