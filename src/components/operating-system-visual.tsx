@@ -393,13 +393,13 @@ function PillarNode({
           boxShadow: "0 4px 14px -6px rgba(43,168,74,0.25)",
         }}
       >
-        <Icon className="h-7 w-7" style={{ color: GREEN }} strokeWidth={1.8} />
+        <Icon className="h-6 w-6" style={{ color: GREEN }} strokeWidth={1.8} />
       </div>
 
       {/* Text */}
       <div className="absolute" style={textStyle}>
-        <h3 className="text-[20px] font-bold text-black">{pillar.title}</h3>
-        <p className="mt-2 text-[13.5px] leading-[1.55] text-black/80">
+        <h3 className="text-[17px] font-bold text-black">{pillar.title}</h3>
+        <p className="mt-1.5 text-[12px] leading-[1.55] text-black/80">
           {pillar.body}
         </p>
       </div>
