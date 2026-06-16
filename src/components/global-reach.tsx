@@ -270,7 +270,7 @@ export function GlobalReachSection() {
             their wealth journey with human expertise, AI intelligence, and technology.
           </p>
 
-          <div className="mt-8 lg:mt-10">
+          <div className="mt-6 lg:mt-8">
             <Globe />
           </div>
         </div>
