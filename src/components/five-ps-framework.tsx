@@ -187,57 +187,25 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
     };
   });
 
-  // Build curved arc paths between adjacent cards around the perimeter
-  const arcs = positions.map((pos, i) => {
-    const next = positions[(i + 1) % positions.length];
-    // Tangent offset on the orbit circle so the dotted arc sits just outside the cards
-                    const ARC_R = R + 56;
-    const a1 = (pos.deg * Math.PI) / 180;
-    const a2Raw = (next.deg * Math.PI) / 180;
-    // Ensure we always sweep the short way clockwise
-    let a2 = a2Raw;
-    if (a2 < a1) a2 += Math.PI * 2;
-    // Pull endpoints in slightly from the exact card center so dots land on card edge
-    const TRIM = 0.22; // radians
-    const s1 = a1 + TRIM;
-    const s2 = a2 - TRIM;
-    const x1 = CX + ARC_R * Math.cos(s1);
-    const y1 = CY + ARC_R * Math.sin(s1);
-    const x2 = CX + ARC_R * Math.cos(s2);
-    const y2 = CY + ARC_R * Math.sin(s2);
-    return {
-      d: `M ${x1} ${y1} A ${ARC_R} ${ARC_R} 0 0 1 ${x2} ${y2}`,
-      dots: [
-        { x: x1, y: y1 },
-        { x: x2, y: y2 },
-      ],
-    };
-  });
-
-  // Build curved connector paths from just outside the hub to each card
+  // Straight radial connectors from hub edge toward each card (reference style)
   const hubConnectors = positions.map((pos) => {
     const dx = pos.x - CX;
     const dy = pos.y - CY;
     const dist = Math.sqrt(dx * dx + dy * dy);
     const ux = dx / dist;
     const uy = dy / dist;
-    // Perpendicular (rotate 90deg)
-    const px = -uy;
-    const py = ux;
-    const startR = HUB_R + 14;
-    const endR = R - 24;
-    const x1 = CX + ux * startR;
-    const y1 = CY + uy * startR;
-    const x2 = CX + ux * endR;
-    const y2 = CY + uy * endR;
-    // Control point: midpoint offset perpendicularly for a gentle curve
-    const mx = (x1 + x2) / 2;
-    const my = (y1 + y2) / 2;
-    const curve = 38; // curvature magnitude
-    const cx = mx + px * curve;
-    const cy = my + py * curve;
-    return { d: `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, x1, y1, x2, y2 };
+    const startR = HUB_R + 8;
+    const endR = R - 30;
+    return {
+      x1: CX + ux * startR,
+      y1: CY + uy * startR,
+      x2: CX + ux * endR,
+      y2: CY + uy * endR,
+    };
   });
+
+  // Single dotted orbital ring passing through card centers
+  const ringR = R;
 
   return (
     <div className="relative mt-8 hidden lg:block">
@@ -246,77 +214,56 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         className="relative mx-auto w-full max-w-[780px]"
         style={{ aspectRatio: `${W} / ${H}` }}
       >
-        {/* Curved connector paths from hub to each card with animated flow */}
+        {/* Dotted orbital ring + straight radial connectors */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
+          {/* Orbital ring */}
+          <circle
+            cx={CX}
+            cy={CY}
+            r={ringR}
+            fill="none"
+            stroke="#7FD1B9"
+            strokeOpacity="0.45"
+            strokeWidth="1"
+            strokeDasharray="2 7"
+            strokeLinecap="round"
+            style={{
+              opacity: inView ? 1 : 0,
+              transition: "opacity 900ms ease-out 200ms",
+              animation: "fp-ring-spin 60s linear infinite",
+              transformOrigin: `${CX}px ${CY}px`,
+            }}
+          />
+
+          {/* Radial connectors */}
           {hubConnectors.map((line, i) => (
             <g
               key={`hub-conn-${i}`}
               style={{
                 opacity: inView ? 1 : 0,
-                transition: `opacity 800ms ease-out ${200 + i * 110}ms`,
+                transition: `opacity 800ms ease-out ${300 + i * 110}ms`,
               }}
             >
-              <path
-                d={line.d}
-                fill="none"
+              <line
+                x1={line.x1}
+                y1={line.y1}
+                x2={line.x2}
+                y2={line.y2}
                 stroke="#7FD1B9"
-                strokeOpacity="0.55"
-                strokeWidth="1.1"
+                strokeOpacity="0.5"
+                strokeWidth="1"
                 strokeDasharray="3 6"
                 strokeLinecap="round"
                 style={{
-                  animation: `fp-dash-flow 6s linear infinite`,
-                  animationDelay: `${i * 0.4}s`,
+                  animation: `fp-dash-flow 5s linear infinite`,
+                  animationDelay: `${i * 0.35}s`,
                 }}
               />
-              <circle cx={line.x1} cy={line.y1} r={2.5} fill="#7FD1B9" fillOpacity="0.85" />
-            </g>
-          ))}
-        </svg>
-
-        {/* Curved dotted arcs connecting adjacent cards */}
-        <svg
-          aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="xMidYMid meet"
-        >
-          {arcs.map((arc, i) => (
-            <g
-              key={i}
-              style={{
-                opacity: inView ? 1 : 0,
-                transition: `opacity 700ms ease-out ${300 + i * 120}ms`,
-              }}
-            >
-              <path
-                d={arc.d}
-                fill="none"
-                stroke="#7FD1B9"
-                strokeOpacity="0.45"
-                strokeWidth="1"
-                strokeDasharray="2 6"
-                strokeLinecap="round"
-                style={{
-                  animation: `fp-dash-flow 8s linear infinite`,
-                  animationDelay: `${i * 0.5}s`,
-                }}
-              />
-              {arc.dots.map((dot, j) => (
-                <circle
-                  key={j}
-                  cx={dot.x}
-                  cy={dot.y}
-                  r={2}
-                  fill="#7FD1B9"
-                  fillOpacity="0.7"
-                />
-              ))}
             </g>
           ))}
         </svg>
@@ -443,6 +390,9 @@ function OrbitalDesktop({ inView }: { inView: boolean }) {
         }
         @keyframes fp-dash-flow {
           to { stroke-dashoffset: -36; }
+        }
+        @keyframes fp-ring-spin {
+          to { transform: rotate(360deg); }
         }
       `}</style>
     </div>
