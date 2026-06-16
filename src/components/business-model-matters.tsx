@@ -120,7 +120,7 @@ export function BusinessModelMattersSection() {
                     key={q.title}
                     className="group relative overflow-hidden rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
                     style={{
-                      animation: `bmm-in 600ms ${160 + i * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
+                      animation: `bmm-in 550ms ${600 + i * 220}ms cubic-bezier(0.22,1,0.36,1) both`,
                     }}
                   >
                     <div
