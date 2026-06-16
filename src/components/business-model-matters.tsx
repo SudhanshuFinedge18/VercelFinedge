@@ -115,7 +115,7 @@ export function BusinessModelMattersSection() {
                     color-mix(in oklab, var(--pop-mint) 30%, hsl(var(--border))) 100%
                   ) border-box
                 `,
-                animation: "bmm-border-rotate 5s linear infinite",
+                animation: "bmm-border-rotate 7s linear infinite",
               }}
             />
             <div className="relative z-10 overflow-hidden rounded-2xl h-full">
