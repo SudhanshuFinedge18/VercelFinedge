@@ -452,6 +452,7 @@ function Diagram() {
           top: `${((CY - CORE_R) / H) * 100}%`,
           width: `${((CORE_R * 2) / W) * 100}%`,
           height: `${((CORE_R * 2) / H) * 100}%`,
+          paddingTop: "0.5rem",
         }}
       >
         <div
