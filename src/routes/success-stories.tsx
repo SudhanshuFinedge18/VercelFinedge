@@ -124,7 +124,7 @@ function SuccessStoriesPage() {
           </div>
 
           {/* Hero text — centred below the collage */}
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
+          <div className="relative z-10 mx-auto max-w-4xl text-center">
             <span className="inline-flex items-center rounded-full border border-border/70 bg-background/80 px-3 py-1 text-xs font-medium tracking-wide text-foreground/70 backdrop-blur">
               Client Stories
             </span>
