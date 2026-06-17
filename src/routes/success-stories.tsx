@@ -10,6 +10,9 @@ import c7 from "@/assets/clients/image-320.png.asset.json";
 import c8 from "@/assets/clients/image-321.png.asset.json";
 import c9 from "@/assets/clients/WhatsApp_Image_2024-08-12_at_12.40.04_PM_2.jpeg.asset.json";
 import c10 from "@/assets/clients/picture_2.jpg.asset.json";
+import c11 from "@/assets/clients/client-family-1.png.asset.json";
+import c12 from "@/assets/clients/client-family-2.png.asset.json";
+import c13 from "@/assets/clients/client-family-3.png.asset.json";
 
 
 export const Route = createFileRoute("/success-stories")({
@@ -49,13 +52,9 @@ const PORTRAITS: Card[] = [
   { src: c8.url,  left: "8%",  top: "44%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
   { src: c9.url,  left: "22%", top: "40%", width: "w-[86px] sm:w-[108px]", rotate: "3deg",  z: "z-10" },
   { src: c10.url, left: "37%", top: "36%", width: "w-[96px] sm:w-[120px]", rotate: "-2deg", z: "z-20" },
-  { src: c1.url,  left: "54%", top: "40%", width: "w-[96px] sm:w-[120px]", rotate: "-3deg", z: "z-20" },
-  { src: c2.url,  left: "70%", top: "38%", width: "w-[88px] sm:w-[110px]", rotate: "-2deg", z: "z-10" },
-  { src: c3.url,  left: "84%", top: "42%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
-
-  // Two outlier cards
-  { src: c4.url,  left: "2%",  top: "70%", width: "w-[78px] sm:w-[96px]",  rotate: "-4deg", z: "z-10" },
-  { src: c5.url,  left: "90%", top: "70%", width: "w-[80px] sm:w-[100px]", rotate: "3deg",  z: "z-10" },
+  { src: c11.url, left: "54%", top: "40%", width: "w-[96px] sm:w-[120px]", rotate: "-3deg", z: "z-20" },
+  { src: c12.url, left: "70%", top: "38%", width: "w-[88px] sm:w-[110px]", rotate: "-2deg", z: "z-10" },
+  { src: c13.url, left: "84%", top: "42%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
 ];
 
 
@@ -94,12 +93,15 @@ function SuccessStoriesPage() {
           </div>
 
           {/* Headline block */}
-          <div className="relative z-30 pb-10 sm:pb-14 text-center">
+          <div className="relative z-30 pb-8 sm:pb-12 text-center">
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
               Client Stories
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-base sm:text-lg text-foreground/60">
+            <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-xl lg:text-2xl font-semibold text-foreground/80">
               Real client experiences shaped by purpose, discipline, and guidance.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-foreground/60 leading-relaxed">
+              Every investment journey is personal. These stories reflect the real experiences of FinEdge clients: individuals and families navigating decisions, uncertainty, and market cycles over time.
             </p>
           </div>
         </div>
