@@ -47,18 +47,18 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   };
 
   return (
-    <div className="relative flex min-h-[140px] items-center justify-center">
+    <div className="relative flex min-h-[110px] items-center justify-center">
       {/* Center label */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
         <div
-          className="flex h-[48px] w-[48px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm"
+          className="flex h-[68px] w-[68px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm"
           style={{
             background: `color-mix(in oklab, ${pop} 8%, white)`,
             borderColor: `color-mix(in oklab, ${pop} 35%, white)`,
           }}
         >
           <span
-            className="text-[6.5px] font-bold uppercase leading-tight"
+            className="text-[8.5px] font-bold uppercase leading-tight"
             style={{
               color: `color-mix(in oklab, ${pop} 70%, black)`,
               letterSpacing: "0.06em",
@@ -76,7 +76,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           return (
             <div
               key={i}
-              className="relative flex min-h-[58px] flex-col items-center justify-center overflow-hidden rounded-xl border p-2 sm:p-2 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.22)]"
+              className="relative flex min-h-[48px] flex-col items-center justify-center overflow-hidden rounded-xl border p-1.5 sm:p-2 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.22)]"
               style={{ background: s.background, borderColor: s.borderColor }}
             >
               {t.variant === "scene" && (
@@ -452,7 +452,7 @@ export function BionicStackCards() {
               >
                 {card.index === "01" ? (
                   <article
-                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[400px] lg:min-h-[440px] shadow-[0_30px_80px_-50px_rgba(15,23,42,0.35),0_2px_6px_-2px_rgba(15,23,42,0.08)]"
+                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[340px] lg:min-h-[360px] shadow-[0_30px_80px_-50px_rgba(15,23,42,0.35),0_2px_6px_-2px_rgba(15,23,42,0.08)]"
                     style={{
                       background: `
                         radial-gradient(120% 90% at 85% 15%, color-mix(in oklab, ${card.pop} 14%, white) 0%, transparent 55%),
