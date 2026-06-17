@@ -38,34 +38,34 @@ type Tile = {
 };
 
 const TILES: Tile[] = [
-  // col 0 — far left edge: two small stacked
-  { src: c1.url,  col: 0, top: 24,  size: "sm" },
-  { src: c2.url,  col: 0, top: 210, size: "sm" },
+  // gentle inverted U — centre highest, outer edges lowest (~40 px max diff)
 
-  // col 1 — left-middle: one medium high + one small slightly lower
-  { src: c3.url,  col: 1, top: 0,   size: "md" },
-  { src: c4.url,  col: 1, top: 240, size: "sm" },
+  // col 0 — far left edge
+  { src: c1.url,  col: 0, top: 50,  size: "sm" },
+  { src: c2.url,  col: 0, top: 130, size: "sm" },
 
-  // col 2 — centre-left: one medium near upper
+  // col 1 — left-middle
+  { src: c3.url,  col: 1, top: 35,  size: "md" },
+  { src: c4.url,  col: 1, top: 120, size: "sm" },
+
+  // col 2 — centre-left
   { src: c5.url,  col: 2, top: 20,  size: "md" },
+  { src: c13.url, col: 2, top: 125, size: "sm" },
 
-  // col 3 — centre: a single small card at the very top, then open space
-  { src: c6.url,  col: 3, top: 8,   size: "sm" },
+  // col 3 — centre peak
+  { src: c6.url,  col: 3, top: 10,  size: "sm" },
 
-  // col 4 — centre-right: one medium upper + one small lower
+  // col 4 — centre-right
   { src: c7.url,  col: 4, top: 20,  size: "md" },
-  { src: c8.url,  col: 4, top: 270, size: "sm" },
+  { src: c8.url,  col: 4, top: 125, size: "sm" },
 
-  // col 5 — right-middle: two medium cards stacked
-  { src: c9.url,  col: 5, top: 0,   size: "md" },
-  { src: c10.url, col: 5, top: 230, size: "md" },
+  // col 5 — right-middle
+  { src: c9.url,  col: 5, top: 35,  size: "md" },
+  { src: c10.url, col: 5, top: 120, size: "md" },
 
-  // col 6 — far right edge: two small stacked
-  { src: c11.url, col: 6, top: 28,  size: "sm" },
-  { src: c12.url, col: 6, top: 210, size: "sm" },
-
-  // 13th portrait — second small card centre-left (col 2 lower) to balance composition
-  { src: c13.url, col: 2, top: 260, size: "sm" },
+  // col 6 — far right edge
+  { src: c11.url, col: 6, top: 50,  size: "sm" },
+  { src: c12.url, col: 6, top: 130, size: "sm" },
 ];
 
 const COLS = 7;
@@ -87,9 +87,9 @@ function SuccessStoriesPage() {
           ))}
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-16 sm:pt-20 pb-20 sm:pb-28">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-4 sm:pt-6 pb-6 sm:pb-8">
           {/* Collage canvas — images hang from the top, text sits centred below */}
-          <div className="relative w-full h-[360px] sm:h-[400px] lg:h-[440px]">
+          <div className="relative w-full h-[180px] sm:h-[200px] lg:h-[220px]">
             {TILES.map((t, i) => {
               const widthPct = 100 / COLS;
               const leftPct = (t.col + 0.5) * widthPct;
@@ -120,19 +120,19 @@ function SuccessStoriesPage() {
             })}
 
             {/* soft fade so the cards dissolve into the headline */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           {/* Hero text — centred below the collage */}
-          <div className="relative z-10 mx-auto max-w-3xl text-center mt-2 sm:mt-4">
+          <div className="relative z-10 mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full border border-border/70 bg-background/80 px-3 py-1 text-xs font-medium tracking-wide text-foreground/70 backdrop-blur">
               Client Stories
             </span>
-            <h1 className="mt-5 text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground leading-[1.05]">
+            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-4xl font-semibold tracking-tight text-foreground leading-[1.05]">
               Real journeys. Real goals.{" "}
               <span className="text-foreground/40">Real guidance.</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-foreground/60 leading-relaxed">
+            <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-foreground/60 leading-relaxed">
               Stories of investors who stayed aligned through life stages, market cycles, and meaningful financial decisions.
             </p>
           </div>
