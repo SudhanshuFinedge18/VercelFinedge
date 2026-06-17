@@ -116,6 +116,49 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   );
 }
 
+function SystemPanel({
+  eyebrow,
+  items,
+  pop,
+  align,
+}: {
+  eyebrow: string;
+  items: string[];
+  pop: string;
+  align: "left" | "right";
+}) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-2xl border p-4 backdrop-blur-md sm:p-5"
+      style={{
+        background: `linear-gradient(${align === "right" ? "135deg" : "225deg"}, color-mix(in oklab, ${pop} 14%, white) 0%, color-mix(in oklab, ${pop} 4%, white) 100%)`,
+        borderColor: `color-mix(in oklab, ${pop} 28%, white)`,
+        boxShadow: `inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 24px -18px color-mix(in oklab, ${pop} 50%, transparent)`,
+      }}
+    >
+      <p
+        className={`text-[10px] font-semibold uppercase tracking-[0.22em] ${align === "right" ? "text-right lg:text-right" : "text-left lg:text-left"}`}
+        style={{ color: `color-mix(in oklab, ${pop} 75%, black)` }}
+      >
+        {eyebrow}
+      </p>
+      <div className={`mt-3 flex flex-wrap gap-1.5 ${align === "right" ? "justify-start lg:justify-end" : "justify-start"}`}>
+        {items.map((it) => (
+          <span
+            key={it}
+            className="rounded-full border bg-white/70 px-2.5 py-1 text-[12px] font-medium text-foreground/85"
+            style={{ borderColor: `color-mix(in oklab, ${pop} 25%, white)` }}
+          >
+            {it}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+
 
 
 type Card = {
@@ -283,6 +326,120 @@ export function BionicStackCards() {
 
                       {/* Right — integrated diagram */}
                       <HumanJudgementDiagram outcomes={card.enables} pop={card.pop} />
+                    </div>
+                  </article>
+                ) : card.index === "02" ? (
+                  <article
+                    className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[500px] lg:min-h-[540px]"
+                    style={{
+                      background: `
+                        radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, ${card.pop} 14%, white) 0%, transparent 70%),
+                        linear-gradient(180deg, color-mix(in oklab, ${card.aura} 26%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)
+                      `,
+                    }}
+                  >
+                    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]">
+                      <defs>
+                        <pattern id="dse-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                          <path d="M28 0H0V28" fill="none" stroke={`color-mix(in oklab, ${card.pop} 35%, white)`} strokeWidth="0.5" />
+                        </pattern>
+                      </defs>
+                      <rect width="100%" height="100%" fill="url(#dse-grid)" />
+                    </svg>
+
+                    <div className="relative flex flex-1 flex-col p-8 sm:p-10 lg:p-14">
+                      {/* Top — centred */}
+                      <div className="mx-auto max-w-2xl text-center">
+                        <div
+                          className="inline-flex h-10 items-center rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
+                          style={{
+                            background: `color-mix(in oklab, ${card.pop} 18%, white)`,
+                            color: `color-mix(in oklab, ${card.pop} 80%, black)`,
+                          }}
+                        >
+                          {card.index} · {card.pillar}
+                        </div>
+                        <h3 className="mt-5 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+                          {card.title}
+                        </h3>
+                        <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-foreground/70 sm:text-base">
+                          We built a shared investing environment where goals, plans, portfolios, and conversations stay connected.
+                        </p>
+                      </div>
+
+                      {/* Middle — horizontal connected diagram */}
+                      <div className="relative mt-7 flex-1">
+                        <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-2">
+                          <SystemPanel
+                            eyebrow="Dreams into Action"
+                            items={["Goals", "Plans", "Portfolios"]}
+                            pop={card.pop}
+                            align="right"
+                          />
+
+                          <div className="relative flex items-center justify-center py-2 lg:py-0">
+                            <div
+                              className="absolute left-0 right-0 top-1/2 hidden h-px -translate-y-1/2 lg:block"
+                              style={{
+                                background: `linear-gradient(to right, transparent, color-mix(in oklab, ${card.pop} 50%, white) 20%, color-mix(in oklab, ${card.pop} 50%, white) 80%, transparent)`,
+                              }}
+                            />
+                            <div
+                              className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 lg:hidden"
+                              style={{
+                                background: `linear-gradient(to bottom, transparent, color-mix(in oklab, ${card.pop} 50%, white) 20%, color-mix(in oklab, ${card.pop} 50%, white) 80%, transparent)`,
+                              }}
+                            />
+                            <div
+                              className="relative z-10 flex h-[108px] w-[108px] flex-col items-center justify-center rounded-full border text-center backdrop-blur-md"
+                              style={{
+                                background: `radial-gradient(circle at 50% 35%, color-mix(in oklab, ${card.pop} 22%, white) 0%, color-mix(in oklab, ${card.pop} 8%, white) 100%)`,
+                                borderColor: `color-mix(in oklab, ${card.pop} 35%, white)`,
+                                boxShadow: `0 10px 30px -12px color-mix(in oklab, ${card.pop} 40%, transparent), inset 0 1px 0 rgba(255,255,255,0.6)`,
+                              }}
+                            >
+                              <span
+                                className="text-[8.5px] font-bold uppercase leading-tight tracking-[0.14em]"
+                                style={{ color: `color-mix(in oklab, ${card.pop} 78%, black)` }}
+                              >
+                                Shared
+                                <br />
+                                Decision
+                                <br />
+                                Environment
+                              </span>
+                            </div>
+                          </div>
+
+                          <SystemPanel
+                            eyebrow="Advisor Central"
+                            items={["Conversations", "Context", "Continuity"]}
+                            pop={card.pop}
+                            align="left"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Bottom — enablement chips */}
+                      <div className="mt-7">
+                        <p className="text-center text-[10.5px] font-semibold uppercase tracking-[0.24em] text-foreground/55">
+                          This enables
+                        </p>
+                        <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-4">
+                          {card.enables.map((item) => (
+                            <div
+                              key={item}
+                              className="rounded-xl border px-3 py-2.5 text-center text-[12.5px] font-medium leading-snug text-foreground/85 sm:text-[13px]"
+                              style={{
+                                background: `color-mix(in oklab, ${card.pop} 7%, white)`,
+                                borderColor: `color-mix(in oklab, ${card.pop} 22%, white)`,
+                              }}
+                            >
+                              {item}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </article>
                 ) : (
