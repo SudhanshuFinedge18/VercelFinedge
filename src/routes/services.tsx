@@ -426,7 +426,32 @@ function AudienceCard({
   );
 }
 
+function useInView<T extends HTMLElement>(threshold = 0.2) {
+  const ref = useRef<T | null>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setVisible(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return { ref, visible };
+}
+
 function WhoShouldInvestSection() {
+  const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
     <section className="relative overflow-hidden px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
       {/* Soft ambient background */}
@@ -467,7 +492,15 @@ function WhoShouldInvestSection() {
           />
 
           {/* Heading */}
-          <div className="relative mx-auto max-w-3xl text-center">
+          <div
+            ref={headingRef}
+            className="relative mx-auto max-w-3xl text-center"
+            style={
+              headingVisible
+                ? { animation: "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both" }
+                : { opacity: 0 }
+            }
+          >
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
               {"\n"}
             </p>
@@ -589,6 +622,7 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
 }
 
 function GoalsSection() {
+  const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
     <section className="relative overflow-hidden px-4 pt-8 pb-8 sm:px-6 sm:pt-10 sm:pb-10 lg:px-8">
       <div
@@ -600,7 +634,15 @@ function GoalsSection() {
         }}
       />
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-5xl text-center">
+        <div
+          ref={headingRef}
+          className="mx-auto max-w-5xl text-center"
+          style={
+            headingVisible
+              ? { animation: "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both" }
+              : { opacity: 0 }
+          }
+        >
           <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] xl:text-[2rem]">
             Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
           </h2>
@@ -617,6 +659,7 @@ function GoalsSection() {
 }
 
 function ServicesCTA() {
+  const { ref, visible } = useInView<HTMLDivElement>(0.25);
   return (
     <section className="relative overflow-hidden px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
       <div
@@ -627,15 +670,24 @@ function ServicesCTA() {
             "radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in oklab, var(--aura-mint) 12%, transparent) 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 50% 100%, color-mix(in oklab, var(--aura-sky) 12%, transparent) 0%, transparent 60%)",
         }}
       />
-      <div className="mx-auto max-w-4xl text-center">
-        <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
+      <div ref={ref} className="mx-auto max-w-4xl text-center">
+        <h2
+          className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]"
+          style={visible ? { animation: "service-card-in 900ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
+        >
           Start Investing With{" "}
           <span className="text-secondary">Purpose</span>
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p
+          className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+          style={visible ? { animation: "service-card-in 900ms 200ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
+        >
           Whether you are planning for retirement, your child&apos;s future, wealth creation, or other important financial goals, FinEdge can help you build a structured and goal-oriented investing journey.
         </p>
-        <div className="mt-8 flex justify-center">
+        <div
+          className="mt-8 flex justify-center"
+          style={visible ? { animation: "service-card-in 900ms 400ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
+        >
           <a
             href="#contact"
             className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-peach)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
