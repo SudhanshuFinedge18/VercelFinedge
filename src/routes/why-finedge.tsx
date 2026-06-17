@@ -351,7 +351,6 @@ function WhyFinEdgeHero() {
     <section
       ref={ref}
       className="relative overflow-hidden"
-      style={{ background: "#FAFBFC" }}
     >
       {/* Ambient background composition — circuit traces (TL), hexagons (TR), wave field (bottom) */}
       <svg
