@@ -658,6 +658,163 @@ function GoalsSection() {
   );
 }
 
+type JourneyStep = {
+  number: string;
+  title: string;
+  description: string;
+};
+
+const JOURNEY_STEPS: JourneyStep[] = [
+  {
+    number: "01",
+    title: "Understand Your Goals",
+    description:
+      "We begin by understanding what you are investing for and what matters most to you.",
+  },
+  {
+    number: "02",
+    title: "Build Your Investment Plan",
+    description:
+      "Your investment strategy is structured around your goals, timelines, and risk comfort.",
+  },
+  {
+    number: "03",
+    title: "Invest With Discipline",
+    description:
+      "Investments are implemented with a focus on consistency and long-term alignment.",
+  },
+  {
+    number: "04",
+    title: "Review And Stay On Track",
+    description:
+      "Regular reviews help ensure your portfolio continues to support your evolving goals.",
+  },
+];
+
+function JourneyStepCard({ step, index }: { step: JourneyStep; index: number }) {
+  return (
+    <div
+      className="group relative flex min-w-[260px] flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:min-w-0 sm:p-7"
+      style={{
+        animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
+          index * 80
+        }ms both`,
+      }}
+    >
+      {/* Top hairline accent */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-6 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-secondary/60 to-transparent transition-transform duration-500 group-hover:scale-x-100"
+      />
+      {/* Corner glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-12 -top-12 -z-10 h-40 w-40 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_22%,transparent)] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+      />
+
+      <div className="flex items-center gap-4">
+        <span className="text-3xl font-bold tracking-tight text-secondary/80">
+          {step.number}
+        </span>
+        <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" aria-hidden />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          {step.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+          {step.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function JourneySection() {
+  const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
+  return (
+    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+      {/* Soft ambient background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in oklab, var(--aura-sky) 18%, transparent) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 10% 100%, color-mix(in oklab, var(--aura-mint) 16%, transparent) 0%, transparent 60%)",
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl">
+        <div
+          className="relative overflow-hidden rounded-[28px] border border-border bg-white/70 px-5 py-12 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+          style={{
+            boxShadow:
+              "0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 80px -40px rgba(20,30,60,0.25), 0 8px 30px -18px rgba(20,30,60,0.18)",
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 100%)",
+          }}
+        >
+          {/* Subtle decorative auras inside container */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in oklab, var(--aura-sky) 60%, transparent) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-40 -right-32 h-96 w-96 rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in oklab, var(--aura-mint) 60%, transparent) 0%, transparent 70%)",
+            }}
+          />
+
+          {/* Heading */}
+          <div
+            ref={headingRef}
+            className="relative mx-auto max-w-3xl text-center"
+            style={
+              headingVisible
+                ? {
+                    animation:
+                      "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both",
+                  }
+                : { opacity: 0 }
+            }
+          >
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
+              How The <span className="text-secondary">Journey Works</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              A structured process designed to keep investing aligned with your goals.
+            </p>
+          </div>
+
+          {/* Scrollable cards row */}
+          <div className="relative mt-12 sm:mt-16">
+            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-4 lg:gap-5">
+              {JOURNEY_STEPS.map((step, i) => (
+                <div key={step.number} className="snap-start">
+                  <JourneyStepCard step={step} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Supporting line */}
+          <p className="relative mt-10 text-center text-sm font-medium text-muted-foreground sm:mt-12 sm:text-base">
+            Supported by technology. Guided by experienced Investment Managers.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServicesCTA() {
   const { ref, visible } = useInView<HTMLDivElement>(0.25);
   return (
@@ -993,6 +1150,7 @@ function ServicesPage() {
           <HighlightedStatStrip stats={HERO_STATS} />
         </section>
         <ServicesSection />
+        <JourneySection />
         <WhoShouldInvestSection />
         <GoalsSection />
         <ServicesCTA />
