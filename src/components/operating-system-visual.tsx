@@ -520,7 +520,7 @@ function PillarNode({
   let textStyle: React.CSSProperties;
   if (isTop) {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 40}px)`,
+      left: `calc(${leftPct}% + ${iconR + 36}px)`,
       top: `calc(${topPct}% - ${iconR - 4}px)`,
       textAlign: "left",
       width: 200,
