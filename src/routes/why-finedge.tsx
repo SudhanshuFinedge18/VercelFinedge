@@ -447,8 +447,9 @@ function WhyFinEdgeHero() {
 const PAGE_SECTIONS = [
   { label: "Trade-Offs", id: "trade-offs" },
   { label: "Business Model", id: "business-model" },
+  { label: "Operating System", id: "operating-system" },
   { label: "Outcomes", id: "outcomes" },
-  { label: "The Model", id: "finedge-model" },
+  { label: "The Model", id: "bionic-model" },
   { label: "Global Reach", id: "global-reach" },
   { label: "Stories", id: "testimonials" },
 ];
@@ -531,9 +532,10 @@ function WhyFinEdgePage() {
         <div id="business-model" />
         <BusinessModelMattersSection />
 
+        <OperatingSystemVisual />
+
         <div id="outcomes" />
         <InvestorOutcomesBanner />
-
 
         <div id="bionic-model" />
         <BionicStackCards />
@@ -543,8 +545,6 @@ function WhyFinEdgePage() {
 
         <div id="testimonials" />
         <TestimonialsSection />
-
-        <OperatingSystemVisual />
 
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
           <div className="space-y-6">
