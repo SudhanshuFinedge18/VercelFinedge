@@ -13,10 +13,10 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
     switch (v) {
       case "deep":
         return {
-          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 60%, white) 0%, color-mix(in oklab, ${pop} 40%, white) 100%)`,
-          borderColor: `color-mix(in oklab, ${pop} 45%, white)`,
-          eyebrowColor: `color-mix(in oklab, ${pop} 25%, white)`,
-          textColor: `color-mix(in oklab, ${pop} 96%, black)`,
+          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 52%, white) 0%, color-mix(in oklab, ${pop} 34%, white) 100%)`,
+          borderColor: `color-mix(in oklab, ${pop} 42%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 22%, white)`,
+          textColor: `color-mix(in oklab, ${pop} 88%, black)`,
         };
       case "cream":
         return {
