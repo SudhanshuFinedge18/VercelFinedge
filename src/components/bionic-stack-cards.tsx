@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
   // outcomes order: [informed, confidence, behavioural, continuity]
   const tiles = [
-    { eyebrow: "Informed decisions", label: outcomes[0], variant: "deep" as const },
+    { eyebrow: "\u00A0", label: outcomes[0], variant: "deep" as const },
     { eyebrow: "Market confidence", label: outcomes[1], variant: "cream" as const },
     { eyebrow: "Behavioural guidance", label: outcomes[2], variant: "light" as const },
     { eyebrow: "Relationship continuity", label: outcomes[3], variant: "scene" as const },
