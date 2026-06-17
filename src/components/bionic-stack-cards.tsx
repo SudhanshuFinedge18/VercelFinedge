@@ -89,7 +89,13 @@ export function BionicStackCards() {
                     background: `linear-gradient(160deg, color-mix(in oklab, ${card.aura} 28%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)`,
                   }}
                 >
-                  <div className="grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-14">
+                  <div
+                    className={
+                      card.index === "01"
+                        ? "grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] lg:gap-12 lg:p-14"
+                        : "grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-14"
+                    }
+                  >
                     {/* Left */}
                     <div className="flex flex-col">
                       <div
@@ -101,21 +107,21 @@ export function BionicStackCards() {
                       >
                         {card.index} · {card.pillar}
                       </div>
-                      <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+                      <h3 className="mt-6 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
                         {card.title}
                       </h3>
                       {card.index === "01" ? (
-                        <div className="mt-5 flex flex-col gap-4">
-                          <p className="text-[15px] font-medium leading-relaxed text-foreground/85 sm:text-base">
+                        <div className="mt-6 flex flex-col gap-5">
+                          <p className="text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl">
                             Markets are complex. Life is unpredictable.
                           </p>
                           <p className="text-[15px] leading-relaxed text-foreground/70 sm:text-base">
                             Important financial decisions require judgement, perspective, and context.
                           </p>
-                          <p className="rounded-xl border-l-[3px] pl-4 text-[15px] font-medium leading-relaxed text-foreground/90 sm:text-base"
+                          <p
+                            className="text-[15px] font-medium leading-relaxed sm:text-[17px]"
                             style={{
-                              borderColor: `color-mix(in oklab, ${card.pop} 60%, black)`,
-                              background: `color-mix(in oklab, ${card.pop} 10%, white)`,
+                              color: `color-mix(in oklab, ${card.pop} 78%, black)`,
                             }}
                           >
                             Our dedicated investment managers are focused not on transactions, but on co-owning your goals over the long term.
@@ -129,30 +135,34 @@ export function BionicStackCards() {
                     </div>
 
                     {/* Right */}
-                    <div className="rounded-2xl border border-foreground/10 bg-white/60 p-6 backdrop-blur-sm sm:p-8">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/60">
-                        This enables
-                      </p>
-                      <ul className="mt-5 space-y-4">
-                        {card.enables.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 text-[15px] leading-snug text-foreground/85 sm:text-base"
-                          >
-                            <span
-                              className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full"
-                              style={{
-                                background: `color-mix(in oklab, ${card.pop} 22%, white)`,
-                                color: `color-mix(in oklab, ${card.pop} 75%, black)`,
-                              }}
+                    {card.index === "01" ? (
+                      <JudgementOutcomeDiagram outcomes={card.enables} pop={card.pop} />
+                    ) : (
+                      <div className="rounded-2xl border border-foreground/10 bg-white/60 p-6 backdrop-blur-sm sm:p-8">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/60">
+                          This enables
+                        </p>
+                        <ul className="mt-5 space-y-4">
+                          {card.enables.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-3 text-[15px] leading-snug text-foreground/85 sm:text-base"
                             >
-                              <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                              <span
+                                className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full"
+                                style={{
+                                  background: `color-mix(in oklab, ${card.pop} 22%, white)`,
+                                  color: `color-mix(in oklab, ${card.pop} 75%, black)`,
+                                }}
+                              >
+                                <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                              </span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </article>
               </div>
