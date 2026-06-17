@@ -128,7 +128,7 @@ function SuccessStoriesPage() {
             <span className="inline-flex items-center rounded-full border border-border/70 bg-background/80 px-3 py-1 text-xs font-medium tracking-wide text-foreground/70 backdrop-blur">
               Client Stories
             </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground leading-[1.05]">
+            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-4xl font-semibold tracking-tight text-foreground leading-[1.05]">
               Real journeys. Real goals.{" "}
               <span className="text-foreground/40">Real guidance.</span>
             </h1>
