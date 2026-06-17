@@ -4,30 +4,53 @@
  * Left: rotating dotted globe (SVG, emerald dots, subtle ellipse orbits).
  * Right: three stat cards (clients, cities, countries) with a layered accent block.
  */
+import { useEffect, useRef, useState } from "react";
+
 
 type Stat = {
   eyebrow: string;
   value: string;
+  numeric: number;
+  suffix: string;
   label: string;
+  tint: string; // accent tint behind card
+  ring: string; // top border accent
+  text: string; // number color
 };
 
 const STATS: Stat[] = [
   {
     eyebrow: "Clients Trust Us",
     value: "22,000+",
+    numeric: 22000,
+    suffix: "+",
     label: "Investors guided across life stages and goals.",
+    tint: "color-mix(in oklab, var(--pop-mint) 22%, transparent)",
+    ring: "var(--pop-mint)",
+    text: "var(--pop-mint)",
   },
   {
     eyebrow: "Cities Reached",
     value: "1,800+",
+    numeric: 1800,
+    suffix: "+",
     label: "Indian cities where our clients invest with confidence.",
+    tint: "color-mix(in oklab, #6FA8DC 26%, transparent)",
+    ring: "#3E7CB1",
+    text: "#2F6BA3",
   },
   {
     eyebrow: "Countries Served",
     value: "90+",
+    numeric: 90,
+    suffix: "+",
     label: "Global presence supporting NRIs around the world.",
+    tint: "color-mix(in oklab, #E8B86B 30%, transparent)",
+    ring: "#C58F3A",
+    text: "#A8762A",
   },
 ];
+
 
 /** Deterministic pseudo-random for stable SSR markup */
 function mulberry32(seed: number) {
@@ -198,6 +221,48 @@ function Globe() {
   );
 }
 
+function formatNumber(n: number) {
+  return n.toLocaleString("en-IN");
+}
+
+function useCountUp(target: number, durationMs = 1600, startDelay = 0) {
+  const [value, setValue] = useState(0);
+  const ref = useRef<HTMLDivElement | null>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setValue(target);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && !started.current) {
+            started.current = true;
+            const t0 = performance.now() + startDelay;
+            const tick = (now: number) => {
+              const p = Math.max(0, Math.min(1, (now - t0) / durationMs));
+              const eased = 1 - Math.pow(1 - p, 3);
+              setValue(Math.round(target * eased));
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [target, durationMs, startDelay]);
+
+  return { value, ref };
+}
+
 function StatCard({
   stat,
   offsetClass,
@@ -207,9 +272,11 @@ function StatCard({
   offsetClass: string;
   delay: number;
 }) {
+  const { value, ref } = useCountUp(stat.numeric, 1600, delay);
   return (
     <div
-      className={`relative ${offsetClass}`}
+      ref={ref}
+      className={`group relative ${offsetClass}`}
       style={{
         animation: `gr-card-in 700ms ${delay}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
@@ -217,24 +284,31 @@ function StatCard({
       {/* Soft accent block behind */}
       <div
         aria-hidden
-        className="absolute -right-1.5 top-1.5 h-full w-full rounded-lg"
-        style={{ background: "color-mix(in oklab, var(--aura-mint) 55%, transparent)" }}
+        className="absolute -right-1.5 top-1.5 h-full w-full rounded-lg transition-transform duration-500 ease-out group-hover:-right-2.5 group-hover:top-2.5"
+        style={{ background: stat.tint }}
       />
       <div
-        className="relative flex h-full flex-col justify-between rounded-lg border border-black/[0.06] bg-white/90 p-5 backdrop-blur-sm sm:p-6"
+        className="relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-black/[0.06] bg-white/90 p-5 backdrop-blur-sm transition-all duration-500 ease-out group-hover:-translate-y-0.5 sm:p-6"
         style={{
           boxShadow: "0 10px 32px -14px rgba(10,30,25,0.10)",
         }}
       >
+        {/* Top accent stripe */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-700 ease-out group-hover:scale-x-100"
+          style={{ background: stat.ring }}
+        />
         <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
           {stat.eyebrow}
         </span>
         <div className="mt-6 sm:mt-8">
           <div
-            className="text-3xl font-semibold tracking-tight sm:text-4xl"
-            style={{ color: "var(--pop-mint)" }}
+            className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl"
+            style={{ color: stat.text }}
           >
-            {stat.value}
+            {formatNumber(value)}
+            {stat.suffix}
           </div>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
             {stat.label}
@@ -244,6 +318,7 @@ function StatCard({
     </div>
   );
 }
+
 
 export function GlobalReachSection() {
   return (
