@@ -284,9 +284,12 @@ function ServicesSection() {
             }
           >
             <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
-              How FinEdge Enables{" "}
-              <span className="text-secondary">Goal-Based Investing</span>
+              How FinEdge Helps You{" "}
+              <span className="text-secondary">Invest With Purpose</span>
             </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              These six elements help investors plan, invest, review, and stay committed to their financial goals.
+            </p>
           </div>
 
           {/* Cards grid */}
