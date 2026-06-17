@@ -325,7 +325,29 @@ export function GlobalReachSection() {
         }}
       />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Subtle dotted connectors from map to cards */}
+        <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+          <svg className="h-full w-full" viewBox="0 0 1152 600" preserveAspectRatio="xMidYMid meet">
+            <path
+              d="M 540 220 C 580 200, 600 190, 640 180"
+              fill="none"
+              stroke="var(--pop-mint)"
+              strokeWidth="1"
+              strokeDasharray="4 6"
+              opacity="0.13"
+            />
+            <path
+              d="M 540 360 C 580 380, 600 400, 640 410"
+              fill="none"
+              stroke="var(--pop-mint)"
+              strokeWidth="1"
+              strokeDasharray="4 6"
+              opacity="0.10"
+            />
+          </svg>
+        </div>
+
         {/* Left: heading + globe */}
         <div className="order-2 lg:order-1">
           <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
