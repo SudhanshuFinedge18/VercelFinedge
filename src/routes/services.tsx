@@ -781,14 +781,14 @@ function ServicesHero() {
           className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] opacity-0"
           style={{ animation: "service-card-in 1000ms 250ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          <span className="text-black">Our Investment</span>{" "}
-          <span className="text-secondary">Services</span>
+          <span className="text-black">Investing Built Around Your</span>{" "}
+          <span className="text-secondary">Financial Goals</span>
         </h1>
         <p
           className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg opacity-0"
           style={{ animation: "service-card-in 1000ms 450ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
-          At FinEdge, investing is centered around your life goals retirement, education, or major milestones like buying a home. With personalized planning, regular portfolio reviews, and expert guidance, we help you stay disciplined through market cycles, supported by our DiA platform.
+          Whether you are planning for retirement, your child’s education, financial independence, buying a home, or long-term wealth creation, FinEdge helps you invest with purpose, structure, and discipline.
         </p>
 
         <div
@@ -799,7 +799,7 @@ function ServicesHero() {
             href="#contact"
             className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-peach)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
           >
-            Get Your Investment Plan
+            Start Your Goal-Based Investing Journey
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
