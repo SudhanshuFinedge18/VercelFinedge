@@ -957,27 +957,6 @@ function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
 }
 
 function ServicesHero() {
-  const stripRef = useRef<HTMLDivElement | null>(null);
-  const [statsActive, setStatsActive] = useState(false);
-  useEffect(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setStatsActive(true);
-            io.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24" style={{ isolation: "isolate" }}>
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
