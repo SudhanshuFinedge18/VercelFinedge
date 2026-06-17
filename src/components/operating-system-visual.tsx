@@ -212,12 +212,10 @@ export function OperatingSystemVisual() {
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl lg:text-[2rem]">
-            The 5 Ps Behind The FinEdge Model
+            The 5 Ps Framework Behind The FinEdge Model
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-black/80 sm:text-base md:max-w-2xl lg:max-w-3xl">
-            Great investing rarely happens by accident. It happens when the right practices work together over long periods of time.{" "}
-            <br className="hidden sm:inline" />
-            Our 5ps investing framework keeps every investment plan goal-led, personalised, process-driven, and aligned to your best interest.
+            Great investing rarely happens by accident. It happens when the right practices work together over long periods of time. Our 5ps investing framework keeps every investment plan goal-led, personalised, process-driven, and aligned to your best interest.
           </p>
         </div>
 
@@ -273,13 +271,7 @@ function CoreOrb() {
           className="font-display text-xl font-bold leading-none"
           style={{ color: GREEN }}
         >
-          FinEdge<sup className="text-[9px]">™</sup>
-        </div>
-        <div className="mt-2 text-[12px] font-bold tracking-wide text-black">
-          OPERATING
-        </div>
-        <div className="text-[12px] font-bold tracking-wide text-black">
-          SYSTEM
+          The FinEdge Model
         </div>
         <div
           className="mx-auto mt-1.5 h-[2px] w-5 rounded-full"
@@ -466,13 +458,7 @@ function Diagram() {
           className="font-display text-3xl font-bold leading-none"
           style={{ color: GREEN }}
         >
-          FinEdge<sup className="text-xs">™</sup>
-        </div>
-        <div className="mt-3 text-[15px] font-bold tracking-wide text-black">
-          OPERATING
-        </div>
-        <div className="text-[15px] font-bold tracking-wide text-black">
-          SYSTEM
+          The FinEdge Model
         </div>
         <div
           className="mx-auto mt-2 h-[2px] w-6 rounded-full"
