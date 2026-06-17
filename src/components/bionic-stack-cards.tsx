@@ -190,14 +190,14 @@ export function BionicStackCards() {
         {/* Stack */}
         <div className="mt-8 sm:mt-10">
           {CARDS.map((card, i) => {
-            const topRem = 5 + i * 1.25;
+            const topRem = 4 + i * 1;
             return (
               <div
                 key={card.index}
                 className="sticky"
                 style={{
                   top: `${topRem}rem`,
-                  marginBottom: i === CARDS.length - 1 ? 0 : "2rem",
+                  marginBottom: i === CARDS.length - 1 ? 0 : "1.5rem",
                   zIndex: 10 + i,
                 }}
               >
