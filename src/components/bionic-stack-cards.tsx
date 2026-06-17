@@ -158,92 +158,164 @@ function SystemPanel({
 }
 
 function AiIntelligenceLoop({ outcomes, pop }: { outcomes: string[]; pop: string }) {
-  const ringColor = `color-mix(in oklab, ${pop} 20%, white)`;
-  const arcColor = `color-mix(in oklab, ${pop} 35%, white)`;
-  const dotColor = `color-mix(in oklab, ${pop} 45%, white)`;
+  const uid = React.useId().replace(/:/g, "");
+  const ringSoft = `color-mix(in oklab, ${pop} 18%, white)`;
+  const ringMid = `color-mix(in oklab, ${pop} 32%, white)`;
+  const arcStrong = `color-mix(in oklab, ${pop} 55%, white)`;
+  const dotColor = `color-mix(in oklab, ${pop} 50%, white)`;
   const textColor = `color-mix(in oklab, ${pop} 78%, black)`;
+  const glowColor = `color-mix(in oklab, ${pop} 35%, white)`;
+  const coreTop = `color-mix(in oklab, ${pop} 14%, white)`;
+  const coreBot = `color-mix(in oklab, ${pop} 28%, white)`;
+  const nodeBg = `color-mix(in oklab, ${pop} 8%, white)`;
+  const nodeBorder = `color-mix(in oklab, ${pop} 30%, white)`;
+
+  // Four anchor positions (top, right, bottom, left) at radius 145
+  const nodes = [
+    { x: 200, y: 55, place: "top-[-2%] left-1/2 -translate-x-1/2", align: "items-center text-center" },
+    { x: 345, y: 200, place: "right-[-4%] top-1/2 -translate-y-1/2", align: "items-start text-left" },
+    { x: 200, y: 345, place: "bottom-[-2%] left-1/2 -translate-x-1/2", align: "items-center text-center" },
+    { x: 55, y: 200, place: "left-[-4%] top-1/2 -translate-y-1/2", align: "items-end text-right" },
+  ];
 
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[280px] items-center justify-center sm:max-w-[320px]">
-      {/* Slow-rotating outer texture ring */}
-      <div className="pointer-events-none absolute inset-0 bionic-orb-rot" style={{ animationDuration: '50s' }}>
+    <div className="relative mx-auto flex aspect-square w-full max-w-[300px] items-center justify-center sm:max-w-[340px]">
+      {/* Soft radial halo behind the system */}
+      <div
+        className="pointer-events-none absolute inset-[8%] rounded-full blur-2xl"
+        style={{ background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`, opacity: 0.55 }}
+        aria-hidden="true"
+      />
+
+      {/* Faint grid texture */}
+      <svg viewBox="0 0 400 400" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <pattern id={`grid-${uid}`} width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke={ringSoft} strokeWidth="0.4" />
+          </pattern>
+          <radialGradient id={`mask-${uid}`}>
+            <stop offset="40%" stopColor="white" stopOpacity="1" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id={`gridmask-${uid}`}>
+            <rect width="400" height="400" fill={`url(#mask-${uid})`} />
+          </mask>
+        </defs>
+        <rect width="400" height="400" fill={`url(#grid-${uid})`} mask={`url(#gridmask-${uid})`} opacity="0.5" />
+      </svg>
+
+      {/* Slow counter-rotating outer dashed ring */}
+      <div className="pointer-events-none absolute inset-0 bionic-orb-rot" style={{ animationDuration: '60s', animationDirection: 'reverse' }}>
         <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
-          <circle cx="200" cy="200" r="175" fill="none" stroke={ringColor} strokeWidth="0.5" strokeDasharray="2 6" opacity="0.3" />
+          <circle cx="200" cy="200" r="186" fill="none" stroke={ringMid} strokeWidth="0.6" strokeDasharray="1 8" opacity="0.6" />
         </svg>
       </div>
 
-      {/* Static structural SVG */}
+      {/* Slow-rotating mid texture ring */}
+      <div className="pointer-events-none absolute inset-0 bionic-orb-rot" style={{ animationDuration: '45s' }}>
+        <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
+          <circle cx="200" cy="200" r="168" fill="none" stroke={ringSoft} strokeWidth="0.5" strokeDasharray="3 6" opacity="0.45" />
+        </svg>
+      </div>
+
+      {/* Static structural SVG: layered rings + flowing arcs */}
       <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        {/* Translucent rings */}
-        <circle cx="200" cy="200" r="130" fill="none" stroke={ringColor} strokeWidth="1" opacity="0.35" />
-        <circle cx="200" cy="200" r="95" fill="none" stroke={ringColor} strokeWidth="0.5" strokeDasharray="4 6" opacity="0.25" />
+        <defs>
+          <linearGradient id={`arc1-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={arcStrong} stopOpacity="0" />
+            <stop offset="50%" stopColor={arcStrong} stopOpacity="0.85" />
+            <stop offset="100%" stopColor={arcStrong} stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={`arc2-${uid}`} x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={arcStrong} stopOpacity="0" />
+            <stop offset="50%" stopColor={arcStrong} stopOpacity="0.7" />
+            <stop offset="100%" stopColor={arcStrong} stopOpacity="0" />
+          </linearGradient>
+        </defs>
 
-        {/* Curved arcs between the four nodes */}
-        <path d="M 200 70 A 130 130 0 0 1 330 200" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-        <path d="M 330 200 A 130 130 0 0 1 200 330" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-        <path d="M 200 330 A 130 130 0 0 1 70 200" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-        <path d="M 70 200 A 130 130 0 0 1 200 70" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        {/* Layered orbital tracks */}
+        <circle cx="200" cy="200" r="145" fill="none" stroke={ringMid} strokeWidth="1" opacity="0.45" />
+        <circle cx="200" cy="200" r="118" fill="none" stroke={ringSoft} strokeWidth="0.7" opacity="0.55" />
+        <circle cx="200" cy="200" r="92" fill="none" stroke={ringSoft} strokeWidth="0.5" strokeDasharray="3 5" opacity="0.4" />
 
-        {/* Faint signal texture — tiny dots around outer ring */}
-        <g opacity="0.3">
-          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
+        {/* Flowing gradient arcs suggesting movement */}
+        <path d="M 200 55 A 145 145 0 0 1 345 200" fill="none" stroke={`url(#arc1-${uid})`} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M 345 200 A 145 145 0 0 1 200 345" fill="none" stroke={`url(#arc2-${uid})`} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M 200 345 A 145 145 0 0 1 55 200" fill="none" stroke={`url(#arc1-${uid})`} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M 55 200 A 145 145 0 0 1 200 55" fill="none" stroke={`url(#arc2-${uid})`} strokeWidth="2.5" strokeLinecap="round" />
+
+        {/* Inner connector lines from center to nodes */}
+        {nodes.map((n, i) => (
+          <line key={i} x1="200" y1="200" x2={n.x} y2={n.y} stroke={ringMid} strokeWidth="0.6" strokeDasharray="2 4" opacity="0.35" />
+        ))}
+
+        {/* Signal particles around outer track */}
+        <g opacity="0.55">
+          {[15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345].map((deg) => {
             const rad = (deg * Math.PI) / 180;
-            const x = 200 + 162 * Math.cos(rad);
-            const y = 200 + 162 * Math.sin(rad);
-            return <circle key={deg} cx={x} cy={y} r="1" fill={dotColor} />;
+            const x = 200 + 145 * Math.cos(rad);
+            const y = 200 + 145 * Math.sin(rad);
+            return <circle key={deg} cx={x} cy={y} r="0.9" fill={dotColor} />;
           })}
         </g>
 
-        {/* Anchor dots */}
-        <circle cx="200" cy="70" r="5" fill={dotColor} opacity="0.85" />
-        <circle cx="330" cy="200" r="5" fill={dotColor} opacity="0.85" />
-        <circle cx="200" cy="330" r="5" fill={dotColor} opacity="0.85" />
-        <circle cx="70" cy="200" r="5" fill={dotColor} opacity="0.85" />
-
-        {/* Inner highlight dots */}
-        <circle cx="200" cy="70" r="2" fill="white" opacity="0.9" />
-        <circle cx="330" cy="200" r="2" fill="white" opacity="0.9" />
-        <circle cx="200" cy="330" r="2" fill="white" opacity="0.9" />
-        <circle cx="70" cy="200" r="2" fill="white" opacity="0.9" />
+        {/* Anchor halos at node positions */}
+        {nodes.map((n, i) => (
+          <g key={`a-${i}`}>
+            <circle cx={n.x} cy={n.y} r="14" fill={glowColor} opacity="0.18" />
+            <circle cx={n.x} cy={n.y} r="6" fill={dotColor} opacity="0.95" />
+            <circle cx={n.x} cy={n.y} r="2.4" fill="white" opacity="0.95" />
+          </g>
+        ))}
       </svg>
 
-      {/* Centre label */}
-      <div
-        className="relative z-10 flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full border shadow-[0_8px_24px_-12px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:h-[84px] sm:w-[84px]"
-        style={{
-          background: `color-mix(in oklab, ${pop} 10%, white)`,
-          borderColor: `color-mix(in oklab, ${pop} 32%, white)`,
-        }}
-      >
-        <span className="text-[8px] font-bold uppercase leading-tight tracking-[0.12em] sm:text-[9px]" style={{ color: textColor }}>
-          What This
-        </span>
-        <span className="text-[8px] font-bold uppercase leading-tight tracking-[0.12em] sm:text-[9px]" style={{ color: textColor }}>
-          Enables
-        </span>
+      {/* Premium glass intelligence core */}
+      <div className="relative z-10">
+        <div
+          className="absolute inset-0 -m-3 rounded-full blur-xl"
+          style={{ background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`, opacity: 0.7 }}
+          aria-hidden="true"
+        />
+        <div
+          className="relative flex h-[108px] w-[108px] flex-col items-center justify-center rounded-full border backdrop-blur-md sm:h-[120px] sm:w-[120px]"
+          style={{
+            background: `linear-gradient(155deg, ${coreTop} 0%, ${coreBot} 100%)`,
+            borderColor: `color-mix(in oklab, ${pop} 40%, white)`,
+            boxShadow: `0 12px 32px -10px color-mix(in oklab, ${pop} 35%, transparent), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -8px 18px -8px color-mix(in oklab, ${pop} 25%, transparent)`,
+          }}
+        >
+          {/* Inner concentric accent */}
+          <div
+            className="absolute inset-2 rounded-full border"
+            style={{ borderColor: `color-mix(in oklab, ${pop} 22%, white)`, opacity: 0.6 }}
+            aria-hidden="true"
+          />
+          <span className="relative text-[9px] font-bold uppercase leading-tight tracking-[0.18em] sm:text-[10px]" style={{ color: textColor }}>
+            What This
+          </span>
+          <span className="relative text-[9px] font-bold uppercase leading-tight tracking-[0.18em] sm:text-[10px]" style={{ color: textColor }}>
+            Enables
+          </span>
+        </div>
       </div>
 
-      {/* Outcome labels — positioned around the loop */}
-      <div className="absolute left-1/2 top-[2%] w-[140px] -translate-x-1/2 text-center">
-        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
-          {outcomes[0]}
-        </p>
-      </div>
-      <div className="absolute right-[0%] top-1/2 w-[110px] -translate-y-1/2 text-left sm:w-[120px]">
-        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
-          {outcomes[1]}
-        </p>
-      </div>
-      <div className="absolute bottom-[2%] left-1/2 w-[140px] -translate-x-1/2 text-center">
-        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
-          {outcomes[2]}
-        </p>
-      </div>
-      <div className="absolute left-[0%] top-1/2 w-[110px] -translate-y-1/2 text-right sm:w-[120px]">
-        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
-          {outcomes[3]}
-        </p>
-      </div>
+      {/* Outcome nodes — premium chips around the loop */}
+      {outcomes.slice(0, 4).map((text, i) => (
+        <div key={i} className={`absolute ${nodes[i].place} flex ${nodes[i].align} w-[128px] sm:w-[138px]`}>
+          <div
+            className="rounded-xl border px-2.5 py-1.5 backdrop-blur-sm"
+            style={{
+              background: `color-mix(in oklab, ${nodeBg} 92%, transparent)`,
+              borderColor: nodeBorder,
+              boxShadow: `0 6px 18px -10px color-mix(in oklab, ${pop} 40%, transparent)`,
+            }}
+          >
+            <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+              {text}
+            </p>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
