@@ -80,17 +80,11 @@ function SuccessStoriesPage() {
 
           {/* Headline block */}
           <div className="relative z-30 pb-10 sm:pb-14 text-center">
-            <span className="inline-flex items-center rounded-full border border-foreground/10 bg-background/80 px-4 py-1.5 text-xs font-medium text-foreground/70 shadow-sm backdrop-blur">
-              Testimonials
-            </span>
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
-              Trusted by investors
-              <br />
-              <span className="text-foreground/40">from every walk of life</span>
+              Client Stories
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-foreground/60">
-              Hear why professionals, founders, and families trust FinEdge to
-              guide their long-term wealth journey.
+            <p className="mx-auto mt-3 max-w-xl text-base sm:text-lg text-foreground/60">
+              Real client experiences shaped by purpose, discipline, and guidance.
             </p>
           </div>
         </div>
