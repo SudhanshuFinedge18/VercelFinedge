@@ -447,8 +447,9 @@ function WhyFinEdgeHero() {
 const PAGE_SECTIONS = [
   { label: "Trade-Offs", id: "trade-offs" },
   { label: "Business Model", id: "business-model" },
+  { label: "Operating System", id: "operating-system" },
   { label: "Outcomes", id: "outcomes" },
-  { label: "The Model", id: "finedge-model" },
+  { label: "The Model", id: "bionic-model" },
   { label: "Global Reach", id: "global-reach" },
   { label: "Stories", id: "testimonials" },
 ];
