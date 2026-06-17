@@ -47,7 +47,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   };
 
   return (
-    <div className="relative flex min-h-[160px] items-center justify-center">
+    <div className="relative flex min-h-[140px] items-center justify-center">
       {/* Center label */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
         <div
