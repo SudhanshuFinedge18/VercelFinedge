@@ -70,7 +70,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           </span>
         </div>
       </div>
-      <div className="grid h-full w-full grid-cols-2 gap-1.5 sm:gap-2">
+      <div className="grid h-full w-full grid-cols-2 gap-1">
         {tiles.map((t, i) => {
           const s = styleFor(t.variant);
           return (
