@@ -427,6 +427,12 @@ function WhyFinEdgeHero() {
 
       </div>
 
+      {/* Bottom gradient fade so the crest blends into the white background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent"
+      />
+
       <style>{`
         @keyframes wf-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
