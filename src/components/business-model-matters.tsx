@@ -114,7 +114,7 @@ export function BusinessModelMattersSection() {
           <h2
             id="bmm-heading"
             className="text-balance text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
-            style={animStyle(visible, "bmm-in", 700, 0)}
+            style={animStyle(visible, "bmm-in", 900, 0)}
           >
             Behind Every Investing Experience Is The Right Business Model
           </h2>
@@ -125,7 +125,7 @@ export function BusinessModelMattersSection() {
           {/* LEFT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-r-none lg:border-r-0 lg:py-12"
-            style={animStyle(visible, "bmm-in-left", 700, 200)}
+            style={animStyle(visible, "bmm-in-left", 800, 400)}
           >
             <div
               aria-hidden
