@@ -236,61 +236,115 @@ export function BionicStackCards() {
                   zIndex: 10 + i,
                 }}
               >
-                <article
-                  className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[500px] lg:min-h-[540px]"
-                  style={{
-                    background: `linear-gradient(160deg, color-mix(in oklab, ${card.aura} 28%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)`,
-                  }}
-                >
-                  <div
-                    className={
-                      card.index === "01"
-                        ? "grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] lg:gap-12 lg:p-14"
-                        : "grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-14"
-                    }
+                {card.index === "01" ? (
+                  <article
+                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[500px] lg:min-h-[540px] shadow-[0_30px_80px_-50px_rgba(16,82,55,0.35),0_2px_6px_-2px_rgba(16,82,55,0.08)]"
+                    style={{
+                      background: `
+                        radial-gradient(120% 90% at 85% 15%, color-mix(in oklab, ${card.pop} 14%, white) 0%, transparent 55%),
+                        radial-gradient(100% 80% at 10% 95%, color-mix(in oklab, ${card.pop} 9%, white) 0%, transparent 60%),
+                        linear-gradient(160deg, color-mix(in oklab, ${card.pop} 6%, white) 0%, #fbfdfb 60%, white 100%)
+                      `,
+                    }}
                   >
-                    {/* Left */}
-                    <div className="flex flex-col">
-                      <div
-                        className="inline-flex h-10 w-fit items-center rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
-                        style={{
-                          background: `color-mix(in oklab, ${card.pop} 18%, white)`,
-                          color: `color-mix(in oklab, ${card.pop} 80%, black)`,
-                        }}
-                      >
-                        {card.index} · {card.pillar}
-                      </div>
-                      <h3 className="mt-6 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
-                        {card.title}
-                      </h3>
-                      {card.index === "01" ? (
-                        <div className="mt-6 flex flex-col gap-5">
-                          <p className="text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl">
-                            Markets are complex. Life is unpredictable.
-                          </p>
-                          <p className="text-[15px] leading-relaxed text-foreground/70 sm:text-base">
-                            Important financial decisions require judgement, perspective, and context.
-                          </p>
-                          <p
-                            className="text-[15px] font-medium leading-relaxed sm:text-[17px]"
-                            style={{
-                              color: `color-mix(in oklab, ${card.pop} 78%, black)`,
-                            }}
-                          >
-                            Our dedicated investment managers are focused not on transactions, but on co-owning your goals over the long term.
-                          </p>
+                    {/* Faint atmospheric glow */}
+                    <div
+                      className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl"
+                      style={{ background: `radial-gradient(circle, color-mix(in oklab, ${card.pop} 22%, white) 0%, transparent 70%)` }}
+                    />
+                    <div className="relative grid flex-1 gap-8 p-8 sm:p-10 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] lg:gap-10 lg:p-14">
+                      {/* Left — editorial content */}
+                      <div className="flex flex-col">
+                        <div
+                          className="inline-flex h-9 w-fit items-center rounded-full border px-3.5 text-[10.5px] font-semibold uppercase tracking-[0.28em]"
+                          style={{
+                            background: `color-mix(in oklab, ${card.pop} 10%, white)`,
+                            borderColor: `color-mix(in oklab, ${card.pop} 25%, white)`,
+                            color: `color-mix(in oklab, ${card.pop} 82%, black)`,
+                          }}
+                        >
+                          {card.index} · {card.pillar}
                         </div>
-                      ) : (
+
+                        <h3 className="mt-7 text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+                          {card.title}
+                        </h3>
+
+                        <p className="mt-5 text-xl font-medium leading-[1.25] tracking-tight text-foreground sm:text-[1.4rem]">
+                          Markets are complex.
+                          <br />
+                          Life is unpredictable.
+                        </p>
+
+                        <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground/55">
+                          Important financial decisions require
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                          {["Judgement", "Perspective", "Context"].map((w, idx) => (
+                            <span key={w} className="flex items-baseline gap-2">
+                              <span
+                                className="text-lg font-semibold tracking-tight sm:text-xl"
+                                style={{ color: `color-mix(in oklab, ${card.pop} 78%, black)` }}
+                              >
+                                {w}
+                              </span>
+                              {idx < 2 && (
+                                <span
+                                  className="inline-block h-1 w-1 rounded-full"
+                                  style={{ background: `color-mix(in oklab, ${card.pop} 50%, white)` }}
+                                />
+                              )}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div
+                          className="my-7 h-px w-16"
+                          style={{ background: `linear-gradient(to right, color-mix(in oklab, ${card.pop} 45%, white), transparent)` }}
+                        />
+
+                        <p className="text-[16px] font-medium leading-[1.5] tracking-tight text-foreground/85 sm:text-[17px]">
+                          Our dedicated investment managers are focused{" "}
+                          <span style={{ color: `color-mix(in oklab, ${card.pop} 80%, black)` }} className="font-semibold">
+                            not on transactions
+                          </span>
+                          , but on{" "}
+                          <span style={{ color: `color-mix(in oklab, ${card.pop} 80%, black)` }} className="font-semibold">
+                            co-owning your goals
+                          </span>{" "}
+                          over the long term.
+                        </p>
+                      </div>
+
+                      {/* Right — integrated diagram */}
+                      <HumanJudgementDiagram outcomes={card.enables} pop={card.pop} />
+                    </div>
+                  </article>
+                ) : (
+                  <article
+                    className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[500px] lg:min-h-[540px]"
+                    style={{
+                      background: `linear-gradient(160deg, color-mix(in oklab, ${card.aura} 28%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)`,
+                    }}
+                  >
+                    <div className="grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-14">
+                      <div className="flex flex-col">
+                        <div
+                          className="inline-flex h-10 w-fit items-center rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
+                          style={{
+                            background: `color-mix(in oklab, ${card.pop} 18%, white)`,
+                            color: `color-mix(in oklab, ${card.pop} 80%, black)`,
+                          }}
+                        >
+                          {card.index} · {card.pillar}
+                        </div>
+                        <h3 className="mt-6 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+                          {card.title}
+                        </h3>
                         <p className="mt-5 text-[15px] leading-relaxed text-foreground/75 sm:text-base">
                           {card.body}
                         </p>
-                      )}
-                    </div>
-
-                    {/* Right */}
-                    {card.index === "01" ? (
-                      <JudgementOutcomeDiagram outcomes={card.enables} pop={card.pop} />
-                    ) : (
+                      </div>
                       <div className="rounded-2xl border border-foreground/10 bg-white/60 p-6 backdrop-blur-sm sm:p-8">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/60">
                           This enables
@@ -315,9 +369,10 @@ export function BionicStackCards() {
                           ))}
                         </ul>
                       </div>
-                    )}
-                  </div>
-                </article>
+                    </div>
+                  </article>
+                )}
+
               </div>
             );
           })}
