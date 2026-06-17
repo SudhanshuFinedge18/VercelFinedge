@@ -95,7 +95,7 @@ function SuccessStoriesPage() {
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
               Client Stories
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-xl lg:text-2xl font-semibold text-foreground/80">
+            <p className="mx-auto mt-4 max-w-none whitespace-nowrap text-base sm:text-lg lg:text-xl font-semibold text-foreground/80">
               Real client experiences shaped by purpose, discipline, and guidance.
             </p>
             <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-foreground/60 leading-relaxed">
