@@ -1150,6 +1150,7 @@ function ServicesPage() {
           <HighlightedStatStrip stats={HERO_STATS} />
         </section>
         <ServicesSection />
+        <JourneySection />
         <WhoShouldInvestSection />
         <GoalsSection />
         <ServicesCTA />
