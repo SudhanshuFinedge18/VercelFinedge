@@ -47,21 +47,21 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   };
 
   return (
-    <div className="relative flex min-h-[200px] items-center justify-center">
+    <div className="relative flex min-h-[160px] items-center justify-center">
       {/* Center label */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
         <div
-          className="flex h-[64px] w-[64px] items-center justify-center rounded-full border text-center shadow-[0_6px_18px_-6px_rgba(16,82,55,0.18)] backdrop-blur-sm"
+          className="flex h-[48px] w-[48px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(16,82,55,0.18)] backdrop-blur-sm"
           style={{
             background: `color-mix(in oklab, ${pop} 8%, white)`,
             borderColor: `color-mix(in oklab, ${pop} 35%, white)`,
           }}
         >
           <span
-            className="text-[7.5px] font-bold uppercase leading-tight"
+            className="text-[6.5px] font-bold uppercase leading-tight"
             style={{
               color: `color-mix(in oklab, ${pop} 70%, black)`,
-              letterSpacing: "0.08em",
+              letterSpacing: "0.06em",
             }}
           >
             What This
@@ -76,14 +76,14 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           return (
             <div
               key={i}
-              className="relative flex min-h-[90px] flex-col items-center justify-center overflow-hidden rounded-xl border p-2.5 sm:p-3 shadow-[0_8px_20px_-16px_rgba(16,82,55,0.22)]"
+              className="relative flex min-h-[68px] flex-col items-center justify-center overflow-hidden rounded-xl border p-2 sm:p-2.5 shadow-[0_6px_16px_-12px_rgba(16,82,55,0.22)]"
               style={{ background: s.background, borderColor: s.borderColor }}
             >
               {t.variant === "scene" && (
                 <svg
                   viewBox="0 0 200 120"
                   preserveAspectRatio="none"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full opacity-70"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full opacity-70"
                   aria-hidden="true"
                 >
                   <path
@@ -98,13 +98,13 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
                 </svg>
               )}
               <p
-                className="relative text-center text-[9px] font-semibold uppercase tracking-[0.2em] leading-snug"
+                className="relative text-center text-[8px] font-semibold uppercase tracking-[0.2em] leading-snug"
                 style={{ color: s.eyebrowColor }}
               >
                 {t.eyebrow}
               </p>
               <p
-                className="relative mt-1.5 text-center text-[14px] font-semibold leading-[1.25] tracking-tight sm:text-[15px]"
+                className="relative mt-1 text-center text-[12px] font-semibold leading-[1.3] tracking-tight sm:text-[13px]"
                 style={{ color: s.textColor }}
               >
                 {t.label}
