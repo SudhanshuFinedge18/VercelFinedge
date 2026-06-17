@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+
 
 function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
   // outcomes order: [informed, confidence, behavioural, continuity]
