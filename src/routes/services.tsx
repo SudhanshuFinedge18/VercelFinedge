@@ -957,27 +957,6 @@ function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
 }
 
 function ServicesHero() {
-  const stripRef = useRef<HTMLDivElement | null>(null);
-  const [statsActive, setStatsActive] = useState(false);
-  useEffect(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setStatsActive(true);
-            io.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24" style={{ isolation: "isolate" }}>
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
@@ -1103,28 +1082,6 @@ function ServicesHero() {
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
           </a>
-        </div>
-
-        {/* Stat strip — counts up when scrolled into view */}
-        <div
-          ref={stripRef}
-          className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-y-8 sm:mt-16 sm:grid-cols-4 sm:gap-y-0 opacity-0"
-          style={{ animation: "service-card-in 1000ms 850ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
-          {HERO_STATS.map((s, i) => (
-            <div
-              key={s.label}
-              className={`relative px-3 text-center sm:px-5 ${
-                i > 0 ? "sm:border-l sm:border-border/70" : ""
-              }`}
-            >
-              <CountMetric stat={s} active={statsActive} />
-              <div className="mt-2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-[10.5px]">
-                {s.label}
-              </div>
-
-            </div>
-          ))}
         </div>
 
       </div>
