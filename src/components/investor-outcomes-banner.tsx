@@ -12,7 +12,7 @@ export function InvestorOutcomesBanner() {
     <section className="relative px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
-          <h2 className="whitespace-nowrap text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2.75rem]">
+          <h2 className="text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2.75rem]">
             That&apos;s why FinEdge is built around investor outcomes, not product targets.
           </h2>
 
