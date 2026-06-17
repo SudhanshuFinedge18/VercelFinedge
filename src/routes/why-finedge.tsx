@@ -264,7 +264,7 @@ function TestimonialsSection() {
       />
       <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mt-5 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
             What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">

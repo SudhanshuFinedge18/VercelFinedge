@@ -95,7 +95,7 @@ export function FivePsFramework() {
             transform: inView ? "translateY(0)" : "translateY(20px)",
           }}
         >
-          <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
             Our 5P Investing Framework
           </h2>
           <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
