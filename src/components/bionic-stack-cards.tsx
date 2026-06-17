@@ -116,6 +116,49 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   );
 }
 
+function SystemPanel({
+  eyebrow,
+  items,
+  pop,
+  align,
+}: {
+  eyebrow: string;
+  items: string[];
+  pop: string;
+  align: "left" | "right";
+}) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-2xl border p-4 backdrop-blur-md sm:p-5"
+      style={{
+        background: `linear-gradient(${align === "right" ? "135deg" : "225deg"}, color-mix(in oklab, ${pop} 14%, white) 0%, color-mix(in oklab, ${pop} 4%, white) 100%)`,
+        borderColor: `color-mix(in oklab, ${pop} 28%, white)`,
+        boxShadow: `inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 24px -18px color-mix(in oklab, ${pop} 50%, transparent)`,
+      }}
+    >
+      <p
+        className={`text-[10px] font-semibold uppercase tracking-[0.22em] ${align === "right" ? "text-right lg:text-right" : "text-left lg:text-left"}`}
+        style={{ color: `color-mix(in oklab, ${pop} 75%, black)` }}
+      >
+        {eyebrow}
+      </p>
+      <div className={`mt-3 flex flex-wrap gap-1.5 ${align === "right" ? "justify-start lg:justify-end" : "justify-start"}`}>
+        {items.map((it) => (
+          <span
+            key={it}
+            className="rounded-full border bg-white/70 px-2.5 py-1 text-[12px] font-medium text-foreground/85"
+            style={{ borderColor: `color-mix(in oklab, ${pop} 25%, white)` }}
+          >
+            {it}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+
 
 
 type Card = {
