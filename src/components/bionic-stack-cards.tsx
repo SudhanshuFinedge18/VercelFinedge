@@ -1,129 +1,157 @@
 import { Check } from "lucide-react";
 
-function JudgementOutcomeDiagram({
-  outcomes,
-  pop,
-}: {
-  outcomes: string[];
-  pop: string;
-}) {
-  // Bubble cluster inspired by the GUM reference: one large central node
-  // surrounded by smaller satellite bubbles, connected with thin lines and dots.
-  const center = { cx: 200, cy: 200, r: 78 };
-  const satellites = [
-    { cx: 70,  cy: 110, r: 52, label: outcomes[0] },
-    { cx: 330, cy: 100, r: 50, label: outcomes[1] },
-    { cx: 320, cy: 310, r: 54, label: outcomes[2] },
-    { cx: 75,  cy: 305, r: 52, label: outcomes[3] },
+function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
+  const center = { cx: 220, cy: 220, r: 92 };
+  const nodes = [
+    { cx: 60,  cy: 80,  rx: 96, ry: 34, label: outcomes[0], anchor: { x: 156, y: 100 } },
+    { cx: 280, cy: 60,  rx: 100, ry: 34, label: outcomes[1], anchor: { x: 296, y: 96 } },
+    { cx: 290, cy: 340, rx: 100, ry: 34, label: outcomes[2], anchor: { x: 296, y: 348 } },
+    { cx: 50,  cy: 350, rx: 96, ry: 34, label: outcomes[3], anchor: { x: 156, y: 358 } },
   ];
 
-  const strokeCol = `color-mix(in oklab, ${pop} 55%, white)`;
-  const dotCol = `color-mix(in oklab, ${pop} 75%, black)`;
+  const stroke = `color-mix(in oklab, ${pop} 45%, white)`;
+  const glow = `color-mix(in oklab, ${pop} 60%, white)`;
+  const ink = `color-mix(in oklab, ${pop} 82%, black)`;
 
   return (
-    <div
-      className="relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 p-4 backdrop-blur-sm sm:p-6"
-      style={{
-        background: `radial-gradient(ellipse at center, color-mix(in oklab, ${pop} 10%, white) 0%, color-mix(in oklab, ${pop} 3%, white) 60%, white 100%)`,
-      }}
-    >
-      <div className="relative aspect-square w-full max-w-[480px]">
-        <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <defs>
-            <radialGradient id="centerGrad" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 32%, white)`} />
-              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 14%, white)`} />
-            </radialGradient>
-            <radialGradient id="satGrad" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} />
-              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 8%, white)`} />
-            </radialGradient>
-            <filter id="bubbleShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
-              <feOffset dx="0" dy="2" result="off" />
-              <feComponentTransfer><feFuncA type="linear" slope="0.18" /></feComponentTransfer>
-              <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
+    <div className="group/diagram relative flex min-h-[460px] items-center justify-center overflow-hidden p-2 sm:p-4">
+      {/* Atmospheric arcs */}
+      <svg viewBox="0 0 440 440" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <radialGradient id="heCenter" cx="50%" cy="42%" r="62%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 38%, white)`} />
+            <stop offset="55%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} />
+            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 6%, white)`} />
+          </radialGradient>
+          <radialGradient id="heHalo" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 28%, white)`} stopOpacity="0.7" />
+            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 0%, white)`} stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="heNode" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="white" stopOpacity="0.9" />
+            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 10%, white)`} stopOpacity="0.85" />
+          </linearGradient>
+          <filter id="heSoft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+            <feOffset dx="0" dy="3" result="o" />
+            <feComponentTransfer><feFuncA type="linear" slope="0.16" /></feComponentTransfer>
+            <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
 
-          {satellites.map((s, i) => {
-            const dx = center.cx - s.cx;
-            const dy = center.cy - s.cy;
-            const len = Math.hypot(dx, dy);
-            const ux = dx / len;
-            const uy = dy / len;
-            const x1 = s.cx + ux * s.r;
-            const y1 = s.cy + uy * s.r;
-            const x2 = center.cx - ux * center.r;
-            const y2 = center.cy - uy * center.r;
-            return (
-              <g key={`l-${i}`}>
-                <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={strokeCol} strokeWidth="1.2" />
-                <circle cx={x1} cy={y1} r="3.5" fill={dotCol} />
-              </g>
-            );
-          })}
+        {/* Faint orbital arcs */}
+        <circle cx="220" cy="220" r="170" fill="none" stroke={stroke} strokeOpacity="0.18" strokeDasharray="1 6" />
+        <circle cx="220" cy="220" r="140" fill="none" stroke={stroke} strokeOpacity="0.22" />
+        <circle cx="220" cy="220" r="200" fill="url(#heHalo)" />
 
-          {satellites.map((s, i) => (
-            <circle
-              key={`s-${i}`}
-              cx={s.cx} cy={s.cy} r={s.r}
-              fill="url(#satGrad)"
-              stroke={`color-mix(in oklab, ${pop} 35%, white)`}
+        {/* Curved connector paths from each node anchor to center edge */}
+        {nodes.map((n, i) => {
+          const dx = center.cx - n.anchor.x;
+          const dy = center.cy - n.anchor.y;
+          const len = Math.hypot(dx, dy);
+          const ux = dx / len;
+          const uy = dy / len;
+          const ex = center.cx - ux * center.r;
+          const ey = center.cy - uy * center.r;
+          const mx = (n.anchor.x + ex) / 2 + uy * 18;
+          const my = (n.anchor.y + ey) / 2 - ux * 18;
+          return (
+            <g key={`p-${i}`}>
+              <path
+                d={`M ${n.anchor.x} ${n.anchor.y} Q ${mx} ${my} ${ex} ${ey}`}
+                fill="none"
+                stroke={stroke}
+                strokeWidth="1"
+                strokeDasharray="2 4"
+                className="transition-all duration-700 group-hover/diagram:[stroke-opacity:1]"
+                strokeOpacity="0.7"
+              />
+              <circle cx={ex} cy={ey} r="2.5" fill={glow} />
+              <circle cx={n.anchor.x} cy={n.anchor.y} r="2.5" fill={glow} />
+            </g>
+          );
+        })}
+
+        {/* Center organic core */}
+        <circle
+          cx={center.cx}
+          cy={center.cy}
+          r={center.r + 14}
+          fill="url(#heHalo)"
+          className="transition-opacity duration-700 group-hover/diagram:opacity-100"
+          opacity="0.8"
+        />
+        <circle
+          cx={center.cx}
+          cy={center.cy}
+          r={center.r}
+          fill="url(#heCenter)"
+          stroke={`color-mix(in oklab, ${pop} 35%, white)`}
+          strokeWidth="1"
+          filter="url(#heSoft)"
+        />
+
+        {/* Outcome capsule shapes */}
+        {nodes.map((n, i) => (
+          <g key={`n-${i}`} className="transition-transform duration-500 [transform-box:fill-box] [transform-origin:center] group-hover/diagram:-translate-y-[3px]">
+            <rect
+              x={n.cx}
+              y={n.cy}
+              width={n.rx * 2}
+              height={n.ry * 2}
+              rx={n.ry}
+              ry={n.ry}
+              fill="url(#heNode)"
+              stroke={`color-mix(in oklab, ${pop} 22%, white)`}
               strokeWidth="1"
-              filter="url(#bubbleShadow)"
+              filter="url(#heSoft)"
             />
-          ))}
-
-          <circle
-            cx={center.cx} cy={center.cy} r={center.r}
-            fill="url(#centerGrad)"
-            stroke={`color-mix(in oklab, ${pop} 45%, white)`}
-            strokeWidth="1.2"
-            filter="url(#bubbleShadow)"
-          />
-        </svg>
-
-        <div
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center"
-          style={{ left: `${(center.cx / 400) * 100}%`, top: `${(center.cy / 400) * 100}%` }}
-        >
-          <div
-            className="text-[10px] font-semibold uppercase tracking-[0.22em]"
-            style={{ color: `color-mix(in oklab, ${pop} 70%, black)` }}
-          >
-            Human
-          </div>
-          <div
-            className="text-sm font-semibold tracking-tight sm:text-base"
-            style={{ color: `color-mix(in oklab, ${pop} 85%, black)` }}
-          >
-            Judgement
-          </div>
-        </div>
-
-        {satellites.map((s, i) => (
-          <div
-            key={`lbl-${i}`}
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2 px-2 text-center"
-            style={{
-              left: `${(s.cx / 400) * 100}%`,
-              top: `${(s.cy / 400) * 100}%`,
-              width: `${((s.r * 2) / 400) * 100}%`,
-            }}
-          >
-            <p
-              className="text-[10.5px] font-medium leading-tight sm:text-[11.5px]"
-              style={{ color: `color-mix(in oklab, ${pop} 80%, black)` }}
-            >
-              {s.label}
-            </p>
-          </div>
+          </g>
         ))}
+      </svg>
+
+      {/* Center label */}
+      <div
+        className="absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center"
+        style={{ left: `${(center.cx / 440) * 100}%`, top: `${(center.cy / 440) * 100}%` }}
+      >
+        <div
+          className="text-[10px] font-semibold uppercase tracking-[0.28em]"
+          style={{ color: `color-mix(in oklab, ${pop} 65%, black)` }}
+        >
+          Human
+        </div>
+        <div
+          className="mt-1 text-base font-semibold tracking-tight sm:text-lg"
+          style={{ color: ink }}
+        >
+          Judgement
+        </div>
       </div>
+
+      {/* Outcome labels positioned over capsules */}
+      {nodes.map((n, i) => (
+        <div
+          key={`l-${i}`}
+          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 px-3 text-center"
+          style={{
+            left: `${((n.cx + n.rx) / 440) * 100}%`,
+            top: `${((n.cy + n.ry) / 440) * 100}%`,
+            width: `${((n.rx * 2) / 440) * 100}%`,
+          }}
+        >
+          <p
+            className="text-[11px] font-medium leading-tight tracking-tight sm:text-[12px]"
+            style={{ color: ink }}
+          >
+            {n.label}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }
+
 
 type Card = {
   index: string;
