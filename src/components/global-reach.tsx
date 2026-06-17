@@ -132,89 +132,82 @@ function buildGlobeDots() {
 
 const DOTS = buildGlobeDots();
 
+/**
+ * Dot-grid "reach map" — abstract clusters of dots (like continents) with
+ * glowing accent nodes pulsing softly. Light, on-brand version.
+ */
+const GRID_BLOCKS: { x: number; y: number; cols: number; rows: number }[] = [
+  { x: 40,  y: 40,  cols: 14, rows: 10 },
+  { x: 235, y: 20,  cols: 16, rows: 12 },
+  { x: 60,  y: 175, cols: 12, rows: 9 },
+  { x: 215, y: 195, cols: 11, rows: 8 },
+  { x: 365, y: 215, cols: 10, rows: 9 },
+];
+
+const STEP = 11;
+const DOT_R = 1.6;
+
+const GLOW_NODES: { x: number; y: number; delay: number }[] = [
+  { x: 150, y: 130, delay: 0    },
+  { x: 235, y: 95,  delay: 0.6  },
+  { x: 195, y: 175, delay: 1.2  },
+  { x: 285, y: 150, delay: 0.3  },
+  { x: 360, y: 130, delay: 1.5  },
+  { x: 115, y: 215, delay: 0.9  },
+  { x: 175, y: 245, delay: 1.8  },
+  { x: 250, y: 235, delay: 0.4  },
+  { x: 320, y: 220, delay: 1.1  },
+  { x: 405, y: 195, delay: 0.7  },
+  { x: 145, y: 285, delay: 1.4  },
+  { x: 225, y: 295, delay: 0.2  },
+  { x: 305, y: 275, delay: 1.7  },
+  { x: 395, y: 260, delay: 1.0  },
+];
+
 function Globe() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[400px]">
-      {/* Soft radial glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-[8%] rounded-full"
-        style={{
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, var(--pop-mint) 14%, transparent), transparent 70%)",
-          filter: "blur(8px)",
-        }}
-      />
+    <div className="relative mx-auto w-full max-w-[480px]">
+      <svg viewBox="0 0 500 360" className="h-auto w-full" aria-hidden>
+        <defs>
+          <radialGradient id="reach-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"  stopColor="var(--pop-mint)" stopOpacity="0.9" />
+            <stop offset="40%" stopColor="var(--pop-mint)" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="var(--pop-mint)" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-      {/* Rotating layer */}
-      <div
-        className="absolute inset-0"
-        style={{ animation: "globe-spin 42s linear infinite" }}
-      >
-        <svg
-          viewBox="0 0 500 500"
-          className="h-full w-full"
-          aria-hidden
-        >
-          <defs>
-            <radialGradient id="globe-shade" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.6)" />
-              <stop offset="70%" stopColor="rgba(255,255,255,0)" />
-            </radialGradient>
-          </defs>
+        <g fill="color-mix(in oklab, var(--ink) 18%, transparent)">
+          {GRID_BLOCKS.flatMap((b, bi) =>
+            Array.from({ length: b.rows }).flatMap((_, r) =>
+              Array.from({ length: b.cols }).map((_, c) => (
+                <circle
+                  key={`${bi}-${r}-${c}`}
+                  cx={b.x + c * STEP}
+                  cy={b.y + r * STEP}
+                  r={DOT_R}
+                />
+              ))
+            )
+          )}
+        </g>
 
-          {/* Subtle orbit ellipses (longitude/latitude) */}
-          <g
-            fill="none"
-            stroke="color-mix(in oklab, var(--pop-mint) 28%, transparent)"
-            strokeWidth="0.7"
-            opacity="0.55"
-          >
-            <ellipse cx="250" cy="250" rx="220" ry="220" />
-            <ellipse cx="250" cy="250" rx="220" ry="78" />
-            <ellipse cx="250" cy="250" rx="220" ry="150" />
-            <ellipse
-              cx="250"
-              cy="250"
-              rx="78"
-              ry="220"
-              transform="rotate(15 250 250)"
-            />
-            <ellipse
-              cx="250"
-              cy="250"
-              rx="150"
-              ry="220"
-              transform="rotate(-12 250 250)"
-            />
-          </g>
-
-          {/* Sphere highlight */}
-          <circle cx="250" cy="250" r="220" fill="url(#globe-shade)" />
-
-          {/* Dots */}
-          <g>
-            {DOTS.map((d, i) => (
-              <circle
-                key={i}
-                cx={d.x}
-                cy={d.y}
-                r={d.r}
-                fill={d.accent ? "#94A3D4" : "#3DBA98"}
-                opacity={d.o}
-              />
-            ))}
-          </g>
-        </svg>
-      </div>
+        <g>
+          {GLOW_NODES.map((n, i) => (
+            <g key={i} style={{ animation: `reach-pulse 3.2s ease-in-out ${n.delay}s infinite`, transformOrigin: `${n.x}px ${n.y}px` }}>
+              <circle cx={n.x} cy={n.y} r="14" fill="url(#reach-glow)" />
+              <circle cx={n.x} cy={n.y} r="2.6" fill="var(--pop-mint)" />
+            </g>
+          ))}
+        </g>
+      </svg>
 
       <style>{`
-        @keyframes globe-spin {
-          from { transform: rotate(0deg); }
-          to   { transform: rotate(360deg); }
+        @keyframes reach-pulse {
+          0%, 100% { opacity: 0.55; transform: scale(0.9); }
+          50%      { opacity: 1;    transform: scale(1.1); }
         }
         @media (prefers-reduced-motion: reduce) {
-          [style*="globe-spin"] { animation: none !important; }
+          [style*="reach-pulse"] { animation: none !important; }
         }
       `}</style>
     </div>
