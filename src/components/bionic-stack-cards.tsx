@@ -217,7 +217,7 @@ export function BionicStackCards() {
                       className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl"
                       style={{ background: `radial-gradient(circle, color-mix(in oklab, ${card.pop} 22%, white) 0%, transparent 70%)` }}
                     />
-                    <div className="relative grid flex-1 gap-8 p-8 sm:p-10 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] lg:gap-10 lg:p-14">
+                    <div className="relative grid flex-1 gap-6 p-6 sm:p-7 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] lg:gap-7 lg:p-10">
                       {/* Left — editorial content */}
                       <div className="flex flex-col">
                         <div
@@ -287,7 +287,7 @@ export function BionicStackCards() {
                   </article>
                 ) : (
                   <article
-                    className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[500px] lg:min-h-[540px]"
+                    className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[375px] lg:min-h-[405px]"
                     style={{
                       background: `linear-gradient(160deg, color-mix(in oklab, ${card.aura} 28%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)`,
                     }}
