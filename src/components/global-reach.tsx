@@ -134,7 +134,7 @@ const DOTS = buildGlobeDots();
 
 function Globe() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[520px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[400px]">
       {/* Soft radial glow */}
       <div
         aria-hidden
