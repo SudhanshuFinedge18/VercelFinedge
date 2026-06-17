@@ -173,13 +173,13 @@ function AiIntelligenceLoop({ outcomes, pop }: { outcomes: string[]; pop: string
   const nodeBg = `color-mix(in oklab, ${pop} 9%, white)`;
   const nodeBorder = `color-mix(in oklab, ${pop} 36%, white)`;
 
-  // Nodes pulled closer in (radius 138) so they integrate visually with the core
-  const R = 138;
+  // Node radius — reduced slightly to give side outcome boxes breathing room
+  const R = 115;
   const nodes = [
     { x: 200, y: 200 - R, place: "top-[3%] left-1/2 -translate-x-1/2", align: "items-center text-center" },
-    { x: 200 + R, y: 200, place: "right-[1%] top-1/2 -translate-y-1/2", align: "items-start text-left" },
+    { x: 200 + R, y: 200, place: "right-[2%] top-1/2 -translate-y-1/2", align: "items-start text-left" },
     { x: 200, y: 200 + R, place: "bottom-[3%] left-1/2 -translate-x-1/2", align: "items-center text-center" },
-    { x: 200 - R, y: 200, place: "left-[1%] top-1/2 -translate-y-1/2", align: "items-end text-right" },
+    { x: 200 - R, y: 200, place: "left-[2%] top-1/2 -translate-y-1/2", align: "items-end text-right" },
   ];
 
   return (
@@ -348,16 +348,16 @@ function AiIntelligenceLoop({ outcomes, pop }: { outcomes: string[]; pop: string
 
       {/* Outcome nodes — integrated chips anchored to the loop */}
       {outcomes.slice(0, 4).map((text, i) => (
-        <div key={i} className={`absolute ${nodes[i].place} flex ${nodes[i].align} w-[124px] sm:w-[134px] z-10`}>
+        <div key={i} className={`absolute ${nodes[i].place} flex ${nodes[i].align} w-[140px] sm:w-[152px] z-10`}>
           <div
-            className="rounded-xl border px-2.5 py-1.5 backdrop-blur-sm"
+            className="rounded-xl border px-3 py-2 backdrop-blur-sm"
             style={{
               background: `color-mix(in oklab, ${nodeBg} 94%, transparent)`,
               borderColor: nodeBorder,
               boxShadow: `0 8px 20px -10px color-mix(in oklab, ${pop} 45%, transparent)`,
             }}
           >
-            <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+            <p className="text-[11px] font-semibold leading-snug sm:text-[12px]" style={{ color: textColor }}>
               {text}
             </p>
           </div>
