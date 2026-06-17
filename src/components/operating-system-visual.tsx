@@ -212,10 +212,10 @@ export function OperatingSystemVisual() {
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl lg:text-[2rem]">
-            <span style={{ color: GREEN }}>OPERATING SYSTEM VISUAL</span>
+            The 5 Ps Behind The FinEdge Model
           </h2>
           <p className="mt-2 text-sm text-black/80 sm:text-base">
-            Five pillars working together as one integrated system.
+            Great investing rarely happens by accident. It happens when the right practices work together over long periods of time. Our 5ps investing framework keeps every investment plan goal-led, personalised, process-driven, and aligned to your best interest.
           </p>
         </div>
 
