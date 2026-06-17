@@ -87,9 +87,9 @@ function SuccessStoriesPage() {
           ))}
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-16 sm:pt-20 pb-20 sm:pb-28">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-6 sm:pt-8 pb-10 sm:pb-12">
           {/* Collage canvas — images hang from the top, text sits centred below */}
-          <div className="relative w-full h-[360px] sm:h-[400px] lg:h-[440px]">
+          <div className="relative w-full h-[200px] sm:h-[240px] lg:h-[280px]">
             {TILES.map((t, i) => {
               const widthPct = 100 / COLS;
               const leftPct = (t.col + 0.5) * widthPct;
@@ -120,7 +120,7 @@ function SuccessStoriesPage() {
             })}
 
             {/* soft fade so the cards dissolve into the headline */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           {/* Hero text — centred below the collage */}
