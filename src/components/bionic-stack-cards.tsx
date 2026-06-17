@@ -1,156 +1,207 @@
 import { Check } from "lucide-react";
 
 function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
-  const center = { cx: 220, cy: 220, r: 92 };
-  const nodes = [
-    { cx: 60,  cy: 80,  rx: 96, ry: 34, label: outcomes[0], anchor: { x: 156, y: 100 } },
-    { cx: 280, cy: 60,  rx: 100, ry: 34, label: outcomes[1], anchor: { x: 296, y: 96 } },
-    { cx: 290, cy: 340, rx: 100, ry: 34, label: outcomes[2], anchor: { x: 296, y: 348 } },
-    { cx: 50,  cy: 350, rx: 96, ry: 34, label: outcomes[3], anchor: { x: 156, y: 358 } },
+  // Annotation points positioned around an abstract "judgement lens" in the
+  // centre-right of the canvas. Each annotation = leader line + dot + label.
+  // Coordinates use a 600x460 viewBox so the lens sits slightly right of centre.
+  const lensCx = 360;
+  const lensCy = 230;
+  const lensRx = 170;
+  const lensRy = 150;
+
+  const annotations = [
+    // Top-left  -> upper-left of lens
+    {
+      label: outcomes[0], // More informed decision-making
+      anchor: { x: 250, y: 110 },
+      leaderTo: { x: 305, y: 145 },
+      align: "right" as const,
+      pos: { left: "6%", top: "14%", width: "38%" },
+    },
+    // Top-right -> upper-right of lens
+    {
+      label: outcomes[1], // Greater confidence during market volatility
+      anchor: { x: 470, y: 100 },
+      leaderTo: { x: 430, y: 140 },
+      align: "left" as const,
+      pos: { left: "62%", top: "10%", width: "36%" },
+    },
+    // Bottom-right -> lower-right of lens
+    {
+      label: outcomes[2], // Long-term relationship continuity
+      anchor: { x: 480, y: 360 },
+      leaderTo: { x: 432, y: 320 },
+      align: "left" as const,
+      pos: { left: "62%", top: "76%", width: "36%" },
+    },
+    // Bottom-left -> lower-left of lens
+    {
+      label: outcomes[3], // Ongoing behavioural guidance
+      anchor: { x: 245, y: 360 },
+      leaderTo: { x: 300, y: 320 },
+      align: "right" as const,
+      pos: { left: "4%", top: "78%", width: "38%" },
+    },
   ];
 
   const stroke = `color-mix(in oklab, ${pop} 45%, white)`;
-  const glow = `color-mix(in oklab, ${pop} 60%, white)`;
-  const ink = `color-mix(in oklab, ${pop} 82%, black)`;
+  const fine = `color-mix(in oklab, ${pop} 28%, white)`;
+  const ink = `color-mix(in oklab, ${pop} 80%, black)`;
+  const muted = `color-mix(in oklab, ${pop} 50%, black)`;
 
   return (
-    <div className="group/diagram relative flex min-h-[460px] items-center justify-center overflow-hidden p-2 sm:p-4">
-      {/* Atmospheric arcs */}
-      <svg viewBox="0 0 440 440" className="absolute inset-0 h-full w-full" aria-hidden="true">
+    <div className="group/lens relative flex min-h-[460px] items-center justify-center overflow-hidden">
+      <svg viewBox="0 0 600 460" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
-          <radialGradient id="heCenter" cx="50%" cy="42%" r="62%">
-            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 38%, white)`} />
-            <stop offset="55%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} />
-            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 6%, white)`} />
+          <radialGradient id="lensFill" cx="45%" cy="40%" r="70%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 30%, white)`} stopOpacity="0.85" />
+            <stop offset="55%" stopColor={`color-mix(in oklab, ${pop} 12%, white)`} stopOpacity="0.55" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id="heHalo" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 28%, white)`} stopOpacity="0.7" />
-            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 0%, white)`} stopOpacity="0" />
+          <radialGradient id="lensHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} stopOpacity="0.55" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="heNode" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="white" stopOpacity="0.9" />
-            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 10%, white)`} stopOpacity="0.85" />
+          <linearGradient id="lensRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 50%, white)`} stopOpacity="0.7" />
+            <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 20%, white)`} stopOpacity="0.1" />
           </linearGradient>
-          <filter id="heSoft" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
-            <feOffset dx="0" dy="3" result="o" />
-            <feComponentTransfer><feFuncA type="linear" slope="0.16" /></feComponentTransfer>
-            <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+          <pattern id="lensGrid" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M 14 0 L 0 0 0 14" fill="none" stroke={fine} strokeOpacity="0.18" strokeWidth="0.5" />
+          </pattern>
+          <clipPath id="lensClip">
+            <ellipse cx={lensCx} cy={lensCy} rx={lensRx} ry={lensRy} />
+          </clipPath>
+          <filter id="lensBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="0.4" />
           </filter>
         </defs>
 
-        {/* Faint orbital arcs */}
-        <circle cx="220" cy="220" r="170" fill="none" stroke={stroke} strokeOpacity="0.18" strokeDasharray="1 6" />
-        <circle cx="220" cy="220" r="140" fill="none" stroke={stroke} strokeOpacity="0.22" />
-        <circle cx="220" cy="220" r="200" fill="url(#heHalo)" />
+        {/* Outer atmospheric halo */}
+        <circle cx={lensCx} cy={lensCy} r="240" fill="url(#lensHalo)" />
 
-        {/* Curved connector paths from each node anchor to center edge */}
-        {nodes.map((n, i) => {
-          const dx = center.cx - n.anchor.x;
-          const dy = center.cy - n.anchor.y;
-          const len = Math.hypot(dx, dy);
-          const ux = dx / len;
-          const uy = dy / len;
-          const ex = center.cx - ux * center.r;
-          const ey = center.cy - uy * center.r;
-          const mx = (n.anchor.x + ex) / 2 + uy * 18;
-          const my = (n.anchor.y + ey) / 2 - ux * 18;
-          return (
-            <g key={`p-${i}`}>
-              <path
-                d={`M ${n.anchor.x} ${n.anchor.y} Q ${mx} ${my} ${ex} ${ey}`}
-                fill="none"
-                stroke={stroke}
-                strokeWidth="1"
-                strokeDasharray="2 4"
-                className="transition-all duration-700 group-hover/diagram:[stroke-opacity:1]"
-                strokeOpacity="0.7"
-              />
-              <circle cx={ex} cy={ey} r="2.5" fill={glow} />
-              <circle cx={n.anchor.x} cy={n.anchor.y} r="2.5" fill={glow} />
-            </g>
-          );
-        })}
+        {/* Faint grid texture, clipped to lens */}
+        <g clipPath="url(#lensClip)" opacity="0.7">
+          <rect x={lensCx - lensRx} y={lensCy - lensRy} width={lensRx * 2} height={lensRy * 2} fill="url(#lensGrid)" />
+        </g>
 
-        {/* Center organic core */}
-        <circle
-          cx={center.cx}
-          cy={center.cy}
-          r={center.r + 14}
-          fill="url(#heHalo)"
-          className="transition-opacity duration-700 group-hover/diagram:opacity-100"
-          opacity="0.8"
-        />
-        <circle
-          cx={center.cx}
-          cy={center.cy}
-          r={center.r}
-          fill="url(#heCenter)"
-          stroke={`color-mix(in oklab, ${pop} 35%, white)`}
-          strokeWidth="1"
-          filter="url(#heSoft)"
-        />
+        {/* Lens fill */}
+        <ellipse cx={lensCx} cy={lensCy} rx={lensRx} ry={lensRy} fill="url(#lensFill)" />
 
-        {/* Outcome capsule shapes */}
-        {nodes.map((n, i) => (
-          <g key={`n-${i}`} className="transition-transform duration-500 [transform-box:fill-box] [transform-origin:center] group-hover/diagram:-translate-y-[3px]">
-            <rect
-              x={n.cx}
-              y={n.cy}
-              width={n.rx * 2}
-              height={n.ry * 2}
-              rx={n.ry}
-              ry={n.ry}
-              fill="url(#heNode)"
-              stroke={`color-mix(in oklab, ${pop} 22%, white)`}
-              strokeWidth="1"
-              filter="url(#heSoft)"
+        {/* Contour rings inside lens */}
+        <g clipPath="url(#lensClip)" opacity="0.85">
+          {[0.85, 0.7, 0.55, 0.4, 0.25].map((s, i) => (
+            <ellipse
+              key={`ring-${i}`}
+              cx={lensCx}
+              cy={lensCy}
+              rx={lensRx * s}
+              ry={lensRy * s}
+              fill="none"
+              stroke={fine}
+              strokeOpacity={0.35 - i * 0.04}
+              strokeWidth="0.6"
             />
+          ))}
+        </g>
+
+        {/* Signal arcs flowing through the lens */}
+        <g opacity="0.55" filter="url(#lensBlur)">
+          <path
+            d={`M ${lensCx - lensRx - 30} ${lensCy - 40} Q ${lensCx} ${lensCy - 110} ${lensCx + lensRx + 30} ${lensCy - 10}`}
+            fill="none"
+            stroke={stroke}
+            strokeWidth="0.8"
+            strokeDasharray="2 5"
+          />
+          <path
+            d={`M ${lensCx - lensRx - 20} ${lensCy + 60} Q ${lensCx + 10} ${lensCy + 130} ${lensCx + lensRx + 20} ${lensCy + 30}`}
+            fill="none"
+            stroke={stroke}
+            strokeWidth="0.8"
+            strokeDasharray="2 5"
+          />
+          <path
+            d={`M ${lensCx - lensRx - 40} ${lensCy + 20} Q ${lensCx} ${lensCy} ${lensCx + lensRx + 40} ${lensCy - 30}`}
+            fill="none"
+            stroke={stroke}
+            strokeWidth="0.6"
+          />
+        </g>
+
+        {/* Lens rim — two stacked translucent ellipses */}
+        <ellipse cx={lensCx} cy={lensCy} rx={lensRx} ry={lensRy} fill="none" stroke="url(#lensRim)" strokeWidth="1" />
+        <ellipse cx={lensCx} cy={lensCy} rx={lensRx - 18} ry={lensRy - 16} fill="none" stroke={fine} strokeOpacity="0.4" strokeWidth="0.6" />
+
+        {/* Glow points along the lens rim */}
+        {[
+          { x: lensCx + lensRx - 8, y: lensCy - 14 },
+          { x: lensCx - lensRx + 14, y: lensCy + 10 },
+          { x: lensCx - 30, y: lensCy - lensRy + 6 },
+          { x: lensCx + 40, y: lensCy + lensRy - 8 },
+        ].map((p, i) => (
+          <g key={`gp-${i}`}>
+            <circle cx={p.x} cy={p.y} r="6" fill={stroke} opacity="0.18" />
+            <circle cx={p.x} cy={p.y} r="2" fill={`color-mix(in oklab, ${pop} 70%, white)`} />
+          </g>
+        ))}
+
+        {/* Leader lines + anchor dots for annotations */}
+        {annotations.map((a, i) => (
+          <g key={`an-${i}`} className="transition-opacity duration-700">
+            <line
+              x1={a.anchor.x}
+              y1={a.anchor.y}
+              x2={a.leaderTo.x}
+              y2={a.leaderTo.y}
+              stroke={muted}
+              strokeOpacity="0.55"
+              strokeWidth="0.6"
+            />
+            <circle cx={a.leaderTo.x} cy={a.leaderTo.y} r="2" fill={`color-mix(in oklab, ${pop} 70%, white)`} />
+            <circle cx={a.anchor.x} cy={a.anchor.y} r="1.6" fill={muted} opacity="0.7" />
           </g>
         ))}
       </svg>
 
-      {/* Center label */}
+      {/* Central understated label */}
       <div
         className="absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center"
-        style={{ left: `${(center.cx / 440) * 100}%`, top: `${(center.cy / 440) * 100}%` }}
+        style={{ left: `${(lensCx / 600) * 100}%`, top: `${(lensCy / 460) * 100}%` }}
       >
         <div
-          className="text-[10px] font-semibold uppercase tracking-[0.28em]"
-          style={{ color: `color-mix(in oklab, ${pop} 65%, black)` }}
-        >
-          Human
-        </div>
-        <div
-          className="mt-1 text-base font-semibold tracking-tight sm:text-lg"
+          className="text-[10px] font-semibold uppercase tracking-[0.32em]"
           style={{ color: ink }}
         >
-          Judgement
+          Human Judgement
+        </div>
+        <div
+          className="mt-1.5 text-[10.5px] tracking-[0.15em]"
+          style={{ color: muted }}
+        >
+          Context · Perspective · Discipline
         </div>
       </div>
 
-      {/* Outcome labels positioned over capsules */}
-      {nodes.map((n, i) => (
+      {/* Outcome annotations as small editorial labels */}
+      {annotations.map((a, i) => (
         <div
-          key={`l-${i}`}
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 px-3 text-center"
-          style={{
-            left: `${((n.cx + n.rx) / 440) * 100}%`,
-            top: `${((n.cy + n.ry) / 440) * 100}%`,
-            width: `${((n.rx * 2) / 440) * 100}%`,
-          }}
+          key={`lbl-${i}`}
+          className="absolute z-10"
+          style={{ left: a.pos.left, top: a.pos.top, width: a.pos.width }}
         >
           <p
-            className="text-[11px] font-medium leading-tight tracking-tight sm:text-[12px]"
+            className={`text-[10.5px] font-medium uppercase tracking-[0.14em] leading-snug sm:text-[11px] ${a.align === "right" ? "text-right" : "text-left"}`}
             style={{ color: ink }}
           >
-            {n.label}
+            {a.label}
           </p>
         </div>
       ))}
     </div>
   );
 }
+
 
 
 type Card = {
