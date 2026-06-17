@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { FivePsFramework } from "@/components/five-ps-framework";
+
 import { GlobalReachSection } from "@/components/global-reach";
 import { BusinessModelMattersSection } from "@/components/business-model-matters";
 import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
@@ -534,8 +534,6 @@ function WhyFinEdgePage() {
         <div id="outcomes" />
         <InvestorOutcomesBanner />
 
-        <div id="finedge-model" />
-        <FivePsFramework />
 
         <div id="bionic-model" />
         <BionicStackCards />
