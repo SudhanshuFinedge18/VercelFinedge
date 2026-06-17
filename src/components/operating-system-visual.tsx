@@ -356,14 +356,14 @@ function PillarNode({
     };
   } else if (isLeft) {
     textStyle = {
-      right: `calc(${100 - leftPct}% + ${iconR + 28}px)`,
+      right: `calc(${100 - leftPct}% + ${iconR + 12}px)`,
       top: `calc(${topPct}% - 12px)`,
       textAlign: "right",
       width: 200,
     };
   } else {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 28}px)`,
+      left: `calc(${leftPct}% + ${iconR + 12}px)`,
       top: `calc(${topPct}% - 12px)`,
       textAlign: "left",
       width: 200,
