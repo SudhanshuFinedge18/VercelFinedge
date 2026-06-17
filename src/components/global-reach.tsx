@@ -214,27 +214,29 @@ function StatCard({
         animation: `gr-card-in 700ms ${delay}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
     >
-      {/* Accent block behind */}
+      {/* Soft accent block behind */}
       <div
         aria-hidden
-        className="absolute -right-2 top-2 h-full w-full rounded-lg"
-        style={{ background: "color-mix(in oklab, var(--pop-mint) 70%, #2563eb 30%)" }}
+        className="absolute -right-1.5 top-1.5 h-full w-full rounded-lg"
+        style={{ background: "color-mix(in oklab, var(--aura-mint) 55%, transparent)" }}
       />
       <div
-        className="relative flex h-full flex-col justify-between rounded-lg p-5 sm:p-6"
+        className="relative flex h-full flex-col justify-between rounded-lg border border-black/[0.06] bg-white/90 p-5 backdrop-blur-sm sm:p-6"
         style={{
-          background: "linear-gradient(160deg, #0b1f3a 0%, #0a1730 100%)",
-          boxShadow: "0 18px 40px -22px rgba(10,23,48,0.55)",
+          boxShadow: "0 10px 32px -14px rgba(10,30,25,0.10)",
         }}
       >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/65">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
           {stat.eyebrow}
         </span>
         <div className="mt-6 sm:mt-8">
-          <div className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <div
+            className="text-3xl font-semibold tracking-tight sm:text-4xl"
+            style={{ color: "var(--pop-mint)" }}
+          >
             {stat.value}
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-white/65 sm:text-[13px]">
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
             {stat.label}
           </p>
         </div>
