@@ -625,10 +625,9 @@ type StatItem = {
 };
 
 const HERO_STATS: StatItem[] = [
-  { target: 45000, suffix: " Cr+", format: "comma", label: "Goals Under Management" },
-  { target: 20000, suffix: "+", format: "comma", label: "Investors" },
-  { target: 1800, suffix: "+", format: "comma", label: "Cities & 90+ Countries" },
-  { target: 1900, suffix: "+", format: "comma", label: "Google Reviews" },
+  { target: 45000, prefix: "₹", suffix: "+", format: "comma", label: "Goals Under Management" },
+  { target: 8200, suffix: "+", format: "comma", label: "Retirement Plans" },
+  { target: 10200, suffix: "+", format: "comma", label: "Child Education Plans" },
 ];
 
 function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
