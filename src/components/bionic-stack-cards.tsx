@@ -104,9 +104,28 @@ export function BionicStackCards() {
                       <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
                         {card.title}
                       </h3>
-                      <p className="mt-5 text-[15px] leading-relaxed text-foreground/75 sm:text-base">
-                        {card.body}
-                      </p>
+                      {card.index === "01" ? (
+                        <div className="mt-5 flex flex-col gap-4">
+                          <p className="text-[15px] font-medium leading-relaxed text-foreground/85 sm:text-base">
+                            Markets are complex. Life is unpredictable.
+                          </p>
+                          <p className="text-[15px] leading-relaxed text-foreground/70 sm:text-base">
+                            Important financial decisions require judgement, perspective, and context.
+                          </p>
+                          <p className="rounded-xl border-l-[3px] pl-4 text-[15px] font-medium leading-relaxed text-foreground/90 sm:text-base"
+                            style={{
+                              borderColor: `color-mix(in oklab, ${card.pop} 60%, black)`,
+                              background: `color-mix(in oklab, ${card.pop} 10%, white)`,
+                            }}
+                          >
+                            Our dedicated investment managers are focused not on transactions, but on co-owning your goals over the long term.
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="mt-5 text-[15px] leading-relaxed text-foreground/75 sm:text-base">
+                          {card.body}
+                        </p>
+                      )}
                     </div>
 
                     {/* Right */}
