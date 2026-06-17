@@ -360,15 +360,6 @@ function WhyFinEdgeHero() {
         className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${fold1Bg.url})` }}
       />
-      {/* Very light wash to keep text crisp while letting the pattern show */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.18) 100%)",
-        }}
-      />
       <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center px-5 pt-8 pb-4 text-center sm:px-8 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
         <h1
           className="max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
