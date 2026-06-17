@@ -348,16 +348,16 @@ function AiIntelligenceLoop({ outcomes, pop }: { outcomes: string[]; pop: string
 
       {/* Outcome nodes — integrated chips anchored to the loop */}
       {outcomes.slice(0, 4).map((text, i) => (
-        <div key={i} className={`absolute ${nodes[i].place} flex ${nodes[i].align} w-[124px] sm:w-[134px] z-10`}>
+        <div key={i} className={`absolute ${nodes[i].place} flex ${nodes[i].align} w-[140px] sm:w-[152px] z-10`}>
           <div
-            className="rounded-xl border px-2.5 py-1.5 backdrop-blur-sm"
+            className="rounded-xl border px-3 py-2 backdrop-blur-sm"
             style={{
               background: `color-mix(in oklab, ${nodeBg} 94%, transparent)`,
               borderColor: nodeBorder,
               boxShadow: `0 8px 20px -10px color-mix(in oklab, ${pop} 45%, transparent)`,
             }}
           >
-            <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+            <p className="text-[11px] font-semibold leading-snug sm:text-[12px]" style={{ color: textColor }}>
               {text}
             </p>
           </div>
