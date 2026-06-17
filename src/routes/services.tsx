@@ -519,21 +519,21 @@ const GOALS: Goal[] = [
     tint: "sky",
   },
   {
-    title: "Building an Emergency Fund",
+    title: "Emergency Fund Planning",
     description:
       "Create a safety net that protects your long-term plan from short-term shocks.",
     iconSrc: goalEmergency.url,
     tint: "peach",
   },
   {
-    title: "Home Purchase",
+    title: "Home Buying Goal",
     description:
       "Plan the down payment and timing so a home doesn't derail other priorities.",
     iconSrc: goalHome.url,
     tint: "mint",
   },
   {
-    title: "Loan Repayment",
+    title: "Debt Reduction & Loan Repayment",
     description:
       "Pay down debt with a structured plan that balances liquidity and growth.",
     iconSrc: goalLoan.url,
@@ -602,7 +602,7 @@ function GoalsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] xl:text-[2rem]">
-            The Goals We Help You <em className="not-italic text-foreground/90">Plan and Invest For</em>
+            Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
           </h2>
         </div>
 
