@@ -6,6 +6,7 @@ import { GlobalReachSection } from "@/components/global-reach";
 import { BusinessModelMattersSection } from "@/components/business-model-matters";
 import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
 import { OperatingSystemVisual } from "@/components/operating-system-visual";
+import { BionicStackCards } from "@/components/bionic-stack-cards";
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -724,6 +725,9 @@ function WhyFinEdgePage() {
 
         <div id="finedge-model" />
         <FivePsFramework />
+
+        <div id="bionic-model" />
+        <BionicStackCards />
 
         <div id="global-reach" />
         <GlobalReachSection />
