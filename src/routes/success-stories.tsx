@@ -93,12 +93,15 @@ function SuccessStoriesPage() {
           </div>
 
           {/* Headline block */}
-          <div className="relative z-30 pb-10 sm:pb-14 text-center">
+          <div className="relative z-30 pb-8 sm:pb-12 text-center">
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
               Client Stories
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-base sm:text-lg text-foreground/60">
+            <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-xl lg:text-2xl font-semibold text-foreground/80">
               Real client experiences shaped by purpose, discipline, and guidance.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-foreground/60 leading-relaxed">
+              Every investment journey is personal. These stories reflect the real experiences of FinEdge clients: individuals and families navigating decisions, uncertainty, and market cycles over time.
             </p>
           </div>
         </div>
