@@ -559,7 +559,7 @@ function WhyFinEdgeHero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 pt-16 pb-4 text-center sm:px-8 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-8">
+      <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center px-5 pt-8 pb-4 text-center sm:px-8 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
         <h1
           className="max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
           style={{ animation: "wf-fade-up 1200ms 600ms cubic-bezier(0.22,1,0.36,1) both" }}
