@@ -389,8 +389,8 @@ const CARDS: Card[] = [
       "Ongoing behavioural guidance",
       "Long-term relationship continuity",
     ],
-    aura: "var(--aura-mint)",
-    pop: "var(--pop-mint)",
+    aura: "var(--aura-lavender)",
+    pop: "var(--pop-lavender)",
   },
   {
     index: "02",
