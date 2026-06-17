@@ -351,7 +351,6 @@ function WhyFinEdgeHero() {
     <section
       ref={ref}
       className="relative overflow-hidden"
-      style={{ background: "#FAFBFC" }}
     >
       {/* Ambient background composition — circuit traces (TL), hexagons (TR), wave field (bottom) */}
       <svg
@@ -539,25 +538,16 @@ function WhyFinEdgeHero() {
         />
       </svg>
 
-      {/* Top fade to white */}
+      {/* Top fade to page background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40"
         style={{
           background:
-            "linear-gradient(to bottom, #FAFBFC 0%, rgba(250,251,252,0) 100%)",
+            "linear-gradient(to bottom, hsl(var(--background)) 0%, transparent 100%)",
         }}
       />
 
-      {/* Bottom fade — dissolve hero background into the page so it doesn't feel boxed */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-56"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(250,251,252,0) 0%, hsl(var(--background)) 88%)",
-        }}
-      />
 
       <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center px-5 pt-8 pb-4 text-center sm:px-8 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
         <h1
