@@ -256,7 +256,7 @@ export function BusinessModelMattersSection() {
           {/* RIGHT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:border-l-0 lg:py-12"
-            style={animStyle(visible, "bmm-in-right", 700, 1900)}
+            style={animStyle(visible, "bmm-in-right", 800, 3000)}
           >
             <div
               aria-hidden
