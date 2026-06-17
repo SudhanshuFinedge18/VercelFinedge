@@ -63,7 +63,7 @@ export function OperatingSystemVisual() {
   return (
     <section
       id="operating-system"
-      className="relative scroll-mt-24 overflow-hidden bg-white"
+      className="relative scroll-mt-24 overflow-hidden bg-background"
     >
       {/* Ambient background — circuit traces (TL), hexagons (TR), wave field (bottom) */}
       <svg
