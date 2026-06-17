@@ -279,7 +279,7 @@ function WhyFinEdgeHero() {
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => setCardsVisible(true), 1800);
+    const t = setTimeout(() => setCardsVisible(true), 100);
     return () => clearTimeout(t);
   }, []);
 
@@ -314,7 +314,7 @@ function WhyFinEdgeHero() {
               transformOrigin: "left center",
               transform: cardsVisible ? undefined : "scaleX(0)",
               animation: cardsVisible
-                ? "wf-line-grow 3400ms 120ms cubic-bezier(0.22,1,0.36,1) both"
+                ? "wf-line-grow 1200ms 0ms cubic-bezier(0.22,1,0.36,1) both"
                 : undefined,
             }}
           />
@@ -333,7 +333,7 @@ function WhyFinEdgeHero() {
                 style={{
                   opacity: cardsVisible ? undefined : 0,
                   animation: cardsVisible
-                    ? `wf-card-in 1300ms ${i * 680}ms cubic-bezier(0.22,1,0.36,1) both`
+                    ? `wf-card-in 700ms ${i * 200}ms cubic-bezier(0.22,1,0.36,1) both`
                     : undefined,
                 }}
               >
@@ -353,11 +353,12 @@ function WhyFinEdgeHero() {
 
 
         <p
-          className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
+          className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
           style={{
-            animation: "wf-typewriter 3000ms 5400ms steps(50,end) both",
-            maxWidth: "100%",
-            width: "0",
+            opacity: cardsVisible ? undefined : 0,
+            animation: cardsVisible
+              ? "wf-headline-reveal 900ms 2100ms cubic-bezier(0.22,1,0.36,1) both"
+              : undefined,
           }}
         >
           FinEdge was built so investors don't have to choose
@@ -374,9 +375,14 @@ function WhyFinEdgeHero() {
       <style>{`
         @keyframes wf-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes wf-typewriter { from { width: 0; } to { width: 100%; } }
+        @keyframes wf-headline-reveal { from { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); } }
         @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
         @keyframes wf-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @media (prefers-reduced-motion: reduce) {
+          [style*="wf-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+          [style*="wf-headline-reveal"] { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+          [style*="wf-line-grow"] { animation: none !important; transform: none !important; }
+        }
       `}</style>
     </section>
   );
