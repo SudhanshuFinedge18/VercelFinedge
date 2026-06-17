@@ -76,35 +76,35 @@ export function BusinessModelMattersSection() {
       {/* Mint waves background — dissolves fully into the page on all sides */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-0 -top-48 -bottom-64 z-0"
+        className="pointer-events-none absolute -inset-x-0 -top-64 -bottom-80 z-0"
         style={{
           backgroundImage: `url(/__l5e/assets-v1/1dc8dfbc-6471-4dcf-9e93-0d462fd794ea/bionic-waves-mint.png)`,
           backgroundSize: "cover",
-          backgroundPosition: "center 40%",
+          backgroundPosition: "center 45%",
           backgroundRepeat: "no-repeat",
-          opacity: 0.32,
+          opacity: 0.28,
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0.35) 82%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 10%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0.65) 72%, rgba(0,0,0,0.18) 90%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0.35) 82%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 10%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0.65) 72%, rgba(0,0,0,0.18) 90%, transparent 100%)",
         }}
       />
-      {/* Top atmospheric fade — pure white → transparent (matches page bg, no band) */}
+      {/* Top atmospheric fade — matches page bg exactly, extra tall and gradual */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-24 z-0 h-80"
+        className="pointer-events-none absolute inset-x-0 -top-40 z-0 h-[28rem]"
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.85) 28%, rgba(255,255,255,0.45) 58%, rgba(255,255,255,0) 100%)",
+            "linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--background)/0.92) 18%, hsl(var(--background)/0.70) 38%, hsl(var(--background)/0.35) 62%, hsl(var(--background)/0) 100%)",
         }}
       />
-      {/* Bottom atmospheric fade — pure white → transparent, extra tall */}
+      {/* Bottom atmospheric fade — matches page bg exactly, extra tall and gradual */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-32 z-0 h-[28rem]"
+        className="pointer-events-none absolute inset-x-0 -bottom-48 z-0 h-[36rem]"
         style={{
           background:
-            "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.92) 14%, rgba(255,255,255,0.70) 30%, rgba(255,255,255,0.40) 52%, rgba(255,255,255,0.15) 74%, rgba(255,255,255,0) 100%)",
+            "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background)/0.94) 12%, hsl(var(--background)/0.75) 26%, hsl(var(--background)/0.42) 52%, hsl(var(--background)/0.15) 78%, hsl(var(--background)/0) 100%)",
         }}
       />
 
