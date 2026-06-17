@@ -47,29 +47,6 @@ export const Route = createFileRoute("/why-finedge")({
   component: WhyFinEdgePage,
 });
 
-const POST_SECTIONS = [
-  "Differentiation Framework",
-  "Proof & Trust Signals",
-  "Closing CTA",
-];
-
-function Placeholder({ label, index }: { label: string; index: number }) {
-  return (
-    <div
-      className="flex flex-col justify-center rounded-xl border border-dashed border-border bg-surface-2/30 p-6"
-      style={{ minHeight: "180px" }}
-    >
-      <div className="flex items-center gap-3">
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full border border-border px-2 text-xs font-medium text-muted-foreground">
-          {String(index).padStart(2, "0")}
-        </span>
-        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground/80">
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function TradeOffIcon({ name }: { name: string }) {
   const common = {
@@ -546,13 +523,6 @@ function WhyFinEdgePage() {
         <div id="testimonials" />
         <TestimonialsSection />
 
-        <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24">
-          <div className="space-y-6">
-            {POST_SECTIONS.map((label, i) => (
-              <Placeholder key={label} label={label} index={i + 1} />
-            ))}
-          </div>
-        </div>
       </main>
       <SiteFooter />
     </div>
