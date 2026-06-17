@@ -27,10 +27,10 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
         };
       case "light":
         return {
-          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 14%, white) 0%, color-mix(in oklab, ${pop} 6%, white) 100%)`,
-          borderColor: `color-mix(in oklab, ${pop} 22%, white)`,
+          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 11%, white) 0%, color-mix(in oklab, ${pop} 5%, white) 100%)`,
+          borderColor: `color-mix(in oklab, ${pop} 20%, white)`,
           eyebrowColor: `color-mix(in oklab, ${pop} 65%, black)`,
-          textColor: `color-mix(in oklab, ${pop} 85%, black)`,
+          textColor: `color-mix(in oklab, ${pop} 82%, black)`,
         };
       case "scene":
         return {
