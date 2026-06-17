@@ -53,7 +53,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           return (
             <div
               key={i}
-              className="relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-2xl border p-5 sm:p-6 shadow-[0_12px_30px_-20px_rgba(16,82,55,0.25)]"
+              className="relative flex min-h-[200px] flex-col items-center justify-center overflow-hidden rounded-2xl border p-5 sm:p-6 shadow-[0_12px_30px_-20px_rgba(16,82,55,0.25)]"
               style={{ background: s.background, borderColor: s.borderColor }}
             >
               {t.variant === "scene" && (
@@ -75,13 +75,13 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
                 </svg>
               )}
               <p
-                className="relative text-[10px] font-semibold uppercase tracking-[0.2em] leading-snug"
+                className="relative text-center text-[10px] font-semibold uppercase tracking-[0.2em] leading-snug"
                 style={{ color: s.eyebrowColor }}
               >
                 {t.eyebrow}
               </p>
               <p
-                className="relative mt-6 text-[18px] font-semibold leading-[1.2] tracking-tight sm:text-[20px]"
+                className="relative mt-3 text-center text-[18px] font-semibold leading-[1.2] tracking-tight sm:text-[20px]"
                 style={{ color: s.textColor }}
               >
                 {t.label}
