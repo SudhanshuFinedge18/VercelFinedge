@@ -47,18 +47,18 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   };
 
   return (
-    <div className="relative flex min-h-[110px] items-center justify-center">
+    <div className="relative flex min-h-[68px] items-center justify-center">
       {/* Center label */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
         <div
-          className="flex h-[68px] w-[68px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm"
+          className="flex h-[88px] w-[88px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm"
           style={{
             background: `color-mix(in oklab, ${pop} 8%, white)`,
             borderColor: `color-mix(in oklab, ${pop} 35%, white)`,
           }}
         >
           <span
-            className="text-[8.5px] font-bold uppercase leading-tight"
+            className="text-[10px] font-bold uppercase leading-tight"
             style={{
               color: `color-mix(in oklab, ${pop} 70%, black)`,
               letterSpacing: "0.06em",
@@ -70,13 +70,13 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           </span>
         </div>
       </div>
-      <div className="grid h-full w-full grid-cols-2 gap-1.5 sm:gap-2">
+      <div className="grid h-full w-full grid-cols-2 gap-1">
         {tiles.map((t, i) => {
           const s = styleFor(t.variant);
           return (
             <div
               key={i}
-              className="relative flex min-h-[48px] flex-col items-center justify-center overflow-hidden rounded-xl border p-1.5 sm:p-2 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.22)]"
+              className="relative flex min-h-[28px] flex-col items-center justify-center overflow-hidden rounded-xl border p-1 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.22)]"
               style={{ background: s.background, borderColor: s.borderColor }}
             >
               {t.variant === "scene" && (
