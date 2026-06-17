@@ -1,5 +1,146 @@
 import { Check } from "lucide-react";
 
+function JudgementOutcomeDiagram({
+  outcomes,
+  pop,
+}: {
+  outcomes: string[];
+  pop: string;
+}) {
+  // 4 petals around a central node
+  const petals = [
+    { angle: -135, label: outcomes[0] },
+    { angle: -45, label: outcomes[1] },
+    { angle: 45, label: outcomes[2] },
+    { angle: 135, label: outcomes[3] },
+  ];
+
+  return (
+    <div
+      className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 p-6 backdrop-blur-sm sm:p-8"
+      style={{
+        background: `radial-gradient(ellipse at center, color-mix(in oklab, ${pop} 8%, white) 0%, color-mix(in oklab, ${pop} 3%, white) 60%, white 100%)`,
+      }}
+    >
+      <div className="relative aspect-square w-full max-w-[460px]">
+        <svg
+          viewBox="0 0 400 400"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
+              <stop
+                offset="0%"
+                stopColor={`color-mix(in oklab, ${pop} 35%, white)`}
+                stopOpacity="0.9"
+              />
+              <stop
+                offset="100%"
+                stopColor={`color-mix(in oklab, ${pop} 10%, white)`}
+                stopOpacity="0.15"
+              />
+            </radialGradient>
+            <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 70%, black)`} stopOpacity="0.55" />
+              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 30%, white)`} stopOpacity="0.25" />
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+              <feOffset dx="0" dy="3" result="off" />
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.25" />
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Petals: organic teardrop shapes radiating from center */}
+          {petals.map((p, i) => {
+            const cx = 200;
+            const cy = 200;
+            return (
+              <g key={i} transform={`rotate(${p.angle} ${cx} ${cy})`}>
+                <path
+                  d="M 200 200 C 230 130, 270 90, 320 70 C 300 120, 270 160, 230 195 Z"
+                  fill="url(#petalGrad)"
+                  stroke="url(#strokeGrad)"
+                  strokeWidth="1.2"
+                  filter="url(#softShadow)"
+                />
+                {/* connecting curved line back into center */}
+                <path
+                  d="M 200 200 Q 250 130 305 85"
+                  fill="none"
+                  stroke={`color-mix(in oklab, ${pop} 55%, black)`}
+                  strokeOpacity="0.35"
+                  strokeWidth="1"
+                  strokeDasharray="2 3"
+                />
+              </g>
+            );
+          })}
+
+          {/* Center halo */}
+          <circle
+            cx="200"
+            cy="200"
+            r="62"
+            fill="white"
+            stroke={`color-mix(in oklab, ${pop} 50%, white)`}
+            strokeWidth="1"
+            filter="url(#softShadow)"
+          />
+          <circle
+            cx="200"
+            cy="200"
+            r="50"
+            fill={`color-mix(in oklab, ${pop} 18%, white)`}
+          />
+        </svg>
+
+        {/* Center label */}
+        <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center">
+          <div
+            className="text-[10px] font-semibold uppercase tracking-[0.22em]"
+            style={{ color: `color-mix(in oklab, ${pop} 70%, black)` }}
+          >
+            Human
+          </div>
+          <div
+            className="text-[13px] font-semibold tracking-tight sm:text-sm"
+            style={{ color: `color-mix(in oklab, ${pop} 80%, black)` }}
+          >
+            Judgement
+          </div>
+        </div>
+
+        {/* Outcome labels (positioned at 4 corners) */}
+        {[
+          { pos: "top-[6%] left-[4%] text-left", text: outcomes[0] },
+          { pos: "top-[6%] right-[4%] text-right", text: outcomes[1] },
+          { pos: "bottom-[6%] right-[4%] text-right", text: outcomes[2] },
+          { pos: "bottom-[6%] left-[4%] text-left", text: outcomes[3] },
+        ].map((o, i) => (
+          <div
+            key={i}
+            className={`absolute z-10 max-w-[42%] ${o.pos}`}
+          >
+            <p
+              className="text-[12.5px] font-medium leading-snug text-foreground/85 sm:text-[13.5px]"
+            >
+              {o.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type Card = {
   index: string;
   pillar: string;
