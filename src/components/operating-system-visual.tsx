@@ -184,8 +184,8 @@ function Diagram() {
     "left-bottom": { x: CX - 210, y: 420 },
   };
 
-  // Core circle radius
-  const CORE_R = 130;
+  // Core circle radius (reduced for a tighter, lighter core)
+  const CORE_R = 108;
 
   // For each pillar, compute the connection point on the core (toward icon)
   const coreConnect = (pos: { x: number; y: number }) => {
@@ -210,6 +210,33 @@ function Diagram() {
 
   return (
     <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
+      <style>{`
+        @keyframes os-dash { to { stroke-dashoffset: -36; } }
+        @keyframes os-breathe {
+          0%, 100% { transform: scale(1); opacity: 0.9; }
+          50% { transform: scale(1.035); opacity: 1; }
+        }
+        @keyframes os-ring-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.3; }
+          50% { transform: scale(1.05); opacity: 0.6; }
+        }
+        @keyframes os-node-pulse {
+          0%, 100% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.6); opacity: 0.55; }
+        }
+        @keyframes os-core-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-3px); }
+        }
+        .os-core-group { transform-box: fill-box; transform-origin: center; animation: os-breathe 6s ease-in-out infinite; }
+        .os-ring { transform-box: fill-box; transform-origin: center; animation: os-ring-pulse 5s ease-in-out infinite; }
+        .os-dash { animation: os-dash 2.4s linear infinite; }
+        .os-node { transform-box: fill-box; transform-origin: center; animation: os-node-pulse 2.4s ease-in-out infinite; }
+        .os-core-float { animation: os-core-float 6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .os-core-group, .os-ring, .os-dash, .os-node, .os-core-float { animation: none !important; }
+        }
+      `}</style>
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox={`0 0 ${W} ${H}`}
@@ -218,33 +245,43 @@ function Diagram() {
       >
         {/* Inner soft ring around core */}
         <circle
+          className="os-ring"
           cx={CX}
           cy={CY}
           r={CORE_R + 22}
           fill="none"
           stroke={GREEN_SOFT}
-          strokeOpacity={0.3}
+          strokeOpacity={0.35}
           strokeWidth={1}
         />
 
         {/* Connector paths from core to each icon */}
-        {PILLARS.map((p) => {
+        {PILLARS.map((p, i) => {
           const to = positions[p.pos];
           const from = coreConnect(to);
           const d = buildPath(from, to);
           return (
             <g key={`conn-${p.key}`}>
               <path
+                className="os-dash"
                 d={d}
                 fill="none"
                 stroke={GREEN}
-                strokeOpacity={0.5}
+                strokeOpacity={0.55}
                 strokeWidth={1.4}
                 strokeDasharray="4 5"
                 strokeLinecap="round"
+                style={{ animationDelay: `${i * -0.4}s` }}
               />
               {/* small node at core end */}
-              <circle cx={from.x} cy={from.y} r={3.5} fill={GREEN} />
+              <circle
+                className="os-node"
+                cx={from.x}
+                cy={from.y}
+                r={3.5}
+                fill={GREEN}
+                style={{ animationDelay: `${i * 0.3}s` }}
+              />
             </g>
           );
         })}
@@ -257,15 +294,18 @@ function Diagram() {
             <stop offset="100%" stopColor="#F1FAF3" />
           </radialGradient>
         </defs>
-        <circle
-          cx={CX}
-          cy={CY}
-          r={CORE_R}
-          fill="url(#core-grad)"
-          stroke="rgba(43,168,74,0.18)"
-          strokeWidth={1}
-        />
+        <g className="os-core-group">
+          <circle
+            cx={CX}
+            cy={CY}
+            r={CORE_R}
+            fill="url(#core-grad)"
+            stroke="rgba(43,168,74,0.22)"
+            strokeWidth={1}
+          />
+        </g>
       </svg>
+
 
       {/* Core content (HTML overlay for crisp text) */}
       <div
