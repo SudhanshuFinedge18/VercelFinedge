@@ -52,13 +52,9 @@ const PORTRAITS: Card[] = [
   { src: c8.url,  left: "8%",  top: "44%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
   { src: c9.url,  left: "22%", top: "40%", width: "w-[86px] sm:w-[108px]", rotate: "3deg",  z: "z-10" },
   { src: c10.url, left: "37%", top: "36%", width: "w-[96px] sm:w-[120px]", rotate: "-2deg", z: "z-20" },
-  { src: c1.url,  left: "54%", top: "40%", width: "w-[96px] sm:w-[120px]", rotate: "-3deg", z: "z-20" },
-  { src: c2.url,  left: "70%", top: "38%", width: "w-[88px] sm:w-[110px]", rotate: "-2deg", z: "z-10" },
-  { src: c3.url,  left: "84%", top: "42%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
-
-  // Two outlier cards
-  { src: c4.url,  left: "2%",  top: "70%", width: "w-[78px] sm:w-[96px]",  rotate: "-4deg", z: "z-10" },
-  { src: c5.url,  left: "90%", top: "70%", width: "w-[80px] sm:w-[100px]", rotate: "3deg",  z: "z-10" },
+  { src: c11.url, left: "54%", top: "40%", width: "w-[96px] sm:w-[120px]", rotate: "-3deg", z: "z-20" },
+  { src: c12.url, left: "70%", top: "38%", width: "w-[88px] sm:w-[110px]", rotate: "-2deg", z: "z-10" },
+  { src: c13.url, left: "84%", top: "42%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
 ];
 
 
