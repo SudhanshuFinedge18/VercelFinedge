@@ -5,395 +5,225 @@ import processIcon from "@/assets/os-pillars/process.png.asset.json";
 import platformIcon from "@/assets/os-pillars/platform.png.asset.json";
 
 /* ---------------- Operating System Visual — Fold Six ----------------
-   Replicates the reference "OPERATING SYSTEM VISUAL" diagram:
-   five pillars (People, Personalisation, Purpose, Process, Platform)
-   orbiting a central FinEdge Operating System core. */
+   Redesigned: central anchor with 5 pillars laid out on a strict
+   CSS grid so headings/descriptions never overlap the core circle. */
 
 const GREEN = "#2BA84A";
-const GREEN_SOFT = "#7FC79A";
 
 type Pillar = {
   key: string;
   title: string;
   body: string;
   icon: string;
-  /** Position around the central core in CSS percentages */
-  pos: "top" | "right-top" | "right-bottom" | "left-top" | "left-bottom";
 };
 
-const PILLARS: Pillar[] = [
-  {
-    key: "people",
-    title: "People",
-    body: "Better decisions need human judgement. Dedicated Investment Managers provide guidance, perspective, and support throughout your investing journey.",
-    icon: peopleIcon.url,
-    pos: "top",
-  },
-  {
-    key: "personalisation",
-    title: "Personalisation",
-    body: "Because no two investors are the same. Your goals, timelines, priorities, cash flows, and investing journey shape your portfolio.",
-    icon: personalisationIcon.url,
-    pos: "right-top",
-  },
-  {
-    key: "purpose",
-    title: "Purpose",
-    body: "Goal-based investing brings clarity, commitment, and better decisions. When every investment is connected to a goal, it's easier to stay focused on what truly matters.",
-    icon: purposeIcon.url,
-    pos: "right-bottom",
-  },
-  {
-    key: "process",
-    title: "Process",
-    body: "Discipline matters more than prediction. A disciplined review and decision framework helps reduce noise, emotional reactions, and impulsive action.",
-    icon: processIcon.url,
-    pos: "left-bottom",
-  },
-  {
-    key: "platform",
-    title: "Platform",
-    body: "Technology that keeps your investing journey connected, transparent, and collaborative. Giving you greater visibility, continuity, and support over time.",
-    icon: platformIcon.url,
-    pos: "left-top",
-  },
-];
+const PEOPLE: Pillar = {
+  key: "people",
+  title: "People",
+  body: "Better decisions need human judgement. Dedicated Investment Managers provide guidance, perspective, and support throughout your investing journey.",
+  icon: peopleIcon.url,
+};
+const PLATFORM: Pillar = {
+  key: "platform",
+  title: "Platform",
+  body: "Technology that keeps your investing journey connected, transparent, and collaborative. Giving you greater visibility, continuity, and support over time.",
+  icon: platformIcon.url,
+};
+const PERSONALISATION: Pillar = {
+  key: "personalisation",
+  title: "Personalisation",
+  body: "Because no two investors are the same. Your goals, timelines, priorities, cash flows, and investing journey shape your portfolio.",
+  icon: personalisationIcon.url,
+};
+const PROCESS: Pillar = {
+  key: "process",
+  title: "Process",
+  body: "Discipline matters more than prediction. A disciplined review and decision framework helps reduce noise, emotional reactions, and impulsive action.",
+  icon: processIcon.url,
+};
+const PURPOSE: Pillar = {
+  key: "purpose",
+  title: "Purpose",
+  body: "Goal-based investing brings clarity, commitment, and better decisions. When every investment is connected to a goal, it's easier to stay focused on what truly matters.",
+  icon: purposeIcon.url,
+};
+
+const ALL_PILLARS = [PEOPLE, PLATFORM, PERSONALISATION, PROCESS, PURPOSE];
 
 export function OperatingSystemVisual() {
   return (
-    <section
-      id="operating-system"
-      className="relative scroll-mt-24 bg-white"
-    >
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+    <section id="operating-system" className="relative scroll-mt-24 bg-white">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl lg:text-[2rem]">
             <span style={{ color: GREEN }}>OPERATING SYSTEM VISUAL</span>
           </h2>
-          <p className="mt-2 text-sm text-black/80 sm:text-base">
+          <p className="mt-3 text-sm text-black/75 sm:text-base">
             Five pillars working together as one integrated system.
           </p>
         </div>
 
-        {/* Desktop diagram */}
-        <div className="relative mx-auto mt-8 hidden lg:block" style={{ maxWidth: 880 }}>
-          <Diagram />
+        {/* Desktop / large tablet: 3-column constellation grid */}
+        <div className="mt-14 hidden lg:block">
+          <div
+            className="mx-auto grid items-center"
+            style={{
+              maxWidth: 1180,
+              gridTemplateColumns: "minmax(240px,1fr) minmax(360px,440px) minmax(240px,1fr)",
+              columnGap: "96px",
+              rowGap: "72px",
+            }}
+          >
+            {/* Row 1: Platform · People · Personalisation */}
+            <PillarCard p={PLATFORM} align="right" />
+            <PillarCard p={PEOPLE} align="center" />
+            <PillarCard p={PERSONALISATION} align="left" />
+
+            {/* Row 2: empty · CORE · empty */}
+            <div aria-hidden />
+            <div className="flex justify-center">
+              <CoreOrb size={320} />
+            </div>
+            <div aria-hidden />
+
+            {/* Row 3: Process · (empty) · Purpose */}
+            <PillarCard p={PROCESS} align="right" />
+            <div aria-hidden />
+            <PillarCard p={PURPOSE} align="left" />
+          </div>
         </div>
 
-        {/* Mobile / tablet stacked layout */}
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
-          <div className="sm:col-span-2 flex justify-center">
-            <CoreOrb />
+        {/* Tablet: 2-column with core on top */}
+        <div className="mt-12 hidden sm:block lg:hidden">
+          <div className="flex justify-center">
+            <CoreOrb size={260} />
           </div>
-          {PILLARS.map((p) => (
-            <MobilePillar key={p.key} p={p} />
-          ))}
+          <div className="mt-12 grid grid-cols-2 gap-x-10 gap-y-10">
+            {ALL_PILLARS.map((p) => (
+              <PillarCard key={p.key} p={p} align="center" />
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile: stacked */}
+        <div className="mt-10 sm:hidden">
+          <div className="flex justify-center">
+            <CoreOrb size={220} />
+          </div>
+          <div className="mt-10 flex flex-col gap-8">
+            {ALL_PILLARS.map((p) => (
+              <PillarCard key={p.key} p={p} align="center" />
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function CoreOrb() {
+function CoreOrb({ size }: { size: number }) {
   return (
-    <div className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
-      {/* Outer soft rings */}
+    <div
+      className="relative grid place-items-center"
+      style={{ width: size, height: size }}
+    >
+      {/* Outer aura */}
       <div
         aria-hidden
         className="absolute inset-0 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(43,168,74,0.10) 0%, rgba(43,168,74,0.04) 55%, transparent 75%)",
+            "radial-gradient(circle, rgba(43,168,74,0.10) 0%, rgba(43,168,74,0.04) 55%, transparent 78%)",
         }}
       />
       <div
         aria-hidden
-        className="absolute inset-3 rounded-full border"
-        style={{ borderColor: "rgba(43,168,74,0.18)" }}
+        className="absolute rounded-full border"
+        style={{
+          inset: "6%",
+          borderColor: "rgba(43,168,74,0.18)",
+        }}
       />
       <div
         aria-hidden
-        className="absolute inset-6 rounded-full border"
-        style={{ borderColor: "rgba(43,168,74,0.12)" }}
-      />
-      <div
-        className="relative flex h-[80%] w-[80%] flex-col items-center justify-center rounded-full bg-white text-center"
+        className="absolute rounded-full border"
         style={{
+          inset: "14%",
+          borderColor: "rgba(43,168,74,0.12)",
+        }}
+      />
+      {/* Inner solid disc */}
+      <div
+        className="relative flex flex-col items-center justify-center rounded-full bg-white text-center"
+        style={{
+          width: "76%",
+          height: "76%",
           boxShadow:
-            "0 10px 40px -10px rgba(43,168,74,0.25), inset 0 0 0 1px rgba(43,168,74,0.10)",
+            "0 18px 50px -18px rgba(43,168,74,0.30), inset 0 0 0 1px rgba(43,168,74,0.12)",
         }}
       >
         <div
-          className="font-display text-xl font-bold leading-none"
-          style={{ color: GREEN }}
+          className="font-display font-bold leading-none"
+          style={{ color: GREEN, fontSize: "clamp(20px, 2.2vw, 30px)" }}
         >
-          FinEdge<sup className="text-[9px]">™</sup>
-        </div>
-        <div className="mt-2 text-[12px] font-bold tracking-wide text-black">
-          OPERATING
-        </div>
-        <div className="text-[12px] font-bold tracking-wide text-black">
-          SYSTEM
+          FinEdge<sup className="text-[0.45em] align-super">™</sup>
         </div>
         <div
-          className="mx-auto mt-1.5 h-[2px] w-5 rounded-full"
-          style={{ background: GREEN }}
+          className="mt-3 font-bold tracking-wide text-black"
+          style={{ fontSize: "clamp(11px, 1.05vw, 14px)" }}
+        >
+          OPERATING SYSTEM
+        </div>
+        <div
+          className="mx-auto mt-2 h-[2px] rounded-full"
+          style={{ width: 28, background: GREEN }}
         />
-        <div className="mt-1.5 px-3 text-[10px] leading-snug text-black/75">
-          Built to Put<br />Investor Outcomes<br />First
+        <div
+          className="mt-2 leading-snug text-black/75"
+          style={{ fontSize: "clamp(10px, 0.85vw, 12px)", maxWidth: "78%" }}
+        >
+          Built to Put Investor Outcomes First
         </div>
       </div>
     </div>
   );
 }
 
-function MobilePillar({ p }: { p: Pillar }) {
+function PillarCard({
+  p,
+  align,
+}: {
+  p: Pillar;
+  align: "left" | "right" | "center";
+}) {
+  const alignClass =
+    align === "left"
+      ? "items-start text-left"
+      : align === "right"
+      ? "items-end text-right"
+      : "items-center text-center";
+
   return (
-    <div className="flex flex-col items-center text-center">
+    <div className={`flex flex-col ${alignClass}`}>
       <div
-        className="grid h-14 w-14 place-items-center rounded-full border-2 bg-white"
-        style={{ borderColor: GREEN }}
+        className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 bg-white"
+        style={{
+          borderColor: GREEN,
+          boxShadow: "0 6px 18px -8px rgba(43,168,74,0.30)",
+        }}
       >
-        <img src={p.icon} alt={p.title} className="h-7 w-7 object-contain" />
+        <img src={p.icon} alt="" className="h-7 w-7 object-contain" />
       </div>
-      <h3 className="mt-3 text-lg font-bold text-black">{p.title}</h3>
-      <p className="mt-2 max-w-[240px] text-sm leading-relaxed text-black/75">
+      <h3 className="mt-4 whitespace-nowrap text-lg font-bold text-black">
+        {p.title}
+      </h3>
+      <p
+        className="mt-2 text-[13.5px] leading-[1.6] text-black/75"
+        style={{ maxWidth: 260 }}
+      >
         {p.body}
       </p>
     </div>
-  );
-}
-
-/* ---------------- Desktop diagram with SVG connectors ---------------- */
-
-function Diagram() {
-  // Canvas size
-  const W = 880;
-  const H = 560;
-  const CX = W / 2;
-  const CY = H / 2;
-
-  // Pillar icon positions
-  const ICON_R = 28; // radius of the icon circle
-  const positions: Record<Pillar["pos"], { x: number; y: number }> = {
-    top: { x: CX, y: 82 },
-    "right-top": { x: CX + 210, y: 180 },
-    "right-bottom": { x: CX + 210, y: 420 },
-    "left-top": { x: CX - 210, y: 180 },
-    "left-bottom": { x: CX - 210, y: 420 },
-  };
-
-  // Core circle radius
-  const CORE_R = 130;
-
-  // For each pillar, compute the connection point on the core (toward icon)
-  const coreConnect = (pos: { x: number; y: number }) => {
-    const dx = pos.x - CX;
-    const dy = pos.y - CY;
-    const d = Math.hypot(dx, dy);
-    return { x: CX + (dx / d) * CORE_R, y: CY + (dy / d) * CORE_R };
-  };
-
-  // Build an L-shaped connector path from core point to icon edge
-  const buildPath = (from: { x: number; y: number }, to: { x: number; y: number }) => {
-    const dxSign = Math.sign(to.x - from.x);
-    const dySign = Math.sign(to.y - from.y);
-    // Stop at icon edge
-    const angle = Math.atan2(to.y - from.y, to.x - from.x);
-    const tx = to.x - Math.cos(angle) * ICON_R;
-    const ty = to.y - Math.sin(angle) * ICON_R;
-    // Right-angle through a midpoint
-    const midX = from.x + (tx - from.x) * 0.55 * dxSign * dxSign;
-    return `M ${from.x} ${from.y} L ${midX} ${from.y} L ${midX} ${ty} L ${tx} ${ty}`;
-  };
-
-  return (
-    <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden
-      >
-        {/* Inner soft ring around core */}
-        <circle
-          cx={CX}
-          cy={CY}
-          r={CORE_R + 22}
-          fill="none"
-          stroke={GREEN_SOFT}
-          strokeOpacity={0.3}
-          strokeWidth={1}
-        />
-
-        {/* Connector paths from core to each icon */}
-        {PILLARS.map((p) => {
-          const to = positions[p.pos];
-          const from = coreConnect(to);
-          const d = buildPath(from, to);
-          return (
-            <g key={`conn-${p.key}`}>
-              <path
-                d={d}
-                fill="none"
-                stroke={GREEN}
-                strokeOpacity={0.5}
-                strokeWidth={1.4}
-                strokeDasharray="4 5"
-                strokeLinecap="round"
-              />
-              {/* small node at core end */}
-              <circle cx={from.x} cy={from.y} r={3.5} fill={GREEN} />
-            </g>
-          );
-        })}
-
-        {/* Core circle (filled) */}
-        <defs>
-          <radialGradient id="core-grad" cx="50%" cy="45%" r="60%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="70%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#F1FAF3" />
-          </radialGradient>
-        </defs>
-        <circle
-          cx={CX}
-          cy={CY}
-          r={CORE_R}
-          fill="url(#core-grad)"
-          stroke="rgba(43,168,74,0.18)"
-          strokeWidth={1}
-        />
-      </svg>
-
-      {/* Core content (HTML overlay for crisp text) */}
-      <div
-        className="absolute flex flex-col items-center justify-center text-center"
-        style={{
-          left: `${((CX - CORE_R) / W) * 100}%`,
-          top: `${((CY - CORE_R) / H) * 100}%`,
-          width: `${((CORE_R * 2) / W) * 100}%`,
-          height: `${((CORE_R * 2) / H) * 100}%`,
-        }}
-      >
-        <div
-          className="font-display text-3xl font-bold leading-none"
-          style={{ color: GREEN }}
-        >
-          FinEdge<sup className="text-xs">™</sup>
-        </div>
-        <div className="mt-3 text-[15px] font-bold tracking-wide text-black">
-          OPERATING
-        </div>
-        <div className="text-[15px] font-bold tracking-wide text-black">
-          SYSTEM
-        </div>
-        <div
-          className="mx-auto mt-2 h-[2px] w-6 rounded-full"
-          style={{ background: GREEN }}
-        />
-        <div className="mt-2 text-[12px] leading-snug text-black/80">
-          Built to Put<br />Investor Outcomes<br />First
-        </div>
-      </div>
-
-      {/* Pillars (icons + text) */}
-      {PILLARS.map((p) => {
-        const pos = positions[p.pos];
-        return (
-          <PillarNode
-            key={p.key}
-            pillar={p}
-            x={pos.x}
-            y={pos.y}
-            W={W}
-            H={H}
-            iconR={ICON_R}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-function PillarNode({
-  pillar,
-  x,
-  y,
-  W,
-  H,
-  iconR,
-}: {
-  pillar: Pillar;
-  x: number;
-  y: number;
-  W: number;
-  H: number;
-  iconR: number;
-}) {
-  
-
-  // Layout: where does the text block sit relative to the icon?
-  // top: title to the right of icon, body under title
-  // right-*: text to the right of icon
-  // left-*: text to the left of icon (right-aligned)
-  const isLeft = pillar.pos.startsWith("left");
-  const isTop = pillar.pos === "top";
-
-  // Icon container (absolute)
-  const leftPct = (x / W) * 100;
-  const topPct = (y / H) * 100;
-
-  // Text block position
-  let textStyle: React.CSSProperties;
-  if (isTop) {
-    textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 12}px)`,
-      top: `calc(${topPct}% - ${iconR - 4}px)`,
-      textAlign: "left",
-      width: 200,
-    };
-  } else if (isLeft) {
-    textStyle = {
-      right: `calc(${100 - leftPct}% + ${iconR + 12}px)`,
-      top: `calc(${topPct}% - 12px)`,
-      textAlign: "right",
-      width: 200,
-    };
-  } else {
-    textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 12}px)`,
-      top: `calc(${topPct}% - 12px)`,
-      textAlign: "left",
-      width: 200,
-    };
-  }
-
-  return (
-    <>
-      {/* Icon */}
-      <div
-        className="absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-white"
-        style={{
-          left: `${leftPct}%`,
-          top: `${topPct}%`,
-          width: iconR * 2,
-          height: iconR * 2,
-          borderColor: GREEN,
-          boxShadow: "0 4px 14px -6px rgba(43,168,74,0.25)",
-        }}
-      >
-        <img src={pillar.icon} alt={pillar.title} className="h-7 w-7 object-contain" />
-      </div>
-
-      {/* Text */}
-      <div className="absolute" style={textStyle}>
-        <h3 className="text-[17px] font-bold text-black">{pillar.title}</h3>
-        <p className="mt-1.5 text-[12px] leading-[1.55] text-black/80">
-          {pillar.body}
-        </p>
-      </div>
-    </>
   );
 }
