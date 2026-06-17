@@ -426,7 +426,32 @@ function AudienceCard({
   );
 }
 
+function useInView<T extends HTMLElement>(threshold = 0.2) {
+  const ref = useRef<T | null>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setVisible(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return { ref, visible };
+}
+
 function WhoShouldInvestSection() {
+  const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
     <section className="relative overflow-hidden px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
       {/* Soft ambient background */}
@@ -467,7 +492,15 @@ function WhoShouldInvestSection() {
           />
 
           {/* Heading */}
-          <div className="relative mx-auto max-w-3xl text-center">
+          <div
+            ref={headingRef}
+            className="relative mx-auto max-w-3xl text-center"
+            style={
+              headingVisible
+                ? { animation: "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both" }
+                : { opacity: 0 }
+            }
+          >
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
               {"\n"}
             </p>
