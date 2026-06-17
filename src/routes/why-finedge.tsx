@@ -741,11 +741,11 @@ function WhyFinEdgePage() {
         <div id="outcomes" />
         <InvestorOutcomesBanner />
 
-        <div id="global-reach" />
-        <GlobalReachSection />
-
         <div id="finedge-model" />
         <FivePsFramework />
+
+        <div id="global-reach" />
+        <GlobalReachSection />
 
         <div id="testimonials" />
         <TestimonialsSection />
