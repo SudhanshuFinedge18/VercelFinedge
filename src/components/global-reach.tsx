@@ -335,11 +335,11 @@ export function GlobalReachSection() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left: heading + globe */}
         <div className="order-2 lg:order-1">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+          <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
             Trusted By Investors Across India And Around The World
           </h2>
 
-          <div className="mt-6 lg:mt-8">
+          <div className="mt-4 lg:mt-5">
             <Globe />
           </div>
         </div>
