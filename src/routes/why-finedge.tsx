@@ -357,7 +357,7 @@ function WhyFinEdgeHero() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${fold1Bg.url})`, opacity: 0.35 }}
+        style={{ backgroundImage: `url(${fold1Bg.url})`, opacity: 0.65 }}
       />
       <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center px-5 pt-8 pb-4 text-center sm:px-8 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
         <h1
