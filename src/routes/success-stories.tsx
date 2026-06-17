@@ -29,20 +29,7 @@ export const Route = createFileRoute("/success-stories")({
 
 // Structured "hanging gallery" — vertical columns of portraits framing the headline,
 // modelled exactly on the supplied reference composition.
-type Tile = {
-  src: string;
-  /** column index 0..6 (left → right) */
-  col: number;
-  /** vertical offset from top of canvas, % of canvas height */
-  top: string;
-  /** card size — "sm" or "md" portrait */
-  size: "sm" | "md";
-};
 
-// 7 vertical columns hanging from the top. Each tile defines the column,
-// the vertical offset from the top of the collage, and the card size.
-// Layout mirrors the reference: outer edges = small stacked pairs,
-// middle columns = medium cards higher up, centre kept airy above the heading.
 type Tile = {
   src: string;
   col: number;   // 0..6 left → right
