@@ -1,4 +1,4 @@
-
+import { useEffect, useRef, useState } from "react";
 import icon1 from "@/assets/wfe-icon-1.png.asset.json";
 import icon2 from "@/assets/wfe-icon-2.png.asset.json";
 import icon3 from "@/assets/wfe-icon-3.png.asset.json";
@@ -27,9 +27,49 @@ const QUESTIONS = [
   },
 ] as const;
 
+function animStyle(
+  visible: boolean,
+  name: string,
+  duration: number,
+  delay: number
+): React.CSSProperties {
+  if (!visible) {
+    if (name === "bmm-in-left") {
+      return { opacity: 0, transform: "translateX(-32px)" };
+    }
+    if (name === "bmm-in-right") {
+      return { opacity: 0, transform: "translateX(32px)" };
+    }
+    return { opacity: 0, transform: "translateY(14px)" };
+  }
+  return {
+    animation: `${name} ${duration}ms ${delay}ms cubic-bezier(0.22,1,0.36,1) both`,
+  };
+}
+
 export function BusinessModelMattersSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="bmm-heading"
       className="relative isolate px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
@@ -74,19 +114,18 @@ export function BusinessModelMattersSection() {
           <h2
             id="bmm-heading"
             className="text-balance text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+            style={animStyle(visible, "bmm-in", 700, 0)}
           >
             Behind Every Investing Experience Is The Right Business Model
           </h2>
         </div>
 
         {/* Connected 3-column composition */}
-        <div
-          className="relative mt-10 grid grid-cols-1 items-stretch gap-6 sm:mt-12 lg:mt-14 lg:grid-cols-12 lg:gap-0"
-        >
+        <div className="relative mt-10 grid grid-cols-1 items-stretch gap-6 sm:mt-12 lg:mt-14 lg:grid-cols-12 lg:gap-0">
           {/* LEFT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-r-none lg:border-r-0 lg:py-12"
-            style={{ animation: "bmm-in-left 700ms cubic-bezier(0.22,1,0.36,1) both" }}
+            style={animStyle(visible, "bmm-in-left", 700, 200)}
           >
             <div
               aria-hidden
@@ -119,7 +158,7 @@ export function BusinessModelMattersSection() {
                 "linear-gradient(180deg, color-mix(in oklab, var(--pop-mint) 8%, hsl(var(--card))), hsl(var(--card)))",
               boxShadow:
                 "0 30px 60px -20px color-mix(in oklab, var(--pop-mint) 30%, transparent), 0 12px 30px -12px rgba(0,0,0,0.10)",
-              animation: "bmm-in 600ms 250ms cubic-bezier(0.22,1,0.36,1) both",
+              ...animStyle(visible, "bmm-in", 600, 500),
             }}
           >
             {/* Full-border rotating highlight */}
@@ -150,71 +189,74 @@ export function BusinessModelMattersSection() {
                     "linear-gradient(90deg, transparent, color-mix(in oklab, var(--pop-mint) 70%, transparent), transparent)",
                 }}
               />
-            <div className="relative">
-              <div className="text-center">
-              <h3 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
-                  {"\n"}
-                </h3>
-              </div>
+              <div className="relative">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
+                    {"\n"}
+                  </h3>
+                </div>
 
-              <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-                {QUESTIONS.map((q, i) => (
-                  <div
-                    key={q.title}
-                    className="bmm-qcard group relative rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm"
-                    style={{
-                      animation: `bmm-in 550ms ${600 + i * 220}ms cubic-bezier(0.22,1,0.36,1) both`,
-                    }}
-                  >
-                    {/* Animated traveling border outline */}
-                    <span
-                      aria-hidden
-                      className="bmm-trace pointer-events-none absolute inset-0 rounded-xl"
-                      style={{
-                        ["--bmm-accent" as string]: q.accent,
-                        animationDelay: `${-i * 4}s`,
-                      }}
-                    />
-                    <div className="relative flex items-start gap-3">
-                      <div
-                        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                  {QUESTIONS.map((q, i) => (
+                    <div
+                      key={q.title}
+                      className="bmm-qcard group relative rounded-xl border border-border/70 bg-background/70 p-5 shadow-sm"
+                      style={animStyle(
+                        visible,
+                        "bmm-in",
+                        550,
+                        800 + i * 250
+                      )}
+                    >
+                      {/* Animated traveling border outline */}
+                      <span
+                        aria-hidden
+                        className="bmm-trace pointer-events-none absolute inset-0 rounded-xl"
                         style={{
-                          background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
-                          border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
+                          ["--bmm-accent" as string]: q.accent,
+                          animationDelay: `${-i * 4}s`,
                         }}
-                      >
-                        <img
-                          src={q.icon}
-                          alt=""
-                          className="h-6 w-6 object-contain"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                          <span
-                            aria-hidden
-                            className="h-px w-6"
-                            style={{
-                              background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
-                            }}
+                      />
+                      <div className="relative flex items-start gap-3">
+                        <div
+                          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                          style={{
+                            background: `color-mix(in oklab, ${q.accent} 14%, transparent)`,
+                            border: `1px solid color-mix(in oklab, ${q.accent} 28%, transparent)`,
+                          }}
+                        >
+                          <img
+                            src={q.icon}
+                            alt=""
+                            className="h-6 w-6 object-contain"
                           />
                         </div>
-                        <h4 className="mt-1.5 text-[15px] font-bold leading-snug text-foreground sm:text-base">
-                          {q.title}
-                        </h4>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                            <span
+                              aria-hidden
+                              className="h-px w-6"
+                              style={{
+                                background: `color-mix(in oklab, ${q.accent} 60%, transparent)`,
+                              }}
+                            />
+                          </div>
+                          <h4 className="mt-1.5 text-[15px] font-bold leading-snug text-foreground sm:text-base">
+                            {q.title}
+                          </h4>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
           </article>
 
           {/* RIGHT panel — slightly recessed */}
           <article
             className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-3 lg:my-6 lg:rounded-l-none lg:border-l-0 lg:py-12"
-            style={{ animation: "bmm-in-right 700ms 1500ms cubic-bezier(0.22,1,0.36,1) both" }}
+            style={animStyle(visible, "bmm-in-right", 700, 1900)}
           >
             <div
               aria-hidden
@@ -304,7 +346,7 @@ export function BusinessModelMattersSection() {
           box-shadow: 0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -1px rgba(0,0,0,0.06);
         }
         @media (prefers-reduced-motion: reduce) {
-          [style*="bmm-in"] { animation: none !important; }
+          [style*="bmm-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
           .bmm-qcard:hover { animation: none !important; }
           .bmm-center [style*="bmm-border-rotate"] { animation: none !important; }
           .bmm-trace { animation: none !important; opacity: 0 !important; }
