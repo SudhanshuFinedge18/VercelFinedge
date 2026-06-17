@@ -177,71 +177,33 @@ const TESTIMONIALS: Testimonial[] = [
 function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
   return (
     <article
-      className="group relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-[#0a1a12] shadow-2xl ring-1 ring-white/10 cursor-pointer transition-all duration-500 hover:-translate-y-1"
+      className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
       style={{
         animation: `service-card-in 700ms ${index * 90}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}
     >
-      {/* Background portrait */}
-      <div className="absolute inset-0">
+      {/* Thumbnail image */}
+      <div className="relative aspect-square w-full overflow-hidden bg-gray-100">
         <img
           src={t.image}
           alt={`${t.name} – ${t.title}`}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-top opacity-70 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
-        />
-        {/* Premium scrims */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a12] via-transparent to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a1a12]/40 via-transparent to-transparent opacity-60" />
-      </div>
-
-      {/* Top header */}
-      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-end p-4 sm:p-5">
-        <img
-          src={finedgeLogoNew.url}
-          alt="FinEdge"
-          className="h-6 w-auto drop-shadow-md sm:h-7"
-          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </div>
 
-
-      {/* Central narrative */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center p-4 text-center sm:p-5">
-        <span className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#a3e635] opacity-90 drop-shadow-sm">
-          Client Story
-        </span>
-        <h3
-          className="mb-4 mt-1 text-2xl italic leading-tight text-white drop-shadow-2xl sm:text-3xl"
-          style={{ fontFamily: "'Lora', Georgia, serif" }}
-        >
-          {t.tagline}
-        </h3>
-
-        {/* Play affordance */}
-        <button
-          type="button"
-          aria-label={`Play ${t.name}'s story`}
-          className="pointer-events-auto relative mt-2 grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-xl transition-all duration-500 group-hover:-translate-y-1 group-hover:border-white/50"
-          style={{ boxShadow: "0 0 40px rgba(0,0,0,0.3)" }}
-        >
-          <span className="absolute inset-0 animate-pulse rounded-full bg-white/5" aria-hidden />
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 text-white drop-shadow-md" aria-hidden>
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </button>
+      {/* Text content */}
+      <div className="flex flex-col p-5 sm:p-6">
+        <h4 className="text-lg font-semibold tracking-tight text-foreground">
+          {t.name}
+        </h4>
+        <p className="mt-0.5 text-sm font-medium text-muted-foreground">
+          {t.title}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground/90">
+          {t.description}
+        </p>
       </div>
-
-      {/* Bottom profile identifier */}
-      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0a1a12] via-[#0a1a12]/80 to-transparent p-4 pt-16 sm:p-5 sm:pt-20">
-        <div className="flex flex-col gap-0.5 border-l-2 border-[#a3e635] pl-4 transition-transform duration-500 group-hover:translate-x-1">
-          <h4 className="text-lg font-medium tracking-tight text-white sm:text-xl">{t.name}</h4>
-          <p className="text-[11px] font-medium tracking-wide text-[#a3e635]/80">{t.title}</p>
-        </div>
-      </div>
-
-      {/* Aesthetic frame */}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl border border-white/5" />
     </article>
   );
 }
