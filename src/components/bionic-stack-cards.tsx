@@ -35,12 +35,12 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
       case "scene":
         return {
           background: `
-            radial-gradient(120% 80% at 80% 20%, color-mix(in oklab, ${pop} 40%, white) 0%, transparent 60%),
-            linear-gradient(155deg, color-mix(in oklab, ${pop} 22%, white) 0%, color-mix(in oklab, ${pop} 12%, white) 100%)
+            radial-gradient(120% 80% at 80% 20%, color-mix(in oklab, ${pop} 34%, white) 0%, transparent 60%),
+            linear-gradient(155deg, color-mix(in oklab, ${pop} 18%, white) 0%, color-mix(in oklab, ${pop} 9%, white) 100%)
           `,
-          borderColor: `color-mix(in oklab, ${pop} 30%, white)`,
-          eyebrowColor: `color-mix(in oklab, ${pop} 70%, black)`,
-          textColor: `color-mix(in oklab, ${pop} 92%, black)`,
+          borderColor: `color-mix(in oklab, ${pop} 28%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 65%, black)`,
+          textColor: `color-mix(in oklab, ${pop} 88%, black)`,
         };
     }
   };
