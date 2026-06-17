@@ -506,10 +506,10 @@ function WhyFinEdgePage() {
         <div id="trade-offs" />
         <WhyFinEdgeHero />
 
+        <OperatingSystemVisual />
+
         <div id="business-model" />
         <BusinessModelMattersSection />
-
-        <OperatingSystemVisual />
 
         <div id="outcomes" />
         <InvestorOutcomesBanner />
