@@ -399,7 +399,7 @@ function WhyFinEdgeHero() {
             width: "0",
           }}
         >
-          FinEdge was built to break the restrictive choices investors face
+          FinEdge was built so you don't have to
         </p>
 
       </div>
