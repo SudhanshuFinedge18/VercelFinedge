@@ -38,23 +38,21 @@ type Card = {
   z?: string;
 };
 
+// Layout matches reference: scattered, irregular heights & sizes
 const PORTRAITS: Card[] = [
-  // BACK ROW (7 cards)
-  { src: c1.url,  left: "3%",  top: "6%",  width: "w-[78px] sm:w-[96px]",  rotate: "-7deg" },
-  { src: c2.url,  left: "16%", top: "2%",  width: "w-[88px] sm:w-[110px]", rotate: "4deg" },
-  { src: c3.url,  left: "29%", top: "8%",  width: "w-[86px] sm:w-[106px]", rotate: "2deg" },
-  { src: c4.url,  left: "49%", top: "4%",  width: "w-[88px] sm:w-[110px]", rotate: "3deg" },
-  { src: c5.url,  left: "65%", top: "6%",  width: "w-[84px] sm:w-[104px]", rotate: "4deg" },
-  { src: c6.url,  left: "78%", top: "2%",  width: "w-[86px] sm:w-[108px]", rotate: "-3deg" },
-  { src: c7.url,  left: "90%", top: "8%",  width: "w-[80px] sm:w-[100px]", rotate: "6deg" },
-
-  // FRONT ROW (6 cards)
-  { src: c8.url,  left: "8%",  top: "44%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
-  { src: c9.url,  left: "22%", top: "40%", width: "w-[86px] sm:w-[108px]", rotate: "3deg",  z: "z-10" },
-  { src: c10.url, left: "37%", top: "36%", width: "w-[96px] sm:w-[120px]", rotate: "-2deg", z: "z-20" },
-  { src: c11.url, left: "54%", top: "40%", width: "w-[96px] sm:w-[120px]", rotate: "-3deg", z: "z-20" },
-  { src: c12.url, left: "70%", top: "38%", width: "w-[88px] sm:w-[110px]", rotate: "-2deg", z: "z-10" },
-  { src: c13.url, left: "84%", top: "42%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
+  { src: c1.url,  left: "4%",  top: "28%", width: "w-[72px] sm:w-[92px]",   rotate: "-4deg" },
+  { src: c2.url,  left: "14%", top: "6%",  width: "w-[96px] sm:w-[124px]",  rotate: "3deg",  z: "z-10" },
+  { src: c3.url,  left: "14%", top: "52%", width: "w-[84px] sm:w-[108px]",  rotate: "-3deg", z: "z-10" },
+  { src: c4.url,  left: "26%", top: "26%", width: "w-[76px] sm:w-[96px]",   rotate: "2deg" },
+  { src: c5.url,  left: "37%", top: "10%", width: "w-[92px] sm:w-[116px]",  rotate: "-2deg", z: "z-10" },
+  { src: c6.url,  left: "49%", top: "22%", width: "w-[86px] sm:w-[108px]",  rotate: "3deg" },
+  { src: c7.url,  left: "60%", top: "8%",  width: "w-[92px] sm:w-[116px]",  rotate: "-3deg", z: "z-10" },
+  { src: c8.url,  left: "70%", top: "26%", width: "w-[78px] sm:w-[98px]",   rotate: "2deg" },
+  { src: c9.url,  left: "82%", top: "8%",  width: "w-[96px] sm:w-[124px]",  rotate: "-2deg", z: "z-10" },
+  { src: c10.url, left: "78%", top: "44%", width: "w-[80px] sm:w-[102px]",  rotate: "5deg",  z: "z-20" },
+  { src: c11.url, left: "93%", top: "14%", width: "w-[84px] sm:w-[108px]",  rotate: "4deg" },
+  { src: c12.url, left: "96%", top: "40%", width: "w-[78px] sm:w-[100px]",  rotate: "-3deg" },
+  { src: c13.url, left: "47%", top: "44%", width: "w-[80px] sm:w-[102px]",  rotate: "-2deg", z: "z-10" },
 ];
 
 
@@ -97,7 +95,7 @@ function SuccessStoriesPage() {
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
               Client Stories
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-xl lg:text-2xl font-semibold text-foreground/80">
+            <p className="mx-auto mt-4 max-w-none whitespace-nowrap text-base sm:text-lg lg:text-xl font-semibold text-foreground/80">
               Real client experiences shaped by purpose, discipline, and guidance.
             </p>
             <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-foreground/60 leading-relaxed">
