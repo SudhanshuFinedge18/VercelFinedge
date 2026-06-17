@@ -718,6 +718,60 @@ const HERO_STATS: StatItem[] = [
   { target: 10200, suffix: "+", format: "comma", label: "Child Education Plans" },
 ];
 
+function HighlightedStatStrip({ stats }: { stats: StatItem[] }) {
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setActive(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      ref={stripRef}
+      className="mx-auto grid max-w-4xl grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-y-0 opacity-0"
+      style={{ animation: active ? "service-card-in 1000ms cubic-bezier(0.22,1,0.36,1) both" : undefined }}
+    >
+      {stats.map((s, i) => (
+        <div
+          key={s.label}
+          className="relative flex flex-col items-center px-6 text-center"
+        >
+          {i > 0 && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-1/2 hidden h-12 w-px -translate-y-1/2 sm:block"
+              style={{
+                background:
+                  "linear-gradient(to bottom, transparent, var(--border-strong) 30%, var(--border-strong) 70%, transparent)",
+              }}
+            />
+          )}
+          <div className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.5rem]">
+            <CountMetric stat={s} active={active} />
+          </div>
+          <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            {s.label}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
   const [value, setValue] = useState(0);
   useEffect(() => {
@@ -927,6 +981,17 @@ function ServicesPage() {
       <SiteHeader />
       <main>
         <ServicesHero />
+        <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in oklab, var(--aura-mint) 12%, transparent) 0%, transparent 70%)",
+            }}
+          />
+          <HighlightedStatStrip stats={HERO_STATS} />
+        </section>
         <ServicesSection />
         <WhoShouldInvestSection />
         <GoalsSection />
