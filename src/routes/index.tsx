@@ -889,7 +889,7 @@ function BionicAIModelSection() {
               <span aria-hidden className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
             </div>
 
-            {/* Shared Collaborative Environment — the Hub */}
+            {/* Our Proprietary Platforms — the Hub */}
             <div className="bionic-eco-fade relative z-20 w-[400px] xl:w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
               <div
                 className="relative overflow-hidden rounded-[32px] border p-7"
