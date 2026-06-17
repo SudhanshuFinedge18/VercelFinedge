@@ -314,7 +314,7 @@ function WhyFinEdgeHero() {
               transformOrigin: "left center",
               transform: cardsVisible ? undefined : "scaleX(0)",
               animation: cardsVisible
-                ? "wf-line-grow 3400ms 120ms cubic-bezier(0.22,1,0.36,1) both"
+                ? "wf-line-grow 1200ms 0ms cubic-bezier(0.22,1,0.36,1) both"
                 : undefined,
             }}
           />
