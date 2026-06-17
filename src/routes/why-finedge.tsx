@@ -655,8 +655,8 @@ const PAGE_SECTIONS = [
   { label: "Trade-Offs", id: "trade-offs" },
   { label: "Business Model", id: "business-model" },
   { label: "Outcomes", id: "outcomes" },
-  { label: "Global Reach", id: "global-reach" },
   { label: "The Model", id: "finedge-model" },
+  { label: "Global Reach", id: "global-reach" },
   { label: "Stories", id: "testimonials" },
 ];
 
@@ -741,11 +741,11 @@ function WhyFinEdgePage() {
         <div id="outcomes" />
         <InvestorOutcomesBanner />
 
-        <div id="global-reach" />
-        <GlobalReachSection />
-
         <div id="finedge-model" />
         <FivePsFramework />
+
+        <div id="global-reach" />
+        <GlobalReachSection />
 
         <div id="testimonials" />
         <TestimonialsSection />
