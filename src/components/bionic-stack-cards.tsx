@@ -7,103 +7,87 @@ function JudgementOutcomeDiagram({
   outcomes: string[];
   pop: string;
 }) {
-  // 4 petals around a central node
-  const petals = [
-    { angle: -135, label: outcomes[0] },
-    { angle: -45, label: outcomes[1] },
-    { angle: 45, label: outcomes[2] },
-    { angle: 135, label: outcomes[3] },
+  // Bubble cluster inspired by the GUM reference: one large central node
+  // surrounded by smaller satellite bubbles, connected with thin lines and dots.
+  const center = { cx: 200, cy: 200, r: 78 };
+  const satellites = [
+    { cx: 70,  cy: 110, r: 52, label: outcomes[0] },
+    { cx: 330, cy: 100, r: 50, label: outcomes[1] },
+    { cx: 320, cy: 310, r: 54, label: outcomes[2] },
+    { cx: 75,  cy: 305, r: 52, label: outcomes[3] },
   ];
+
+  const strokeCol = `color-mix(in oklab, ${pop} 55%, white)`;
+  const dotCol = `color-mix(in oklab, ${pop} 75%, black)`;
 
   return (
     <div
-      className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 p-6 backdrop-blur-sm sm:p-8"
+      className="relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 p-4 backdrop-blur-sm sm:p-6"
       style={{
-        background: `radial-gradient(ellipse at center, color-mix(in oklab, ${pop} 8%, white) 0%, color-mix(in oklab, ${pop} 3%, white) 60%, white 100%)`,
+        background: `radial-gradient(ellipse at center, color-mix(in oklab, ${pop} 10%, white) 0%, color-mix(in oklab, ${pop} 3%, white) 60%, white 100%)`,
       }}
     >
-      <div className="relative aspect-square w-full max-w-[460px]">
-        <svg
-          viewBox="0 0 400 400"
-          className="absolute inset-0 h-full w-full"
-          aria-hidden="true"
-        >
+      <div className="relative aspect-square w-full max-w-[480px]">
+        <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <defs>
-            <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
-              <stop
-                offset="0%"
-                stopColor={`color-mix(in oklab, ${pop} 35%, white)`}
-                stopOpacity="0.9"
-              />
-              <stop
-                offset="100%"
-                stopColor={`color-mix(in oklab, ${pop} 10%, white)`}
-                stopOpacity="0.15"
-              />
+            <radialGradient id="centerGrad" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 32%, white)`} />
+              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 14%, white)`} />
             </radialGradient>
-            <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 70%, black)`} stopOpacity="0.55" />
-              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 30%, white)`} stopOpacity="0.25" />
-            </linearGradient>
-            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
-              <feOffset dx="0" dy="3" result="off" />
-              <feComponentTransfer>
-                <feFuncA type="linear" slope="0.25" />
-              </feComponentTransfer>
-              <feMerge>
-                <feMergeNode />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
+            <radialGradient id="satGrad" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} />
+              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 8%, white)`} />
+            </radialGradient>
+            <filter id="bubbleShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+              <feOffset dx="0" dy="2" result="off" />
+              <feComponentTransfer><feFuncA type="linear" slope="0.18" /></feComponentTransfer>
+              <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
           </defs>
 
-          {/* Petals: organic teardrop shapes radiating from center */}
-          {petals.map((p, i) => {
-            const cx = 200;
-            const cy = 200;
+          {satellites.map((s, i) => {
+            const dx = center.cx - s.cx;
+            const dy = center.cy - s.cy;
+            const len = Math.hypot(dx, dy);
+            const ux = dx / len;
+            const uy = dy / len;
+            const x1 = s.cx + ux * s.r;
+            const y1 = s.cy + uy * s.r;
+            const x2 = center.cx - ux * center.r;
+            const y2 = center.cy - uy * center.r;
             return (
-              <g key={i} transform={`rotate(${p.angle} ${cx} ${cy})`}>
-                <path
-                  d="M 200 200 C 230 130, 270 90, 320 70 C 300 120, 270 160, 230 195 Z"
-                  fill="url(#petalGrad)"
-                  stroke="url(#strokeGrad)"
-                  strokeWidth="1.2"
-                  filter="url(#softShadow)"
-                />
-                {/* connecting curved line back into center */}
-                <path
-                  d="M 200 200 Q 250 130 305 85"
-                  fill="none"
-                  stroke={`color-mix(in oklab, ${pop} 55%, black)`}
-                  strokeOpacity="0.35"
-                  strokeWidth="1"
-                  strokeDasharray="2 3"
-                />
+              <g key={`l-${i}`}>
+                <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={strokeCol} strokeWidth="1.2" />
+                <circle cx={x1} cy={y1} r="3.5" fill={dotCol} />
               </g>
             );
           })}
 
-          {/* Center halo */}
+          {satellites.map((s, i) => (
+            <circle
+              key={`s-${i}`}
+              cx={s.cx} cy={s.cy} r={s.r}
+              fill="url(#satGrad)"
+              stroke={`color-mix(in oklab, ${pop} 35%, white)`}
+              strokeWidth="1"
+              filter="url(#bubbleShadow)"
+            />
+          ))}
+
           <circle
-            cx="200"
-            cy="200"
-            r="62"
-            fill="white"
-            stroke={`color-mix(in oklab, ${pop} 50%, white)`}
-            strokeWidth="1"
-            filter="url(#softShadow)"
-          />
-          <circle
-            cx="200"
-            cy="200"
-            r="50"
-            fill={`color-mix(in oklab, ${pop} 18%, white)`}
+            cx={center.cx} cy={center.cy} r={center.r}
+            fill="url(#centerGrad)"
+            stroke={`color-mix(in oklab, ${pop} 45%, white)`}
+            strokeWidth="1.2"
+            filter="url(#bubbleShadow)"
           />
         </svg>
 
-        {/* Center label */}
-        <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center">
+        <div
+          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center"
+          style={{ left: `${(center.cx / 400) * 100}%`, top: `${(center.cy / 400) * 100}%` }}
+        >
           <div
             className="text-[10px] font-semibold uppercase tracking-[0.22em]"
             style={{ color: `color-mix(in oklab, ${pop} 70%, black)` }}
@@ -111,28 +95,28 @@ function JudgementOutcomeDiagram({
             Human
           </div>
           <div
-            className="text-[13px] font-semibold tracking-tight sm:text-sm"
-            style={{ color: `color-mix(in oklab, ${pop} 80%, black)` }}
+            className="text-sm font-semibold tracking-tight sm:text-base"
+            style={{ color: `color-mix(in oklab, ${pop} 85%, black)` }}
           >
             Judgement
           </div>
         </div>
 
-        {/* Outcome labels (positioned at 4 corners) */}
-        {[
-          { pos: "top-[6%] left-[4%] text-left", text: outcomes[0] },
-          { pos: "top-[6%] right-[4%] text-right", text: outcomes[1] },
-          { pos: "bottom-[6%] right-[4%] text-right", text: outcomes[2] },
-          { pos: "bottom-[6%] left-[4%] text-left", text: outcomes[3] },
-        ].map((o, i) => (
+        {satellites.map((s, i) => (
           <div
-            key={i}
-            className={`absolute z-10 max-w-[42%] ${o.pos}`}
+            key={`lbl-${i}`}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2 px-2 text-center"
+            style={{
+              left: `${(s.cx / 400) * 100}%`,
+              top: `${(s.cy / 400) * 100}%`,
+              width: `${((s.r * 2) / 400) * 100}%`,
+            }}
           >
             <p
-              className="text-[12.5px] font-medium leading-snug text-foreground/85 sm:text-[13.5px]"
+              className="text-[10.5px] font-medium leading-tight sm:text-[11.5px]"
+              style={{ color: `color-mix(in oklab, ${pop} 80%, black)` }}
             >
-              {o.text}
+              {s.label}
             </p>
           </div>
         ))}
