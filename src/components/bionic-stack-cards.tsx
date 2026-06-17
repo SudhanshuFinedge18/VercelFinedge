@@ -13,10 +13,10 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
     switch (v) {
       case "deep":
         return {
-          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 60%, white) 0%, color-mix(in oklab, ${pop} 40%, white) 100%)`,
-          borderColor: `color-mix(in oklab, ${pop} 45%, white)`,
-          eyebrowColor: `color-mix(in oklab, ${pop} 25%, white)`,
-          textColor: `color-mix(in oklab, ${pop} 96%, black)`,
+          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 52%, white) 0%, color-mix(in oklab, ${pop} 34%, white) 100%)`,
+          borderColor: `color-mix(in oklab, ${pop} 42%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 22%, white)`,
+          textColor: `color-mix(in oklab, ${pop} 88%, black)`,
         };
       case "cream":
         return {
@@ -27,26 +27,48 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
         };
       case "light":
         return {
-          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 14%, white) 0%, color-mix(in oklab, ${pop} 6%, white) 100%)`,
-          borderColor: `color-mix(in oklab, ${pop} 22%, white)`,
+          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 11%, white) 0%, color-mix(in oklab, ${pop} 5%, white) 100%)`,
+          borderColor: `color-mix(in oklab, ${pop} 20%, white)`,
           eyebrowColor: `color-mix(in oklab, ${pop} 65%, black)`,
-          textColor: `color-mix(in oklab, ${pop} 85%, black)`,
+          textColor: `color-mix(in oklab, ${pop} 82%, black)`,
         };
       case "scene":
         return {
           background: `
-            radial-gradient(120% 80% at 80% 20%, color-mix(in oklab, ${pop} 40%, white) 0%, transparent 60%),
-            linear-gradient(155deg, color-mix(in oklab, ${pop} 22%, white) 0%, color-mix(in oklab, ${pop} 12%, white) 100%)
+            radial-gradient(120% 80% at 80% 20%, color-mix(in oklab, ${pop} 34%, white) 0%, transparent 60%),
+            linear-gradient(155deg, color-mix(in oklab, ${pop} 18%, white) 0%, color-mix(in oklab, ${pop} 9%, white) 100%)
           `,
-          borderColor: `color-mix(in oklab, ${pop} 30%, white)`,
-          eyebrowColor: `color-mix(in oklab, ${pop} 70%, black)`,
-          textColor: `color-mix(in oklab, ${pop} 92%, black)`,
+          borderColor: `color-mix(in oklab, ${pop} 28%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 65%, black)`,
+          textColor: `color-mix(in oklab, ${pop} 88%, black)`,
         };
     }
   };
 
   return (
     <div className="relative flex min-h-[460px] items-center justify-center">
+      {/* Center label */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+        <div
+          className="flex h-[52px] w-[52px] items-center justify-center rounded-full border text-center shadow-[0_8px_24px_-8px_rgba(16,82,55,0.18)] backdrop-blur-sm"
+          style={{
+            background: `color-mix(in oklab, ${pop} 8%, white)`,
+            borderColor: `color-mix(in oklab, ${pop} 35%, white)`,
+          }}
+        >
+          <span
+            className="text-[7px] font-semibold uppercase leading-tight"
+            style={{
+              color: `color-mix(in oklab, ${pop} 70%, black)`,
+              letterSpacing: "0.12em",
+            }}
+          >
+            This
+            <br />
+            enables:
+          </span>
+        </div>
+      </div>
       <div className="grid h-full w-full grid-cols-2 gap-3 sm:gap-4">
         {tiles.map((t, i) => {
           const s = styleFor(t.variant);
