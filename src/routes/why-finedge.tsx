@@ -538,13 +538,13 @@ function WhyFinEdgeHero() {
         />
       </svg>
 
-      {/* Top fade to white */}
+      {/* Top fade to page background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40"
         style={{
           background:
-            "linear-gradient(to bottom, #FAFBFC 0%, rgba(250,251,252,0) 100%)",
+            "linear-gradient(to bottom, hsl(var(--background)) 0%, transparent 100%)",
         }}
       />
 
