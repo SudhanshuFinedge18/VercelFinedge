@@ -245,7 +245,7 @@ function StatCard({
 
 export function GlobalReachSection() {
   return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="relative flex items-center overflow-hidden px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16" style={{ minHeight: "calc(100vh - 4rem)" }}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
