@@ -177,7 +177,7 @@ function Diagram() {
   // Pillar icon positions
   const ICON_R = 28; // radius of the icon circle
   const positions: Record<Pillar["pos"], { x: number; y: number }> = {
-    top: { x: CX, y: 82 },
+    top: { x: CX, y: 55 },
     "right-top": { x: CX + 210, y: 180 },
     "right-bottom": { x: CX + 210, y: 420 },
     "left-top": { x: CX - 210, y: 180 },
