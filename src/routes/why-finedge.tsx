@@ -619,25 +619,6 @@ function WhyFinEdgeHero() {
           FinEdge was built to break the restrictive choices investors face.
         </p>
 
-        <div
-          className="mt-10 flex flex-col items-center gap-2 opacity-0"
-          style={{ animation: "wf-fade-up 900ms 8600ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
-          <span className="text-[10px] font-medium uppercase tracking-[0.32em] text-foreground/55">
-            Scroll
-          </span>
-          <a
-            href="#finedge-model"
-            aria-label="Scroll to FinEdge model"
-            className="flex flex-col items-center text-foreground/40 transition-colors hover:text-foreground/80"
-            style={{ animation: "wf-bounce 2200ms 9400ms ease-in-out infinite" }}
-          >
-            <svg width="22" height="14" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M5 3l7 6 7-6" />
-              <path d="M5 9l7 6 7-6" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       <style>{`
