@@ -279,7 +279,7 @@ function WhyFinEdgeHero() {
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => setCardsVisible(true), 1800);
+    const t = setTimeout(() => setCardsVisible(true), 100);
     return () => clearTimeout(t);
   }, []);
 
