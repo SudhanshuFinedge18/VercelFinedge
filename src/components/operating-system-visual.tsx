@@ -214,8 +214,10 @@ export function OperatingSystemVisual() {
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl lg:text-[2rem]">
             The 5 Ps Behind The FinEdge Model
           </h2>
-          <p className="mt-2 text-sm text-black/80 sm:text-base">
-            Great investing rarely happens by accident. It happens when the right practices work together over long periods of time. Our 5ps investing framework keeps every investment plan goal-led, personalised, process-driven, and aligned to your best interest.
+          <p className="mx-auto mt-2 max-w-xl text-sm text-black/80 sm:text-base md:max-w-2xl lg:max-w-3xl">
+            Great investing rarely happens by accident. It happens when the right practices work together over long periods of time.{" "}
+            <br className="hidden sm:inline" />
+            Our 5ps investing framework keeps every investment plan goal-led, personalised, process-driven, and aligned to your best interest.
           </p>
         </div>
 
