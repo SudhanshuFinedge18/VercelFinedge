@@ -71,7 +71,7 @@ export function BusinessModelMattersSection() {
     <section
       ref={sectionRef}
       aria-labelledby="bmm-heading"
-      className="relative isolate px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="relative isolate px-4 pt-4 pb-16 sm:px-6 sm:pt-6 sm:pb-20 lg:px-8 lg:pt-8 lg:pb-24"
     >
       {/* Mint waves background — dissolves fully into the page on all sides */}
       <div
