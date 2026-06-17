@@ -265,10 +265,10 @@ function TestimonialsSection() {
       <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mt-5 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
-            What Clients Say <em className="not-italic text-foreground/90">About FinEdge</em>
+            Hear It From The People Who Matter Most
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Hear from FinEdge clients as they share how goal-based investing helped them stay focused, adapt to life changes, and build wealth with confidence.
+            Every investor's journey is different. Hear from clients who trusted us with some of their most important financial goals.
           </p>
         </div>
 
