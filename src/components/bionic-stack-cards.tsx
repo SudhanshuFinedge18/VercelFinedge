@@ -157,9 +157,96 @@ function SystemPanel({
   );
 }
 
+function AiIntelligenceLoop({ outcomes, pop }: { outcomes: string[]; pop: string }) {
+  const ringColor = `color-mix(in oklab, ${pop} 20%, white)`;
+  const arcColor = `color-mix(in oklab, ${pop} 35%, white)`;
+  const dotColor = `color-mix(in oklab, ${pop} 45%, white)`;
+  const textColor = `color-mix(in oklab, ${pop} 78%, black)`;
 
+  return (
+    <div className="relative mx-auto flex aspect-square w-full max-w-[280px] items-center justify-center sm:max-w-[320px]">
+      {/* Slow-rotating outer texture ring */}
+      <div className="pointer-events-none absolute inset-0 bionic-orb-rot" style={{ animationDuration: '50s' }}>
+        <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
+          <circle cx="200" cy="200" r="175" fill="none" stroke={ringColor} strokeWidth="0.5" strokeDasharray="2 6" opacity="0.3" />
+        </svg>
+      </div>
 
+      {/* Static structural SVG */}
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        {/* Translucent rings */}
+        <circle cx="200" cy="200" r="130" fill="none" stroke={ringColor} strokeWidth="1" opacity="0.35" />
+        <circle cx="200" cy="200" r="95" fill="none" stroke={ringColor} strokeWidth="0.5" strokeDasharray="4 6" opacity="0.25" />
 
+        {/* Curved arcs between the four nodes */}
+        <path d="M 200 70 A 130 130 0 0 1 330 200" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        <path d="M 330 200 A 130 130 0 0 1 200 330" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        <path d="M 200 330 A 130 130 0 0 1 70 200" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        <path d="M 70 200 A 130 130 0 0 1 200 70" fill="none" stroke={arcColor} strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+
+        {/* Faint signal texture — tiny dots around outer ring */}
+        <g opacity="0.3">
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            const x = 200 + 162 * Math.cos(rad);
+            const y = 200 + 162 * Math.sin(rad);
+            return <circle key={deg} cx={x} cy={y} r="1" fill={dotColor} />;
+          })}
+        </g>
+
+        {/* Anchor dots */}
+        <circle cx="200" cy="70" r="5" fill={dotColor} opacity="0.85" />
+        <circle cx="330" cy="200" r="5" fill={dotColor} opacity="0.85" />
+        <circle cx="200" cy="330" r="5" fill={dotColor} opacity="0.85" />
+        <circle cx="70" cy="200" r="5" fill={dotColor} opacity="0.85" />
+
+        {/* Inner highlight dots */}
+        <circle cx="200" cy="70" r="2" fill="white" opacity="0.9" />
+        <circle cx="330" cy="200" r="2" fill="white" opacity="0.9" />
+        <circle cx="200" cy="330" r="2" fill="white" opacity="0.9" />
+        <circle cx="70" cy="200" r="2" fill="white" opacity="0.9" />
+      </svg>
+
+      {/* Centre label */}
+      <div
+        className="relative z-10 flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full border shadow-[0_8px_24px_-12px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:h-[84px] sm:w-[84px]"
+        style={{
+          background: `color-mix(in oklab, ${pop} 10%, white)`,
+          borderColor: `color-mix(in oklab, ${pop} 32%, white)`,
+        }}
+      >
+        <span className="text-[8px] font-bold uppercase leading-tight tracking-[0.12em] sm:text-[9px]" style={{ color: textColor }}>
+          What This
+        </span>
+        <span className="text-[8px] font-bold uppercase leading-tight tracking-[0.12em] sm:text-[9px]" style={{ color: textColor }}>
+          Enables
+        </span>
+      </div>
+
+      {/* Outcome labels — positioned around the loop */}
+      <div className="absolute left-1/2 top-[2%] w-[140px] -translate-x-1/2 text-center">
+        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+          {outcomes[0]}
+        </p>
+      </div>
+      <div className="absolute right-[0%] top-1/2 w-[110px] -translate-y-1/2 text-left sm:w-[120px]">
+        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+          {outcomes[1]}
+        </p>
+      </div>
+      <div className="absolute bottom-[2%] left-1/2 w-[140px] -translate-x-1/2 text-center">
+        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+          {outcomes[2]}
+        </p>
+      </div>
+      <div className="absolute left-[0%] top-1/2 w-[110px] -translate-y-1/2 text-right sm:w-[120px]">
+        <p className="text-[10px] font-semibold leading-snug sm:text-[11px]" style={{ color: textColor }}>
+          {outcomes[3]}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 type Card = {
   index: string;
