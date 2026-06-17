@@ -889,7 +889,7 @@ function BionicAIModelSection() {
               <span aria-hidden className="bionic-flow-particle bionic-flow-l2r absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full" />
             </div>
 
-            {/* Shared Collaborative Environment — the Hub */}
+            {/* Our Proprietary Platforms — the Hub */}
             <div className="bionic-eco-fade relative z-20 w-[400px] xl:w-[460px] shrink-0" style={{ animationDelay: "560ms" }}>
               <div
                 className="relative overflow-hidden rounded-[32px] border p-7"
@@ -917,7 +917,7 @@ function BionicAIModelSection() {
                     &nbsp;
                   </span>
                   <p className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
-                    Shared Collaborative Environment
+                    Our Proprietary Platforms
                   </p>
                 </div>
 
@@ -1001,7 +1001,7 @@ function BionicAIModelSection() {
                   &nbsp;
                 </span>
                 <p className="mt-1.5 text-[0.85rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
-                  Shared Collaborative Environment
+                  Our Proprietary Platforms
                 </p>
               </div>
               <div className="grid grid-cols-1 gap-3">
