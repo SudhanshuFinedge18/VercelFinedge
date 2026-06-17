@@ -51,7 +51,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
       {/* Center label */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
         <div
-          className="flex h-[48px] w-[48px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(16,82,55,0.18)] backdrop-blur-sm"
+          className="flex h-[48px] w-[48px] items-center justify-center rounded-full border text-center shadow-[0_4px_12px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm"
           style={{
             background: `color-mix(in oklab, ${pop} 8%, white)`,
             borderColor: `color-mix(in oklab, ${pop} 35%, white)`,
