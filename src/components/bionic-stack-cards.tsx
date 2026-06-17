@@ -10,60 +10,74 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   const cx = 300;
   const cy = 230;
 
-  // Four soft asymmetric organic panels — each with a unique shape and flow
   const panels = [
     {
       id: "top",
-      path: "M 200,75 C 245,42 355,48 405,82 C 375,148 340,160 300,155 C 260,160 230,148 200,75 Z",
+      path: "M 200,75 C 245,42 355,48 405,82 C 375,148 340,160 300,155 C 260,160 225,148 200,75 Z",
       label: top,
       lx: 300,
-      ly: 60,
-      align: "center" as const,
+      ly: 102,
+      width: "34%",
     },
     {
       id: "right",
       path: "M 490,120 C 535,170 530,275 485,325 C 415,290 400,255 400,225 C 400,195 415,155 490,120 Z",
       label: right,
-      lx: 510,
-      ly: 225,
-      align: "center" as const,
+      lx: 470,
+      ly: 220,
+      width: "24%",
     },
     {
       id: "bottom",
       path: "M 405,385 C 355,418 245,412 195,378 C 225,312 260,300 300,305 C 340,300 375,312 405,385 Z",
       label: bottom,
       lx: 300,
-      ly: 400,
-      align: "center" as const,
+      ly: 358,
+      width: "34%",
     },
     {
       id: "left",
       path: "M 110,325 C 65,275 70,170 115,120 C 185,155 200,190 200,220 C 200,250 185,290 110,325 Z",
       label: left,
-      lx: 90,
-      ly: 225,
-      align: "center" as const,
+      lx: 130,
+      ly: 220,
+      width: "24%",
     },
   ];
 
-  const panelFill = `color-mix(in oklab, ${pop} 9%, white)`;
-  const panelStroke = `color-mix(in oklab, ${pop} 20%, white)`;
+  const panelFill = `color-mix(in oklab, ${pop} 16%, white)`;
+  const panelStroke = `color-mix(in oklab, ${pop} 35%, white)`;
+  const deepFill = `color-mix(in oklab, ${pop} 28%, white)`;
 
   return (
     <div className="relative flex min-h-[460px] items-center justify-center overflow-hidden">
       <svg viewBox="0 0 600 460" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
-          <radialGradient id="ambientGlow" cx="50%" cy="50%" r="42%">
-            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 6%, white)`} stopOpacity="0.3" />
+          <radialGradient id="ambientGlow" cx="50%" cy="50%" r="48%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 10%, white)`} stopOpacity="0.35" />
             <stop offset="100%" stopColor="white" stopOpacity="0" />
           </radialGradient>
+
+          <radialGradient id="centreHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} stopOpacity="0.25" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="6" floodColor={`color-mix(in oklab, ${pop} 30%, black)`} floodOpacity="0.08" />
+          </filter>
+
+          <filter id="centreGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="10" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
         </defs>
 
-        {/* Very faint ambient glow */}
-        <circle cx={cx} cy={cy} r="170" fill="url(#ambientGlow)" opacity="0.5" />
+        {/* Ambient glow */}
+        <circle cx={cx} cy={cy} r="190" fill="url(#ambientGlow)" opacity="0.6" />
 
-        {/* Panels — translucent, soft, overlapping */}
-        <g opacity="0.38">
+        {/* Panels — more visible, soft, overlapping */}
+        <g opacity="0.62" filter="url(#softShadow)">
           {panels.map((p) => (
             <path
               key={`fill-${p.id}`}
@@ -73,41 +87,51 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           ))}
         </g>
 
-        {/* Subtle contour strokes — extremely faint */}
-        <g opacity="0.28">
-          {panels.map((p) => (
-            <path
-              key={`stroke-${p.id}`}
-              d={p.path}
-              fill="none"
-              stroke={panelStroke}
-              strokeWidth="0.7"
-            />
-          ))}
-        </g>
-
-        {/* Inner depth layer — scaled-down faint echo of each panel */}
-        <g opacity="0.18">
+        {/* Subtle inner depth — slightly smaller, deeper tone */}
+        <g opacity="0.35">
           {panels.map((p) => {
-            const dx = (cx - p.lx) * 0.06;
-            const dy = (cy - p.ly) * 0.06;
+            const dx = (cx - p.lx) * 0.04;
+            const dy = (cy - p.ly) * 0.04;
             return (
               <path
-                key={`inner-${p.id}`}
+                key={`deep-${p.id}`}
                 d={p.path}
-                fill={panelFill}
-                transform={`translate(${dx}, ${dy}) scale(0.88)`}
+                fill={deepFill}
+                transform={`translate(${dx}, ${dy}) scale(0.92)`}
                 style={{ transformOrigin: `${cx}px ${cy}px` }}
               />
             );
           })}
         </g>
 
-        {/* Tiny central anchor */}
-        <circle cx={cx} cy={cy} r="3.5" fill={`color-mix(in oklab, ${pop} 30%, white)`} opacity="0.35" />
+        {/* Delicate edge definition */}
+        <g opacity="0.5">
+          {panels.map((p) => (
+            <path
+              key={`stroke-${p.id}`}
+              d={p.path}
+              fill="none"
+              stroke={panelStroke}
+              strokeWidth="1.1"
+            />
+          ))}
+        </g>
+
+        {/* Centre soft anchor */}
+        <circle cx={cx} cy={cy} r="38" fill="url(#centreHalo)" opacity="0.9" />
+        <circle
+          cx={cx}
+          cy={cy}
+          r="26"
+          fill={`color-mix(in oklab, ${pop} 8%, white)`}
+          stroke={`color-mix(in oklab, ${pop} 25%, white)`}
+          strokeWidth="1"
+          opacity="0.7"
+          filter="url(#centreGlow)"
+        />
       </svg>
 
-      {/* Panel labels — sentence case, dark, quiet */}
+      {/* Panel labels — inside the shapes */}
       {panels.map((p) => (
         <div
           key={`lbl-${p.id}`}
@@ -115,21 +139,29 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           style={{
             left: `${(p.lx / 600) * 100}%`,
             top: `${(p.ly / 460) * 100}%`,
-            width: p.id === "right" || p.id === "left" ? "22%" : "34%",
+            width: p.width,
           }}
         >
-          <p className="text-[11px] font-medium leading-snug text-foreground/85 sm:text-[12px]">
+          <p className="text-[11px] font-medium leading-snug text-foreground/90 sm:text-[12px]">
             {p.label}
           </p>
         </div>
       ))}
 
-      {/* Centre anchor text — single line, sentence case, muted */}
+      {/* Centre anchor — stacked uppercase */}
       <div
-        className="absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap"
+        className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
         style={{ left: "50%", top: "50%" }}
       >
-        <span className="text-[10px] font-medium text-foreground/40">What this enables</span>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-foreground/50">
+          WHAT
+        </span>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-foreground/50">
+          THIS
+        </span>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-foreground/50">
+          ENABLES
+        </span>
       </div>
     </div>
   );
