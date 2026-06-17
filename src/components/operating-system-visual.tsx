@@ -349,8 +349,8 @@ function PillarNode({
   let textStyle: React.CSSProperties;
   if (isTop) {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 12}px)`,
-      top: `calc(${topPct}% - ${iconR - 4}px)`,
+      left: `calc(${leftPct}% + ${iconR + 28}px)`,
+      top: `calc(${topPct}% - ${iconR + 4}px)`,
       textAlign: "left",
       width: 200,
     };
