@@ -22,8 +22,8 @@ import icon2 from "@/assets/tradeoff_43.png.asset.json";
 import icon3 from "@/assets/tradeoff_44.png.asset.json";
 import icon4 from "@/assets/tradeoff_45.png.asset.json";
 import icon5 from "@/assets/tradeoff_46.png.asset.json";
-import yasserAsset from "@/assets/testimonials/yasser-client.png.asset.json";
-import rituAsset from "@/assets/testimonials/ritu-sirohi-client-story.png.asset.json";
+import yasserAsset from "@/assets/testimonials/yasser-khan-hd-thumb.png.asset.json";
+import rituAsset from "@/assets/testimonials/ritu-sirohi-hd-thumb.png.asset.json";
 import finedgeLogoNew from "@/assets/finedge-logo-new.png.asset.json";
 import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 
@@ -157,7 +157,7 @@ const TESTIMONIALS: Testimonial[] = [
     title: "Investing in India as an NRI",
     tagline: "Global Vision",
     description:
-      "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalised, goal-based process and disciplined portfolio management.",
+      "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalized, goal-based process and disciplined portfolio management.",
     badge: "NRI Investing",
     image: yasserAsset.url,
     accent: "mint",
@@ -167,7 +167,7 @@ const TESTIMONIALS: Testimonial[] = [
     title: "Investing for Defence Families",
     tagline: "Service & Stability",
     description:
-      "Ritu shares how FinEdge's customised guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
+      "Ritu shares how FinEdge's customized guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
     badge: "Defence Families",
     image: rituAsset.url,
     accent: "lavender",
@@ -394,12 +394,12 @@ function WhyFinEdgeHero() {
         <p
           className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
           style={{
-            animation: "wf-typewriter 3000ms 5400ms steps(48,end) both",
+            animation: "wf-typewriter 3000ms 5400ms steps(50,end) both",
             maxWidth: "100%",
             width: "0",
           }}
         >
-          FinEdge was built so you don't have to
+          FinEdge was built so investors don't have to choose
         </p>
 
       </div>
