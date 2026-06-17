@@ -330,21 +330,21 @@ const AUDIENCES: Audience[] = [
   {
     title: "Investors Seeking Expert Guidance",
     description:
-      "For those who value expert insight and a disciplined investing process rather than navigating markets alone or chasing the latest investment trends.",
+      "For those who value expert insight and a disciplined investing process rather than navigating markets alone.",
     iconSrc: audienceIcon38.url,
     tint: "mint",
   },
   {
     title: "Investors Planning Important Life Goals",
     description:
-      "Individuals investing with purpose — whether for retirement, children's education, financial independence, or other meaningful life milestones.",
+      "Individuals investing towards retirement, children's education, financial independence, and other meaningful milestones.",
     iconSrc: audienceIcon39.url,
     tint: "lavender",
   },
   {
     title: "Investors Who Value Long-Term Discipline",
     description:
-      "People who understand that wealth creation takes time and believe in staying committed to their investments through market cycles.",
+      "People who understand that wealth creation takes time and believe in staying committed through market cycles.",
     iconSrc: audienceIcon40.url,
     tint: "sky",
   },
