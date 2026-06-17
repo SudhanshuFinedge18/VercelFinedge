@@ -349,21 +349,21 @@ function PillarNode({
   let textStyle: React.CSSProperties;
   if (isTop) {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 12}px)`,
-      top: `calc(${topPct}% - ${iconR - 4}px)`,
+      left: `calc(${leftPct}% + ${iconR + 28}px)`,
+      top: `calc(${topPct}% - ${iconR + 4}px)`,
       textAlign: "left",
       width: 200,
     };
   } else if (isLeft) {
     textStyle = {
-      right: `calc(${100 - leftPct}% + ${iconR + 12}px)`,
+      right: `calc(${100 - leftPct}% + ${iconR + 28}px)`,
       top: `calc(${topPct}% - 12px)`,
       textAlign: "right",
       width: 200,
     };
   } else {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 12}px)`,
+      left: `calc(${leftPct}% + ${iconR + 28}px)`,
       top: `calc(${topPct}% - 12px)`,
       textAlign: "left",
       width: 200,
