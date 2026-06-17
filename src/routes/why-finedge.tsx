@@ -541,10 +541,20 @@ function WhyFinEdgeHero() {
       {/* Top fade to page background */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40"
         style={{
           background:
             "linear-gradient(to bottom, hsl(var(--background)) 0%, transparent 100%)",
+        }}
+      />
+
+      {/* Bottom fade — dissolves the wave/U-wash cleanly into the page bg, killing the seam */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-56"
+        style={{
+          background:
+            "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background)) 35%, transparent 100%)",
         }}
       />
 
