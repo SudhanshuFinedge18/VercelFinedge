@@ -549,7 +549,17 @@ function WhyFinEdgeHero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 py-16 pb-8 text-center sm:px-8 sm:py-20 sm:pb-10 lg:py-24 lg:pb-12">
+      {/* Bottom fade — dissolve hero background into the page so it doesn't feel boxed */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-56"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(250,251,252,0) 0%, hsl(var(--background)) 88%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 pt-16 pb-4 text-center sm:px-8 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-8">
         <h1
           className="max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
           style={{ animation: "wf-fade-up 1200ms 600ms cubic-bezier(0.22,1,0.36,1) both" }}
