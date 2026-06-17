@@ -12,55 +12,56 @@ export const Route = createFileRoute("/success-stories")({
   component: SuccessStoriesPage,
 });
 
-// Scattered portrait cards. Positions tuned to mimic reference: two arcs descending
-// toward the centered headline, with varying card sizes and subtle rotations.
+// Two interlocking rows of portraits — back row higher, front row offset between them.
+// Positions and sizes mimic the attached reference exactly.
 type Card = {
   src: string;
-  // percentage-based positioning within the hero canvas
   left: string;
   top: string;
-  width: string;   // tailwind width class
-  rotate: string;  // degrees
+  width: string;
+  rotate: string;
   z?: string;
 };
 
 const PORTRAITS: Card[] = [
-  // Left cluster (outer → inner)
-  { src: "https://i.pravatar.cc/300?img=12", left: "1%",   top: "8%",  width: "w-[88px] sm:w-[110px]", rotate: "-6deg" },
-  { src: "https://i.pravatar.cc/300?img=15", left: "9%",   top: "32%", width: "w-[96px] sm:w-[122px]", rotate: "3deg" },
-  { src: "https://i.pravatar.cc/300?img=5",  left: "3%",   top: "58%", width: "w-[92px] sm:w-[116px]", rotate: "-4deg" },
-  { src: "https://i.pravatar.cc/300?img=33", left: "15%",  top: "2%",  width: "w-[100px] sm:w-[130px]", rotate: "4deg" },
-  { src: "https://i.pravatar.cc/300?img=11", left: "19%",  top: "38%", width: "w-[96px] sm:w-[122px]", rotate: "-3deg" },
-  { src: "https://i.pravatar.cc/300?img=14", left: "27%",  top: "10%", width: "w-[100px] sm:w-[128px]", rotate: "2deg" },
-  // Center-left (closer to headline)
-  { src: "https://i.pravatar.cc/300?img=8",  left: "37%",  top: "24%", width: "w-[108px] sm:w-[140px]", rotate: "-2deg", z: "z-10" },
-  // Center-right
-  { src: "https://i.pravatar.cc/300?img=47", left: "50%",  top: "6%",  width: "w-[100px] sm:w-[130px]", rotate: "3deg" },
-  { src: "https://i.pravatar.cc/300?img=49", left: "58%",  top: "30%", width: "w-[108px] sm:w-[140px]", rotate: "-3deg", z: "z-10" },
-  // Right cluster
-  { src: "https://i.pravatar.cc/300?img=20", left: "68%",  top: "8%",  width: "w-[96px] sm:w-[122px]", rotate: "4deg" },
-  { src: "https://i.pravatar.cc/300?img=68", left: "76%",  top: "34%", width: "w-[100px] sm:w-[128px]", rotate: "-2deg" },
-  { src: "https://i.pravatar.cc/300?img=51", left: "84%",  top: "4%",  width: "w-[92px] sm:w-[118px]", rotate: "6deg" },
-  { src: "https://i.pravatar.cc/300?img=32", left: "88%",  top: "30%", width: "w-[96px] sm:w-[122px]", rotate: "-5deg" },
-  { src: "https://i.pravatar.cc/300?img=60", left: "82%",  top: "58%", width: "w-[88px] sm:w-[112px]", rotate: "3deg" },
+  // BACK ROW (7 cards) — higher up, evenly spaced across
+  { src: "https://i.pravatar.cc/300?img=12", left: "3%",  top: "6%",  width: "w-[78px] sm:w-[96px]",  rotate: "-7deg" },
+  { src: "https://i.pravatar.cc/300?img=33", left: "16%", top: "2%",  width: "w-[88px] sm:w-[110px]", rotate: "4deg" },
+  { src: "https://i.pravatar.cc/300?img=14", left: "29%", top: "8%",  width: "w-[86px] sm:w-[106px]", rotate: "2deg" },
+  { src: "https://i.pravatar.cc/300?img=47", left: "49%", top: "4%",  width: "w-[88px] sm:w-[110px]", rotate: "3deg" },
+  { src: "https://i.pravatar.cc/300?img=20", left: "65%", top: "6%",  width: "w-[84px] sm:w-[104px]", rotate: "4deg" },
+  { src: "https://i.pravatar.cc/300?img=45", left: "78%", top: "2%",  width: "w-[86px] sm:w-[108px]", rotate: "-3deg" },
+  { src: "https://i.pravatar.cc/300?img=51", left: "90%", top: "8%",  width: "w-[80px] sm:w-[100px]", rotate: "6deg" },
+
+  // FRONT ROW (6 cards) — offset between back-row cards, sits lower & overlaps
+  { src: "https://i.pravatar.cc/300?img=5",  left: "8%",  top: "44%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
+  { src: "https://i.pravatar.cc/300?img=11", left: "22%", top: "40%", width: "w-[86px] sm:w-[108px]", rotate: "3deg",  z: "z-10" },
+  { src: "https://i.pravatar.cc/300?img=8",  left: "37%", top: "36%", width: "w-[96px] sm:w-[120px]", rotate: "-2deg", z: "z-20" },
+  { src: "https://i.pravatar.cc/300?img=49", left: "54%", top: "40%", width: "w-[96px] sm:w-[120px]", rotate: "-3deg", z: "z-20" },
+  { src: "https://i.pravatar.cc/300?img=68", left: "70%", top: "38%", width: "w-[88px] sm:w-[110px]", rotate: "-2deg", z: "z-10" },
+  { src: "https://i.pravatar.cc/300?img=32", left: "84%", top: "42%", width: "w-[84px] sm:w-[104px]", rotate: "-5deg", z: "z-10" },
+
+  // Two outlier cards lower-left & lower-right (like the reference)
+  { src: "https://i.pravatar.cc/300?img=16", left: "2%",  top: "70%", width: "w-[78px] sm:w-[96px]",  rotate: "-4deg", z: "z-10" },
+  { src: "https://i.pravatar.cc/300?img=60", left: "90%", top: "70%", width: "w-[80px] sm:w-[100px]", rotate: "3deg",  z: "z-10" },
 ];
 
 function SuccessStoriesPage() {
   return (
     <main className="bg-background">
-      <section className="relative overflow-hidden pt-24 sm:pt-28 pb-20 sm:pb-28">
+      <section className="relative overflow-hidden h-screen min-h-[640px] flex flex-col">
         {/* faint vertical guide lines like the reference */}
         <div className="pointer-events-none absolute inset-y-0 left-[18%] w-px bg-gradient-to-b from-transparent via-foreground/10 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-[18%] w-px bg-gradient-to-b from-transparent via-foreground/10 to-transparent" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          {/* Portrait canvas */}
-          <div className="relative mx-auto h-[420px] sm:h-[520px] w-full">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-20 sm:pt-24 flex-1 flex flex-col">
+          {/* Portrait canvas — takes available space above headline */}
+          <div className="relative w-full flex-1 min-h-0">
             {PORTRAITS.map((c, i) => (
               <div
                 key={i}
                 className={`absolute ${c.width} ${c.z ?? ""}`}
-                style={{ left: c.left, top: c.top, transform: `rotate(${c.rotate})` }}
+                style={{ left: c.left, top: c.top, transform: `translateX(-50%) rotate(${c.rotate})` }}
               >
                 <div className="overflow-hidden rounded-[18px] bg-muted shadow-[0_18px_40px_-18px_rgba(15,15,35,0.25)] ring-1 ring-foreground/5">
                   <img
@@ -74,20 +75,20 @@ function SuccessStoriesPage() {
             ))}
 
             {/* soft fade at bottom so cards dissolve into the headline area */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           {/* Headline block */}
-          <div className="relative z-20 -mt-6 sm:-mt-10 text-center">
+          <div className="relative z-30 pb-10 sm:pb-14 text-center">
             <span className="inline-flex items-center rounded-full border border-foreground/10 bg-background/80 px-4 py-1.5 text-xs font-medium text-foreground/70 shadow-sm backdrop-blur">
               Testimonials
             </span>
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
+            <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
               Trusted by investors
               <br />
               <span className="text-foreground/40">from every walk of life</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg text-foreground/60">
+            <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-foreground/60">
               Hear why professionals, founders, and families trust FinEdge to
               guide their long-term wealth journey.
             </p>
