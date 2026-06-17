@@ -158,7 +158,7 @@ export function BusinessModelMattersSection() {
                 "linear-gradient(180deg, color-mix(in oklab, var(--pop-mint) 8%, hsl(var(--card))), hsl(var(--card)))",
               boxShadow:
                 "0 30px 60px -20px color-mix(in oklab, var(--pop-mint) 30%, transparent), 0 12px 30px -12px rgba(0,0,0,0.10)",
-              ...animStyle(visible, "bmm-in", 600, 500),
+              ...animStyle(visible, "bmm-in", 700, 900),
             }}
           >
             {/* Full-border rotating highlight */}
