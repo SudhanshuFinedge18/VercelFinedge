@@ -124,15 +124,15 @@ function SuccessStoriesPage() {
           </div>
 
           {/* Hero text — centred below the collage */}
-          <div className="relative z-10 mx-auto max-w-3xl text-center mt-2 sm:mt-4">
+          <div className="relative z-10 mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full border border-border/70 bg-background/80 px-3 py-1 text-xs font-medium tracking-wide text-foreground/70 backdrop-blur">
               Client Stories
             </span>
-            <h1 className="mt-5 text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground leading-[1.05]">
+            <h1 className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground leading-[1.05]">
               Real journeys. Real goals.{" "}
               <span className="text-foreground/40">Real guidance.</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-foreground/60 leading-relaxed">
+            <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-foreground/60 leading-relaxed">
               Stories of investors who stayed aligned through life stages, market cycles, and meaningful financial decisions.
             </p>
           </div>
