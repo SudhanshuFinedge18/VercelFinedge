@@ -76,7 +76,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           return (
             <div
               key={i}
-              className="relative flex min-h-[58px] flex-col items-center justify-center overflow-hidden rounded-xl border p-2 sm:p-2 shadow-[0_6px_16px_-12px_rgba(16,82,55,0.22)]"
+              className="relative flex min-h-[58px] flex-col items-center justify-center overflow-hidden rounded-xl border p-2 sm:p-2 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.22)]"
               style={{ background: s.background, borderColor: s.borderColor }}
             >
               {t.variant === "scene" && (
