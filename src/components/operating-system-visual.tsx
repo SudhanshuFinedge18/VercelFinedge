@@ -268,7 +268,7 @@ function CoreOrb() {
         }}
       >
         <div
-          className="font-display text-lg font-bold leading-none"
+          className="font-display text-[1.0125rem] font-bold leading-none"
           style={{ color: GREEN }}
         >
           The FinEdge Model
@@ -455,7 +455,7 @@ function Diagram() {
         }}
       >
         <div
-          className="font-display text-[1.6875rem] font-bold leading-none"
+          className="font-display text-[1.51875rem] font-bold leading-none"
           style={{ color: GREEN }}
         >
           The FinEdge Model

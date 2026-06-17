@@ -17,7 +17,7 @@ const QUESTIONS = [
   },
   {
     icon: icon3.url,
-    title: "Is your plan truly personalised or one-size-fits-all?",
+    title: "Are your investments truly personalised or one-size-fits-all?",
     accent: "var(--pop-sky)",
   },
   {
