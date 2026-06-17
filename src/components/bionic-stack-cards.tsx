@@ -173,13 +173,13 @@ function AiIntelligenceLoop({ outcomes, pop }: { outcomes: string[]; pop: string
   const nodeBg = `color-mix(in oklab, ${pop} 9%, white)`;
   const nodeBorder = `color-mix(in oklab, ${pop} 36%, white)`;
 
-  // Nodes pulled closer in (radius 138) so they integrate visually with the core
-  const R = 138;
+  // Node radius — reduced slightly to give side outcome boxes breathing room
+  const R = 115;
   const nodes = [
     { x: 200, y: 200 - R, place: "top-[3%] left-1/2 -translate-x-1/2", align: "items-center text-center" },
-    { x: 200 + R, y: 200, place: "right-[1%] top-1/2 -translate-y-1/2", align: "items-start text-left" },
+    { x: 200 + R, y: 200, place: "right-[2%] top-1/2 -translate-y-1/2", align: "items-start text-left" },
     { x: 200, y: 200 + R, place: "bottom-[3%] left-1/2 -translate-x-1/2", align: "items-center text-center" },
-    { x: 200 - R, y: 200, place: "left-[1%] top-1/2 -translate-y-1/2", align: "items-end text-right" },
+    { x: 200 - R, y: 200, place: "left-[2%] top-1/2 -translate-y-1/2", align: "items-end text-right" },
   ];
 
   return (
