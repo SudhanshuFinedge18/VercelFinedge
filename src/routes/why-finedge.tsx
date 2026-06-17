@@ -375,9 +375,14 @@ function WhyFinEdgeHero() {
       <style>{`
         @keyframes wf-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes wf-typewriter { from { width: 0; } to { width: 100%; } }
+        @keyframes wf-headline-reveal { from { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); } }
         @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
         @keyframes wf-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @media (prefers-reduced-motion: reduce) {
+          [style*="wf-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+          [style*="wf-headline-reveal"] { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+          [style*="wf-line-grow"] { animation: none !important; transform: none !important; }
+        }
       `}</style>
     </section>
   );
