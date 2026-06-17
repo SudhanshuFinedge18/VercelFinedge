@@ -2,166 +2,93 @@ import { Check } from "lucide-react";
 
 function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
   // outcomes order: [informed, confidence, behavioural, continuity]
-  const top = outcomes[0];
-  const right = outcomes[1];
-  const bottom = outcomes[3];
-  const left = outcomes[2];
-
-  const cx = 300;
-  const cy = 230;
-
-  const panels = [
-    {
-      id: "top",
-      path: "M 200,75 C 245,42 355,48 405,82 C 375,148 340,160 300,155 C 260,160 225,148 200,75 Z",
-      label: top,
-      lx: 300,
-      ly: 102,
-      width: "34%",
-    },
-    {
-      id: "right",
-      path: "M 490,120 C 535,170 530,275 485,325 C 415,290 400,255 400,225 C 400,195 415,155 490,120 Z",
-      label: right,
-      lx: 470,
-      ly: 220,
-      width: "24%",
-    },
-    {
-      id: "bottom",
-      path: "M 405,385 C 355,418 245,412 195,378 C 225,312 260,300 300,305 C 340,300 375,312 405,385 Z",
-      label: bottom,
-      lx: 300,
-      ly: 358,
-      width: "34%",
-    },
-    {
-      id: "left",
-      path: "M 110,325 C 65,275 70,170 115,120 C 185,155 200,190 200,220 C 200,250 185,290 110,325 Z",
-      label: left,
-      lx: 130,
-      ly: 220,
-      width: "24%",
-    },
+  const tiles = [
+    { eyebrow: "Informed decisions", label: outcomes[0], variant: "deep" as const },
+    { eyebrow: "Market confidence", label: outcomes[1], variant: "cream" as const },
+    { eyebrow: "Behavioural guidance", label: outcomes[2], variant: "light" as const },
+    { eyebrow: "Relationship continuity", label: outcomes[3], variant: "scene" as const },
   ];
 
-  const panelFill = `color-mix(in oklab, ${pop} 16%, white)`;
-  const panelStroke = `color-mix(in oklab, ${pop} 35%, white)`;
-  const deepFill = `color-mix(in oklab, ${pop} 28%, white)`;
+  const styleFor = (v: "deep" | "cream" | "light" | "scene") => {
+    switch (v) {
+      case "deep":
+        return {
+          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 60%, white) 0%, color-mix(in oklab, ${pop} 40%, white) 100%)`,
+          borderColor: `color-mix(in oklab, ${pop} 45%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 25%, white)`,
+          textColor: `color-mix(in oklab, ${pop} 96%, black)`,
+        };
+      case "cream":
+        return {
+          background: `linear-gradient(155deg, #f6f0e3 0%, #ece2cc 100%)`,
+          borderColor: `#d8c79f`,
+          eyebrowColor: `#8a7449`,
+          textColor: `#3d3424`,
+        };
+      case "light":
+        return {
+          background: `linear-gradient(155deg, color-mix(in oklab, ${pop} 14%, white) 0%, color-mix(in oklab, ${pop} 6%, white) 100%)`,
+          borderColor: `color-mix(in oklab, ${pop} 22%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 65%, black)`,
+          textColor: `color-mix(in oklab, ${pop} 85%, black)`,
+        };
+      case "scene":
+        return {
+          background: `
+            radial-gradient(120% 80% at 80% 20%, color-mix(in oklab, ${pop} 40%, white) 0%, transparent 60%),
+            linear-gradient(155deg, color-mix(in oklab, ${pop} 22%, white) 0%, color-mix(in oklab, ${pop} 12%, white) 100%)
+          `,
+          borderColor: `color-mix(in oklab, ${pop} 30%, white)`,
+          eyebrowColor: `color-mix(in oklab, ${pop} 70%, black)`,
+          textColor: `color-mix(in oklab, ${pop} 92%, black)`,
+        };
+    }
+  };
 
   return (
-    <div className="relative flex min-h-[460px] items-center justify-center overflow-hidden">
-      <svg viewBox="0 0 600 460" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        <defs>
-          <radialGradient id="ambientGlow" cx="50%" cy="50%" r="48%">
-            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 10%, white)`} stopOpacity="0.35" />
-            <stop offset="100%" stopColor="white" stopOpacity="0" />
-          </radialGradient>
-
-          <radialGradient id="centreHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} stopOpacity="0.25" />
-            <stop offset="100%" stopColor="white" stopOpacity="0" />
-          </radialGradient>
-
-          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="3" stdDeviation="6" floodColor={`color-mix(in oklab, ${pop} 30%, black)`} floodOpacity="0.08" />
-          </filter>
-
-          <filter id="centreGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="10" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-
-        {/* Ambient glow */}
-        <circle cx={cx} cy={cy} r="190" fill="url(#ambientGlow)" opacity="0.6" />
-
-        {/* Panels — more visible, soft, overlapping */}
-        <g opacity="0.62" filter="url(#softShadow)">
-          {panels.map((p) => (
-            <path
-              key={`fill-${p.id}`}
-              d={p.path}
-              fill={panelFill}
-            />
-          ))}
-        </g>
-
-        {/* Subtle inner depth — slightly smaller, deeper tone */}
-        <g opacity="0.35">
-          {panels.map((p) => {
-            const dx = (cx - p.lx) * 0.04;
-            const dy = (cy - p.ly) * 0.04;
-            return (
-              <path
-                key={`deep-${p.id}`}
-                d={p.path}
-                fill={deepFill}
-                transform={`translate(${dx}, ${dy}) scale(0.92)`}
-                style={{ transformOrigin: `${cx}px ${cy}px` }}
-              />
-            );
-          })}
-        </g>
-
-        {/* Delicate edge definition */}
-        <g opacity="0.5">
-          {panels.map((p) => (
-            <path
-              key={`stroke-${p.id}`}
-              d={p.path}
-              fill="none"
-              stroke={panelStroke}
-              strokeWidth="1.1"
-            />
-          ))}
-        </g>
-
-        {/* Centre soft anchor */}
-        <circle cx={cx} cy={cy} r="38" fill="url(#centreHalo)" opacity="0.9" />
-        <circle
-          cx={cx}
-          cy={cy}
-          r="26"
-          fill={`color-mix(in oklab, ${pop} 8%, white)`}
-          stroke={`color-mix(in oklab, ${pop} 25%, white)`}
-          strokeWidth="1"
-          opacity="0.7"
-          filter="url(#centreGlow)"
-        />
-      </svg>
-
-      {/* Panel labels — inside the shapes */}
-      {panels.map((p) => (
-        <div
-          key={`lbl-${p.id}`}
-          className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center px-1 text-center"
-          style={{
-            left: `${(p.lx / 600) * 100}%`,
-            top: `${(p.ly / 460) * 100}%`,
-            width: p.width,
-          }}
-        >
-          <p className="text-[11px] font-medium leading-snug text-foreground/90 sm:text-[12px]">
-            {p.label}
-          </p>
-        </div>
-      ))}
-
-      {/* Centre anchor — stacked uppercase */}
-      <div
-        className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
-        style={{ left: "50%", top: "50%" }}
-      >
-        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-foreground/50">
-          WHAT
-        </span>
-        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-foreground/50">
-          THIS
-        </span>
-        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-foreground/50">
-          ENABLES
-        </span>
+    <div className="relative flex min-h-[460px] items-center justify-center">
+      <div className="grid h-full w-full grid-cols-2 gap-3 sm:gap-4">
+        {tiles.map((t, i) => {
+          const s = styleFor(t.variant);
+          return (
+            <div
+              key={i}
+              className="relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-2xl border p-5 sm:p-6 shadow-[0_12px_30px_-20px_rgba(16,82,55,0.25)]"
+              style={{ background: s.background, borderColor: s.borderColor }}
+            >
+              {t.variant === "scene" && (
+                <svg
+                  viewBox="0 0 200 120"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-70"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0,110 C30,90 55,95 85,80 C115,65 140,75 170,60 C185,52 195,55 200,52 L200,120 L0,120 Z"
+                    fill={`color-mix(in oklab, ${pop} 28%, white)`}
+                  />
+                  <path
+                    d="M0,118 C40,108 70,112 100,100 C140,86 170,94 200,82 L200,120 L0,120 Z"
+                    fill={`color-mix(in oklab, ${pop} 45%, white)`}
+                    opacity="0.8"
+                  />
+                </svg>
+              )}
+              <p
+                className="relative text-[10px] font-semibold uppercase tracking-[0.2em] leading-snug"
+                style={{ color: s.eyebrowColor }}
+              >
+                {t.eyebrow}
+              </p>
+              <p
+                className="relative mt-6 text-[18px] font-semibold leading-[1.2] tracking-tight sm:text-[20px]"
+                style={{ color: s.textColor }}
+              >
+                {t.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
