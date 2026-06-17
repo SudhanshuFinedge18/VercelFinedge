@@ -548,7 +548,7 @@ function WhyFinEdgeHero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20 lg:py-24">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-5 pt-16 pb-6 text-center sm:px-8 sm:pt-20 sm:pb-8 lg:pt-24 lg:pb-10">
         <h1
           className="max-w-5xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
           style={{ animation: "wf-fade-up 1200ms 600ms cubic-bezier(0.22,1,0.36,1) both" }}
@@ -618,26 +618,6 @@ function WhyFinEdgeHero() {
         >
           FinEdge was built to break the restrictive choices investors face.
         </p>
-
-        <div
-          className="mt-10 flex flex-col items-center gap-2 opacity-0"
-          style={{ animation: "wf-fade-up 900ms 8600ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
-          <span className="text-[10px] font-medium uppercase tracking-[0.32em] text-foreground/55">
-            Scroll
-          </span>
-          <a
-            href="#finedge-model"
-            aria-label="Scroll to FinEdge model"
-            className="flex flex-col items-center text-foreground/40 transition-colors hover:text-foreground/80"
-            style={{ animation: "wf-bounce 2200ms 9400ms ease-in-out infinite" }}
-          >
-            <svg width="22" height="14" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M5 3l7 6 7-6" />
-              <path d="M5 9l7 6 7-6" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       <style>{`
