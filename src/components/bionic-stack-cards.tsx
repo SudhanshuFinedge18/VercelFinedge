@@ -190,20 +190,20 @@ export function BionicStackCards() {
         {/* Stack */}
         <div className="mt-8 sm:mt-10">
           {CARDS.map((card, i) => {
-            const topRem = 5 + i * 1.25;
+            const topRem = 4 + i * 1;
             return (
               <div
                 key={card.index}
                 className="sticky"
                 style={{
                   top: `${topRem}rem`,
-                  marginBottom: i === CARDS.length - 1 ? 0 : "2rem",
+                  marginBottom: i === CARDS.length - 1 ? 0 : "1.5rem",
                   zIndex: 10 + i,
                 }}
               >
                 {card.index === "01" ? (
                   <article
-                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[500px] lg:min-h-[540px] shadow-[0_30px_80px_-50px_rgba(16,82,55,0.35),0_2px_6px_-2px_rgba(16,82,55,0.08)]"
+                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[375px] lg:min-h-[405px] shadow-[0_30px_80px_-50px_rgba(16,82,55,0.35),0_2px_6px_-2px_rgba(16,82,55,0.08)]"
                     style={{
                       background: `
                         radial-gradient(120% 90% at 85% 15%, color-mix(in oklab, ${card.pop} 14%, white) 0%, transparent 55%),
@@ -217,11 +217,11 @@ export function BionicStackCards() {
                       className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl"
                       style={{ background: `radial-gradient(circle, color-mix(in oklab, ${card.pop} 22%, white) 0%, transparent 70%)` }}
                     />
-                    <div className="relative grid flex-1 gap-8 p-8 sm:p-10 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] lg:gap-10 lg:p-14">
+                    <div className="relative grid flex-1 gap-6 p-6 sm:p-7 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] lg:gap-7 lg:p-10">
                       {/* Left — editorial content */}
                       <div className="flex flex-col">
                         <div
-                          className="inline-flex h-9 w-fit items-center rounded-full border px-3.5 text-[10.5px] font-semibold uppercase tracking-[0.28em]"
+                          className="inline-flex h-7 w-fit items-center rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.26em]"
                           style={{
                             background: `color-mix(in oklab, ${card.pop} 10%, white)`,
                             borderColor: `color-mix(in oklab, ${card.pop} 25%, white)`,
@@ -231,24 +231,24 @@ export function BionicStackCards() {
                           {card.index} · {card.pillar}
                         </div>
 
-                        <h3 className="mt-7 text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+                        <h3 className="mt-5 text-[1.5rem] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[1.75rem] lg:text-[2rem]">
                           {card.title}
                         </h3>
 
-                        <p className="mt-5 text-xl font-medium leading-[1.25] tracking-tight text-foreground sm:text-[1.4rem]">
+                        <p className="mt-3 text-lg font-medium leading-[1.25] tracking-tight text-foreground sm:text-xl">
                           Markets are complex.
                           <br />
                           Life is unpredictable.
                         </p>
 
-                        <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground/55">
+                        <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/55">
                           Important financial decisions require
                         </p>
-                        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                           {["Judgement", "Perspective", "Context"].map((w, idx) => (
                             <span key={w} className="flex items-baseline gap-2">
                               <span
-                                className="text-lg font-semibold tracking-tight sm:text-xl"
+                                className="text-base font-semibold tracking-tight sm:text-lg"
                                 style={{ color: `color-mix(in oklab, ${card.pop} 78%, black)` }}
                               >
                                 {w}
@@ -264,11 +264,11 @@ export function BionicStackCards() {
                         </div>
 
                         <div
-                          className="my-7 h-px w-16"
+                          className="my-5 h-px w-16"
                           style={{ background: `linear-gradient(to right, color-mix(in oklab, ${card.pop} 45%, white), transparent)` }}
                         />
 
-                        <p className="text-[16px] font-medium leading-[1.5] tracking-tight text-foreground/85 sm:text-[17px]">
+                        <p className="text-[15px] font-medium leading-[1.5] tracking-tight text-foreground/85 sm:text-[16px]">
                           Our dedicated investment managers are focused{" "}
                           <span style={{ color: `color-mix(in oklab, ${card.pop} 80%, black)` }} className="font-semibold">
                             not on transactions
@@ -287,15 +287,15 @@ export function BionicStackCards() {
                   </article>
                 ) : (
                   <article
-                    className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[500px] lg:min-h-[540px]"
+                    className="relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] min-h-[375px] lg:min-h-[405px]"
                     style={{
                       background: `linear-gradient(160deg, color-mix(in oklab, ${card.aura} 28%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)`,
                     }}
                   >
-                    <div className="grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-14">
+                    <div className="grid flex-1 gap-7 p-6 sm:p-7 lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:p-10">
                       <div className="flex flex-col">
                         <div
-                          className="inline-flex h-10 w-fit items-center rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
+                          className="inline-flex h-8 w-fit items-center rounded-full px-3 text-[10.5px] font-semibold uppercase tracking-[0.22em]"
                           style={{
                             background: `color-mix(in oklab, ${card.pop} 18%, white)`,
                             color: `color-mix(in oklab, ${card.pop} 80%, black)`,
@@ -303,31 +303,31 @@ export function BionicStackCards() {
                         >
                           {card.index} · {card.pillar}
                         </div>
-                        <h3 className="mt-6 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+                        <h3 className="mt-4 text-xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-2xl lg:text-[1.75rem]">
                           {card.title}
                         </h3>
-                        <p className="mt-5 text-[15px] leading-relaxed text-foreground/75 sm:text-base">
+                        <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-[15px]">
                           {card.body}
                         </p>
                       </div>
-                      <div className="rounded-2xl border border-foreground/10 bg-white/60 p-6 backdrop-blur-sm sm:p-8">
+                      <div className="rounded-2xl border border-foreground/10 bg-white/60 p-4 backdrop-blur-sm sm:p-6">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/60">
                           This enables
                         </p>
-                        <ul className="mt-5 space-y-4">
+                        <ul className="mt-3 space-y-2.5">
                           {card.enables.map((item) => (
                             <li
                               key={item}
-                              className="flex items-start gap-3 text-[15px] leading-snug text-foreground/85 sm:text-base"
+                              className="flex items-start gap-2.5 text-sm leading-snug text-foreground/85 sm:text-[15px]"
                             >
                               <span
-                                className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full"
+                                className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full"
                                 style={{
                                   background: `color-mix(in oklab, ${card.pop} 22%, white)`,
                                   color: `color-mix(in oklab, ${card.pop} 75%, black)`,
                                 }}
                               >
-                                <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                                <Check className="h-3 w-3" strokeWidth={2.5} />
                               </span>
                               <span>{item}</span>
                             </li>
