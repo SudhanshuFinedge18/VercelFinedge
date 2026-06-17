@@ -452,12 +452,12 @@ export function BionicStackCards() {
               >
                 {card.index === "01" ? (
                   <article
-                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[420px] lg:min-h-[460px] shadow-[0_30px_80px_-50px_rgba(16,82,55,0.35),0_2px_6px_-2px_rgba(16,82,55,0.08)]"
+                    className="group/he relative flex flex-col overflow-hidden rounded-[28px] border border-emerald-900/5 min-h-[400px] lg:min-h-[440px] shadow-[0_30px_80px_-50px_rgba(15,23,42,0.35),0_2px_6px_-2px_rgba(15,23,42,0.08)]"
                     style={{
                       background: `
                         radial-gradient(120% 90% at 85% 15%, color-mix(in oklab, ${card.pop} 14%, white) 0%, transparent 55%),
                         radial-gradient(100% 80% at 10% 95%, color-mix(in oklab, ${card.pop} 9%, white) 0%, transparent 60%),
-                        linear-gradient(160deg, color-mix(in oklab, ${card.pop} 6%, white) 0%, #fbfdfb 60%, white 100%)
+                        linear-gradient(160deg, color-mix(in oklab, ${card.pop} 6%, white) 0%, white 60%, white 100%)
                       `,
                     }}
                   >
