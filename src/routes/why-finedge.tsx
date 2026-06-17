@@ -352,12 +352,25 @@ function WhyFinEdgeHero() {
     <section
       ref={ref}
       className="relative overflow-hidden"
+      style={{ backgroundColor: "#ffffff" }}
     >
-      {/* Fold 1 background */}
+      {/* Fold 1 background — Zova-inspired: clean white with a soft pastel wash at the bottom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${fold1Bg.url})`, opacity: 0.65 }}
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(to bottom, #ffffff 0%, #ffffff 45%, #f4f7fb 70%, #e8eef8 88%, #dfe7f3 100%)",
+        }}
+      />
+      {/* Soft lateral aura blobs for depth, very subtle */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(60% 40% at 15% 95%, rgba(167,196,232,0.35), transparent 70%), radial-gradient(55% 38% at 85% 100%, rgba(196,182,224,0.28), transparent 70%), radial-gradient(70% 50% at 50% 110%, rgba(180,210,225,0.30), transparent 70%)",
+        }}
       />
       <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center px-5 pt-8 pb-4 text-center sm:px-8 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
         <h1
