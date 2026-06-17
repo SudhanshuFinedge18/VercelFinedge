@@ -353,11 +353,12 @@ function WhyFinEdgeHero() {
 
 
         <p
-          className="mt-10 inline-block overflow-hidden whitespace-nowrap text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
+          className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
           style={{
-            animation: "wf-typewriter 3000ms 5400ms steps(50,end) both",
-            maxWidth: "100%",
-            width: "0",
+            opacity: cardsVisible ? undefined : 0,
+            animation: cardsVisible
+              ? "wf-headline-reveal 900ms 2100ms cubic-bezier(0.22,1,0.36,1) both"
+              : undefined,
           }}
         >
           FinEdge was built so investors don't have to choose
