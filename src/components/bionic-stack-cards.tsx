@@ -64,13 +64,13 @@ export function BionicStackCards() {
           <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight whitespace-nowrap text-foreground sm:text-4xl lg:text-[2.75rem]">
             How Was This Framework Brought To Life?
           </h2>
-          <p className="mt-4 text-base text-foreground/70 sm:text-lg">
+          <p className="mt-2 text-base text-foreground/70 sm:text-lg">
             By hardcoding it into our AI-Enabled Bionic Investing Model.
           </p>
         </div>
 
         {/* Stack */}
-        <div className="mt-14 sm:mt-20">
+        <div className="mt-8 sm:mt-10">
           {CARDS.map((card, i) => {
             const topRem = 5 + i * 1.25;
             return (
