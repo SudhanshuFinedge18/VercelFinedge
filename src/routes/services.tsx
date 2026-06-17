@@ -865,13 +865,13 @@ function ServicesHero() {
         >
           {"\n"}
         </p>
-        <h1
+        <h2
           className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] opacity-0"
           style={{ animation: "service-card-in 1000ms 250ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           <span className="text-black">Investing Built Around Your</span>{" "}
           <span className="text-secondary">Financial Goals</span>
-        </h1>
+        </h2>
         <p
           className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg opacity-0"
           style={{ animation: "service-card-in 1000ms 450ms cubic-bezier(0.22,1,0.36,1) both" }}
