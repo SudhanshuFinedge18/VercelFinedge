@@ -61,10 +61,7 @@ export function BionicStackCards() {
       <div className="mx-auto max-w-6xl">
         {/* Intro */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/70">
-            The FinEdge Bionic Model
-          </span>
-          <h2 className="mt-5 text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight whitespace-nowrap text-foreground sm:text-4xl lg:text-[2.75rem]">
             How Was This Framework Brought To Life?
           </h2>
           <p className="mt-4 text-base text-foreground/70 sm:text-lg">
