@@ -58,7 +58,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
           }}
         >
           <span
-            className="text-[8.5px] font-bold uppercase leading-tight"
+            className="text-[10px] font-bold uppercase leading-tight"
             style={{
               color: `color-mix(in oklab, ${pop} 70%, black)`,
               letterSpacing: "0.06em",
