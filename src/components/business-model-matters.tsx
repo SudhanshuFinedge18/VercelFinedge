@@ -116,7 +116,8 @@ export function BusinessModelMattersSection() {
             className="text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
             style={animStyle(visible, "bmm-in", 900, 0)}
           >
-            Behind Every Investing Experience Is The Right Business Model
+            <span className="block">Behind Every Investing Experience</span>
+            <span className="block">Is The Right Business Model</span>
           </h2>
         </div>
 
