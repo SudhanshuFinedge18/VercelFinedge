@@ -179,7 +179,7 @@ export function BionicStackCards() {
       <div className="mx-auto max-w-6xl">
         {/* Intro */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight whitespace-nowrap text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <h2 className="text-2xl font-semibold leading-[1.15] tracking-tight whitespace-nowrap text-foreground sm:text-3xl lg:text-[2rem]">
             How Was This Framework Brought To Life?
           </h2>
           <p className="mt-2 text-base text-foreground/70 sm:text-lg">

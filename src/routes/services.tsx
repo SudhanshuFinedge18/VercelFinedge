@@ -283,7 +283,7 @@ function ServicesSection() {
                 : { opacity: 0 }
             }
           >
-            <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
               How FinEdge Enables{" "}
               <span className="text-secondary">Goal-Based Investing</span>
             </h2>
@@ -468,7 +468,7 @@ function WhoShouldInvestSection() {
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
               {"\n"}
             </p>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
               Who Should{" "}
               <span className="text-secondary">Invest with Us</span>
             </h2>
@@ -598,7 +598,7 @@ function GoalsSection() {
       />
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl xl:text-5xl">
+          <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] xl:text-[2rem]">
             The Goals We Help You <em className="not-italic text-foreground/90">Plan and Invest For</em>
           </h2>
         </div>

@@ -113,7 +113,7 @@ export function BusinessModelMattersSection() {
         <div className="text-center">
           <h2
             id="bmm-heading"
-            className="text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
+            className="text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]"
             style={animStyle(visible, "bmm-in", 900, 0)}
           >
             <span className="block">Behind Every Great Investing Experience</span>
