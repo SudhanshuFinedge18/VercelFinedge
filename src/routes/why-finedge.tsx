@@ -16,7 +16,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useEffect, useRef, useState } from "react";
-import fold1Bg from "@/assets/fold1-bg.png.asset.json";
+import fold1Bg from "@/assets/fold1-hero-bg.jpg.asset.json";
 import icon1 from "@/assets/tradeoff_42.png.asset.json";
 import icon2 from "@/assets/tradeoff_43.png.asset.json";
 import icon3 from "@/assets/tradeoff_44.png.asset.json";
@@ -354,22 +354,19 @@ function WhyFinEdgeHero() {
       className="relative overflow-hidden"
       style={{ backgroundColor: "#ffffff" }}
     >
-      {/* Fold 1 background — Zova-inspired: clean white with a soft pastel wash at the bottom */}
+      {/* Fold 1 background — premium abstract: dotted halftone + soft concentric waves */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, #ffffff 0%, #ffffff 45%, #f4f7fb 70%, #e8eef8 88%, #dfe7f3 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${fold1Bg.url})` }}
       />
-      {/* Soft lateral aura blobs for depth, very subtle */}
+      {/* Soft white wash to guarantee text contrast */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 40% at 15% 95%, rgba(167,196,232,0.35), transparent 70%), radial-gradient(55% 38% at 85% 100%, rgba(196,182,224,0.28), transparent 70%), radial-gradient(70% 50% at 50% 110%, rgba(180,210,225,0.30), transparent 70%)",
+            "linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.55) 100%)",
         }}
       />
       <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center px-5 pt-8 pb-4 text-center sm:px-8 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-8">
