@@ -5,7 +5,7 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
   const tiles = [
     { eyebrow: "\u00A0", label: outcomes[0], variant: "deep" as const },
     { eyebrow: "\u00A0", label: outcomes[1], variant: "cream" as const },
-    { eyebrow: "Behavioural guidance", label: outcomes[2], variant: "light" as const },
+    { eyebrow: "\u00A0", label: outcomes[2], variant: "light" as const },
     { eyebrow: "\u00A0", label: outcomes[3], variant: "scene" as const },
   ];
 
