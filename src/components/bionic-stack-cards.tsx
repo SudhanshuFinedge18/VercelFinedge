@@ -1,3 +1,4 @@
+import * as React from "react";
 
 
 function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
