@@ -188,7 +188,7 @@ const CARDS: Card[] = [
   },
   {
     index: "02",
-    pillar: "Technology Infrastructure",
+    pillar: "Technology Stack",
     title: "The Joint Decision Environment",
     body: "We built a shared investing environment where goals, plans, portfolios, and conversations stay connected. Our proprietary technology platforms bring this to life. Dreams into Action (DiA) helps clients and Investment Managers collaborate around goals, plans, portfolios, and decisions. Advisor Central helps Investment Managers maintain continuity, context, and personalised engagement over time.",
     enables: [
