@@ -333,19 +333,11 @@ export function GlobalReachSection() {
       />
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Left: copy + globe */}
+        {/* Left: heading + globe */}
         <div className="order-2 lg:order-1">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-foreground/55">
-            {""}
-          </span>
-          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            One investing ecosystem,{" "}
-            <em className="not-italic text-foreground/90">trusted worldwide.</em>
+          <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+            Trusted By Investors Across India And Around The World
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            From metros to small towns and across continents, investors trust FinEdge to guide
-            their wealth journey with human expertise, AI intelligence, and technology.
-          </p>
 
           <div className="mt-6 lg:mt-8">
             <Globe />
