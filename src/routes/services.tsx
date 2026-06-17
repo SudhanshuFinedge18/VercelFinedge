@@ -1105,28 +1105,6 @@ function ServicesHero() {
           </a>
         </div>
 
-        {/* Stat strip — counts up when scrolled into view */}
-        <div
-          ref={stripRef}
-          className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-y-8 sm:mt-16 sm:grid-cols-4 sm:gap-y-0 opacity-0"
-          style={{ animation: "service-card-in 1000ms 850ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
-          {HERO_STATS.map((s, i) => (
-            <div
-              key={s.label}
-              className={`relative px-3 text-center sm:px-5 ${
-                i > 0 ? "sm:border-l sm:border-border/70" : ""
-              }`}
-            >
-              <CountMetric stat={s} active={statsActive} />
-              <div className="mt-2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-[10.5px]">
-                {s.label}
-              </div>
-
-            </div>
-          ))}
-        </div>
-
       </div>
     </section>
   );
