@@ -1,9 +1,7 @@
 import { Check } from "lucide-react";
 
 function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: string }) {
-  // Four-petal organic system. Outcomes order: [top, right, bottom, left]
-  // outcomes prop is [informed, confidence, behavioural, continuity]
-  // We want: top=informed, right=confidence, bottom=continuity, left=behavioural
+  // outcomes order: [informed, confidence, behavioural, continuity]
   const top = outcomes[0];
   const right = outcomes[1];
   const bottom = outcomes[3];
@@ -11,128 +9,128 @@ function HumanJudgementDiagram({ outcomes, pop }: { outcomes: string[]; pop: str
 
   const cx = 300;
   const cy = 230;
-  // Petal geometry — long axis points outward from centre
-  const petals = [
-    { id: "top",    cx, cy: 110, rx: 138, ry: 108, label: top,    tx: cx, ty: 78,  align: "middle" as const },
-    { id: "right",  cx: 480, cy, rx: 138, ry: 108, label: right,  tx: 510, ty: cy, align: "middle" as const },
-    { id: "bottom", cx, cy: 350, rx: 138, ry: 108, label: bottom, tx: cx, ty: 388, align: "middle" as const },
-    { id: "left",   cx: 120,  cy, rx: 138, ry: 108, label: left,  tx: 90,  ty: cy, align: "middle" as const },
+
+  // Four soft asymmetric organic panels — each with a unique shape and flow
+  const panels = [
+    {
+      id: "top",
+      path: "M 200,75 C 245,42 355,48 405,82 C 375,148 340,160 300,155 C 260,160 230,148 200,75 Z",
+      label: top,
+      lx: 300,
+      ly: 60,
+      align: "center" as const,
+    },
+    {
+      id: "right",
+      path: "M 490,120 C 535,170 530,275 485,325 C 415,290 400,255 400,225 C 400,195 415,155 490,120 Z",
+      label: right,
+      lx: 510,
+      ly: 225,
+      align: "center" as const,
+    },
+    {
+      id: "bottom",
+      path: "M 405,385 C 355,418 245,412 195,378 C 225,312 260,300 300,305 C 340,300 375,312 405,385 Z",
+      label: bottom,
+      lx: 300,
+      ly: 400,
+      align: "center" as const,
+    },
+    {
+      id: "left",
+      path: "M 110,325 C 65,275 70,170 115,120 C 185,155 200,190 200,220 C 200,250 185,290 110,325 Z",
+      label: left,
+      lx: 90,
+      ly: 225,
+      align: "center" as const,
+    },
   ];
 
-  const rim = `color-mix(in oklab, ${pop} 35%, white)`;
-  const ink = `color-mix(in oklab, ${pop} 82%, black)`;
-  const inner = `color-mix(in oklab, ${pop} 18%, white)`;
+  const panelFill = `color-mix(in oklab, ${pop} 9%, white)`;
+  const panelStroke = `color-mix(in oklab, ${pop} 20%, white)`;
 
   return (
-    <div className="group/petals relative flex min-h-[460px] items-center justify-center overflow-hidden">
+    <div className="relative flex min-h-[460px] items-center justify-center overflow-hidden">
       <svg viewBox="0 0 600 460" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
-          {petals.map((p) => (
-            <radialGradient
-              key={`g-${p.id}`}
-              id={`petalFill-${p.id}`}
-              cx={`${((p.cx - (p.cx - cx) * 0.4) / 600) * 100}%`}
-              cy={`${((p.cy - (p.cy - cy) * 0.4) / 460) * 100}%`}
-              r="70%"
-            >
-              <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 38%, white)`} stopOpacity="0.85" />
-              <stop offset="55%" stopColor={`color-mix(in oklab, ${pop} 18%, white)`} stopOpacity="0.55" />
-              <stop offset="100%" stopColor={`color-mix(in oklab, ${pop} 6%, white)`} stopOpacity="0.15" />
-            </radialGradient>
-          ))}
-          <radialGradient id="centreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 30%, white)`} stopOpacity="0.7" />
-            <stop offset="70%" stopColor={`color-mix(in oklab, ${pop} 10%, white)`} stopOpacity="0.2" />
+          <radialGradient id="ambientGlow" cx="50%" cy="50%" r="42%">
+            <stop offset="0%" stopColor={`color-mix(in oklab, ${pop} 6%, white)`} stopOpacity="0.3" />
             <stop offset="100%" stopColor="white" stopOpacity="0" />
           </radialGradient>
-          <filter id="petalSoft" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="0.6" />
-          </filter>
         </defs>
 
-        {/* Ambient halo behind whole system */}
-        <circle cx={cx} cy={cy} r="230" fill="url(#centreGlow)" />
+        {/* Very faint ambient glow */}
+        <circle cx={cx} cy={cy} r="170" fill="url(#ambientGlow)" opacity="0.5" />
 
-        {/* Petals — translucent with overlap blending */}
-        <g style={{ mixBlendMode: "multiply" }} opacity="0.95">
-          {petals.map((p) => (
-            <ellipse
+        {/* Panels — translucent, soft, overlapping */}
+        <g opacity="0.38">
+          {panels.map((p) => (
+            <path
               key={`fill-${p.id}`}
-              cx={p.cx}
-              cy={p.cy}
-              rx={p.rx}
-              ry={p.ry}
-              fill={`url(#petalFill-${p.id})`}
+              d={p.path}
+              fill={panelFill}
             />
           ))}
         </g>
 
-        {/* Soft inner contour lines */}
-        <g opacity="0.55" filter="url(#petalSoft)">
-          {petals.map((p) => (
-            <g key={`contour-${p.id}`}>
-              <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} fill="none" stroke={rim} strokeOpacity="0.55" strokeWidth="0.7" />
-              <ellipse cx={p.cx} cy={p.cy} rx={p.rx * 0.78} ry={p.ry * 0.78} fill="none" stroke={rim} strokeOpacity="0.28" strokeWidth="0.5" />
-              <ellipse cx={p.cx} cy={p.cy} rx={p.rx * 0.55} ry={p.ry * 0.55} fill="none" stroke={rim} strokeOpacity="0.18" strokeWidth="0.5" />
-            </g>
+        {/* Subtle contour strokes — extremely faint */}
+        <g opacity="0.28">
+          {panels.map((p) => (
+            <path
+              key={`stroke-${p.id}`}
+              d={p.path}
+              fill="none"
+              stroke={panelStroke}
+              strokeWidth="0.7"
+            />
           ))}
         </g>
 
-        {/* Highlight crescent on each petal (delicate sheen) */}
-        <g opacity="0.55">
-          {petals.map((p) => {
-            const dx = (p.cx - cx) * 0.18;
-            const dy = (p.cy - cy) * 0.18;
+        {/* Inner depth layer — scaled-down faint echo of each panel */}
+        <g opacity="0.18">
+          {panels.map((p) => {
+            const dx = (cx - p.lx) * 0.06;
+            const dy = (cy - p.ly) * 0.06;
             return (
-              <ellipse
-                key={`hi-${p.id}`}
-                cx={p.cx - dx}
-                cy={p.cy - dy}
-                rx={p.rx * 0.55}
-                ry={p.ry * 0.35}
-                fill={`color-mix(in oklab, ${pop} 8%, white)`}
-                opacity="0.6"
+              <path
+                key={`inner-${p.id}`}
+                d={p.path}
+                fill={panelFill}
+                transform={`translate(${dx}, ${dy}) scale(0.88)`}
+                style={{ transformOrigin: `${cx}px ${cy}px` }}
               />
             );
           })}
         </g>
 
-        {/* Central anchor disc */}
-        <circle cx={cx} cy={cy} r="58" fill={`color-mix(in oklab, ${pop} 14%, white)`} opacity="0.92" />
-        <circle cx={cx} cy={cy} r="58" fill="none" stroke={rim} strokeOpacity="0.5" strokeWidth="0.7" />
-        <circle cx={cx} cy={cy} r="46" fill="none" stroke={rim} strokeOpacity="0.25" strokeWidth="0.5" />
+        {/* Tiny central anchor */}
+        <circle cx={cx} cy={cy} r="3.5" fill={`color-mix(in oklab, ${pop} 30%, white)`} opacity="0.35" />
       </svg>
 
-      {/* Petal labels — sit inside the outer portion of each petal */}
-      {petals.map((p) => (
+      {/* Panel labels — sentence case, dark, quiet */}
+      {panels.map((p) => (
         <div
           key={`lbl-${p.id}`}
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 px-2 text-center"
+          className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center px-1 text-center"
           style={{
-            left: `${(p.tx / 600) * 100}%`,
-            top: `${(p.ty / 460) * 100}%`,
-            width: "26%",
-            color: ink,
+            left: `${(p.lx / 600) * 100}%`,
+            top: `${(p.ly / 460) * 100}%`,
+            width: p.id === "right" || p.id === "left" ? "22%" : "34%",
           }}
         >
-          <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.12em] sm:text-[12px]">
+          <p className="text-[11px] font-medium leading-snug text-foreground/85 sm:text-[12px]">
             {p.label}
           </p>
         </div>
       ))}
 
-      {/* Centre anchor text */}
+      {/* Centre anchor text — single line, sentence case, muted */}
       <div
-        className="absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center"
-        style={{ left: "50%", top: "50%", color: ink }}
+        className="absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap"
+        style={{ left: "50%", top: "50%" }}
       >
-        <div className="text-[9.5px] font-semibold uppercase tracking-[0.3em] opacity-75">What</div>
-        <div className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.28em]">This</div>
-        <div className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.28em]">Enables</div>
+        <span className="text-[10px] font-medium text-foreground/40">What this enables</span>
       </div>
-
-      {/* Suppress unused var lint */}
-      <span className="hidden" style={{ background: inner }} />
     </div>
   );
 }
