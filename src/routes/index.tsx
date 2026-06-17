@@ -277,7 +277,7 @@ function FeaturedInStrip() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-6 sm:pt-8 lg:pt-10 pb-2 sm:pb-3 lg:pb-4">
         <div className="flex flex-col items-center gap-3">
-          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
+          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
             Featured In
           </h2>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
@@ -757,7 +757,7 @@ function BionicAIModelSection() {
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <h2
-            className="bionic-eco-fade text-balance font-display text-[1.85rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1220] sm:text-[2.2rem] lg:text-[2.6rem]"
+            className="bionic-eco-fade text-balance font-display text-2xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1220] sm:text-3xl lg:text-[2rem]"
             style={{ animationDelay: "80ms" }}
           >
             How Our Bionic Model Helps You Create a{" "}
@@ -1592,7 +1592,7 @@ function RecognitionsMarquee() {
     <div id="recognitions" className="relative z-10 mt-6 scroll-mt-24 lg:mt-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-center gap-3">
-          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
+          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
             Awards Won by Our Bionic Investment Platform
           </h2>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
@@ -1908,7 +1908,7 @@ function GoogleReviewsSection() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
         {/* Heading + subheading — centered */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]">
+          <h2 className="text-balance font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
             Google Reviews from Our Clients
           </h2>
           <p
@@ -2262,7 +2262,7 @@ function IndustryLeadersSection() {
         <div className="mx-auto max-w-3xl text-center">
           <h2
             id="industry-leaders-heading"
-            className="text-balance font-semibold leading-tight text-foreground text-2xl sm:text-3xl lg:text-[36px]"
+            className="text-balance font-semibold leading-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]"
           >
             AMC CEOs Take on <span className="text-foreground">FinEdge</span>
           </h2>
@@ -2483,7 +2483,7 @@ function TrustCredentialsSection() {
         >
           <h2
             id="trust-credentials-heading"
-            className={`font-display text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl lg:text-[38px] transition-all duration-700 ease-out ${
+            className={`font-display text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-[2rem] transition-all duration-700 ease-out ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: inView ? "100ms" : "0ms" }}
