@@ -309,7 +309,7 @@ function Diagram() {
 
       {/* Core content (HTML overlay for crisp text) */}
       <div
-        className="absolute flex flex-col items-center justify-center text-center"
+        className="os-core-float absolute flex flex-col items-center justify-center text-center"
         style={{
           left: `${((CX - CORE_R) / W) * 100}%`,
           top: `${((CY - CORE_R) / H) * 100}%`,
