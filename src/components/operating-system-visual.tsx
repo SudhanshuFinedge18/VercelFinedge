@@ -268,7 +268,7 @@ function CoreOrb() {
         }}
       >
         <div
-          className="font-display text-xl font-bold leading-none"
+          className="font-display text-lg font-bold leading-none"
           style={{ color: GREEN }}
         >
           The FinEdge Model
@@ -455,7 +455,7 @@ function Diagram() {
         }}
       >
         <div
-          className="font-display text-3xl font-bold leading-none"
+          className="font-display text-[1.6875rem] font-bold leading-none"
           style={{ color: GREEN }}
         >
           The FinEdge Model
@@ -520,7 +520,7 @@ function PillarNode({
   let textStyle: React.CSSProperties;
   if (isTop) {
     textStyle = {
-      left: `calc(${leftPct}% + ${iconR + 55}px)`,
+      left: `calc(${leftPct}% + ${iconR + 40}px)`,
       top: `calc(${topPct}% - ${iconR - 4}px)`,
       textAlign: "left",
       width: 200,
