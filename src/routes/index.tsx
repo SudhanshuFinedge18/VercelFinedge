@@ -917,7 +917,7 @@ function BionicAIModelSection() {
                     &nbsp;
                   </span>
                   <p className="mt-1.5 text-[0.92rem] font-semibold uppercase tracking-[0.14em] text-[#0b1e18]">
-                    Shared Collaborative Environment
+                    Our Proprietary Platforms
                   </p>
                 </div>
 
