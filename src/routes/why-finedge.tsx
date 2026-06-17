@@ -333,7 +333,7 @@ function WhyFinEdgeHero() {
                 style={{
                   opacity: cardsVisible ? undefined : 0,
                   animation: cardsVisible
-                    ? `wf-card-in 1300ms ${i * 680}ms cubic-bezier(0.22,1,0.36,1) both`
+                    ? `wf-card-in 700ms ${i * 200}ms cubic-bezier(0.22,1,0.36,1) both`
                     : undefined,
                 }}
               >
