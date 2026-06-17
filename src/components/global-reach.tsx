@@ -4,6 +4,8 @@
  * Left: rotating dotted globe (SVG, emerald dots, subtle ellipse orbits).
  * Right: three stat cards (clients, cities, countries) with a layered accent block.
  */
+import { useEffect, useRef, useState } from "react";
+
 
 type Stat = {
   eyebrow: string;
