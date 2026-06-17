@@ -87,7 +87,7 @@ function SuccessStoriesPage() {
           ))}
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-6 sm:pt-8 pb-10 sm:pb-12">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-4 sm:pt-6 pb-6 sm:pb-8">
           {/* Collage canvas — images hang from the top, text sits centred below */}
           <div className="relative w-full h-[180px] sm:h-[200px] lg:h-[220px]">
             {TILES.map((t, i) => {
