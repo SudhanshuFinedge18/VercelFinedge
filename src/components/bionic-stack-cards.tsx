@@ -292,7 +292,7 @@ export function BionicStackCards() {
                       background: `linear-gradient(160deg, color-mix(in oklab, ${card.aura} 28%, white) 0%, color-mix(in oklab, ${card.aura} 8%, white) 55%, white 100%)`,
                     }}
                   >
-                    <div className="grid flex-1 gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-14">
+                    <div className="grid flex-1 gap-7 p-6 sm:p-7 lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:p-10">
                       <div className="flex flex-col">
                         <div
                           className="inline-flex h-10 w-fit items-center rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
