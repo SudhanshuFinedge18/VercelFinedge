@@ -75,11 +75,8 @@ export function BusinessModelMattersSection() {
             id="bmm-heading"
             className="text-balance text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
           >
-            Behind Every Investing Experience Is A Business Model
+            Behind Every Investing Experience Is The Right Business Model
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            This is why the business model behind your investments matters
-          </p>
         </div>
 
         {/* Connected 3-column composition */}
