@@ -16,6 +16,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useEffect, useRef, useState } from "react";
+import fold1Bg from "@/assets/fold1-bg.png.asset.json";
 import icon1 from "@/assets/tradeoff_42.png.asset.json";
 import icon2 from "@/assets/tradeoff_43.png.asset.json";
 import icon3 from "@/assets/tradeoff_44.png.asset.json";
