@@ -204,8 +204,8 @@ export function BusinessModelMattersSection() {
                       style={animStyle(
                         visible,
                         "bmm-in",
-                        550,
-                        800 + i * 250
+                        650,
+                        1400 + i * 350
                       )}
                     >
                       {/* Animated traveling border outline */}
