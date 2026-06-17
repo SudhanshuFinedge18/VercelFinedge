@@ -10,26 +10,47 @@ import { useEffect, useRef, useState } from "react";
 type Stat = {
   eyebrow: string;
   value: string;
+  numeric: number;
+  suffix: string;
   label: string;
+  tint: string; // accent tint behind card
+  ring: string; // top border accent
+  text: string; // number color
 };
 
 const STATS: Stat[] = [
   {
     eyebrow: "Clients Trust Us",
     value: "22,000+",
+    numeric: 22000,
+    suffix: "+",
     label: "Investors guided across life stages and goals.",
+    tint: "color-mix(in oklab, var(--pop-mint) 22%, transparent)",
+    ring: "var(--pop-mint)",
+    text: "var(--pop-mint)",
   },
   {
     eyebrow: "Cities Reached",
     value: "1,800+",
+    numeric: 1800,
+    suffix: "+",
     label: "Indian cities where our clients invest with confidence.",
+    tint: "color-mix(in oklab, #6FA8DC 26%, transparent)",
+    ring: "#3E7CB1",
+    text: "#2F6BA3",
   },
   {
     eyebrow: "Countries Served",
     value: "90+",
+    numeric: 90,
+    suffix: "+",
     label: "Global presence supporting NRIs around the world.",
+    tint: "color-mix(in oklab, #E8B86B 30%, transparent)",
+    ring: "#C58F3A",
+    text: "#A8762A",
   },
 ];
+
 
 /** Deterministic pseudo-random for stable SSR markup */
 function mulberry32(seed: number) {
