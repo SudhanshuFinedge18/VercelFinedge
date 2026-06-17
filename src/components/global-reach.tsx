@@ -336,9 +336,8 @@ export function GlobalReachSection() {
         {/* Left: heading + globe */}
         <div className="order-2 lg:order-1">
           <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Trusted By Investors
-            <br />
-            <span className="text-muted-foreground/80">Across India And Around The World</span>
+            Trusted By Investors{" "}
+            <span className="text-[#2F6B56]">Across India And Around The World</span>
           </h2>
 
           <div className="mt-4 lg:mt-5">
