@@ -68,44 +68,44 @@ type Service = {
 
 const SERVICES: Service[] = [
   {
-    title: "Goal Based Investing",
+    title: "Goal-Based Investing Framework",
     description:
-      "Every rupee anchored to a real-life goal — retirement, education, a home, financial independence.",
+      "Every investment is linked to a specific financial goal, not short-term market noise.",
     iconSrc: serviceIcon32.url,
     tint: "mint",
   },
   {
-    title: "Customized Investment Plan",
+    title: "Personalised Investment Planning",
     description:
-      "A plan built around your income, risk capacity, time horizon and aspirations — not a model portfolio.",
+      "Your investment plan is built around your aspirations, timelines, priorities, and risk comfort.",
     iconSrc: serviceIcon33.url,
     tint: "lavender",
   },
   {
-    title: "Dreams into Action (DiA) Platform",
+    title: "Digital Wealth Management",
     description:
-      "The technology layer that turns conversations into goal-linked portfolios you can track end-to-end.",
+      "Our proprietary platforms, DiA and Advisor Central connects your goals, portfolio, reviews, and investing journey in one collaborative environment.",
     iconSrc: serviceIcon34.url,
     tint: "sky",
   },
   {
-    title: "Periodic Portfolio Reviews",
+    title: "Time Bound Portfolio Reviews",
     description:
-      "Structured reviews that keep your portfolio aligned with your goals, life stage and the market context.",
+      "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
     iconSrc: serviceIcon35.url,
     tint: "peach",
   },
   {
-    title: "Staying Invested Through Cycles",
+    title: "Behavioural Guidance & Investing Discipline",
     description:
-      "Behavioural coaching and process discipline that help you stay invested when it matters most.",
+      "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
     iconSrc: serviceIcon36.url,
     tint: "mint",
   },
   {
-    title: "NRI Investing",
+    title: "NRI Investment Support",
     description:
-      "Compliant, goal-led investing for NRIs across geographies — handled with the same depth of guidance.",
+      "For global Indians who want to invest back home with structure, clarity, and long-term purpose.",
     iconSrc: serviceIcon37.url,
     tint: "lavender",
   },
@@ -284,9 +284,12 @@ function ServicesSection() {
             }
           >
             <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
-              How FinEdge Enables{" "}
-              <span className="text-secondary">Goal-Based Investing</span>
+              How FinEdge Helps You{" "}
+              <span className="text-secondary">Invest With Purpose</span>
             </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              These six elements help investors plan, invest, review, and stay committed to their financial goals.
+            </p>
           </div>
 
           {/* Cards grid */}
