@@ -62,6 +62,8 @@ const PORTRAITS: Card[] = [
 function SuccessStoriesPage() {
   return (
     <main className="bg-background">
+      <SiteHeader />
+
       <section className="relative overflow-hidden h-screen min-h-[640px] flex flex-col">
         {/* faint vertical guide lines like the reference */}
         <div className="pointer-events-none absolute inset-y-0 left-[18%] w-px bg-gradient-to-b from-transparent via-foreground/10 to-transparent" />
