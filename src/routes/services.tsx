@@ -622,6 +622,7 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
 }
 
 function GoalsSection() {
+  const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
     <section className="relative overflow-hidden px-4 pt-8 pb-8 sm:px-6 sm:pt-10 sm:pb-10 lg:px-8">
       <div
@@ -633,7 +634,15 @@ function GoalsSection() {
         }}
       />
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-5xl text-center">
+        <div
+          ref={headingRef}
+          className="mx-auto max-w-5xl text-center"
+          style={
+            headingVisible
+              ? { animation: "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both" }
+              : { opacity: 0 }
+          }
+        >
           <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] xl:text-[2rem]">
             Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
           </h2>
