@@ -207,6 +207,15 @@ export function OperatingSystemVisual() {
             "radial-gradient(60% 50% at 20% 20%, rgba(127,209,185,0.18), transparent 55%), radial-gradient(60% 50% at 80% 80%, rgba(212,200,236,0.20), transparent 55%)",
         }}
       />
+      {/* Bottom fade — smooths the SVG into the page background below */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 sm:h-40"
+        style={{
+          background:
+            "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background)/0.85) 30%, hsl(var(--background)/0.45) 65%, hsl(var(--background)/0) 100%)",
+        }}
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
         {/* Header */}
