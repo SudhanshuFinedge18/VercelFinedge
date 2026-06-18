@@ -78,12 +78,21 @@ function SignupPage() {
           <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left */}
             <div className="flex h-full flex-col justify-between gap-8">
-              <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.15]">
+              <div className="relative">
+                <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
                   Invest with the
                   <br />
                   Bionic Advantage
                 </h1>
+                {/* Decorative gradient orb to the right of heading */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -top-6 right-0 h-48 w-[55%] opacity-90 blur-2xl sm:h-56"
+                  style={{
+                    background:
+                      "radial-gradient(60% 70% at 70% 40%, #c8b6ff 0%, transparent 70%), radial-gradient(55% 65% at 30% 60%, #9fd6c1 0%, transparent 70%), radial-gradient(70% 80% at 80% 80%, #9ec1ff 0%, transparent 75%)",
+                  }}
+                />
               </div>
 
               <TestimonialCarousel items={TESTIMONIALS} />
@@ -177,9 +186,9 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
                       <img src={t.avatar} alt={t.name} className="h-full w-full object-cover" />
                     ) : null}
                   </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-foreground">{t.name}</p>
-                    <p className="truncate text-xs text-muted-foreground">{t.role}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold leading-snug text-foreground">{t.name}</p>
+                    <p className="text-xs leading-snug text-muted-foreground">{t.role}</p>
                   </div>
                 </div>
               </div>
