@@ -74,10 +74,10 @@ function SignupPage() {
       </div>
 
       <div className="flex flex-1 items-center px-4 sm:px-5 lg:px-6">
-        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-5 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-8 lg:p-10">
-          <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
+          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left */}
-            <div className="flex h-full flex-col justify-between gap-6">
+            <div className="flex h-full flex-col justify-between gap-8">
               <div className="relative">
                 <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
                   Invest with the
@@ -98,7 +98,7 @@ function SignupPage() {
               <TestimonialCarousel items={TESTIMONIALS} />
 
               <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">
+                <p className="pt-2 text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link to="/login" className="font-semibold text-foreground hover:underline">
                     Log in
@@ -108,7 +108,7 @@ function SignupPage() {
             </div>
 
             {/* Right form card */}
-            <div className="rounded-2xl border border-white/50 bg-white/25 p-5 shadow-sm backdrop-blur-xl sm:p-6">
+            <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-8">
               <SignupForm />
             </div>
           </div>
@@ -135,7 +135,7 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
 
   return (
     <div className="relative">
-      <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-5 backdrop-blur-xl sm:p-6">
+      <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-6 backdrop-blur-xl sm:p-8">
         {/* Quote mark pulled to the card's left edge so it aligns with the heading's leading character */}
         <Quote className="-ml-1 h-7 w-7 text-foreground/30" aria-hidden />
         <div className="relative mt-3 h-[260px] overflow-hidden sm:h-[220px]">
