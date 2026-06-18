@@ -235,7 +235,7 @@ function Field({
           onChange={(e) => onChange?.(e.target.value)}
           inputMode={inputMode}
           maxLength={maxLength}
-          className="w-full rounded-xl border border-white/60 bg-white/70 px-4 py-2.5 pr-24 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/40"
+          className="w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 pr-24 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
         />
         {rightSlot ? (
           <div className="absolute inset-y-0 right-2 flex items-center gap-2">{rightSlot}</div>
