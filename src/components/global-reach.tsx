@@ -44,76 +44,67 @@ function GlobeIcon({ className = "" }: { className?: string }) {
 
 /* ---------- Dotted map ---------- */
 
-const COLS = 60;
-const ROWS = 30;
-const GAP = 10;
-const DOT = 2.4; // radius
+const COLS = 78;
+const ROWS = 38;
+const GAP = 8;
+const DOT = 2.0;
 
-// Continent silhouettes – simplified rectangular blobs that read as a world map.
-function inLand(c: number, r: number): boolean {
-  // North America
-  if (c >= 2 && c <= 14 && r >= 5 && r <= 12) {
-    if (r <= 7 && c >= 3 && c <= 13) return true;
-    if (r <= 10 && c >= 3 && c <= 12) return true;
-    if (r <= 12 && c >= 6 && c <= 10) return true;
+function pip(px: number, py: number, poly: number[][]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect =
+      yi > py !== yj > py &&
+      px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi;
+    if (intersect) inside = !inside;
   }
+  return inside;
+}
+
+// Hand-tuned continent polygons in grid coordinates (col, row)
+const CONTINENTS: number[][][] = [
+  // North America (Canada + USA mainland)
+  [[6,5],[14,4],[20,5],[22,8],[20,11],[17,13],[14,15],[11,15],[8,13],[5,11],[4,8]],
+  // Greenland
+  [[24,3],[28,3],[29,6],[26,7],[24,6]],
   // Central America
-  if (c >= 9 && c <= 12 && r >= 13 && r <= 15) return true;
+  [[14,15],[17,15],[18,17],[16,18],[14,17]],
   // South America
-  if (c >= 12 && c <= 18 && r >= 15 && r <= 24) {
-    if (r <= 18 && c >= 12 && c <= 17) return true;
-    if (r <= 21 && c >= 13 && c <= 16) return true;
-    if (r <= 24 && c >= 14 && c <= 15) return true;
-  }
-  // Europe
-  if (c >= 25 && c <= 32 && r >= 6 && r <= 11) {
-    if (r <= 8 && c >= 26 && c <= 31) return true;
-    if (r <= 11 && c >= 25 && c <= 30) return true;
-  }
+  [[18,18],[22,18],[24,21],[23,26],[20,31],[18,29],[17,25],[17,20]],
+  // Europe + UK + Scandinavia
+  [[34,6],[40,5],[44,7],[43,10],[40,12],[36,12],[34,9]],
   // Africa
-  if (c >= 27 && c <= 34 && r >= 11 && r <= 22) {
-    if (r <= 14 && c >= 27 && c <= 33) return true;
-    if (r <= 18 && c >= 28 && c <= 32) return true;
-    if (r <= 22 && c >= 29 && c <= 31) return true;
-  }
-  // Middle East
-  if (c >= 32 && c <= 36 && r >= 9 && r <= 13) return true;
-  // Asia (north Russia belt)
-  if (c >= 30 && c <= 52 && r >= 5 && r <= 9) return true;
-  // East / South-East Asia bulk
-  if (c >= 36 && c <= 50 && r >= 9 && r <= 14) {
-    if (c >= 36 && c <= 49) return true;
-  }
-  // Indonesia / SE Asia archipelago
-  if (c >= 44 && c <= 52 && r >= 14 && r <= 17) {
-    if ((c + r) % 2 === 0) return true;
-  }
+  [[36,13],[42,12],[44,16],[44,22],[40,27],[37,27],[35,23],[35,17]],
+  // Middle East bridge
+  [[42,12],[47,12],[48,15],[44,16],[42,14]],
+  // Russia / North Asia belt
+  [[44,5],[68,4],[70,7],[66,9],[58,9],[50,9],[45,8]],
+  // Central / South Asia
+  [[46,10],[56,10],[58,13],[55,16],[52,17],[49,15],[47,13]],
+  // East Asia (China/Korea/Japan)
+  [[56,9],[64,9],[66,12],[63,14],[60,15],[57,13]],
+  // SE Asia + Indonesia
+  [[58,16],[64,16],[66,18],[62,19],[58,18]],
+  // Philippines
+  [[63,15],[65,15],[66,17],[64,18],[63,17]],
   // Australia
-  if (c >= 47 && c <= 54 && r >= 19 && r <= 23) {
-    if (r <= 22) return true;
-    if (r === 23 && c >= 48 && c <= 52) return true;
-  }
+  [[60,26],[68,25],[70,28],[68,31],[62,31],[59,29]],
+  // New Zealand
+  [[70,31],[72,31],[72,33],[70,33]],
+];
+
+const INDIA: number[][] = [
+  [49,13],[52,12],[54,13],[55,15],[54,17],[52,19],[51,20],[50,18],[49,16],[48,14],
+];
+
+function inAnyContinent(c: number, r: number): boolean {
+  for (const poly of CONTINENTS) if (pip(c, r, poly)) return true;
   return false;
 }
 
-// Centered India — recognisable silhouette
 function inIndia(c: number, r: number): boolean {
-  // India centered roughly at c=30, r=14
-  const map: Array<[number, number, number]> = [
-    // [row, cMin, cMax]
-    [11, 28, 32],
-    [12, 27, 33],
-    [13, 27, 33],
-    [14, 28, 32],
-    [15, 29, 32],
-    [16, 29, 31],
-    [17, 30, 31],
-    [18, 30, 30],
-  ];
-  for (const [rr, a, b] of map) {
-    if (r === rr && c >= a && c <= b) return true;
-  }
-  return false;
+  return pip(c, r, INDIA);
 }
 
 function DottedWorldMap() {
@@ -126,7 +117,7 @@ function DottedWorldMap() {
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const india = inIndia(c, r);
-      const land = !india && inLand(c, r);
+      const land = !india && inAnyContinent(c, r);
       if (!india && !land) continue;
       const cx = c * GAP + GAP / 2;
       const cy = r * GAP + GAP / 2;
@@ -135,8 +126,8 @@ function DottedWorldMap() {
           key={`${c}-${r}`}
           cx={cx}
           cy={cy}
-          r={DOT}
-          fill={india ? "#0E7C53" : "#2DB87A"}
+          r={india ? DOT + 0.4 : DOT}
+          fill={india ? "#0E7C53" : "#1F8A5C"}
           opacity={india ? 1 : 0.55}
         />
       );
@@ -145,12 +136,11 @@ function DottedWorldMap() {
     }
   }
 
-  // Glow spots at India, US west, Europe, SE Asia
   const glows = [
-    { cx: 30, cy: 15 },
-    { cx: 6, cy: 8 },
-    { cx: 28, cy: 8 },
-    { cx: 46, cy: 16 },
+    { c: 52, r: 16 },
+    { c: 10, r: 9 },
+    { c: 38, r: 8 },
+    { c: 62, r: 17 },
   ];
 
   return (
@@ -162,19 +152,13 @@ function DottedWorldMap() {
     >
       <defs>
         <radialGradient id="gr-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#16A06A" stopOpacity="0.55" />
-          <stop offset="60%" stopColor="#16A06A" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="#16A06A" stopOpacity="0.5" />
+          <stop offset="60%" stopColor="#16A06A" stopOpacity="0.15" />
           <stop offset="100%" stopColor="#16A06A" stopOpacity="0" />
         </radialGradient>
       </defs>
       {glows.map((g, i) => (
-        <circle
-          key={`glow-${i}`}
-          cx={g.cx * GAP}
-          cy={g.cy * GAP}
-          r={32}
-          fill="url(#gr-glow)"
-        />
+        <circle key={`glow-${i}`} cx={g.c * GAP} cy={g.r * GAP} r={36} fill="url(#gr-glow)" />
       ))}
       {landDots}
       {indiaDots}
