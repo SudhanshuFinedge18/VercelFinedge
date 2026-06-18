@@ -889,21 +889,27 @@ const JOURNEY_STEPS: JourneyStep[] = [
 ];
 
 
-function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: number }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+function JourneyRow({
+  steps,
+  startIndex,
+  openIndices,
+  onHoverChange,
+}: {
+  steps: JourneyStep[];
+  startIndex: number;
+  openIndices: Set<number>;
+  onHoverChange: (hovering: boolean) => void;
+}) {
   return (
-    <div
-      className="flex w-full flex-col gap-4 md:h-[320px] md:flex-row"
-      onMouseLeave={() => setActiveIndex(0)}
-    >
+    <div className="flex w-full flex-col gap-4 md:h-[320px] md:flex-row">
       {steps.map((step, i) => {
-        const isActive = activeIndex === i;
         const globalIdx = startIndex + i;
+        const isActive = openIndices.has(globalIdx);
         return (
           <div
             key={step.number}
-            onMouseEnter={() => setActiveIndex(i)}
-            onFocus={() => setActiveIndex(i)}
+            onMouseEnter={() => onHoverChange(true)}
+            onMouseLeave={() => onHoverChange(false)}
             tabIndex={0}
             className={`group relative overflow-hidden rounded-2xl border border-border bg-white outline-none transition-[flex,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-secondary/40 ${
               isActive
@@ -915,7 +921,6 @@ function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: n
             }}
           >
             <div className="relative flex h-full min-h-[260px] gap-5 p-5 sm:p-6 md:min-h-0">
-              {/* Left column: number top, title+desc bottom */}
               <div className="relative z-10 flex h-full min-w-0 flex-1 flex-col">
                 <span
                   className={`text-2xl font-bold tracking-tight transition-colors duration-500 sm:text-3xl ${
@@ -935,7 +940,6 @@ function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: n
                 </div>
               </div>
 
-              {/* Right column: portrait image — only when active */}
               <div
                 aria-hidden={!isActive}
                 className={`pointer-events-none hidden h-full shrink-0 overflow-hidden rounded-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:block ${
@@ -961,10 +965,57 @@ function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: n
 }
 
 function JourneyExpandingRow() {
+  const [openIndices, setOpenIndices] = useState<Set<number>>(new Set());
+  const [isPaused, setIsPaused] = useState(false);
+  const nextIndexRef = useRef(0);
+  const totalSteps = JOURNEY_STEPS.length;
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setOpenIndices(new Set(JOURNEY_STEPS.map((_, i) => i)));
+      nextIndexRef.current = totalSteps;
+    }
+  }, [totalSteps]);
+
+  useEffect(() => {
+    if (isPaused) return;
+    if (nextIndexRef.current >= totalSteps) return;
+    const delay = nextIndexRef.current === 0 ? 400 : 3000;
+    const timer = window.setTimeout(() => {
+      const idx = nextIndexRef.current;
+      setOpenIndices((prev) => {
+        if (prev.has(idx)) return prev;
+        const next = new Set(prev);
+        next.add(idx);
+        return next;
+      });
+      nextIndexRef.current = idx + 1;
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [isPaused, openIndices, totalSteps]);
+
+  const handleHoverChange = (hovering: boolean) => {
+    if (nextIndexRef.current >= totalSteps) return;
+    setIsPaused(hovering);
+  };
+
   return (
     <div className="flex flex-col gap-4 md:gap-5">
-      <JourneyRow steps={JOURNEY_STEPS.slice(0, 3)} startIndex={0} />
-      <JourneyRow steps={JOURNEY_STEPS.slice(3, 6)} startIndex={3} />
+      <JourneyRow
+        steps={JOURNEY_STEPS.slice(0, 3)}
+        startIndex={0}
+        openIndices={openIndices}
+        onHoverChange={handleHoverChange}
+      />
+      <JourneyRow
+        steps={JOURNEY_STEPS.slice(3, 6)}
+        startIndex={3}
+        openIndices={openIndices}
+        onHoverChange={handleHoverChange}
+      />
     </div>
   );
 }
