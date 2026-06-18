@@ -606,7 +606,7 @@ const GOALS: Goal[] = [
 
 function GoalCard({ goal, index }: { goal: Goal; index: number }) {
   const tint = TINT[goal.tint];
-  const iconSrc = goal.iconSrc;
+  const num = String(index + 1).padStart(2, "0");
 
   return (
     <article
@@ -629,14 +629,14 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
 
       <div className="relative flex flex-col items-start gap-5">
         <div
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 transition-transform duration-500 group-hover:scale-110"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 text-sm font-bold tabular-nums transition-transform duration-500 group-hover:scale-110"
           style={{
             background: tint.iconBg,
             boxShadow: `inset 0 0 0 1px ${tint.iconRing}`,
             color: tint.iconFg,
           }}
         >
-          <img src={iconSrc} alt="" className="h-7 w-7 object-contain" aria-hidden />
+          {num}
         </div>
         <div>
           <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
