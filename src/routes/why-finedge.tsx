@@ -336,7 +336,7 @@ function WhyFinEdgeHero() {
         </div>
 
         <p className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]">
-          <TypewriterText text="FinEdge was built so investors don't have to choose" />
+          <TypewriterText text="FinEdge was built so you don't have to compromise" />
         </p>
 
 
