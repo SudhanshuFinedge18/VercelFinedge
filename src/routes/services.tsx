@@ -944,7 +944,7 @@ function JourneyExpandingRow() {
 function JourneySection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
-    <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="relative overflow-hidden px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
