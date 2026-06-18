@@ -8,6 +8,12 @@ import { OperatingSystemVisual } from "@/components/operating-system-visual";
 import { BionicStackCards } from "@/components/bionic-stack-cards";
 import { GlobalReachSection } from "@/components/global-reach";
 import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
+import {
   Breadcrumb,
   BreadcrumbList,
   BreadcrumbItem,
