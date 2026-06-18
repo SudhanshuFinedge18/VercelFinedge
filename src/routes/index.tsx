@@ -1571,13 +1571,6 @@ const RECOGNITIONS = [
     link: "https://www.iimcal.ac.in/iimc-case-research-centre-launches-%E2%80%9Cfinedge-bionic-advisory-for-digital-india%E2%80%9D-case-study",
   },
   {
-    name: "Great Place to Work - 2023",
-    logo: gptwLogo.url,
-    alt: "Great Place to Work certification recognizing FinEdge as one of India's trusted workplaces",
-    description: "Certified as one of India's most trusted workplaces.",
-    link: "https://www.finedge.in/finedge-great-place-to-work",
-  },
-  {
     name: "ET Edge - Bharat's Best to a Billion 2026",
     logo: etedgeLogo.url,
     alt: "ET Edge Bharat's Best to a Billion recognition awarded to FinEdge as a high-growth Indian brand",
