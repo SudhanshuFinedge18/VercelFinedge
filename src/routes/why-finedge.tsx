@@ -6,7 +6,7 @@ import { BusinessModelMattersSection } from "@/components/business-model-matters
 import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
 import { OperatingSystemVisual } from "@/components/operating-system-visual";
 import { BionicStackCards } from "@/components/bionic-stack-cards";
-
+import { GlobalReachSection } from "@/components/global-reach";
 import {
   Accordion,
   AccordionItem,
@@ -445,7 +445,7 @@ const PAGE_SECTIONS = [
   { label: "Operating System", id: "operating-system" },
   { label: "Outcomes", id: "outcomes" },
   { label: "The Model", id: "bionic-model" },
-  
+  { label: "Global Reach", id: "global-reach" },
   { label: "Stories", id: "testimonials" },
   { label: "FAQs", id: "faqs" },
 ];
@@ -617,6 +617,8 @@ function WhyFinEdgePage() {
         <div id="bionic-model" />
         <BionicStackCards />
 
+        <div id="global-reach" />
+        <GlobalReachSection />
 
         <div id="testimonials" />
         <TestimonialsSection />

@@ -155,7 +155,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   const iconSrc = service.iconSrc;
   return (
     <div
-      className="group relative isolate flex flex-col gap-4 overflow-hidden border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:p-7"
+      className="group relative isolate flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:p-7"
       style={{
         animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
           index * 70
