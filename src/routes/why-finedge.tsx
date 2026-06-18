@@ -604,6 +604,8 @@ function WhyFinEdgePage() {
         <div id="testimonials" />
         <TestimonialsSection />
 
+        <FaqSection />
+
       </main>
       <SiteFooter />
     </div>
