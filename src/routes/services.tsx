@@ -86,7 +86,7 @@ const SERVICES: Service[] = [
     description:
       "Every investment is linked to a specific financial goal, not short-term market noise.",
     iconSrc: serviceIcon32.url,
-    image: serviceImg1,
+    image: goalBasedInvesting.url,
     tint: "mint",
   },
   {
