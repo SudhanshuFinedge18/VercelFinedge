@@ -46,11 +46,9 @@ function GlobeIcon({ className = "" }: { className?: string }) {
 
 const COLS = 60;
 const ROWS = 26;
-const DOT = 4; // px diameter
-const GAP = 10; // px between dot centers
+const DOT = 4.5; // px diameter — larger for crisp visibility
+const GAP = 10;  // px between dot centers
 
-// Coarse rectangular continent footprints (col, row indexed)
-// Each shape returns true if the (c,r) lies within a landmass mask.
 function inLand(c: number, r: number): boolean {
   // North America
   if (c >= 3 && c <= 17 && r >= 4 && r <= 11) {
@@ -109,6 +107,25 @@ function inIndia(c: number, r: number): boolean {
   return false;
 }
 
+// Location glow spots (India, US west coast, Europe, SE Asia)
+function glowSpot(c: number, r: number): { intensity: number; color: string } | null {
+  const spots = [
+    { cx: 41.5, cy: 12.5, r: 2.8, intensity: 0.35, color: "#16A06A" }, // India
+    { cx: 9, cy: 8, r: 2.2, intensity: 0.18, color: "#16A06A" },      // US west
+    { cx: 30, cy: 7, r: 2.0, intensity: 0.15, color: "#16A06A" },    // Europe
+    { cx: 49, cy: 14, r: 1.8, intensity: 0.15, color: "#16A06A" },   // SE Asia
+  ];
+  for (const s of spots) {
+    const dx = c - s.cx;
+    const dy = r - s.cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist <= s.r) {
+      return { intensity: s.intensity * (1 - dist / s.r), color: s.color };
+    }
+  }
+  return null;
+}
+
 function DottedWorldMap() {
   const width = COLS * GAP;
   const height = ROWS * GAP;
@@ -121,6 +138,7 @@ function DottedWorldMap() {
       if (!india && !land) continue;
       const cx = c * GAP + GAP / 2;
       const cy = r * GAP + GAP / 2;
+      const g = glowSpot(c, r);
       dots.push(
         <circle
           key={`${c}-${r}`}
@@ -128,7 +146,7 @@ function DottedWorldMap() {
           cy={cy}
           r={DOT / 2}
           fill={india ? "#0E7C53" : "#16A06A"}
-          opacity={india ? 1 : 0.55}
+          opacity={india ? 1 : g ? Math.min(0.85, 0.5 + g.intensity) : 0.5}
         />
       );
     }
@@ -174,7 +192,7 @@ function FloatingTag({
 
 function ReachMap() {
   return (
-    <div className="relative mx-auto w-full max-w-[640px]">
+    <div className="relative mx-auto w-full max-w-[680px]">
       {/* Soft halo behind map */}
       <div
         aria-hidden
@@ -197,19 +215,19 @@ function ReachMap() {
         icon={<UsersIcon className="h-4 w-4" />}
         value="22,000+"
         label="Investors"
-        className="left-[6%] top-[18%]"
+        className="left-[4%] top-[16%]"
       />
       <FloatingTag
         icon={<PinIcon className="h-4 w-4" />}
         value="1,800+"
         label="Cities"
-        className="left-[52%] top-[30%]"
+        className="left-[54%] top-[28%]"
       />
       <FloatingTag
         icon={<GlobeIcon className="h-4 w-4" />}
         value="90+"
         label="Countries"
-        className="left-[6%] bottom-[10%]"
+        className="left-[4%] bottom-[12%]"
       />
     </div>
   );
@@ -222,11 +240,11 @@ type Metric = {
   value: string;
   description: string;
   icon: React.ReactNode;
-  ring: string;
+  accent: string;
   iconBg: string;
   iconFg: string;
   valueColor: string;
-  cardBg: string;
+  borderColor: string;
 };
 
 const METRICS: Metric[] = [
@@ -235,43 +253,43 @@ const METRICS: Metric[] = [
     value: "22,000+",
     description: "Investors guided across life stages and goals.",
     icon: <UsersIcon className="h-7 w-7" />,
-    ring: "ring-[#16A06A]/25",
+    accent: "#0E7C53",
     iconBg: "bg-[#ECFBF3]",
     iconFg: "text-[#0E7C53]",
     valueColor: "text-[#0E7C53]",
-    cardBg: "bg-gradient-to-br from-[#F2FBF6] to-white",
+    borderColor: "border-l-[#0E7C53]",
   },
   {
     eyebrow: "CITIES REACHED",
     value: "1,800+",
     description: "Indian cities where our clients invest with confidence.",
     icon: <BuildingIcon className="h-7 w-7" />,
-    ring: "ring-[#2563EB]/20",
+    accent: "#2563EB",
     iconBg: "bg-[#EEF3FF]",
     iconFg: "text-[#2563EB]",
     valueColor: "text-[#1E47B5]",
-    cardBg: "bg-gradient-to-br from-[#F3F6FE] to-white",
+    borderColor: "border-l-[#2563EB]",
   },
   {
     eyebrow: "COUNTRIES SERVED",
     value: "90+",
     description: "Global presence supporting NRIs around the world.",
     icon: <GlobeIcon className="h-7 w-7" />,
-    ring: "ring-[#B97A12]/25",
+    accent: "#B97A12",
     iconBg: "bg-[#FBF1E0]",
     iconFg: "text-[#B97A12]",
     valueColor: "text-[#9A6610]",
-    cardBg: "bg-gradient-to-br from-[#FDF6EA] to-white",
+    borderColor: "border-l-[#B97A12]",
   },
 ];
 
 function MetricCard({ m, i }: { m: Metric; i: number }) {
   return (
     <article
-      className={`flex items-center gap-5 rounded-2xl ${m.cardBg} p-5 shadow-[0_18px_40px_-24px_rgba(20,60,40,0.25)] ring-1 ${m.ring} sm:p-6`}
+      className={`flex items-center gap-5 rounded-2xl bg-white p-5 shadow-[0_8px_32px_-16px_rgba(20,60,40,0.18)] border border-black/[0.04] border-l-4 ${m.borderColor} sm:p-6`}
       style={{ animation: `gr-card-in 700ms ${i * 110}ms cubic-bezier(0.22,1,0.36,1) both` }}
     >
-      <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full ${m.iconBg} ${m.iconFg} shadow-inner`}>
+      <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full ${m.iconBg} ${m.iconFg} ring-1 ring-inset ring-black/[0.06]`}>
         {m.icon}
       </div>
       <div className="min-w-0 flex-1">
@@ -301,7 +319,7 @@ export function GlobalReachSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <div className="order-2 lg:order-1">
             <ReachMap />
           </div>
