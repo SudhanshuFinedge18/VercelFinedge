@@ -615,6 +615,14 @@ function GoalsSection() {
 
   return (
     <section className="relative overflow-hidden px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8">
+      {/* Dotted globe background — full fold 2 */}
+      <img
+        src={dottedGlobeBg}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-contain"
+        style={{ opacity: 1 }}
+      />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
