@@ -178,6 +178,19 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         }ms both`,
       }}
     >
+      {/* Tinted hover wash behind content */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.wash }}
+      />
+      {/* Corner glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: tint.glow }}
+      />
+
       {/* Image + icon wrapper — icon bridges image and content */}
       <div className="relative">
         <div className="aspect-[16/10] w-full overflow-hidden">
