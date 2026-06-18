@@ -635,7 +635,7 @@ function GoalsSection() {
             width={1600}
             height={640}
             loading="lazy"
-            className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 w-[125%] -translate-x-1/2 select-none opacity-70"
+            className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 w-[125%] -translate-x-1/2 select-none opacity-90"
             style={{
               maskImage:
                 "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
