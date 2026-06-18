@@ -64,57 +64,60 @@ const TESTIMONIALS: Testimonial[] = [
 
 function SignupPage() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col bg-background text-foreground">
-      <SiteHeader />
+    <div className="w-full bg-background text-foreground">
+      <div className="relative flex min-h-[100dvh] w-full flex-col">
+        <SiteHeader />
 
-      {/* Gradient backdrop: blue, mint, lavender */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_15%,#c8b6ff_0%,transparent_55%),radial-gradient(110%_75%_at_15%_85%,#b8e6d2_0%,transparent_55%),radial-gradient(120%_90%_at_50%_50%,#bcd4ff_0%,transparent_60%)]" />
-        <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/30" />
-      </div>
+        {/* Gradient backdrop: blue, mint, lavender */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_15%,#c8b6ff_0%,transparent_55%),radial-gradient(110%_75%_at_15%_85%,#b8e6d2_0%,transparent_55%),radial-gradient(120%_90%_at_50%_50%,#bcd4ff_0%,transparent_60%)]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/30" />
+        </div>
 
-      <div className="flex flex-1 items-center px-4 sm:px-5 lg:px-6">
-        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-6">
-          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
-            {/* Left */}
-            <div className="flex h-full flex-col justify-between gap-5">
-              <div className="relative">
-                <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-                  Invest with the
-                  <br />
-                  Bionic Advantage
-                </h1>
-                {/* Decorative gradient orb to the right of heading */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -top-6 right-0 h-48 w-[55%] opacity-90 blur-2xl sm:h-56"
-                  style={{
-                    background:
-                      "radial-gradient(60% 70% at 70% 40%, #c8b6ff 0%, transparent 70%), radial-gradient(55% 65% at 30% 60%, #9fd6c1 0%, transparent 70%), radial-gradient(70% 80% at 80% 80%, #9ec1ff 0%, transparent 75%)",
-                  }}
-                />
+        <div className="flex flex-1 items-center px-4 sm:px-5 lg:px-6">
+          <div className="relative mt-8 w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-6">
+            <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
+              {/* Left */}
+              <div className="flex h-full flex-col justify-between gap-5">
+                <div className="relative">
+                  <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+                    Invest with the
+                    <br />
+                    Bionic Advantage
+                  </h1>
+                  {/* Decorative gradient orb to the right of heading */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -top-6 right-0 h-48 w-[55%] opacity-90 blur-2xl sm:h-56"
+                    style={{
+                      background:
+                        "radial-gradient(60% 70% at 70% 40%, #c8b6ff 0%, transparent 70%), radial-gradient(55% 65% at 30% 60%, #9fd6c1 0%, transparent 70%), radial-gradient(70% 80% at 80% 80%, #9ec1ff 0%, transparent 75%)",
+                    }}
+                  />
+                </div>
+
+                <TestimonialCarousel items={TESTIMONIALS} />
+
+                <div className="space-y-2">
+                  <p className="text-sm text-muted-foreground">
+                    Already have an account?{" "}
+                    <Link to="/login" className="font-semibold text-foreground hover:underline">
+                      Log in
+                    </Link>
+                  </p>
+                </div>
               </div>
 
-              <TestimonialCarousel items={TESTIMONIALS} />
-
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">
-                  Already have an account?{" "}
-                  <Link to="/login" className="font-semibold text-foreground hover:underline">
-                    Log in
-                  </Link>
-                </p>
+              {/* Right form card */}
+              <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-6">
+                <SignupForm />
               </div>
-            </div>
-
-            {/* Right form card */}
-            <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-6">
-              <SignupForm />
             </div>
           </div>
         </div>
       </div>
-    <SiteFooter compact />
+      <div className="h-8" />
+      <SiteFooter compact />
     </div>
   );
 }
