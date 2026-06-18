@@ -342,7 +342,7 @@ export function GlobalReachSection() {
           <img
             src={globalReachMap.url}
             alt="Map showing FinEdge investors across India and around the world: 22,000+ investors, 1,800+ cities, 90+ countries"
-            className="h-auto w-full max-w-[680px]"
+            className="h-auto w-full max-w-[680px] -translate-y-[10%]"
           />
         </div>
       </div>
