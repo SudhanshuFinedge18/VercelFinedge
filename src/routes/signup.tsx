@@ -48,7 +48,7 @@ function SignupPage() {
             </div>
 
             {/* Right form card */}
-            <div className="rounded-2xl border border-white/50 bg-white/55 p-6 shadow-sm backdrop-blur-xl sm:p-8">
+            <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-8">
               <form className="space-y-4">
                 <Field label="Name" placeholder="Your name" />
                 <Field label="Email" type="email" placeholder="your@email.com" />
