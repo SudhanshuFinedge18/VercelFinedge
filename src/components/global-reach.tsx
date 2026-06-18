@@ -1,6 +1,7 @@
 // Global Reach — Why FinEdge fold 5
 // Dotted world map (left, India centered & highlighted) + three stacked metric cards (right)
 import * as React from "react";
+import globalReachMap from "@/assets/global-reach-map.png.asset.json";
 
 function UsersIcon({ className = "" }: { className?: string }) {
   return (
@@ -337,7 +338,13 @@ export function GlobalReachSection() {
             </div>
           </div>
         </div>
-        <div aria-hidden="true" />
+        <div className="flex items-center justify-center">
+          <img
+            src={globalReachMap.url}
+            alt="Map showing FinEdge investors across India and around the world: 22,000+ investors, 1,800+ cities, 90+ countries"
+            className="h-auto w-full max-w-[680px]"
+          />
+        </div>
       </div>
     </section>
   );
