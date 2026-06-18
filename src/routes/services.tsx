@@ -26,7 +26,7 @@ import goalEmergency from "@/assets/goal-emergency.png.asset.json";
 import goalHome from "@/assets/goal-home.png.asset.json";
 import goalLoan from "@/assets/goal-loan.png.asset.json";
 
-import serviceImg1 from "@/assets/service-card-1-goal.jpg";
+
 import serviceImg2Asset from "@/assets/personalised-investing.png.asset.json";
 const serviceImg2 = serviceImg2Asset.url;
 import serviceImg3Asset from "@/assets/service-card-3-digital.png.asset.json";
@@ -45,6 +45,8 @@ const journeyFinances = journeyFinancesAsset.url;
 const journeyMindset = journeyMindsetAsset.url;
 const journeyReviews = journeyReviewsAsset.url;
 const journeyGoals = journeyGoalsAsset.url;
+import journeyPersonalizationAsset from "@/assets/journey-personalization.jpg.asset.json";
+const journeyPersonalization = journeyPersonalizationAsset.url;
 
 
 
@@ -842,7 +844,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: "Personalization",
     description:
       "Your investments are shaped around you, not around products.",
-    image: serviceImg1,
+    image: journeyPersonalization,
   },
   {
     number: "02",
