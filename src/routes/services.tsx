@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import financialGoalsDotmap from "@/assets/financial-goals-dotmap.png";
+import financialGoalsHemisphereAsset from "@/assets/financial-goals-hemisphere.png.asset.json";
+const financialGoalsDotmap = financialGoalsHemisphereAsset.url;
 import dottedGlobeBgAsset from "@/assets/dotted-globe-bg.png.asset.json";
 const dottedGlobeBg = dottedGlobeBgAsset.url;
 import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
