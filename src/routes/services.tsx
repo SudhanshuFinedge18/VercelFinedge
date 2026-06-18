@@ -1041,12 +1041,7 @@ function JourneyExpandingRow() {
     const delay = nextIndexRef.current === 0 ? 400 : 3000;
     const timer = window.setTimeout(() => {
       const idx = nextIndexRef.current;
-      setOpenIndices((prev) => {
-        if (prev.has(idx)) return prev;
-        const next = new Set(prev);
-        next.add(idx);
-        return next;
-      });
+      setOpenIndices(() => new Set([idx]));
       nextIndexRef.current = idx + 1;
     }, delay);
     return () => window.clearTimeout(timer);
