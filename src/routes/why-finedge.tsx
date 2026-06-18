@@ -107,6 +107,7 @@ export const Route = createFileRoute("/why-finedge")({
             { "@type": "ListItem", position: 2, name: "Why FinEdge", item: "https://www.finedge.in/why-finedge" },
           ],
         }),
+      },
       {
         type: "application/ld+json",
         children: JSON.stringify({
