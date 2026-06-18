@@ -297,9 +297,7 @@ function TypewriterText({
 
 function WhyFinEdgeHero() {
   const ref = useRef<HTMLElement | null>(null);
-  const cardsRef = useRef<HTMLOListElement | null>(null);
   const [progress, setProgress] = useState(0);
-  const [cardsVisible, setCardsVisible] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -320,10 +318,6 @@ function WhyFinEdgeHero() {
     };
   }, []);
 
-  useEffect(() => {
-    const t = setTimeout(() => setCardsVisible(true), 100);
-    return () => clearTimeout(t);
-  }, []);
 
   const scale = 0.82 + progress * 0.38;
   const opacity = 0.5 + progress * 0.5;
@@ -354,14 +348,11 @@ function WhyFinEdgeHero() {
               backgroundSize: "10px 1px",
               backgroundRepeat: "repeat-x",
               transformOrigin: "left center",
-              transform: cardsVisible ? undefined : "scaleX(0)",
-              animation: cardsVisible
-                ? "wf-line-grow 1200ms 0ms cubic-bezier(0.22,1,0.36,1) both"
-                : undefined,
+              animation: "wf-line-grow 1200ms 0ms cubic-bezier(0.22,1,0.36,1) both",
             }}
           />
 
-          <ol ref={cardsRef} className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
+          <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
             {[
               { q: "Hyper-customisation or scale?", img: icon1.url },
               { q: "Human expertise or technology & AI?", img: icon2.url },
@@ -373,10 +364,7 @@ function WhyFinEdgeHero() {
                 key={item.q}
                 className="relative flex flex-col items-center text-center"
                 style={{
-                  opacity: cardsVisible ? undefined : 0,
-                  animation: cardsVisible
-                    ? `wf-card-in 700ms ${i * 200}ms cubic-bezier(0.22,1,0.36,1) both`
-                    : undefined,
+                  animation: `wf-card-in 700ms ${i * 200}ms cubic-bezier(0.22,1,0.36,1) both`,
                 }}
               >
                 <div
@@ -391,6 +379,7 @@ function WhyFinEdgeHero() {
               </li>
             ))}
           </ol>
+
         </div>
 
         <p className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]">
