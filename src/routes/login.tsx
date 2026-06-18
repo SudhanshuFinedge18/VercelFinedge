@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
+import { Check } from "lucide-react";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -16,74 +18,33 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   return (
     <div className="relative min-h-screen bg-background text-foreground">
-      {/* Gradient backdrop: blue, mint, lavender */}
+      {/* Gradient backdrop: blue, mint, lavender — matches signup */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_15%,#c8b6ff_0%,transparent_55%),radial-gradient(110%_75%_at_15%_85%,#b8e6d2_0%,transparent_55%),radial-gradient(120%_90%_at_50%_50%,#bcd4ff_0%,transparent_60%)]" />
         <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/30" />
       </div>
 
       <SiteHeader />
-      <div className="grid min-h-screen lg:grid-cols-2">
-        <div className="hidden border-r border-border bg-surface-2/50 lg:flex lg:flex-col lg:justify-between lg:p-12">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-              Modern intelligent investing
-            </p>
-            <h2 className="mt-4 max-w-md text-balance text-3xl font-semibold tracking-tight">
+
+      <div className="flex min-h-[calc(100vh-80px)] items-center px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Left message */}
+          <div className="hidden lg:block">
+            <h2 className="max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
               Human expertise. AI intelligence. Technology infrastructure.
             </h2>
           </div>
-          <p className="text-xs text-muted-foreground">© FinEdge</p>
-        </div>
 
-        <div className="flex flex-col px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
-
-          <div className="m-auto w-full max-w-sm">
-            <h1 className="text-3xl font-semibold tracking-tight">Welcome back</h1>
+          {/* Right glass login card */}
+          <div className="mx-auto w-full max-w-md rounded-3xl border border-white/50 bg-white/25 p-7 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-9">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Log in to continue to your account.
             </p>
-            <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-              Email / Phone
-            </p>
 
-            <form className="mt-8 space-y-5">
-              <label className="block">
-                <span className="block text-sm font-semibold text-foreground">
-                  Email
-                </span>
-                <input
-                  type="email"
-                  placeholder="you@email.com"
-                  className="mt-2 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
-                />
-              </label>
+            <LoginForm />
 
-              <label className="block">
-                <div className="flex items-center justify-between">
-                  <span className="block text-sm font-semibold text-foreground">
-                    Password
-                  </span>
-                  <a href="#" className="text-xs font-medium text-foreground/70 hover:text-foreground">
-                    Forgot password?
-                  </a>
-                </div>
-                <input
-                  type="password"
-                  placeholder="••••••••"
-                  className="mt-2 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
-                />
-              </label>
-
-              <button
-                type="button"
-                className="inline-flex w-full items-center justify-center rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
-              >
-                Log in
-              </button>
-            </form>
-
-            <p className="mt-8 text-center text-sm text-muted-foreground">
+            <p className="mt-7 text-center text-sm text-muted-foreground">
               New to FinEdge?{" "}
               <Link to="/signup" className="font-semibold text-foreground hover:underline">
                 Create an account
@@ -93,5 +54,132 @@ function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+function LoginForm() {
+  const [identifier, setIdentifier] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpError, setOtpError] = useState<string | null>(null);
+  const [cooldown, setCooldown] = useState(0);
+  const [generatedOtp, setGeneratedOtp] = useState<string | null>(null);
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
+
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier.trim());
+  const digits = identifier.replace(/\D/g, "");
+  const isPhone = digits.length >= 7 && /^[+\d\s-]+$/.test(identifier.trim());
+  const identifierValid = isEmail || isPhone;
+
+  const handleGenerateOtp = () => {
+    if (!identifierValid || cooldown > 0) return;
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    setGeneratedOtp(code);
+    setOtpSent(true);
+    setOtpError(null);
+    setCooldown(30);
+    if (typeof window !== "undefined") {
+      console.info("[FinEdge] Demo OTP:", code);
+    }
+  };
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!otpSent) return;
+    if (otp === generatedOtp) {
+      setOtpError(null);
+      setLoggedIn(true);
+    } else {
+      setOtpError("Incorrect OTP. Please try again.");
+    }
+  };
+
+  if (loggedIn) {
+    return (
+      <div className="mt-8 flex flex-col items-center text-center">
+        <div className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white shadow-lg">
+          <Check className="h-6 w-6" />
+        </div>
+        <p className="text-base font-semibold">You're logged in</p>
+        <p className="mt-1 text-sm text-muted-foreground">Welcome back to FinEdge.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className="mt-7 space-y-4" onSubmit={handleLogin}>
+      <label className="block">
+        <span className="block text-sm font-semibold text-foreground">
+          Registered mobile number or email ID
+        </span>
+        <input
+          type="text"
+          placeholder="Enter your registered mobile number or email"
+          value={identifier}
+          onChange={(e) => {
+            setIdentifier(e.target.value);
+            setOtpSent(false);
+            setOtp("");
+            setGeneratedOtp(null);
+            setOtpError(null);
+          }}
+          className="mt-1.5 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
+        />
+      </label>
+
+      <label className="block">
+        <span className="block text-sm font-semibold text-foreground">OTP</span>
+        <div className="relative mt-1.5">
+          <input
+            type="text"
+            placeholder={otpSent ? "Enter 6-digit OTP" : "Click Generate OTP"}
+            value={otp}
+            onChange={(e) => {
+              setOtp(e.target.value.replace(/\D/g, "").slice(0, 6));
+              setOtpError(null);
+            }}
+            inputMode="numeric"
+            maxLength={6}
+            className="w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 pr-32 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
+          />
+          <div className="absolute inset-y-0 right-2 flex items-center">
+            <button
+              type="button"
+              onClick={handleGenerateOtp}
+              disabled={!identifierValid || cooldown > 0}
+              className="rounded-full border border-foreground/20 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {cooldown > 0 ? `Resend in ${cooldown}s` : otpSent ? "Resend OTP" : "Generate OTP"}
+            </button>
+          </div>
+        </div>
+      </label>
+
+      {otpError ? <p className="-mt-2 text-xs text-red-600">{otpError}</p> : null}
+      {otpSent && !otpError ? (
+        <p className="-mt-2 text-xs text-muted-foreground">
+          OTP sent. Enter the 6-digit code to log in.
+        </p>
+      ) : null}
+
+      <button
+        type="submit"
+        disabled={!otpSent || otp.length !== 6}
+        className={[
+          "mt-2 inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition-all",
+          otpSent && otp.length === 6
+            ? "bg-foreground text-background hover:bg-foreground/90"
+            : "cursor-not-allowed bg-foreground/20 text-foreground/50",
+        ].join(" ")}
+      >
+        Log in
+      </button>
+    </form>
   );
 }
