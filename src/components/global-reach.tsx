@@ -302,34 +302,11 @@ export function GlobalReachSection() {
   return (
     <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-3xl">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">
-            Trusted By Investors{" "}
-            <span className="text-[#0E7C53]">Across India And Around The World</span>
-          </h2>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
-          <div className="order-2 lg:order-1">
-            <ReachMap />
-          </div>
-          <div className="order-1 flex flex-col gap-5 lg:order-2 lg:gap-6">
-            {METRICS.map((m, i) => (
-              <MetricCard key={m.eyebrow} m={m} i={i} />
-            ))}
-          </div>
-        </div>
+        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">
+          Trusted By Investors{" "}
+          <span className="text-[#0E7C53]">Across India And Around The World</span>
+        </h2>
       </div>
-
-      <style>{`
-        @keyframes gr-card-in {
-          0%   { opacity: 0; transform: translateY(14px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          [style*="gr-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
-        }
-      `}</style>
     </section>
   );
 }
