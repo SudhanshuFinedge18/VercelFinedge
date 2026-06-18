@@ -934,7 +934,7 @@ function JourneyExpandingRow() {
 function JourneySection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
-    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+    <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -1282,7 +1282,7 @@ function ServicesHero() {
 function MidJourneyCTA() {
   const { ref, visible } = useInView<HTMLDivElement>(0.25);
   return (
-    <section className="relative overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
