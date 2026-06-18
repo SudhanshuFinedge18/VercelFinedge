@@ -975,20 +975,51 @@ function JourneyRow({
 function JourneyExpandingRow() {
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set());
   const [isPaused, setIsPaused] = useState(false);
+  const [inView, setInView] = useState(false);
   const nextIndexRef = useRef(0);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const totalSteps = JOURNEY_STEPS.length;
+  const prefersReducedRef = useRef(false);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    prefersReducedRef.current = prefersReduced;
     if (prefersReduced) {
       setOpenIndices(new Set(JOURNEY_STEPS.map((_, i) => i)));
       nextIndexRef.current = totalSteps;
     }
   }, [totalSteps]);
 
+  // Restart cascade when section re-enters the viewport
   useEffect(() => {
+    if (prefersReducedRef.current) return;
+    const el = wrapperRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+          } else {
+            // fully left → reset so it can replay on return
+            if (entry.intersectionRatio === 0) {
+              setInView(false);
+              nextIndexRef.current = 0;
+              setOpenIndices(new Set());
+            }
+          }
+        }
+      },
+      { threshold: [0, 0.25] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     if (isPaused) return;
     if (nextIndexRef.current >= totalSteps) return;
     const delay = nextIndexRef.current === 0 ? 400 : 3000;
@@ -1003,7 +1034,7 @@ function JourneyExpandingRow() {
       nextIndexRef.current = idx + 1;
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [isPaused, openIndices, totalSteps]);
+  }, [inView, isPaused, openIndices, totalSteps]);
 
   const handleHoverChange = (hovering: boolean) => {
     if (nextIndexRef.current >= totalSteps) return;
@@ -1011,7 +1042,7 @@ function JourneyExpandingRow() {
   };
 
   return (
-    <div className="flex flex-col gap-4 md:gap-5">
+    <div ref={wrapperRef} className="flex flex-col gap-4 md:gap-5">
       <JourneyRow
         steps={JOURNEY_STEPS.slice(0, 3)}
         startIndex={0}
