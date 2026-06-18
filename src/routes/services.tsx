@@ -171,48 +171,47 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   const iconSrc = service.iconSrc;
   return (
     <div
-      className="group relative isolate flex flex-col gap-4 overflow-hidden border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:p-7"
+      className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)]"
       style={{
         animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
           index * 70
         }ms both`,
       }}
     >
-      {/* Tinted hover wash */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.wash }}
-      />
-      {/* Corner glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-12 -top-12 -z-10 h-40 w-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.glow }}
-      />
-      {/* Top hairline accent */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-6 top-0 h-px scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
-        }}
-      />
-
-      <div
-        className="grid h-12 w-12 shrink-0 place-items-center ring-1 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
-        style={{
-          background: tint.iconBg,
-          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6)`,
-          // ring-1 with custom color via boxShadow
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          ["--tw-ring-color" as any]: tint.iconRing,
-        }}
-      >
-        <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
+      {/* Top image */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden">
+        <img
+          src={service.image}
+          alt=""
+          width={1024}
+          height={640}
+          loading="lazy"
+          aria-hidden
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        {/* Soft gradient overlay for legibility */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(255,255,255,0.35) 100%)",
+          }}
+        />
+        {/* Overlapping circular icon badge */}
+        <div
+          className="absolute -bottom-7 right-5 grid h-14 w-14 place-items-center rounded-full ring-4 ring-white transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
+          style={{
+            background: tint.iconBg,
+            boxShadow: `0 8px 20px -10px ${tint.glow}, inset 0 1px 0 rgba(255,255,255,0.7)`,
+          }}
+        >
+          <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
+        </div>
       </div>
 
-      <div className="flex flex-col gap-2">
+      {/* Content */}
+      <div className="flex flex-col gap-2 px-6 pb-6 pt-9 sm:px-7 sm:pb-7">
         <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
           {service.title}
         </h3>
@@ -220,6 +219,15 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           {service.description}
         </p>
       </div>
+
+      {/* Top hairline accent on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-6 top-0 h-px scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
+        }}
+      />
     </div>
   );
 }
