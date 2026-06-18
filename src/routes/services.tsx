@@ -287,7 +287,7 @@ function ServicesSection() {
     return () => io.disconnect();
   }, []);
   return (
-    <section className="relative overflow-hidden px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+    <section className="relative overflow-hidden px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       {/* Soft ambient background */}
       <div
         aria-hidden
@@ -612,7 +612,7 @@ function GoalsSection() {
   const wedgeAngles = [165, 135, 105, 75, 45, 15];
 
   return (
-    <section className="relative overflow-hidden px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -944,7 +944,7 @@ function JourneyExpandingRow() {
 function JourneySection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
-    <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="relative overflow-hidden px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -1292,7 +1292,7 @@ function ServicesHero() {
 function MidJourneyCTA() {
   const { ref, visible } = useInView<HTMLDivElement>(0.25);
   return (
-    <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <section className="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
