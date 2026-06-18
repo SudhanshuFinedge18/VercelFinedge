@@ -38,8 +38,6 @@ function SignupPage() {
               </div>
 
               <div className="space-y-2">
-                <p className="text-base font-medium text-foreground/80">+91 80 4718 2222</p>
-                <p className="text-xl font-semibold text-foreground">hello@finedgeinvest.com</p>
                 <p className="pt-4 text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link to="/login" className="font-semibold text-foreground hover:underline">
