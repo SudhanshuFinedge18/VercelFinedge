@@ -191,11 +191,7 @@ export function BusinessModelMattersSection() {
                 }}
               />
               <div className="relative">
-                <div className="text-center">
-                  <h3 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
-                    {"\n"}
-                  </h3>
-                </div>
+
 
                 <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                   {QUESTIONS.map((q, i) => (
