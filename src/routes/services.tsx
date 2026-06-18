@@ -661,11 +661,11 @@ function GoalsSection() {
           <svg
             aria-hidden
             className="absolute inset-0 h-full w-full"
-            viewBox="0 0 600 360"
+            viewBox="0 0 700 420"
             preserveAspectRatio="xMidYMid meet"
           >
             <path
-              d="M 120 320 A 180 180 0 0 1 480 320"
+              d="M 140 374 A 210 210 0 0 1 560 374"
               fill="none"
               stroke="rgba(127,209,185,0.4)"
               strokeWidth="1.25"
@@ -673,15 +673,15 @@ function GoalsSection() {
             />
             {wedgeAngles.map((deg, i) => {
               const rad = (deg * Math.PI) / 180;
-              const cx = 300 + 180 * Math.cos(rad);
-              const cy = 320 - 180 * Math.sin(rad);
+              const cx = 350 + 210 * Math.cos(rad);
+              const cy = 374 - 210 * Math.sin(rad);
               const active = activeIdx === i;
               return (
                 <circle
                   key={i}
                   cx={cx}
                   cy={cy}
-                  r={active ? 5 : 3.5}
+                  r={active ? 5.5 : 4}
                   fill={active ? "rgb(127,209,185)" : "rgba(127,209,185,0.6)"}
                   style={{ transition: "all 600ms cubic-bezier(0.22,1,0.36,1)" }}
                 />
