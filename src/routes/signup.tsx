@@ -109,22 +109,7 @@ function SignupPage() {
 
             {/* Right form card */}
             <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-8">
-              <form className="space-y-4">
-                <Field label="Name" placeholder="Your name" />
-                <Field label="Email" type="email" placeholder="your@email.com" />
-                <Field label="Mobile" type="tel" placeholder="+91" />
-                <TextArea label="Message" placeholder="How can we help you?" />
-
-                <button
-                  type="button"
-                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-transform hover:translate-x-0.5"
-                >
-                  Submit
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-background/15">
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </button>
-              </form>
+              <SignupForm />
             </div>
           </div>
         </div>
