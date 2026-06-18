@@ -256,7 +256,7 @@ function TestimonialsSection() {
 function TypewriterText({
   text,
   delay = 0,
-  speed = 55,
+  speed = 40,
   className,
 }: {
   text: string;
@@ -265,7 +265,7 @@ function TypewriterText({
   className?: string;
 }) {
   const [displayed, setDisplayed] = useState("");
-  const [showCursor, setShowCursor] = useState(true);
+  const [cursorVisible, setCursorVisible] = useState(true);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -284,21 +284,19 @@ function TypewriterText({
 
   useEffect(() => {
     if (displayed.length < text.length) return;
-    const blink = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 530);
-    return () => clearInterval(blink);
+    const hide = setTimeout(() => setCursorVisible(false), 800);
+    return () => clearTimeout(hide);
   }, [displayed, text]);
 
   return (
     <span className={className}>
       {displayed}
       <span
-        className="inline-block w-[2px] bg-current align-middle transition-opacity duration-100"
+        className="inline-block w-[2px] bg-current align-middle transition-opacity duration-500"
         style={{
           height: "1em",
           marginLeft: "1px",
-          opacity: showCursor ? 1 : 0,
+          opacity: cursorVisible ? 1 : 0,
         }}
         aria-hidden
       />
