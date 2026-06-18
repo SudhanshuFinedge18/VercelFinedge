@@ -14,6 +14,7 @@ import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
 import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
 import audienceIcon41 from "@/assets/audience-icon-41.png.asset.json";
 import goalRetirement from "@/assets/goal-retirement.png.asset.json";
+import goalBasedInvesting from "@/assets/goal-based-investing.png.asset.json";
 
 
 import goalEducation from "@/assets/goal-education.png.asset.json";
@@ -85,7 +86,7 @@ const SERVICES: Service[] = [
     description:
       "Every investment is linked to a specific financial goal, not short-term market noise.",
     iconSrc: serviceIcon32.url,
-    image: serviceImg1,
+    image: goalBasedInvesting.url,
     tint: "mint",
   },
   {
