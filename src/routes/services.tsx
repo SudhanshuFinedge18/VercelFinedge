@@ -656,7 +656,7 @@ function GoalsSection() {
         </div>
 
         {/* Desktop / tablet — semicircle arc */}
-        <div className="relative mx-auto mt-5 hidden h-[400px] w-full max-w-[880px] md:block lg:h-[420px]">
+        <div className="relative mx-auto mt-24 hidden h-[400px] w-full max-w-[880px] md:block lg:h-[420px]">
           {/* Dotted world map backdrop */}
           <img
             src={financialGoalsDotmap}
