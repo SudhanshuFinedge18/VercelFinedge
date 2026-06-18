@@ -1,6 +1,7 @@
 // Global Reach — Why FinEdge fold 5
 // Dotted world map (left, India centered & highlighted) + three stacked metric cards (right)
 import * as React from "react";
+import globalReachMap from "@/assets/global-reach-map.png.asset.json";
 
 function UsersIcon({ className = "" }: { className?: string }) {
   return (
