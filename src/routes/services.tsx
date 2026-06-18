@@ -713,43 +713,34 @@ type JourneyStep = {
 const JOURNEY_STEPS: JourneyStep[] = [
   {
     number: "01",
-    title: "Personalization",
-    description: "Your investments are shaped around you, not around products.",
+    title: "Understand Your Goals",
+    description:
+      "We start by understanding your aspirations, timelines, priorities and what success looks like for you.",
     image: serviceImg1,
   },
   {
     number: "02",
-    title: "Understanding Your Finances",
+    title: "Build Your Investment Plan",
     description:
-      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
+      "A personalised plan is built around your goals, cash flows, and risk comfort — not around products.",
     image: serviceImg2,
   },
   {
     number: "03",
-    title: "Building the Right Mindset",
+    title: "Invest With Discipline",
     description:
-      "The right expectations and risk understanding help you stay disciplined through market cycles.",
+      "Execute the plan consistently, supported by technology and guided by experienced Investment Managers.",
     image: serviceImg3,
   },
   {
     number: "04",
-    title: "Defining Your Goals",
-    description: "A defined purpose helps you stay steady when markets fluctuate.",
+    title: "Review And Stay On Track",
+    description:
+      "Time-bound reviews keep your plan aligned with changing goals, markets and life priorities.",
     image: serviceImg4,
   },
-  {
-    number: "05",
-    title: "Aligning the Right Products",
-    description: "Every investment serves a clear purpose in your plan.",
-    image: serviceImg5,
-  },
-  {
-    number: "06",
-    title: "Time Bound Reviews",
-    description: "As life evolves, your plan evolves with it.",
-    image: serviceImg6,
-  },
 ];
+
 
 function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: number }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -825,11 +816,11 @@ function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: n
 function JourneyExpandingRow() {
   return (
     <div className="flex flex-col gap-4 md:gap-5">
-      <JourneyRow steps={JOURNEY_STEPS.slice(0, 3)} startIndex={0} />
-      <JourneyRow steps={JOURNEY_STEPS.slice(3, 6)} startIndex={3} />
+      <JourneyRow steps={JOURNEY_STEPS} startIndex={0} />
     </div>
   );
 }
+
 
 
 function JourneySection() {
@@ -1176,6 +1167,50 @@ function ServicesHero() {
   );
 }
 
+function MidJourneyCTA() {
+  const { ref, visible } = useInView<HTMLDivElement>(0.25);
+  return (
+    <section className="relative overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in oklab, var(--aura-mint) 14%, transparent) 0%, transparent 65%)",
+        }}
+      />
+      <div ref={ref} className="mx-auto max-w-4xl text-center">
+        <h2
+          className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]"
+          style={visible ? { animation: "service-card-in 900ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
+        >
+          Start Your <span className="text-secondary">Goal-Based Investing Journey</span>
+        </h2>
+        <p
+          className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+          style={visible ? { animation: "service-card-in 900ms 200ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
+        >
+          Take the first step towards a structured, goal-aligned investing plan built around your life.
+        </p>
+        <div
+          className="mt-7 flex justify-center"
+          style={visible ? { animation: "service-card-in 900ms 400ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
+        >
+          <a
+            href="#contact"
+            className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-mint)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
+          >
+            Talk To An Investment Manager
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -1193,15 +1228,17 @@ function ServicesPage() {
           />
           <HighlightedStatStrip stats={HERO_STATS} />
         </section>
-        <ServicesSection />
-        <JourneySection />
-        <WhoShouldInvestSection />
         <GoalsSection />
+        <JourneySection />
+        <MidJourneyCTA />
+        <ServicesSection />
+        <WhoShouldInvestSection />
         <ServicesCTA />
       </main>
       <SiteFooter />
     </div>
   );
 }
+
 
 
