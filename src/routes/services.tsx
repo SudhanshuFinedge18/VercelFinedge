@@ -1048,7 +1048,7 @@ function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
 
 function ServicesHero() {
   return (
-    <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24" style={{ isolation: "isolate" }}>
+    <section className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden px-4 pt-20 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-8 lg:pt-28 lg:pb-14" style={{ isolation: "isolate" }}>
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
       <div
         aria-hidden
