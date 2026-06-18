@@ -49,19 +49,19 @@ function LoginPage() {
 
             <form className="mt-8 space-y-5">
               <label className="block">
-                <span className="block text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                <span className="block text-sm font-semibold text-foreground">
                   Email
                 </span>
                 <input
                   type="email"
                   placeholder="you@email.com"
-                  className="mt-2 w-full rounded-xl border border-input bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-ring"
+                  className="mt-2 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
                 />
               </label>
 
               <label className="block">
                 <div className="flex items-center justify-between">
-                  <span className="block text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="block text-sm font-semibold text-foreground">
                     Password
                   </span>
                   <a href="#" className="text-xs font-medium text-foreground/70 hover:text-foreground">
@@ -71,7 +71,7 @@ function LoginPage() {
                 <input
                   type="password"
                   placeholder="••••••••"
-                  className="mt-2 w-full rounded-xl border border-input bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-ring"
+                  className="mt-2 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
                 />
               </label>
 
