@@ -620,8 +620,7 @@ function GoalsSection() {
         src={dottedGlobeBg}
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-contain"
-        style={{ opacity: 1 }}
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
       />
       <div
         aria-hidden
