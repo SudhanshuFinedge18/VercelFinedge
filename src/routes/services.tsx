@@ -847,21 +847,21 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: "Understanding Your Finances",
     description:
       "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
-    image: serviceImg2,
+    image: journeyFinances,
   },
   {
     number: "03",
     title: "Building the Right Mindset",
     description:
       "The right expectations and risk understanding help you stay disciplined through market cycles.",
-    image: serviceImg5,
+    image: journeyMindset,
   },
   {
     number: "04",
     title: "Defining Your Goals",
     description:
       "A defined purpose helps you stay steady when markets fluctuate.",
-    image: serviceImg3,
+    image: journeyGoals,
   },
   {
     number: "05",
@@ -875,7 +875,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: "Time Bound Reviews",
     description:
       "As life evolves, your plan evolves with it.",
-    image: serviceImg6,
+    image: journeyReviews,
   },
 ];
 
