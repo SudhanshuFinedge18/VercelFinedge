@@ -408,7 +408,7 @@ const CARDS: Card[] = [
   },
   {
     index: "03",
-    pillar: "AI Intelligence",
+    pillar: "ENTERPRISE\u00A0 LEVEL AI\u00A0",
     title: "AI That Strengthens Human Expertise",
     body: "We do not use AI to replace human relationships. We use it to strengthen them. Our AI helps identify patterns, improve communication, prioritise engagement, and deliver more consistent support.",
     enables: [
