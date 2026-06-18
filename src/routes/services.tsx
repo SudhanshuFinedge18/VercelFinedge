@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import financialGoalsDotmap from "@/assets/financial-goals-dotmap.png";
 import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
 import serviceIcon33 from "@/assets/service-icon-33.png.asset.json";
 import serviceIcon34 from "@/assets/service-icon-34.png.asset.json";
@@ -626,6 +627,22 @@ function GoalsSection() {
 
         {/* Desktop / tablet — semicircle arc */}
         <div className="relative mx-auto mt-6 hidden h-[340px] w-full max-w-[760px] md:block lg:h-[360px]">
+          {/* Dotted world map backdrop */}
+          <img
+            src={financialGoalsDotmap}
+            alt=""
+            aria-hidden
+            width={1600}
+            height={640}
+            loading="lazy"
+            className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 w-[125%] -translate-x-1/2 select-none opacity-70"
+            style={{
+              maskImage:
+                "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
+            }}
+          />
           {/* Subtle dotted backdrop */}
           <div
             aria-hidden
