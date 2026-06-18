@@ -171,7 +171,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   const iconSrc = service.iconSrc;
   return (
     <div
-      className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)]"
+      className="group relative isolate flex flex-col overflow-hidden border border-border bg-white shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)]"
       style={{
         animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
           index * 70
@@ -198,16 +198,17 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
               "linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(255,255,255,0.35) 100%)",
           }}
         />
-        {/* Overlapping circular icon badge */}
-        <div
-          className="absolute -bottom-7 right-5 grid h-14 w-14 place-items-center rounded-full ring-4 ring-white transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
-          style={{
-            background: tint.iconBg,
-            boxShadow: `0 8px 20px -10px ${tint.glow}, inset 0 1px 0 rgba(255,255,255,0.7)`,
-          }}
-        >
-          <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
-        </div>
+      </div>
+
+      {/* Overlapping circular icon badge — outside image container so it isn't clipped */}
+      <div
+        className="absolute bottom-[72px] right-5 z-20 grid h-14 w-14 place-items-center rounded-full ring-4 ring-white transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
+        style={{
+          background: tint.iconBg,
+          boxShadow: `0 10px 28px -8px rgba(20,30,60,0.25), 0 0 0 1px rgba(255,255,255,0.8), inset 0 1px 0 rgba(255,255,255,0.7)`,
+        }}
+      >
+        <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
       </div>
 
       {/* Content */}
