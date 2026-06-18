@@ -28,9 +28,17 @@ function LoginPage() {
 
       <div className="flex min-h-[calc(100vh-80px)] items-center px-4 sm:px-6 lg:px-10">
         <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Left message */}
-          <div className="hidden lg:block">
-            <h2 className="max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
+          {/* Left message with premium gradient glow */}
+          <div className="relative hidden lg:block">
+            {/* Soft gradient orb behind text */}
+            <div
+              className="absolute -left-16 -top-12 -z-10 h-72 w-72 rounded-full opacity-60 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle at 30% 40%, #bcd4ff 0%, transparent 60%), radial-gradient(circle at 70% 60%, #b8e6d2 0%, transparent 55%), radial-gradient(circle at 50% 30%, #c8b6ff 0%, transparent 50%)",
+              }}
+            />
+            <h2 className="relative max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
               Human expertise. AI intelligence. Technology infrastructure.
             </h2>
           </div>
