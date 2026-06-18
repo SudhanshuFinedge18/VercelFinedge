@@ -52,6 +52,9 @@ function LoginPage() {
             <p className="mt-2 text-sm text-muted-foreground">
               Log in to continue to your account.
             </p>
+            <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              Email / Phone
+            </p>
 
             <form className="mt-8 space-y-5">
               <label className="block">
