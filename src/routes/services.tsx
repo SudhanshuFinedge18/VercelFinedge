@@ -736,6 +736,8 @@ function GoalsSection() {
               <a
                 key={g.title}
                 href={g.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
                 className="group absolute flex flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-white/85 px-3.5 py-3.5 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
