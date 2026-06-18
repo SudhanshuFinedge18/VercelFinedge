@@ -54,129 +54,27 @@ export const Route = createFileRoute("/why-finedge")({
 });
 
 
-function TradeOffIcon({ name }: { name: string }) {
-  const common = {
-    width: 26,
-    height: 26,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  switch (name) {
-    case "users":
-      return (
-        <svg {...common}>
-          <circle cx="9" cy="8" r="3" />
-          <circle cx="17" cy="9.5" r="2.2" />
-          <path d="M3 19c0-3 3-5 6-5s6 2 6 5" />
-          <path d="M15 19c0-2 1.5-3.5 3.5-3.5S22 17 22 19" />
-        </svg>
-      );
-    case "brain":
-      return (
-        <svg {...common}>
-          <path d="M9 5a3 3 0 0 0-3 3v1a3 3 0 0 0-2 3 3 3 0 0 0 2 3v1a3 3 0 0 0 3 3h1V5H9z" />
-          <path d="M15 5a3 3 0 0 1 3 3v1a3 3 0 0 1 2 3 3 3 0 0 1-2 3v1a3 3 0 0 1-3 3h-1V5h1z" />
-        </svg>
-      );
-    case "handshake":
-      return (
-        <svg {...common}>
-          <path d="M3 12l3-3 4 3 3-2 4 3 4-3" />
-          <path d="M7 14l3 3 3-2 3 2 3-3" />
-        </svg>
-      );
-    case "shield":
-      return (
-        <svg {...common}>
-          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-      );
-    case "target":
-    default:
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="8" />
-          <circle cx="12" cy="12" r="4.5" />
-          <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-        </svg>
-      );
-  }
-}
-
-const TINT: Record<
-  "mint" | "lavender" | "sky" | "peach",
-  { wash: string; iconBg: string; iconRing: string; iconFg: string; glow: string }
-> = {
-  mint: {
-    wash:
-      "linear-gradient(160deg, color-mix(in oklab, var(--aura-mint) 38%, transparent) 0%, color-mix(in oklab, var(--aura-mint) 10%, transparent) 45%, transparent 100%)",
-    iconBg: "color-mix(in oklab, var(--aura-mint) 55%, white)",
-    iconRing: "color-mix(in oklab, var(--pop-mint) 35%, transparent)",
-    iconFg: "var(--pop-mint)",
-    glow: "color-mix(in oklab, var(--pop-mint) 22%, transparent)",
-  },
-  lavender: {
-    wash:
-      "linear-gradient(160deg, color-mix(in oklab, var(--aura-lavender) 38%, transparent) 0%, color-mix(in oklab, var(--aura-lavender) 10%, transparent) 45%, transparent 100%)",
-    iconBg: "color-mix(in oklab, var(--aura-lavender) 55%, white)",
-    iconRing: "color-mix(in oklab, var(--pop-lavender) 35%, transparent)",
-    iconFg: "var(--pop-lavender)",
-    glow: "color-mix(in oklab, var(--pop-lavender) 22%, transparent)",
-  },
-  sky: {
-    wash:
-      "linear-gradient(160deg, color-mix(in oklab, var(--aura-sky) 42%, transparent) 0%, color-mix(in oklab, var(--aura-sky) 12%, transparent) 45%, transparent 100%)",
-    iconBg: "color-mix(in oklab, var(--aura-sky) 55%, white)",
-    iconRing: "color-mix(in oklab, var(--pop-sky) 35%, transparent)",
-    iconFg: "var(--pop-sky)",
-    glow: "color-mix(in oklab, var(--pop-sky) 22%, transparent)",
-  },
-  peach: {
-    wash:
-      "linear-gradient(160deg, color-mix(in oklab, var(--aura-peach) 38%, transparent) 0%, color-mix(in oklab, var(--aura-peach) 10%, transparent) 45%, transparent 100%)",
-    iconBg: "color-mix(in oklab, var(--aura-peach) 55%, white)",
-    iconRing: "color-mix(in oklab, var(--pop-peach) 35%, transparent)",
-    iconFg: "var(--pop-peach)",
-    glow: "color-mix(in oklab, var(--pop-peach) 22%, transparent)",
-  },
-};
-
 type Testimonial = {
   name: string;
   title: string;
-  tagline: string;
   description: string;
-  badge: string;
   image: string;
-  accent: keyof typeof TINT;
 };
 
 const TESTIMONIALS: Testimonial[] = [
   {
     name: "Yasser Khan",
     title: "Investing in India as an NRI",
-    tagline: "Global Vision",
     description:
       "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalized, goal-based process and disciplined portfolio management.",
-    badge: "NRI Investing",
     image: yasserAsset.url,
-    accent: "mint",
   },
   {
     name: "Ritu Sirohi",
     title: "Investing for Defence Families",
-    tagline: "Service & Stability",
     description:
       "Ritu shares how FinEdge's customized guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
-    badge: "Defence Families",
     image: rituAsset.url,
-    accent: "lavender",
   },
 ];
 
@@ -264,8 +162,6 @@ function TypewriterText({
   className,
 }: {
   text: string;
-  delay?: number;
-  speed?: number;
   className?: string;
 }) {
   // Render the full text statically so it is visible in the initial HTML
@@ -361,12 +257,9 @@ function WhyFinEdgeHero() {
         </div>
 
         <p className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]">
-          <TypewriterText
-            text="FinEdge was built so investors don't have to choose"
-            delay={1600}
-            speed={40}
-          />
+          <TypewriterText text="FinEdge was built so investors don't have to choose" />
         </p>
+
 
       </div>
 
