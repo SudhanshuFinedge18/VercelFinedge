@@ -33,15 +33,10 @@ function animStyle(
   duration: number,
   delay: number
 ): React.CSSProperties {
-  if (!visible) {
-    if (name === "bmm-in-left") {
-      return { opacity: 0, transform: "translateX(-32px)" };
-    }
-    if (name === "bmm-in-right") {
-      return { opacity: 0, transform: "translateX(32px)" };
-    }
-    return { opacity: 0, transform: "translateY(14px)" };
-  }
+  // Content is always rendered visible in the initial HTML/CSS state.
+  // When the section scrolls into view we layer on a CSS animation as a
+  // progressive enhancement; without JS, the content simply renders.
+  if (!visible) return {};
   return {
     animation: `${name} ${duration}ms ${delay}ms cubic-bezier(0.22,1,0.36,1) both`,
   };
