@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-import { GlobalReachSection } from "@/components/global-reach";
 import { BusinessModelMattersSection } from "@/components/business-model-matters";
 import { InvestorOutcomesBanner } from "@/components/investor-outcomes-banner";
 import { OperatingSystemVisual } from "@/components/operating-system-visual";
