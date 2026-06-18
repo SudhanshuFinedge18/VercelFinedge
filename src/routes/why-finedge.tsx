@@ -33,6 +33,29 @@ import yasserAsset from "@/assets/testimonials/yasser-khan-hd-thumb.png.asset.js
 import rituAsset from "@/assets/testimonials/ritu-sirohi-hd-thumb.png.asset.json";
 import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 
+const FAQS = [
+  {
+    question: "How do I choose the right investment advisor?",
+    answer:
+      "Look beyond products and returns. A good investment advisor should understand your goals, follow a disciplined process, provide ongoing guidance, and keep your interests at the centre of every recommendation.",
+  },
+  {
+    question: "What makes FinEdge different from other investment firms?",
+    answer:
+      "FinEdge combines human expertise, proprietary technology, and AI within a goal-based investing framework. The model is built around investor outcomes, with zero sales targets, no product pushing, and a long-term focus on helping clients achieve their financial goals.",
+  },
+  {
+    question: "How should I review my investment portfolio?",
+    answer:
+      "A portfolio review should go beyond checking returns. It should assess whether your investments remain aligned with your goals, timelines, risk comfort, and changing life circumstances. The objective is not to react to short-term market movements, but to ensure your portfolio continues to support what you're trying to achieve.",
+  },
+  {
+    question: "Is FinEdge a trusted investment platform?",
+    answer:
+      "FinEdge serves more than 22,000 clients across 1,800+ cities and 90+ countries. We have also received 2,000+ Google reviews from clients sharing their experiences with our approach, service, and long-term guidance. Combined with our client-first philosophy and goal-based investing framework, these relationships have helped us earn the trust of investors in India and around the world.",
+  },
+];
+
 export const Route = createFileRoute("/why-finedge")({
   head: () => ({
     meta: [
@@ -83,6 +106,19 @@ export const Route = createFileRoute("/why-finedge")({
             { "@type": "ListItem", position: 1, name: "Home", item: "https://www.finedge.in/" },
             { "@type": "ListItem", position: 2, name: "Why FinEdge", item: "https://www.finedge.in/why-finedge" },
           ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://www.finedge.in/why-finedge#faqpage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
         }),
       },
     ],
@@ -338,28 +374,6 @@ const PAGE_SECTIONS = [
   { label: "FAQs", id: "faqs" },
 ];
 
-const FAQS = [
-  {
-    question: "How do I choose the right investment advisor?",
-    answer:
-      "Look beyond products and returns. A good investment advisor should understand your goals, follow a disciplined process, provide ongoing guidance, and keep your interests at the centre of every recommendation.",
-  },
-  {
-    question: "What makes FinEdge different from other investment firms?",
-    answer:
-      "FinEdge combines human expertise, proprietary technology, and AI within a goal-based investing framework. The model is built around investor outcomes, with zero sales targets, no product pushing, and a long-term focus on helping clients achieve their financial goals.",
-  },
-  {
-    question: "How should I review my investment portfolio?",
-    answer:
-      "A portfolio review should go beyond checking returns. It should assess whether your investments remain aligned with your goals, timelines, risk comfort, and changing life circumstances. The objective is not to react to short-term market movements, but to ensure your portfolio continues to support what you're trying to achieve.",
-  },
-  {
-    question: "Is FinEdge a trusted investment platform?",
-    answer:
-      "FinEdge serves more than 22,000 clients across 1,800+ cities and 90+ countries. We have also received 2,000+ Google reviews from clients sharing their experiences with our approach, service, and long-term guidance. Combined with our client-first philosophy and goal-based investing framework, these relationships have helped us earn the trust of investors in India and around the world.",
-  },
-];
 
 function FaqSection() {
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
