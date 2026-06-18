@@ -253,6 +253,59 @@ function TestimonialsSection() {
   );
 }
 
+function TypewriterText({
+  text,
+  delay = 0,
+  speed = 55,
+  className,
+}: {
+  text: string;
+  delay?: number;
+  speed?: number;
+  className?: string;
+}) {
+  const [displayed, setDisplayed] = useState("");
+  const [showCursor, setShowCursor] = useState(true);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const startTimer = setTimeout(() => setStarted(true), delay);
+    return () => clearTimeout(startTimer);
+  }, [delay]);
+
+  useEffect(() => {
+    if (!started) return;
+    if (displayed.length >= text.length) return;
+    const timer = setTimeout(() => {
+      setDisplayed(text.slice(0, displayed.length + 1));
+    }, speed);
+    return () => clearTimeout(timer);
+  }, [started, displayed, text, speed]);
+
+  useEffect(() => {
+    if (displayed.length < text.length) return;
+    const blink = setInterval(() => {
+      setShowCursor((prev) => !prev);
+    }, 530);
+    return () => clearInterval(blink);
+  }, [displayed, text]);
+
+  return (
+    <span className={className}>
+      {displayed}
+      <span
+        className="inline-block w-[2px] bg-current align-middle transition-opacity duration-100"
+        style={{
+          height: "1em",
+          marginLeft: "1px",
+          opacity: showCursor ? 1 : 0,
+        }}
+        aria-hidden
+      />
+    </span>
+  );
+}
+
 function WhyFinEdgeHero() {
   const ref = useRef<HTMLElement | null>(null);
   const cardsRef = useRef<HTMLOListElement | null>(null);
@@ -351,17 +404,12 @@ function WhyFinEdgeHero() {
           </ol>
         </div>
 
-
-        <p
-          className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]"
-          style={{
-            opacity: cardsVisible ? undefined : 0,
-            animation: cardsVisible
-              ? "wf-headline-reveal 900ms 2100ms cubic-bezier(0.22,1,0.36,1) both"
-              : undefined,
-          }}
-        >
-          FinEdge was built so investors don't have to choose
+        <p className="mt-10 inline-block text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.6rem]">
+          <TypewriterText
+            text="FinEdge was built so investors don't have to choose"
+            delay={2100}
+            speed={55}
+          />
         </p>
 
       </div>
@@ -375,7 +423,6 @@ function WhyFinEdgeHero() {
       <style>{`
         @keyframes wf-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes wf-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes wf-headline-reveal { from { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); } }
         @keyframes wf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
         @keyframes wf-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
         @media (prefers-reduced-motion: reduce) {
