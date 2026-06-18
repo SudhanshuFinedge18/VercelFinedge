@@ -713,31 +713,45 @@ type JourneyStep = {
 const JOURNEY_STEPS: JourneyStep[] = [
   {
     number: "01",
-    title: "Understand Your Goals",
+    title: "Personalization",
     description:
-      "We start by understanding your aspirations, timelines, priorities and what success looks like for you.",
+      "Your investments are shaped around you, not around products.",
     image: serviceImg1,
   },
   {
     number: "02",
-    title: "Build Your Investment Plan",
+    title: "Understanding Your Finances",
     description:
-      "A personalised plan is built around your goals, cash flows, and risk comfort — not around products.",
+      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
     image: serviceImg2,
   },
   {
     number: "03",
-    title: "Invest With Discipline",
+    title: "Building the Right Mindset",
     description:
-      "Execute the plan consistently, supported by technology and guided by experienced Investment Managers.",
-    image: serviceImg3,
+      "The right expectations and risk understanding help you stay disciplined through market cycles.",
+    image: serviceImg5,
   },
   {
     number: "04",
-    title: "Review And Stay On Track",
+    title: "Defining Your Goals",
     description:
-      "Time-bound reviews keep your plan aligned with changing goals, markets and life priorities.",
+      "A defined purpose helps you stay steady when markets fluctuate.",
+    image: serviceImg3,
+  },
+  {
+    number: "05",
+    title: "Aligning the Right Products",
+    description:
+      "Every investment serves a clear purpose in your plan.",
     image: serviceImg4,
+  },
+  {
+    number: "06",
+    title: "Time Bound Reviews",
+    description:
+      "As life evolves, your plan evolves with it.",
+    image: serviceImg6,
   },
 ];
 
