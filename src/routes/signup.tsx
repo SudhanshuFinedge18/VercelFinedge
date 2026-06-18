@@ -64,8 +64,8 @@ const TESTIMONIALS: Testimonial[] = [
 
 function SignupPage() {
   return (
-    <>
-      <div className="relative flex min-h-screen w-full flex-col bg-background text-foreground">
+    <div className="w-full bg-background text-foreground">
+      <div className="relative flex min-h-[100dvh] w-full flex-col">
         <SiteHeader />
 
         {/* Gradient backdrop: blue, mint, lavender */}
@@ -117,7 +117,7 @@ function SignupPage() {
         </div>
       </div>
       <SiteFooter compact />
-    </>
+    </div>
   );
 }
 
