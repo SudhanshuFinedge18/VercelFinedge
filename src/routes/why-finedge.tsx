@@ -438,7 +438,6 @@ const PAGE_SECTIONS = [
   { label: "Operating System", id: "operating-system" },
   { label: "Outcomes", id: "outcomes" },
   { label: "The Model", id: "bionic-model" },
-  { label: "Global Reach", id: "global-reach" },
   { label: "Stories", id: "testimonials" },
 ];
 
