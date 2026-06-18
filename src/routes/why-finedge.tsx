@@ -247,7 +247,6 @@ function TestimonialsSection() {
         </div>
       </div>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&display=swap');
         @keyframes service-card-in {
           0%   { opacity: 0; transform: translateY(14px); }
           100% { opacity: 1; transform: translateY(0); }
