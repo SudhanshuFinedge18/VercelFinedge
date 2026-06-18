@@ -80,6 +80,7 @@ type Service = {
   iconSrc: string;
   image: string;
   tint: "mint" | "lavender" | "sky" | "peach";
+  link: string;
 };
 
 const SERVICES: Service[] = [
