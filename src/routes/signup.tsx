@@ -116,6 +116,7 @@ function SignupPage() {
           </div>
         </div>
       </div>
+      <div className="h-8" />
       <SiteFooter compact />
     </div>
   );
