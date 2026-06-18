@@ -272,7 +272,6 @@ function TypewriterText({
   className?: string;
 }) {
   const [displayed, setDisplayed] = useState("");
-  const [cursorVisible, setCursorVisible] = useState(true);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -289,24 +288,9 @@ function TypewriterText({
     return () => clearTimeout(timer);
   }, [started, displayed, text, speed]);
 
-  useEffect(() => {
-    if (displayed.length < text.length) return;
-    const hide = setTimeout(() => setCursorVisible(false), 800);
-    return () => clearTimeout(hide);
-  }, [displayed, text]);
-
   return (
     <span className={className}>
       {displayed}
-      <span
-        className="inline-block w-[2px] bg-current align-middle transition-opacity duration-500"
-        style={{
-          height: "1em",
-          marginLeft: "1px",
-          opacity: cursorVisible ? 1 : 0,
-        }}
-        aria-hidden
-      />
     </span>
   );
 }
