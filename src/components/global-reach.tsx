@@ -1,5 +1,6 @@
 // Global Reach — Why FinEdge fold 5
 // Dotted world map (left) + three stacked metric cards (right)
+import * as React from "react";
 
 function UsersIcon({ className = "" }: { className?: string }) {
   return (
