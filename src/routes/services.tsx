@@ -911,12 +911,16 @@ function JourneyRow({
             onMouseEnter={() => onHoverChange(true)}
             onMouseLeave={() => onHoverChange(false)}
             tabIndex={0}
-            className={`group relative overflow-hidden rounded-2xl border border-border bg-white outline-none transition-[flex,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-secondary/40 ${
+            className={`group relative overflow-hidden rounded-2xl border bg-white outline-none focus-visible:ring-2 focus-visible:ring-secondary/40 md:flex-1 md:basis-0 md:min-w-0 ${
               isActive
-                ? "md:flex-[1.75] shadow-[0_24px_60px_-28px_rgba(20,30,60,0.28)] border-border-strong"
-                : "md:flex-[1] shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-22px_rgba(20,30,60,0.18)]"
+                ? "shadow-[0_24px_60px_-28px_rgba(20,30,60,0.28)] border-border-strong"
+                : "shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-22px_rgba(20,30,60,0.18)] border-border"
             }`}
             style={{
+              flexGrow: isActive ? 2.2 : 1,
+              transition:
+                "flex-grow 800ms cubic-bezier(0.22,1,0.36,1), box-shadow 500ms ease, border-color 500ms ease",
+              willChange: "flex-grow",
               animation: `service-card-in 0.6s cubic-bezier(0.22,1,0.36,1) ${globalIdx * 70}ms both`,
             }}
           >
@@ -942,11 +946,15 @@ function JourneyRow({
 
               <div
                 aria-hidden={!isActive}
-                className={`pointer-events-none hidden h-full shrink-0 overflow-hidden rounded-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:block ${
-                  isActive
-                    ? "w-[55%] opacity-100 translate-x-0"
-                    : "w-0 opacity-0 translate-x-4"
-                }`}
+                className="pointer-events-none hidden h-full shrink-0 overflow-hidden rounded-xl md:block"
+                style={{
+                  width: isActive ? "55%" : "0%",
+                  opacity: isActive ? 1 : 0,
+                  transform: isActive ? "translateX(0)" : "translateX(12px)",
+                  transition:
+                    "width 800ms cubic-bezier(0.22,1,0.36,1), opacity 600ms ease 100ms, transform 800ms cubic-bezier(0.22,1,0.36,1)",
+                  willChange: "width, opacity, transform",
+                }}
               >
                 <img
                   src={step.image}
@@ -967,20 +975,51 @@ function JourneyRow({
 function JourneyExpandingRow() {
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set());
   const [isPaused, setIsPaused] = useState(false);
+  const [inView, setInView] = useState(false);
   const nextIndexRef = useRef(0);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const totalSteps = JOURNEY_STEPS.length;
+  const prefersReducedRef = useRef(false);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    prefersReducedRef.current = prefersReduced;
     if (prefersReduced) {
       setOpenIndices(new Set(JOURNEY_STEPS.map((_, i) => i)));
       nextIndexRef.current = totalSteps;
     }
   }, [totalSteps]);
 
+  // Restart cascade when section re-enters the viewport
   useEffect(() => {
+    if (prefersReducedRef.current) return;
+    const el = wrapperRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+          } else {
+            // fully left → reset so it can replay on return
+            if (entry.intersectionRatio === 0) {
+              setInView(false);
+              nextIndexRef.current = 0;
+              setOpenIndices(new Set());
+            }
+          }
+        }
+      },
+      { threshold: [0, 0.25] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     if (isPaused) return;
     if (nextIndexRef.current >= totalSteps) return;
     const delay = nextIndexRef.current === 0 ? 400 : 3000;
@@ -995,7 +1034,7 @@ function JourneyExpandingRow() {
       nextIndexRef.current = idx + 1;
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [isPaused, openIndices, totalSteps]);
+  }, [inView, isPaused, openIndices, totalSteps]);
 
   const handleHoverChange = (hovering: boolean) => {
     if (nextIndexRef.current >= totalSteps) return;
@@ -1003,7 +1042,7 @@ function JourneyExpandingRow() {
   };
 
   return (
-    <div className="flex flex-col gap-4 md:gap-5">
+    <div ref={wrapperRef} className="flex flex-col gap-4 md:gap-5">
       <JourneyRow
         steps={JOURNEY_STEPS.slice(0, 3)}
         startIndex={0}
