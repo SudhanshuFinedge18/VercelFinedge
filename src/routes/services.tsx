@@ -1174,6 +1174,10 @@ function ServicesHero() {
           </a>
         </div>
 
+        {/* Stats strip — inside hero for single-fold layout */}
+        <div className="mt-8 sm:mt-10">
+          <HighlightedStatStrip stats={HERO_STATS} />
+        </div>
       </div>
     </section>
   );
