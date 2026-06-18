@@ -261,8 +261,6 @@ function TestimonialsSection() {
 
 function TypewriterText({
   text,
-  delay = 0,
-  speed = 40,
   className,
 }: {
   text: string;
@@ -270,28 +268,9 @@ function TypewriterText({
   speed?: number;
   className?: string;
 }) {
-  const [displayed, setDisplayed] = useState("");
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const startTimer = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(startTimer);
-  }, [delay]);
-
-  useEffect(() => {
-    if (!started) return;
-    if (displayed.length >= text.length) return;
-    const timer = setTimeout(() => {
-      setDisplayed(text.slice(0, displayed.length + 1));
-    }, speed);
-    return () => clearTimeout(timer);
-  }, [started, displayed, text, speed]);
-
-  return (
-    <span className={className}>
-      {displayed}
-    </span>
-  );
+  // Render the full text statically so it is visible in the initial HTML
+  // without depending on JavaScript.
+  return <span className={className}>{text}</span>;
 }
 
 function WhyFinEdgeHero() {
