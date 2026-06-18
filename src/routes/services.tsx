@@ -13,15 +13,7 @@ import audienceIcon38 from "@/assets/audience-icon-38.png.asset.json";
 import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
 import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
 import audienceIcon41 from "@/assets/audience-icon-41.png.asset.json";
-import goalRetirement from "@/assets/goal-retirement.png.asset.json";
 import goalBasedInvesting from "@/assets/goal-based-investing.png.asset.json";
-
-
-import goalEducation from "@/assets/goal-education.png.asset.json";
-import goalWealth from "@/assets/goal-wealth.png.asset.json";
-import goalEmergency from "@/assets/goal-emergency.png.asset.json";
-import goalHome from "@/assets/goal-home.png.asset.json";
-import goalLoan from "@/assets/goal-loan.png.asset.json";
 
 import serviceImg1 from "@/assets/service-card-1-goal.jpg";
 import serviceImg2 from "@/assets/service-card-2-plan.jpg";
