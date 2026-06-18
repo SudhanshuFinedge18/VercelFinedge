@@ -18,7 +18,7 @@ import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
 import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
-import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 import coreAiBrainIcon from "@/assets/core-ai-brain.png.asset.json";
 import aiAnalyticsIcon from "@/assets/ai-analytics.png";
