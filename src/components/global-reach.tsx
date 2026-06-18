@@ -522,30 +522,6 @@ export function GlobalReachSection() {
           </div>
         </div>
 
-        {/* Bottom trust strip */}
-        <div
-          className="mt-12 rounded-2xl border border-black/[0.05] bg-white/90 px-4 py-5 backdrop-blur-sm sm:px-6 sm:py-6"
-          style={{ boxShadow: "0 10px 30px -18px rgba(10,30,25,0.15)" }}
-        >
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
-            {TRUST_POINTS.map((t) => (
-              <li key={t.label} className="flex items-start gap-3">
-                <span
-                  className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                  style={{ background: "color-mix(in oklab, var(--aura-mint) 45%, white)" }}
-                >
-                  <TrustIcon name={t.icon} />
-                </span>
-                <span className="leading-tight">
-                  <span className="block text-sm font-semibold text-foreground">{t.label}</span>
-                  <span className="block text-[11.5px] leading-snug text-muted-foreground">
-                    {t.sub}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <style>{`
