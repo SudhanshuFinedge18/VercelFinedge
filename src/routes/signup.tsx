@@ -251,6 +251,7 @@ function Field({
 function SignupForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
@@ -269,7 +270,9 @@ function SignupForm() {
   }, [cooldown]);
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const phoneValid = /^\d{10}$/.test(phone.replace(/\D/g, ""));
+  const digitsOnly = phone.replace(/\D/g, "");
+  const phoneValid = countryCode === "+91" ? /^\d{10}$/.test(digitsOnly) : digitsOnly.length >= 7;
+  const fullPhone = `${countryCode} ${phone}`;
   const canSubmit = name.trim().length > 1 && emailValid && phoneValid && otpVerified && consent;
 
   const handleGenerateOtp = () => {
