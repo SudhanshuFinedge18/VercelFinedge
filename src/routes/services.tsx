@@ -691,14 +691,14 @@ function GoalsSection() {
 
           {/* Centre dome */}
           <div
-            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-8 pt-8 pb-4 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
-            style={{ width: 280, height: 150 }}
+            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-10 pt-9 pb-5 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
+            style={{ width: 325, height: 175 }}
           >
-            <div className="mt-4 text-lg font-semibold tracking-tight text-foreground lg:text-xl">
+            <div className="mt-5 text-xl font-semibold tracking-tight text-foreground lg:text-[1.35rem]">
               FINANCIAL <span className="text-secondary">GOALS</span>
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">Plan today. Achieve tomorrow.</p>
-            <div className="mx-auto mt-2 h-[2px] w-10 bg-secondary/70" />
+            <p className="mt-2 text-sm text-muted-foreground">Plan today. Achieve tomorrow.</p>
+            <div className="mx-auto mt-2.5 h-[2px] w-12 bg-secondary/70" />
           </div>
 
           {/* Goal wedges — anchored so the bottom of each card sits on the arc */}
