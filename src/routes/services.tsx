@@ -711,27 +711,39 @@ type JourneyStep = {
 const JOURNEY_STEPS: JourneyStep[] = [
   {
     number: "01",
-    title: "Understand Your Goals",
+    title: "Personalization",
     description:
-      "We begin by understanding what you are investing for and what matters most to you.",
+      "Your investments are shaped around you, not around products.",
   },
   {
     number: "02",
-    title: "Build Your Investment Plan",
+    title: "Understanding Your Finances",
     description:
-      "Your investment strategy is structured around your goals, timelines, and risk comfort.",
+      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
   },
   {
     number: "03",
-    title: "Invest With Discipline",
+    title: "Building the Right Mindset",
     description:
-      "Investments are implemented with a focus on consistency and long-term alignment.",
+      "The right expectations and risk understanding help you stay disciplined through market cycles.",
   },
   {
     number: "04",
-    title: "Review And Stay On Track",
+    title: "Defining Your Goals",
     description:
-      "Regular reviews help ensure your portfolio continues to support your evolving goals.",
+      "A defined purpose helps you stay steady when markets fluctuate.",
+  },
+  {
+    number: "05",
+    title: "Aligning the Right Products",
+    description:
+      "Every investment serves a clear purpose in your plan.",
+  },
+  {
+    number: "06",
+    title: "Time Bound Reviews",
+    description:
+      "As life evolves, your plan evolves with it.",
   },
 ];
 
