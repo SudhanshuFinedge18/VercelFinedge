@@ -27,7 +27,7 @@ function SignupPage() {
       </div>
 
       <div className="mx-auto flex flex-1 max-w-7xl items-center px-4 sm:px-6 lg:px-10">
-        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/30 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left */}
             <div className="flex h-full flex-col justify-between gap-10">
