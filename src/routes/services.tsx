@@ -705,11 +705,11 @@ function GoalsSection() {
           {GOALS.map((g, i) => {
             const deg = wedgeAngles[i];
             const rad = (deg * Math.PI) / 180;
-            const radius = 200; // distance from arc centre to card bottom
-            // arc centre in container px: x=50% (380px scale-independent via left:50%+offset), y=320/360 of height
+            const radius = 235; // distance from arc centre to card bottom
+            // arc centre in container px: x=50% (440px scale-independent via left:50%+offset), y=374/420 of height
             // We instead position relative to container using percentages of the same viewBox math.
-            const cxPct = ((300 + radius * Math.cos(rad)) / 600) * 100;
-            const cyPct = ((320 - radius * Math.sin(rad)) / 360) * 100;
+            const cxPct = ((350 + radius * Math.cos(rad)) / 700) * 100;
+            const cyPct = ((374 - radius * Math.sin(rad)) / 420) * 100;
             const active = activeIdx === i;
             const isHover = hovered === i;
             const lifted = active || isHover;
@@ -719,10 +719,10 @@ function GoalsSection() {
                 href={g.href}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
-                className="group absolute flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-white/85 px-3 py-3 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="group absolute flex flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-white/85 px-3.5 py-3.5 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                 style={{
-                  width: 118,
-                  height: 118,
+                  width: 138,
+                  height: 138,
                   left: `${cxPct}%`,
                   top: `${cyPct}%`,
                   transform: `translate(-50%, -100%) translateY(${lifted ? -4 : 0}px) scale(${lifted ? 1.05 : 1})`,
@@ -736,15 +736,15 @@ function GoalsSection() {
                 }}
               >
                 <div
-                  className="grid h-9 w-9 place-items-center rounded-full ring-1 transition-all duration-500"
+                  className="grid h-10 w-10 place-items-center rounded-full ring-1 transition-all duration-500"
                   style={{
                     background: lifted ? "rgba(127,209,185,0.20)" : "rgba(127,209,185,0.10)",
                     boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
                   }}
                 >
-                  <img src={g.iconSrc} alt="" className="h-5 w-5 object-contain" aria-hidden />
+                  <img src={g.iconSrc} alt="" className="h-6 w-6 object-contain" aria-hidden />
                 </div>
-                <span className="text-[11px] font-semibold leading-tight tracking-tight text-foreground lg:text-[12px]">
+                <span className="text-[12px] font-semibold leading-tight tracking-tight text-foreground lg:text-[13px]">
                   {g.title}
                 </span>
               </a>
