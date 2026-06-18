@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
-import logoUrl from "@/assets/finedge-logo.png";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -26,9 +25,6 @@ function LoginPage() {
       <SiteHeader />
       <div className="grid min-h-screen lg:grid-cols-2">
         <div className="hidden border-r border-border bg-surface-2/50 lg:flex lg:flex-col lg:justify-between lg:p-12">
-          <Link to="/" aria-label="FinEdge home">
-            <img src={logoUrl} alt="FinEdge" className="h-8 w-auto" />
-          </Link>
           <div>
             <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
               Modern intelligent investing
@@ -41,11 +37,6 @@ function LoginPage() {
         </div>
 
         <div className="flex flex-col px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
-          <div className="lg:hidden">
-            <Link to="/" aria-label="FinEdge home">
-              <img src={logoUrl} alt="FinEdge" className="h-7 w-auto" />
-            </Link>
-          </div>
 
           <div className="m-auto w-full max-w-sm">
             <h1 className="text-3xl font-semibold tracking-tight">Welcome back</h1>
