@@ -91,6 +91,7 @@ const SERVICES: Service[] = [
     iconSrc: serviceIcon32.url,
     image: goalBasedInvesting.url,
     tint: "mint",
+    link: "https://www.finedge.in/goal-based-investing",
   },
   {
     title: "Personalised Investment Planning",
@@ -99,6 +100,7 @@ const SERVICES: Service[] = [
     iconSrc: serviceIcon33.url,
     image: serviceImg2,
     tint: "lavender",
+    link: "https://www.finedge.in/customized-investment-solutions",
   },
   {
     title: "Digital Wealth Management",
@@ -107,6 +109,7 @@ const SERVICES: Service[] = [
     iconSrc: serviceIcon34.url,
     image: serviceImg3,
     tint: "sky",
+    link: "https://www.finedge.in/dreams-into-action",
   },
   {
     title: "Time Bound Portfolio Reviews",
@@ -115,6 +118,7 @@ const SERVICES: Service[] = [
     iconSrc: serviceIcon35.url,
     image: serviceImg4,
     tint: "peach",
+    link: "https://www.finedge.in/review-my-investment-portfolio",
   },
   {
     title: "Behavioural Guidance & Investing Discipline",
@@ -123,6 +127,7 @@ const SERVICES: Service[] = [
     iconSrc: serviceIcon36.url,
     image: serviceImg5,
     tint: "mint",
+    link: "https://www.finedge.in/key-to-investing-with-purpose-resilience",
   },
   {
     title: "NRI Investment Support",
@@ -131,6 +136,7 @@ const SERVICES: Service[] = [
     iconSrc: serviceIcon37.url,
     image: serviceImg6,
     tint: "lavender",
+    link: "https://www.finedge.in/how-should-an-nri-invest-in-india",
   },
 ];
 
