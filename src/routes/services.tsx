@@ -428,7 +428,7 @@ const AUDIENCES: Audience[] = [
 ];
 
 
-function AudienceCard({
+function JourneyStepCard({
   audience,
   index,
 }: {
@@ -436,62 +436,54 @@ function AudienceCard({
   index: number;
 }) {
   const tint = TINT[audience.tint];
-  const iconSrc = audience.iconSrc;
   return (
     <div
-      className="group relative isolate flex h-full min-h-[200px] items-start gap-6 overflow-hidden rounded-2xl border border-border bg-white p-7 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_28px_55px_-22px_rgba(20,30,60,0.25)] sm:p-9"
+      className="flex flex-col items-center text-center"
       style={{
         animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
           index * 90
         }ms both`,
       }}
     >
-      {/* Tinted hover wash */}
+      {/* Icon circle */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.wash }}
-      />
-      {/* Corner glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.glow }}
-      />
-      {/* Top hairline accent */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-7 top-0 h-px origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
-        }}
-      />
-
-
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-          {audience.title}
-        </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
-          {audience.description}
-        </p>
-      </div>
-
-      <div
-        className="grid h-14 w-14 shrink-0 place-items-center rounded-xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 sm:h-16 sm:w-16"
+        className="relative grid h-[88px] w-[88px] place-items-center rounded-full"
         style={{
           background: tint.iconBg,
-          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px ${tint.iconRing}`,
+          boxShadow: `0 0 0 6px white, 0 0 0 7px ${tint.iconRing}, 0 12px 32px -12px rgba(20,30,60,0.18)`,
         }}
       >
         <img
-          src={iconSrc}
+          src={audience.iconSrc}
           alt=""
-          className="size-8 object-contain sm:size-10"
+          className="h-10 w-10 object-contain"
           aria-hidden
         />
-
       </div>
+
+      {/* Number badge */}
+      <div
+        className="mt-4 grid h-7 w-7 place-items-center rounded-full text-xs font-bold text-white"
+        style={{ background: tint.iconFg }}
+      >
+        {index + 1}
+      </div>
+
+      {/* Title */}
+      <h3 className="mt-4 max-w-[220px] text-base font-semibold tracking-tight text-foreground sm:text-lg">
+        {audience.title}
+      </h3>
+
+      {/* Underline */}
+      <div
+        className="mt-2.5 h-0.5 w-10 rounded-full"
+        style={{ background: tint.iconFg }}
+      />
+
+      {/* Description */}
+      <p className="mt-3 max-w-[240px] text-sm leading-relaxed text-muted-foreground">
+        {audience.description}
+      </p>
     </div>
   );
 }
