@@ -568,45 +568,39 @@ type Goal = {
 
 const GOALS: Goal[] = [
   {
-    title: "Retirement Planning",
+    title: "Personalization",
     description:
-      "Build a corpus that funds the life you want — long after the paycheques stop.",
-    iconSrc: goalRetirement.url,
+      "Your investments are shaped around you, not around products.",
     tint: "mint",
   },
   {
-    title: "Child's Education Planning",
+    title: "Understanding Your Finances",
     description:
-      "Plan ahead for school, college and beyond — without compromising other goals.",
-    iconSrc: goalEducation.url,
+      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
     tint: "lavender",
   },
   {
-    title: "Wealth Creation",
+    title: "Building the Right Mindset",
     description:
-      "Compound steadily over decades through a disciplined, process-led approach.",
-    iconSrc: goalWealth.url,
+      "The right expectations and risk understanding help you stay disciplined through market cycles.",
     tint: "sky",
   },
   {
-    title: "Emergency Fund Planning",
+    title: "Defining Your Goals",
     description:
-      "Create a safety net that protects your long-term plan from short-term shocks.",
-    iconSrc: goalEmergency.url,
+      "A defined purpose helps you stay steady when markets fluctuate.",
     tint: "peach",
   },
   {
-    title: "Home Buying Goal",
+    title: "Aligning the Right Products",
     description:
-      "Plan the down payment and timing so a home doesn't derail other priorities.",
-    iconSrc: goalHome.url,
+      "Every investment serves a clear purpose in your plan.",
     tint: "mint",
   },
   {
-    title: "Debt Reduction & Loan Repayment",
+    title: "Time Bound Reviews",
     description:
-      "Pay down debt with a structured plan that balances liquidity and growth.",
-    iconSrc: goalLoan.url,
+      "As life evolves, your plan evolves with it.",
     tint: "lavender",
   },
 ];
