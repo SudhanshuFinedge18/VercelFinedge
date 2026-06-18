@@ -1048,7 +1048,7 @@ function CountMetric({ stat, active }: { stat: StatItem; active: boolean }) {
 
 function ServicesHero() {
   return (
-    <section className="relative overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24" style={{ isolation: "isolate" }}>
+    <section className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden px-4 pt-20 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-8 lg:pt-28 lg:pb-14" style={{ isolation: "isolate" }}>
       {/* Ambient atmospheric wash — soft green / blue / lavender */}
       <div
         aria-hidden
@@ -1174,6 +1174,10 @@ function ServicesHero() {
           </a>
         </div>
 
+        {/* Stats strip — inside hero for single-fold layout */}
+        <div className="mt-8 sm:mt-10">
+          <HighlightedStatStrip stats={HERO_STATS} />
+        </div>
       </div>
     </section>
   );
@@ -1229,17 +1233,6 @@ function ServicesPage() {
       <SiteHeader />
       <main>
         <ServicesHero />
-        <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              background:
-                "radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in oklab, var(--aura-mint) 12%, transparent) 0%, transparent 70%)",
-            }}
-          />
-          <HighlightedStatStrip stats={HERO_STATS} />
-        </section>
         <GoalsSection />
         <JourneySection />
         <MidJourneyCTA />
