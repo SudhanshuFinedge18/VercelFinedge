@@ -602,7 +602,7 @@ function GoalsSection() {
   const wedgeAngles = [165, 135, 105, 75, 45, 15];
 
   return (
-    <section className="relative overflow-hidden px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -621,13 +621,13 @@ function GoalsSection() {
               : { opacity: 0 }
           }
         >
-          <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+          <h2 className="mt-3 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.15rem]">
             Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
           </h2>
         </div>
 
         {/* Desktop / tablet — semicircle arc */}
-        <div className="relative mx-auto mt-6 hidden h-[340px] w-full max-w-[760px] md:block lg:h-[360px]">
+        <div className="relative mx-auto mt-5 hidden h-[400px] w-full max-w-[880px] md:block lg:h-[420px]">
           {/* Dotted world map backdrop */}
           <img
             src={financialGoalsDotmap}
@@ -661,11 +661,11 @@ function GoalsSection() {
           <svg
             aria-hidden
             className="absolute inset-0 h-full w-full"
-            viewBox="0 0 600 360"
+            viewBox="0 0 700 420"
             preserveAspectRatio="xMidYMid meet"
           >
             <path
-              d="M 120 320 A 180 180 0 0 1 480 320"
+              d="M 140 374 A 210 210 0 0 1 560 374"
               fill="none"
               stroke="rgba(127,209,185,0.4)"
               strokeWidth="1.25"
@@ -673,15 +673,15 @@ function GoalsSection() {
             />
             {wedgeAngles.map((deg, i) => {
               const rad = (deg * Math.PI) / 180;
-              const cx = 300 + 180 * Math.cos(rad);
-              const cy = 320 - 180 * Math.sin(rad);
+              const cx = 350 + 210 * Math.cos(rad);
+              const cy = 374 - 210 * Math.sin(rad);
               const active = activeIdx === i;
               return (
                 <circle
                   key={i}
                   cx={cx}
                   cy={cy}
-                  r={active ? 5 : 3.5}
+                  r={active ? 5.5 : 4}
                   fill={active ? "rgb(127,209,185)" : "rgba(127,209,185,0.6)"}
                   style={{ transition: "all 600ms cubic-bezier(0.22,1,0.36,1)" }}
                 />
@@ -691,25 +691,25 @@ function GoalsSection() {
 
           {/* Centre dome */}
           <div
-            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-8 pt-8 pb-4 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
-            style={{ width: 280, height: 150 }}
+            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-10 pt-9 pb-5 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
+            style={{ width: 325, height: 175 }}
           >
-            <div className="mt-4 text-lg font-semibold tracking-tight text-foreground lg:text-xl">
+            <div className="mt-5 text-xl font-semibold tracking-tight text-foreground lg:text-[1.35rem]">
               FINANCIAL <span className="text-secondary">GOALS</span>
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">Plan today. Achieve tomorrow.</p>
-            <div className="mx-auto mt-2 h-[2px] w-10 bg-secondary/70" />
+            <p className="mt-2 text-sm text-muted-foreground">Plan today. Achieve tomorrow.</p>
+            <div className="mx-auto mt-2.5 h-[2px] w-12 bg-secondary/70" />
           </div>
 
           {/* Goal wedges — anchored so the bottom of each card sits on the arc */}
           {GOALS.map((g, i) => {
             const deg = wedgeAngles[i];
             const rad = (deg * Math.PI) / 180;
-            const radius = 200; // distance from arc centre to card bottom
-            // arc centre in container px: x=50% (380px scale-independent via left:50%+offset), y=320/360 of height
+            const radius = 235; // distance from arc centre to card bottom
+            // arc centre in container px: x=50% (440px scale-independent via left:50%+offset), y=374/420 of height
             // We instead position relative to container using percentages of the same viewBox math.
-            const cxPct = ((300 + radius * Math.cos(rad)) / 600) * 100;
-            const cyPct = ((320 - radius * Math.sin(rad)) / 360) * 100;
+            const cxPct = ((350 + radius * Math.cos(rad)) / 700) * 100;
+            const cyPct = ((374 - radius * Math.sin(rad)) / 420) * 100;
             const active = activeIdx === i;
             const isHover = hovered === i;
             const lifted = active || isHover;
@@ -719,10 +719,10 @@ function GoalsSection() {
                 href={g.href}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
-                className="group absolute flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-white/85 px-3 py-3 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="group absolute flex flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-white/85 px-3.5 py-3.5 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                 style={{
-                  width: 118,
-                  height: 118,
+                  width: 138,
+                  height: 138,
                   left: `${cxPct}%`,
                   top: `${cyPct}%`,
                   transform: `translate(-50%, -100%) translateY(${lifted ? -4 : 0}px) scale(${lifted ? 1.05 : 1})`,
@@ -736,15 +736,15 @@ function GoalsSection() {
                 }}
               >
                 <div
-                  className="grid h-9 w-9 place-items-center rounded-full ring-1 transition-all duration-500"
+                  className="grid h-10 w-10 place-items-center rounded-full ring-1 transition-all duration-500"
                   style={{
                     background: lifted ? "rgba(127,209,185,0.20)" : "rgba(127,209,185,0.10)",
                     boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
                   }}
                 >
-                  <img src={g.iconSrc} alt="" className="h-5 w-5 object-contain" aria-hidden />
+                  <img src={g.iconSrc} alt="" className="h-6 w-6 object-contain" aria-hidden />
                 </div>
-                <span className="text-[11px] font-semibold leading-tight tracking-tight text-foreground lg:text-[12px]">
+                <span className="text-[12px] font-semibold leading-tight tracking-tight text-foreground lg:text-[13px]">
                   {g.title}
                 </span>
               </a>
