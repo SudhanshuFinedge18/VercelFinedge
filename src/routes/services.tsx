@@ -786,7 +786,7 @@ function GoalsSection() {
                       <div
                         className="absolute left-1/2 -translate-x-1/2 text-center text-[13px] font-semibold leading-tight tracking-tight text-foreground"
                         style={{
-                          top: `${label.y - icon.y + 40}px`,
+                          top: `${label.y - icon.y + 28}px`,
                           width: 160,
                           color: active ? "rgb(15,58,46)" : undefined,
                         }}
