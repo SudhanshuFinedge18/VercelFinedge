@@ -57,30 +57,23 @@ export const Route = createFileRoute("/why-finedge")({
 type Testimonial = {
   name: string;
   title: string;
-  tagline: string;
   description: string;
-  badge: string;
   image: string;
 };
-
 
 const TESTIMONIALS: Testimonial[] = [
   {
     name: "Yasser Khan",
     title: "Investing in India as an NRI",
-    tagline: "Global Vision",
     description:
       "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalized, goal-based process and disciplined portfolio management.",
-    badge: "NRI Investing",
     image: yasserAsset.url,
   },
   {
     name: "Ritu Sirohi",
     title: "Investing for Defence Families",
-    tagline: "Service & Stability",
     description:
       "Ritu shares how FinEdge's customized guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
-    badge: "Defence Families",
     image: rituAsset.url,
   },
 ];
