@@ -37,6 +37,14 @@ const serviceImg3 = serviceImg3Asset.url;
 const serviceImg4 = serviceImg4Asset.url;
 const serviceImg5 = serviceImg5Asset.url;
 const serviceImg6 = serviceImg6Asset.url;
+import journeyFinancesAsset from "@/assets/journey-finances.jpg.asset.json";
+import journeyMindsetAsset from "@/assets/journey-mindset.jpg.asset.json";
+import journeyReviewsAsset from "@/assets/journey-reviews.jpg.asset.json";
+import journeyGoalsAsset from "@/assets/journey-goals.jpg.asset.json";
+const journeyFinances = journeyFinancesAsset.url;
+const journeyMindset = journeyMindsetAsset.url;
+const journeyReviews = journeyReviewsAsset.url;
+const journeyGoals = journeyGoalsAsset.url;
 
 
 
