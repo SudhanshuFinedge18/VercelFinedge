@@ -184,7 +184,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       />
 
       <div
-        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
+        className="grid h-12 w-12 shrink-0 place-items-center ring-1 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
         style={{
           background: tint.iconBg,
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6)`,
