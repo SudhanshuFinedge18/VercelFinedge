@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site-header";
 import logoUrl from "@/assets/finedge-logo.png";
 
 export const Route = createFileRoute("/login")({
