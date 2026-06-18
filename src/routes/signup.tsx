@@ -3,6 +3,11 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Quote } from "lucide-react";
+import radhikaGupta from "@/assets/radhika-gupta.png.asset.json";
+import nileshShah from "@/assets/nilesh-shah.png.asset.json";
+import avinashSatwalekar from "@/assets/avinash-satwalekar.png.asset.json";
+import kalpenParekh from "@/assets/kalpen-parekh.png.asset.json";
+import saurabhNanavati from "@/assets/saurabh-nanavati.png.asset.json";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
