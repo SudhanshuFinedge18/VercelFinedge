@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   return (
-    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-background text-foreground">
+    <div className="relative flex min-h-screen w-full flex-col bg-background text-foreground">
       <SiteHeader />
 
       {/* Gradient backdrop: blue, mint, lavender */}
@@ -26,22 +27,17 @@ function SignupPage() {
       </div>
 
       <div className="mx-auto flex flex-1 max-w-7xl items-center px-4 sm:px-6 lg:px-10">
-        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/30 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left */}
             <div className="flex h-full flex-col justify-between gap-10">
               <div>
                 <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  Start your journey
+                  Invest with the Bionic Advantage
                 </h1>
-                <p className="mt-4 max-w-md text-base text-muted-foreground">
-                  Let&apos;s start building something great together.
-                </p>
               </div>
 
               <div className="space-y-2">
-                <p className="text-base font-medium text-foreground/80">+91 80 4718 2222</p>
-                <p className="text-xl font-semibold text-foreground">hello@finedgeinvest.com</p>
                 <p className="pt-4 text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link to="/login" className="font-semibold text-foreground hover:underline">
@@ -52,7 +48,7 @@ function SignupPage() {
             </div>
 
             {/* Right form card */}
-            <div className="rounded-2xl border border-white/50 bg-white/55 p-6 shadow-sm backdrop-blur-xl sm:p-8">
+            <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-8">
               <form className="space-y-4">
                 <Field label="Name" placeholder="Your name" />
                 <Field label="Email" type="email" placeholder="your@email.com" />
@@ -73,6 +69,7 @@ function SignupPage() {
           </div>
         </div>
       </div>
+    <SiteFooter />
     </div>
   );
 }
