@@ -25,7 +25,8 @@ import goalHome from "@/assets/goal-home.png.asset.json";
 import goalLoan from "@/assets/goal-loan.png.asset.json";
 
 import serviceImg1 from "@/assets/service-card-1-goal.jpg";
-import serviceImg2 from "@/assets/service-card-2-plan.jpg";
+import serviceImg2Asset from "@/assets/personalised-investing.png.asset.json";
+const serviceImg2 = serviceImg2Asset.url;
 import serviceImg3Asset from "@/assets/service-card-3-digital.png.asset.json";
 import serviceImg4Asset from "@/assets/service-card-4-review.png.asset.json";
 import serviceImg5Asset from "@/assets/service-card-5-behaviour.png.asset.json";
