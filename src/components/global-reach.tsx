@@ -305,7 +305,8 @@ export function GlobalReachSection() {
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2">
         <div>
           <h2 className="text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
-            <span className="text-[#0E7C53]">Trusted By Investors</span>{" "}
+            <span className="text-[#0E7C53]">Trusted By Investors</span>
+            <br />
             <span className="text-foreground">Across India And Around The World</span>
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">
