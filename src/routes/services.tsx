@@ -657,7 +657,7 @@ function GoalsSection() {
         </div>
 
         {/* Desktop / tablet — semicircle arc */}
-        <div className="relative mx-auto mt-24 hidden h-[400px] w-full max-w-[880px] md:block lg:h-[420px]">
+        <div className="relative isolate mx-auto mt-24 hidden h-[400px] w-full max-w-[880px] md:block lg:h-[420px]">
           {/* Dotted globe backdrop — sits above and slightly behind the diagram */}
           <img
             src={financialGoalsDotmap}
@@ -666,14 +666,14 @@ function GoalsSection() {
             width={1670}
             height={940}
             loading="lazy"
-            className="pointer-events-none absolute left-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 select-none"
+            className="pointer-events-none absolute left-1/2 z-0 w-[150%] max-w-none -translate-x-1/2 select-none"
             style={{
               top: "-58%",
             }}
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 bottom-0 z-[1] -translate-x-1/2"
             style={{
               width: "110%",
               height: "100%",
@@ -688,7 +688,7 @@ function GoalsSection() {
           {/* Arc connector line */}
           <svg
             aria-hidden
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 z-[2] h-full w-full"
             viewBox="0 0 700 420"
             preserveAspectRatio="xMidYMid meet"
           >
@@ -719,7 +719,7 @@ function GoalsSection() {
 
           {/* Centre dome */}
           <div
-            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-10 pt-9 pb-5 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
+            className="absolute left-1/2 bottom-0 z-[4] -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-10 pt-9 pb-5 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
             style={{ width: 325, height: 175 }}
           >
             <div className="mt-5 text-xl font-semibold tracking-tight text-foreground lg:text-[1.35rem]">
@@ -749,7 +749,7 @@ function GoalsSection() {
                 rel="noopener noreferrer"
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
-                className="group absolute flex flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-white/85 px-3.5 py-3.5 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="group absolute z-[5] flex flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-white/85 px-3.5 py-3.5 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                 style={{
                   width: 138,
                   height: 138,
@@ -784,7 +784,16 @@ function GoalsSection() {
 
 
         {/* Mobile — responsive grid fallback keeping the same interaction */}
-        <div className="mt-8 grid grid-cols-2 gap-4 md:hidden">
+        <div className="relative isolate mt-8 grid grid-cols-2 gap-4 overflow-hidden pt-24 md:hidden">
+          <img
+            src={financialGoalsDotmap}
+            alt=""
+            aria-hidden
+            width={1670}
+            height={940}
+            loading="lazy"
+            className="pointer-events-none absolute left-1/2 top-[-18%] z-0 w-[180%] max-w-none -translate-x-1/2 select-none"
+          />
           {GOALS.map((g, i) => {
             const active = activeIdx === i;
             return (
@@ -795,7 +804,7 @@ function GoalsSection() {
                 rel="noopener noreferrer"
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
-                className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-white/80 p-4 text-center transition-all duration-500"
+                className="relative z-[2] flex flex-col items-center gap-3 rounded-2xl border border-border bg-white/80 p-4 text-center transition-all duration-500"
                 style={{
                   transform: active ? "translateY(-3px) scale(1.02)" : undefined,
                   borderColor: active ? "rgba(127,209,185,0.65)" : undefined,
