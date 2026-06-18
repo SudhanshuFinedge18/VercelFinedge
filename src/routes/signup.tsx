@@ -69,6 +69,7 @@ function SignupPage() {
           </div>
         </div>
       </div>
+    <SiteFooter />
     </div>
   );
 }
