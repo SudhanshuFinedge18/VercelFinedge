@@ -33,11 +33,8 @@ function SignupPage() {
             <div className="flex h-full flex-col justify-between gap-10">
               <div>
                 <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  Start your journey
+                  Invest with the Bionic Advantage
                 </h1>
-                <p className="mt-4 max-w-md text-base text-muted-foreground">
-                  Let&apos;s start building something great together.
-                </p>
               </div>
 
               <div className="space-y-2">
