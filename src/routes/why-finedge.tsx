@@ -474,9 +474,21 @@ const FAQS = [
 ];
 
 function FaqSection() {
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const handleValueChange = (value: string) => {
+    if (!value) return;
+    const index = parseInt(value.replace("faq-", ""), 10);
+    const el = itemRefs.current[index];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+
   return (
     <section
       id="faqs"
+      aria-label="Frequently asked questions"
       className="relative overflow-hidden px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-24"
     >
       <div className="mx-auto max-w-3xl">
@@ -490,14 +502,21 @@ function FaqSection() {
         </div>
 
         <div className="mt-10 sm:mt-12">
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion
+            type="single"
+            collapsible
+            aria-label="Frequently asked questions"
+            onValueChange={handleValueChange}
+            className="w-full"
+          >
             {FAQS.map((faq, i) => (
               <AccordionItem
                 key={i}
+                ref={(el) => { itemRefs.current[i] = el; }}
                 value={`faq-${i}`}
                 className="overflow-hidden rounded-2xl border border-border/60 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md mb-4 last:mb-0"
               >
-                <AccordionTrigger className="px-5 py-5 text-left text-base font-semibold text-foreground hover:no-underline sm:px-6 sm:py-5.5 sm:text-[1.05rem]">
+                <AccordionTrigger className="min-h-11 px-5 py-5 text-left text-base font-semibold text-foreground hover:no-underline sm:px-6 sm:py-5.5 sm:text-[1.05rem]">
                   <span className="pr-4">{faq.question}</span>
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-5 text-[0.95rem] leading-relaxed text-muted-foreground sm:px-6 sm:pb-6">
