@@ -527,9 +527,6 @@ function WhyFinEdgePage() {
         <div id="bionic-model" />
         <BionicStackCards />
 
-        <div id="global-reach" />
-        <GlobalReachSection />
-
         <div id="testimonials" />
         <TestimonialsSection />
 
