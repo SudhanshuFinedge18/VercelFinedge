@@ -569,7 +569,7 @@ function WhoShouldInvestSection() {
               Who Should Invest With Us
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              For every kind of serious investor
+              {"\n"}
             </p>
           </div>
 
