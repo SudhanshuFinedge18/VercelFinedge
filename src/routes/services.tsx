@@ -713,43 +713,34 @@ type JourneyStep = {
 const JOURNEY_STEPS: JourneyStep[] = [
   {
     number: "01",
-    title: "Personalization",
-    description: "Your investments are shaped around you, not around products.",
+    title: "Understand Your Goals",
+    description:
+      "We start by understanding your aspirations, timelines, priorities and what success looks like for you.",
     image: serviceImg1,
   },
   {
     number: "02",
-    title: "Understanding Your Finances",
+    title: "Build Your Investment Plan",
     description:
-      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
+      "A personalised plan is built around your goals, cash flows, and risk comfort — not around products.",
     image: serviceImg2,
   },
   {
     number: "03",
-    title: "Building the Right Mindset",
+    title: "Invest With Discipline",
     description:
-      "The right expectations and risk understanding help you stay disciplined through market cycles.",
+      "Execute the plan consistently, supported by technology and guided by experienced Investment Managers.",
     image: serviceImg3,
   },
   {
     number: "04",
-    title: "Defining Your Goals",
-    description: "A defined purpose helps you stay steady when markets fluctuate.",
+    title: "Review And Stay On Track",
+    description:
+      "Time-bound reviews keep your plan aligned with changing goals, markets and life priorities.",
     image: serviceImg4,
   },
-  {
-    number: "05",
-    title: "Aligning the Right Products",
-    description: "Every investment serves a clear purpose in your plan.",
-    image: serviceImg5,
-  },
-  {
-    number: "06",
-    title: "Time Bound Reviews",
-    description: "As life evolves, your plan evolves with it.",
-    image: serviceImg6,
-  },
 ];
+
 
 function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: number }) {
   const [activeIndex, setActiveIndex] = useState(0);
