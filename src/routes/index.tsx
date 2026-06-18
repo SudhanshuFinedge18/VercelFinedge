@@ -18,7 +18,7 @@ import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
 import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
 import cnbcLogo from "@/assets/awards/cnbc.png.asset.json";
-import gptwLogo from "@/assets/awards/gptw.png.asset.json";
+
 import etedgeLogo from "@/assets/awards/etedge.png.asset.json";
 import coreAiBrainIcon from "@/assets/core-ai-brain.png.asset.json";
 import aiAnalyticsIcon from "@/assets/ai-analytics.png";
@@ -1569,13 +1569,6 @@ const RECOGNITIONS = [
     alt: "IIM Calcutta case study featuring FinEdge's bionic investing model and client-centric investment approach",
     description: "Our bionic investing model was featured as a case study in their curriculum.",
     link: "https://www.iimcal.ac.in/iimc-case-research-centre-launches-%E2%80%9Cfinedge-bionic-advisory-for-digital-india%E2%80%9D-case-study",
-  },
-  {
-    name: "Great Place to Work - 2023",
-    logo: gptwLogo.url,
-    alt: "Great Place to Work certification recognizing FinEdge as one of India's trusted workplaces",
-    description: "Certified as one of India's most trusted workplaces.",
-    link: "https://www.finedge.in/finedge-great-place-to-work",
   },
   {
     name: "ET Edge - Bharat's Best to a Billion 2026",
