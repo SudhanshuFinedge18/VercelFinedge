@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site-header";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
