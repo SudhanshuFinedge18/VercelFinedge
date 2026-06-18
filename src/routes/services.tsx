@@ -184,7 +184,10 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   const tint = TINT[service.tint];
   const iconSrc = service.iconSrc;
   return (
-    <div
+    <a
+      href={service.link}
+      target="_blank"
+      rel="noopener noreferrer"
       className="group relative isolate flex flex-col overflow-hidden border border-border bg-white shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)]"
       style={{
         animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
