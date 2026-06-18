@@ -624,6 +624,22 @@ function WhyFinEdgePage() {
         <div id="testimonials" />
         <TestimonialsSection />
 
+        <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+              Let's build an investing journey around what truly matters to you.
+            </h2>
+            <div className="mt-6 flex justify-center">
+              <a
+                href="https://www.finedge.in/sign-up"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_rgba(20,30,60,0.45)] transition-transform hover:-translate-y-0.5"
+              >
+                Get Your Investment Plan <ArrowRight size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <FaqSection />
 
       </main>
