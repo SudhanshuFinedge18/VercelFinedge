@@ -24,10 +24,14 @@ import goalLoan from "@/assets/goal-loan.png.asset.json";
 
 import serviceImg1 from "@/assets/service-card-1-goal.jpg";
 import serviceImg2 from "@/assets/service-card-2-plan.jpg";
-import serviceImg3 from "@/assets/service-card-3-digital.jpg";
-import serviceImg4 from "@/assets/service-card-4-review.jpg";
-import serviceImg5 from "@/assets/service-card-5-behaviour.jpg";
-import serviceImg6 from "@/assets/service-card-6-nri.jpg";
+import serviceImg3Asset from "@/assets/service-card-3-digital.png.asset.json";
+import serviceImg4Asset from "@/assets/service-card-4-review.png.asset.json";
+import serviceImg5Asset from "@/assets/service-card-5-behaviour.png.asset.json";
+import serviceImg6Asset from "@/assets/service-card-6-nri.png.asset.json";
+const serviceImg3 = serviceImg3Asset.url;
+const serviceImg4 = serviceImg4Asset.url;
+const serviceImg5 = serviceImg5Asset.url;
+const serviceImg6 = serviceImg6Asset.url;
 
 
 
