@@ -1373,21 +1373,13 @@ function ServicesHero() {
 function MidJourneyCTA() {
   const { ref, visible } = useInView<HTMLDivElement>(0.25);
   return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in oklab, var(--aura-mint) 14%, transparent) 0%, transparent 65%)",
-        }}
-      />
+    <section className="relative overflow-hidden border-b border-border bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div ref={ref} className="mx-auto max-w-4xl text-center">
         <h2
           className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.1]"
           style={visible ? { animation: "service-card-in 900ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
         >
-          Start Your <span className="text-secondary">Goal-Based Investing Journey</span>
+          Start Your <span className="text-secondary">Goal-Based</span> Investing Journey
         </h2>
         <p
           className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
@@ -1401,7 +1393,7 @@ function MidJourneyCTA() {
         >
           <a
             href="#contact"
-            className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-mint)_28%,white)] px-7 py-4 text-base font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)]"
+            className="group relative inline-flex items-center gap-2.5 rounded-full border border-[color-mix(in_oklab,var(--pop-mint)_25%,var(--border))] bg-[color-mix(in_oklab,var(--aura-mint)_18%,white)] px-8 py-4 text-base font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_12px_32px_-14px_rgba(20,30,60,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_20px_40px_-16px_rgba(20,30,60,0.22)]"
           >
             Get your investment plan
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
