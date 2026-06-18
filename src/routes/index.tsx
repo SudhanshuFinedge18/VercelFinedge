@@ -2192,16 +2192,17 @@ const INDUSTRY_LEADERS: LeaderQuote[] = [
 
 function IndustryLeadersSection() {
   const [active, setActive] = useState(0);
+  const [userInteracted, setUserInteracted] = useState(false);
   const [paused, setPaused] = useState(false);
   const leader = INDUSTRY_LEADERS[active];
 
   useEffect(() => {
-    if (paused) return;
+    if (!userInteracted || paused) return;
     const id = setInterval(() => {
       setActive((a) => (a + 1) % INDUSTRY_LEADERS.length);
     }, 4000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, userInteracted]);
 
 
 
