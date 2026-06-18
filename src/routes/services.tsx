@@ -51,6 +51,7 @@ const journeyPersonalization = journeyPersonalizationAsset.url;
 
 
 import {
+  ChevronRight,
   Compass,
   Flag,
   Hourglass,
