@@ -431,19 +431,25 @@ const AUDIENCES: Audience[] = [
 function JourneyStepCard({
   audience,
   index,
+  visible = true,
 }: {
   audience: Audience;
   index: number;
+  visible?: boolean;
 }) {
   const tint = TINT[audience.tint];
   return (
     <div
       className="flex flex-col items-center text-center"
-      style={{
-        animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
-          index * 90
-        }ms both`,
-      }}
+      style={
+        visible
+          ? {
+              animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
+                index * 180
+              }ms both`,
+            }
+          : { opacity: 0, transform: "translateY(14px)" }
+      }
     >
       {/* Icon circle */}
       <div
@@ -514,6 +520,7 @@ function useInView<T extends HTMLElement>(threshold = 0.2) {
 
 function WhoShouldInvestSection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
+  const { ref: cardsRef, visible: cardsVisible } = useInView<HTMLDivElement>(0.15);
   return (
     <section className="relative overflow-hidden px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
       <div
@@ -570,33 +577,44 @@ function WhoShouldInvestSection() {
             </p>
           </div>
 
-          {/* Desktop: horizontal row with connectors */}
-          <div className="relative mx-auto mt-14 hidden max-w-6xl items-start justify-between lg:flex">
-            {AUDIENCES.map((a, i) => (
-              <div key={a.title} className="flex items-start">
-                <JourneyStepCard audience={a} index={i} />
-                {i < AUDIENCES.length - 1 && (
-                  <div className="flex w-16 items-center justify-center self-start pt-11 xl:w-24">
-                    <div className="relative w-full">
-                      <div
-                        className="border-t-2 border-dashed opacity-40"
-                        style={{ borderColor: TINT[a.tint].iconFg }}
-                      />
-                      <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white shadow-sm">
-                        <ChevronRight className="h-4 w-4" style={{ color: TINT[a.tint].iconFg }} />
+          <div ref={cardsRef}>
+            {/* Desktop: horizontal row with connectors */}
+            <div className="relative mx-auto mt-14 hidden max-w-6xl items-start justify-between lg:flex">
+              {AUDIENCES.map((a, i) => (
+                <div key={a.title} className="flex items-start">
+                  <JourneyStepCard audience={a} index={i} visible={cardsVisible} />
+                  {i < AUDIENCES.length - 1 && (
+                    <div
+                      className="flex w-16 items-center justify-center self-start pt-11 xl:w-24"
+                      style={
+                        cardsVisible
+                          ? {
+                              animation: `service-card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${i * 180 + 90}ms both`,
+                            }
+                          : { opacity: 0, transform: "translateY(10px)" }
+                      }
+                    >
+                      <div className="relative w-full">
+                        <div
+                          className="border-t-2 border-dashed opacity-40"
+                          style={{ borderColor: TINT[a.tint].iconFg }}
+                        />
+                        <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white shadow-sm">
+                          <ChevronRight className="h-4 w-4" style={{ color: TINT[a.tint].iconFg }} />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+                  )}
+                </div>
+              ))}
+            </div>
 
-          {/* Mobile / Tablet: grid */}
-          <div className="relative mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:hidden">
-            {AUDIENCES.map((a, i) => (
-              <JourneyStepCard key={a.title} audience={a} index={i} />
-            ))}
+            {/* Mobile / Tablet: grid */}
+            <div className="relative mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:hidden">
+              {AUDIENCES.map((a, i) => (
+                <JourneyStepCard key={a.title} audience={a} index={i} visible={cardsVisible} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
