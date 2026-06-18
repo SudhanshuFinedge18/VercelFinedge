@@ -36,19 +36,27 @@ import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 export const Route = createFileRoute("/why-finedge")({
   head: () => ({
     meta: [
-      { title: "Why FinEdge — A Human + AI + Technology Investing Ecosystem" },
+      { title: "Why Choose FinEdge for Investment Planning in India" },
       {
         name: "description",
         content:
-          "Wealth management has always been built around trade-offs. At FinEdge, we believe investors should not have to choose between client-first values, scale, technology, and personalisation.",
+          "Explore how FinEdge supports investors with investment planning, portfolio review, SIP planning, and long-term wealth creation.",
       },
-      { property: "og:title", content: "Why FinEdge — A Human + AI + Technology Investing Ecosystem" },
+      { property: "og:title", content: "Why Choose FinEdge for Investment Planning in India" },
       {
         property: "og:description",
         content:
-          "Wealth management has always been built around trade-offs. We believe investors should not have to choose.",
+          "Explore how FinEdge supports investors with investment planning, portfolio review, SIP planning, and long-term wealth creation.",
+      },
+      { property: "og:url", content: "https://www.finedge.in/why-finedge" },
+      { name: "twitter:title", content: "Why Choose FinEdge for Investment Planning in India" },
+      {
+        name: "twitter:description",
+        content:
+          "Explore how FinEdge supports investors with investment planning, portfolio review, SIP planning, and long-term wealth creation.",
       },
     ],
+    links: [{ rel: "canonical", href: "https://www.finedge.in/why-finedge" }],
   }),
   component: WhyFinEdgePage,
 });
