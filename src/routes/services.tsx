@@ -261,7 +261,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
         }}
       />
-    </div>
+    </a>
   );
 }
 
