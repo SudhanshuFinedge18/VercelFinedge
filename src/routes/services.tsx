@@ -71,6 +71,7 @@ type Service = {
   title: string;
   description: string;
   iconSrc: string;
+  image: string;
   tint: "mint" | "lavender" | "sky" | "peach";
 };
 
@@ -80,6 +81,7 @@ const SERVICES: Service[] = [
     description:
       "Every investment is linked to a specific financial goal, not short-term market noise.",
     iconSrc: serviceIcon32.url,
+    image: serviceImg1,
     tint: "mint",
   },
   {
@@ -87,6 +89,7 @@ const SERVICES: Service[] = [
     description:
       "Your investment plan is built around your aspirations, timelines, priorities, and risk comfort.",
     iconSrc: serviceIcon33.url,
+    image: serviceImg2,
     tint: "lavender",
   },
   {
@@ -94,6 +97,7 @@ const SERVICES: Service[] = [
     description:
       "Our proprietary platforms, DiA and Advisor Central connects your goals, portfolio, reviews, and investing journey in one collaborative environment.",
     iconSrc: serviceIcon34.url,
+    image: serviceImg3,
     tint: "sky",
   },
   {
@@ -101,6 +105,7 @@ const SERVICES: Service[] = [
     description:
       "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
     iconSrc: serviceIcon35.url,
+    image: serviceImg4,
     tint: "peach",
   },
   {
@@ -108,6 +113,7 @@ const SERVICES: Service[] = [
     description:
       "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
     iconSrc: serviceIcon36.url,
+    image: serviceImg5,
     tint: "mint",
   },
   {
@@ -115,9 +121,11 @@ const SERVICES: Service[] = [
     description:
       "For global Indians who want to invest back home with structure, clarity, and long-term purpose.",
     iconSrc: serviceIcon37.url,
+    image: serviceImg6,
     tint: "lavender",
   },
 ];
+
 
 
 const TINT: Record<
