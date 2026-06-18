@@ -704,7 +704,7 @@ function GoalsSection() {
           {GOALS.map((g, i) => {
             const deg = wedgeAngles[i];
             const rad = (deg * Math.PI) / 180;
-            const radius = 235; // distance from arc centre to card bottom
+            const radius = 200; // distance from arc centre to card bottom
             // arc centre in container px: x=50% (380px scale-independent via left:50%+offset), y=320/360 of height
             // We instead position relative to container using percentages of the same viewBox math.
             const cxPct = ((300 + radius * Math.cos(rad)) / 600) * 100;
