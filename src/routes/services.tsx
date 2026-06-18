@@ -37,6 +37,14 @@ const serviceImg3 = serviceImg3Asset.url;
 const serviceImg4 = serviceImg4Asset.url;
 const serviceImg5 = serviceImg5Asset.url;
 const serviceImg6 = serviceImg6Asset.url;
+import journeyFinancesAsset from "@/assets/journey-finances.jpg.asset.json";
+import journeyMindsetAsset from "@/assets/journey-mindset.jpg.asset.json";
+import journeyReviewsAsset from "@/assets/journey-reviews.jpg.asset.json";
+import journeyGoalsAsset from "@/assets/journey-goals.jpg.asset.json";
+const journeyFinances = journeyFinancesAsset.url;
+const journeyMindset = journeyMindsetAsset.url;
+const journeyReviews = journeyReviewsAsset.url;
+const journeyGoals = journeyGoalsAsset.url;
 
 
 
@@ -839,21 +847,21 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: "Understanding Your Finances",
     description:
       "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
-    image: serviceImg2,
+    image: journeyFinances,
   },
   {
     number: "03",
     title: "Building the Right Mindset",
     description:
       "The right expectations and risk understanding help you stay disciplined through market cycles.",
-    image: serviceImg5,
+    image: journeyMindset,
   },
   {
     number: "04",
     title: "Defining Your Goals",
     description:
       "A defined purpose helps you stay steady when markets fluctuate.",
-    image: serviceImg3,
+    image: journeyGoals,
   },
   {
     number: "05",
@@ -867,7 +875,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: "Time Bound Reviews",
     description:
       "As life evolves, your plan evolves with it.",
-    image: serviceImg6,
+    image: journeyReviews,
   },
 ];
 
