@@ -408,7 +408,7 @@ const CARDS: Card[] = [
   },
   {
     index: "03",
-    pillar: "ENTERPRISE LEVEL AI\u00A0",
+    pillar: "AI Intelligence",
     title: "AI That Strengthens Human Expertise",
     body: "We do not use AI to replace human relationships. We use it to strengthen them. Our AI helps identify patterns, improve communication, prioritise engagement, and deliver more consistent support.",
     enables: [
@@ -477,12 +477,16 @@ export function BionicStackCards() {
                             color: `color-mix(in oklab, ${card.pop} 82%, black)`,
                           }}
                         >
-                          {card.index} · {card.pillar}
+                          {card.index}
                         </div>
 
-                        <h3 className="mt-7 text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
-                          {card.title}
+                        <h3 className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-foreground/70">
+                          {card.pillar}
                         </h3>
+
+                        <p className="mt-3 text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2rem] lg:text-[2.25rem]">
+                          {card.title}
+                        </p>
 
                         <p className="mt-5 text-xl font-medium leading-[1.25] tracking-tight text-foreground sm:text-[1.4rem]">
                           Markets are complex.
@@ -563,11 +567,14 @@ export function BionicStackCards() {
                             color: `color-mix(in oklab, ${card.pop} 80%, black)`,
                           }}
                         >
-                          {card.index} · {card.pillar}
+                          {card.index}
                         </div>
-                        <h3 className="mt-5 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
-                          {card.title}
+                        <h3 className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-foreground/70">
+                          {card.pillar}
                         </h3>
+                        <p className="mt-2 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+                          {card.title}
+                        </p>
                         <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-foreground/70 sm:text-base">
                           We built a shared investing environment where goals, plans, portfolios, and conversations stay connected.
                         </p>
@@ -670,12 +677,16 @@ export function BionicStackCards() {
                             color: `color-mix(in oklab, ${card.pop} 80%, black)`,
                           }}
                         >
-                          {card.index} · {card.pillar}
+                          {card.index}
                         </div>
 
-                        <h3 className="mt-6 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
-                          {card.title}
+                        <h3 className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-foreground/70">
+                          {card.pillar}
                         </h3>
+
+                        <p className="mt-2 text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+                          {card.title}
+                        </p>
 
                         <p className="mt-5 text-[15px] leading-relaxed text-foreground/75 sm:text-base">
                           {card.body}
