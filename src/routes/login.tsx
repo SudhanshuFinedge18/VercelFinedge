@@ -37,11 +37,6 @@ function LoginPage() {
         </div>
 
         <div className="flex flex-col px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
-          <div className="lg:hidden">
-            <Link to="/" aria-label="FinEdge home">
-              <img src={logoUrl} alt="FinEdge" className="h-7 w-auto" />
-            </Link>
-          </div>
 
           <div className="m-auto w-full max-w-sm">
             <h1 className="text-3xl font-semibold tracking-tight">Welcome back</h1>
