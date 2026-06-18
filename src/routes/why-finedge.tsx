@@ -473,10 +473,11 @@ function WhyFinEdgePage() {
         <div id="trade-offs" />
         <WhyFinEdgeHero />
 
-        <OperatingSystemVisual />
-
         <div id="business-model" />
         <BusinessModelMattersSection />
+
+        <div id="operating-system" />
+        <OperatingSystemVisual />
 
         <div id="outcomes" />
         <InvestorOutcomesBanner />
@@ -490,6 +491,18 @@ function WhyFinEdgePage() {
         <div id="testimonials" />
         <TestimonialsSection />
 
+        <section className="relative px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+              Build an investing journey around what truly matters to you.
+            </h2>
+            <div className="mt-8">
+              <Button asChild size="lg" className="rounded-full px-8 text-base">
+                <Link to="/services">Get Your Investment Plan</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
