@@ -31,29 +31,34 @@ type Testimonial = {
 // Placeholder industry testimonials — replace with final copy & images later.
 const TESTIMONIALS: Testimonial[] = [
   {
-    quote: "Placeholder testimonial 1 — industry quote will appear here.",
-    name: "Industry Voice 1",
-    role: "Publication / Organisation",
+    quote: "FinEdge's consistent growth speaks about their dedication and the trust they've earned from their clients.",
+    name: "Radhika Gupta",
+    role: "MD & CEO, Edelweiss AMC",
+    avatar: radhikaGupta.url,
   },
   {
-    quote: "Placeholder testimonial 2 — industry quote will appear here.",
-    name: "Industry Voice 2",
-    role: "Publication / Organisation",
+    quote: "FinEdge's unique 'Bionic' business model brilliantly blends human expertise with cutting-edge technology, enabling a more efficient, personalized approach to investing.",
+    name: "Nilesh Shah",
+    role: "President & MD, Kotak Mutual Fund",
+    avatar: nileshShah.url,
   },
   {
-    quote: "Placeholder testimonial 3 — industry quote will appear here.",
-    name: "Industry Voice 3",
-    role: "Publication / Organisation",
+    quote: "Their belief that 'Direction is more important than Speed' is highlighted by the fact that their team of Qualified Goal Planners provide unbiased recommendations to investors without sales or product targets.",
+    name: "Avinash Satwalekar",
+    role: "President, Franklin Templeton India",
+    avatar: avinashSatwalekar.url,
   },
   {
-    quote: "Placeholder testimonial 4 — industry quote will appear here.",
-    name: "Industry Voice 4",
-    role: "Publication / Organisation",
+    quote: "FinEdge has used technology to make investing accessible & simple for their investors at the same time personalising portfolios in scale via human touch and well defined processes.",
+    name: "Kalpen Parekh",
+    role: "MD & CEO, DSP Mutual Fund",
+    avatar: kalpenParekh.url,
   },
   {
-    quote: "Placeholder testimonial 5 — industry quote will appear here.",
-    name: "Industry Voice 5",
-    role: "Publication / Organisation",
+    quote: "FinEdge's 'Dreams into Action' investing platform and outstanding client centric approach is helping them to deliver superior investment experience to clients and helping them achieve their financial goals.",
+    name: "Saurabh Nanavati",
+    role: "CEO, Invesco Asset Management",
+    avatar: saurabhNanavati.url,
   },
 ];
 
