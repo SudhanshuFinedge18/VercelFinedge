@@ -852,7 +852,7 @@ function JourneySection() {
 
           {/* Scrollable cards row */}
           <div className="relative mt-12 sm:mt-16">
-            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-4 lg:gap-5">
+            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3 lg:gap-5">
               {JOURNEY_STEPS.map((step, i) => (
                 <div key={step.number} className="snap-start">
                   <JourneyStepCard step={step} index={i} />
