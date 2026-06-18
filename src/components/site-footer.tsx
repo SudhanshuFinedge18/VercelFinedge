@@ -134,7 +134,7 @@ function LinkList({ items }: { items: LinkItem[] }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ compact }: { compact?: boolean }) {
   return (
     <footer className="relative overflow-hidden bg-background">
       {/* subtle FinEdge gradient accents */}
