@@ -13,15 +13,7 @@ import audienceIcon38 from "@/assets/audience-icon-38.png.asset.json";
 import audienceIcon39 from "@/assets/audience-icon-39.png.asset.json";
 import audienceIcon40 from "@/assets/audience-icon-40.png.asset.json";
 import audienceIcon41 from "@/assets/audience-icon-41.png.asset.json";
-import goalRetirement from "@/assets/goal-retirement.png.asset.json";
 import goalBasedInvesting from "@/assets/goal-based-investing.png.asset.json";
-
-
-import goalEducation from "@/assets/goal-education.png.asset.json";
-import goalWealth from "@/assets/goal-wealth.png.asset.json";
-import goalEmergency from "@/assets/goal-emergency.png.asset.json";
-import goalHome from "@/assets/goal-home.png.asset.json";
-import goalLoan from "@/assets/goal-loan.png.asset.json";
 
 import serviceImg1 from "@/assets/service-card-1-goal.jpg";
 import serviceImg2 from "@/assets/service-card-2-plan.jpg";
@@ -570,58 +562,51 @@ function WhoShouldInvestSection() {
 type Goal = {
   title: string;
   description: string;
-  iconSrc: string;
   tint: keyof typeof TINT;
 };
 
 const GOALS: Goal[] = [
   {
-    title: "Retirement Planning",
+    title: "Personalization",
     description:
-      "Build a corpus that funds the life you want — long after the paycheques stop.",
-    iconSrc: goalRetirement.url,
+      "Your investments are shaped around you, not around products.",
     tint: "mint",
   },
   {
-    title: "Child's Education Planning",
+    title: "Understanding Your Finances",
     description:
-      "Plan ahead for school, college and beyond — without compromising other goals.",
-    iconSrc: goalEducation.url,
+      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
     tint: "lavender",
   },
   {
-    title: "Wealth Creation",
+    title: "Building the Right Mindset",
     description:
-      "Compound steadily over decades through a disciplined, process-led approach.",
-    iconSrc: goalWealth.url,
+      "The right expectations and risk understanding help you stay disciplined through market cycles.",
     tint: "sky",
   },
   {
-    title: "Emergency Fund Planning",
+    title: "Defining Your Goals",
     description:
-      "Create a safety net that protects your long-term plan from short-term shocks.",
-    iconSrc: goalEmergency.url,
+      "A defined purpose helps you stay steady when markets fluctuate.",
     tint: "peach",
   },
   {
-    title: "Home Buying Goal",
+    title: "Aligning the Right Products",
     description:
-      "Plan the down payment and timing so a home doesn't derail other priorities.",
-    iconSrc: goalHome.url,
+      "Every investment serves a clear purpose in your plan.",
     tint: "mint",
   },
   {
-    title: "Debt Reduction & Loan Repayment",
+    title: "Time Bound Reviews",
     description:
-      "Pay down debt with a structured plan that balances liquidity and growth.",
-    iconSrc: goalLoan.url,
+      "As life evolves, your plan evolves with it.",
     tint: "lavender",
   },
 ];
 
 function GoalCard({ goal, index }: { goal: Goal; index: number }) {
   const tint = TINT[goal.tint];
-  const iconSrc = goal.iconSrc;
+  const num = String(index + 1).padStart(2, "0");
 
   return (
     <article
@@ -644,14 +629,14 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
 
       <div className="relative flex flex-col items-start gap-5">
         <div
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 transition-transform duration-500 group-hover:scale-110"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 text-sm font-bold tabular-nums transition-transform duration-500 group-hover:scale-110"
           style={{
             background: tint.iconBg,
             boxShadow: `inset 0 0 0 1px ${tint.iconRing}`,
             color: tint.iconFg,
           }}
         >
-          <img src={iconSrc} alt="" className="h-7 w-7 object-contain" aria-hidden />
+          {num}
         </div>
         <div>
           <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
@@ -689,8 +674,11 @@ function GoalsSection() {
           }
         >
           <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] xl:text-[2rem]">
-            Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
+            How The <em className="not-italic text-secondary">Journey Works</em>
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            A structured process designed to keep investing aligned with your goals.
+          </p>
         </div>
 
         <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
