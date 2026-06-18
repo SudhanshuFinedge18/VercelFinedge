@@ -69,7 +69,7 @@ function SignupPage() {
             {/* Left */}
             <div className="flex h-full flex-col justify-between gap-8">
               <div>
-                <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.15]">
                   Invest with the
                   <br />
                   Bionic Advantage
@@ -117,10 +117,14 @@ function SignupPage() {
 
 function TestimonialCarousel({ items }: { items: Testimonial[] }) {
   const [active, setActive] = useState(0);
+  const [prev, setPrev] = useState(0);
 
   useEffect(() => {
     const id = setInterval(() => {
-      setActive((i) => (i + 1) % items.length);
+      setActive((i) => {
+        setPrev(i);
+        return (i + 1) % items.length;
+      });
     }, 5000);
     return () => clearInterval(id);
   }, [items.length]);
@@ -128,18 +132,29 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
   return (
     <div className="relative">
       <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-6 backdrop-blur-xl sm:p-8">
-        <Quote className="h-7 w-7 text-foreground/30" aria-hidden />
-        <div className="relative mt-3 h-[180px] sm:h-[170px]">
+        {/* Quote mark pulled to the card's left edge so it aligns with the heading's leading character */}
+        <Quote className="-ml-1 h-7 w-7 text-foreground/30" aria-hidden />
+        <div className="relative mt-3 h-[180px] overflow-hidden sm:h-[170px]">
           {items.map((t, i) => {
             const isActive = i === active;
+            const wasPrev = i === prev && !isActive;
+            let translate = "100%"; // incoming from right by default
+            let opacity = 0;
+            if (isActive) {
+              translate = "0%";
+              opacity = 1;
+            } else if (wasPrev) {
+              translate = "-100%"; // outgoing to the left
+              opacity = 0;
+            }
             return (
               <div
                 key={i}
                 aria-hidden={!isActive}
-                className="absolute inset-0 transition-all duration-700 ease-out"
+                className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
-                  opacity: isActive ? 1 : 0,
-                  transform: isActive ? "translateY(0)" : "translateY(8px)",
+                  transform: `translateX(${translate})`,
+                  opacity,
                   pointerEvents: isActive ? "auto" : "none",
                 }}
               >
@@ -162,6 +177,7 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
           })}
         </div>
       </div>
+
 
       {/* progress bars */}
       <div className="mt-4 flex items-center gap-2">
