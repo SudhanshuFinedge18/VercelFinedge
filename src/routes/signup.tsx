@@ -74,10 +74,10 @@ function SignupPage() {
       </div>
 
       <div className="flex flex-1 items-center px-4 sm:px-5 lg:px-6">
-        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
-          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-5 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-6 lg:p-8">
+          <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
             {/* Left */}
-            <div className="flex h-full flex-col justify-between gap-8">
+            <div className="flex h-full flex-col justify-between gap-4">
               <div className="relative">
                 <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
                   Invest with the
@@ -87,7 +87,7 @@ function SignupPage() {
                 {/* Decorative gradient orb to the right of heading */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -top-6 right-0 h-48 w-[55%] opacity-90 blur-2xl sm:h-56"
+                  className="pointer-events-none absolute -top-4 right-0 h-32 w-[55%] opacity-90 blur-2xl sm:h-40"
                   style={{
                     background:
                       "radial-gradient(60% 70% at 70% 40%, #c8b6ff 0%, transparent 70%), radial-gradient(55% 65% at 30% 60%, #9fd6c1 0%, transparent 70%), radial-gradient(70% 80% at 80% 80%, #9ec1ff 0%, transparent 75%)",
@@ -97,8 +97,8 @@ function SignupPage() {
 
               <TestimonialCarousel items={TESTIMONIALS} />
 
-              <div className="space-y-2">
-                <p className="pt-2 text-sm text-muted-foreground">
+              <div>
+                <p className="text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link to="/login" className="font-semibold text-foreground hover:underline">
                     Log in
@@ -108,7 +108,8 @@ function SignupPage() {
             </div>
 
             {/* Right form card */}
-            <div className="rounded-2xl border border-white/50 bg-white/25 p-6 shadow-sm backdrop-blur-xl sm:p-8">
+            <div className="rounded-2xl border border-white/50 bg-white/25 p-5 shadow-sm backdrop-blur-xl sm:p-6">
+
               <SignupForm />
             </div>
           </div>
@@ -135,10 +136,11 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
 
   return (
     <div className="relative">
-      <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-6 backdrop-blur-xl sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-5 backdrop-blur-xl sm:p-6">
         {/* Quote mark pulled to the card's left edge so it aligns with the heading's leading character */}
         <Quote className="-ml-1 h-7 w-7 text-foreground/30" aria-hidden />
-        <div className="relative mt-3 h-[260px] overflow-hidden sm:h-[220px]">
+        <div className="relative mt-1 h-[180px] overflow-hidden sm:h-[160px]">
+
           {items.map((t, i) => {
             const isActive = i === active;
             const wasPrev = i === prev && !isActive;
@@ -184,7 +186,7 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
 
 
       {/* progress bars */}
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-2 flex items-center gap-2">
         {items.map((_, i) => (
           <button
             key={i}
