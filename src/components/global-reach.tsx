@@ -304,16 +304,16 @@ export function GlobalReachSection() {
     <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2">
         <div>
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">
-            Trusted By Investors{" "}
-            <span className="text-[#0E7C53]">Across India And Around The World</span>
+          <h2 className="text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+            <span className="text-[#0E7C53]">Trusted By Investors</span>{" "}
+            <span className="text-foreground">Across India And Around The World</span>
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">
             Investors from every corner of the country, and beyond, trust us to walk alongside them, year after year.
           </p>
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
             <div>
-              <div className="text-4xl font-extrabold tracking-tight text-[#0E7C53] sm:text-5xl lg:text-[3.25rem]">
+              <div className="text-[2.025rem] font-semibold tracking-tight text-[#0E7C53] sm:text-[2.7rem] lg:text-[2.925rem]">
                 21,000+
               </div>
               <div className="mt-2 text-sm font-semibold uppercase tracking-widest text-foreground/55">
@@ -321,7 +321,7 @@ export function GlobalReachSection() {
               </div>
             </div>
             <div>
-              <div className="text-4xl font-extrabold tracking-tight text-[#0E7C53] sm:text-5xl lg:text-[3.25rem]">
+              <div className="text-[2.025rem] font-semibold tracking-tight text-[#0E7C53] sm:text-[2.7rem] lg:text-[2.925rem]">
                 1,800+
               </div>
               <div className="mt-2 text-sm font-semibold uppercase tracking-widest text-foreground/55">
@@ -329,7 +329,7 @@ export function GlobalReachSection() {
               </div>
             </div>
             <div>
-              <div className="text-4xl font-extrabold tracking-tight text-[#0E7C53] sm:text-5xl lg:text-[3.25rem]">
+              <div className="text-[2.025rem] font-semibold tracking-tight text-[#0E7C53] sm:text-[2.7rem] lg:text-[2.925rem]">
                 90+
               </div>
               <div className="mt-2 text-sm font-semibold uppercase tracking-widest text-foreground/55">
@@ -338,7 +338,7 @@ export function GlobalReachSection() {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-center">
+        <div className="flex items-start justify-center">
           <img
             src={globalReachMap.url}
             alt="Map showing FinEdge investors across India and around the world: 22,000+ investors, 1,800+ cities, 90+ countries"
