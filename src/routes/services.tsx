@@ -657,9 +657,6 @@ function GoalCard({ goal, index }: { goal: Goal; index: number }) {
           <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
             {goal.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {goal.description}
-          </p>
         </div>
       </div>
     </article>
