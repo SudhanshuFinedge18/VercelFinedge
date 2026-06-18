@@ -138,7 +138,7 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
       <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-6 backdrop-blur-xl sm:p-8">
         {/* Quote mark pulled to the card's left edge so it aligns with the heading's leading character */}
         <Quote className="-ml-1 h-7 w-7 text-foreground/30" aria-hidden />
-        <div className="relative mt-3 h-[180px] overflow-hidden sm:h-[170px]">
+        <div className="relative mt-3 h-[260px] overflow-hidden sm:h-[220px]">
           {items.map((t, i) => {
             const isActive = i === active;
             const wasPrev = i === prev && !isActive;
