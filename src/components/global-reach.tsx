@@ -416,25 +416,6 @@ function ReachMap() {
         <FloatingTag x={62} y={40} icon="pin" value="1,800+" label="Cities" />
         <FloatingTag x={22} y={82} icon="globe" value="90+" label="Countries" />
 
-        {/* Soft circular trust badge */}
-        <div
-          className="absolute right-[2%] top-1/2 flex h-[120px] w-[120px] -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white px-3 text-center shadow-[0_18px_40px_-18px_rgba(20,60,40,0.35)] ring-1 ring-black/[0.05] sm:h-[140px] sm:w-[140px]"
-        >
-          <span
-            className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full"
-            style={{ background: "color-mix(in oklab, var(--aura-mint) 55%, white)" }}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pop-mint)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-              <path d="M9 12l2 2 4-4" />
-            </svg>
-          </span>
-          <span className="text-[11px] font-semibold leading-tight text-foreground sm:text-xs">
-            Built on Trust.
-            <br />
-            Driven by Purpose.
-          </span>
-        </div>
       </div>
 
       <style>{`
@@ -541,30 +522,6 @@ export function GlobalReachSection() {
           </div>
         </div>
 
-        {/* Bottom trust strip */}
-        <div
-          className="mt-12 rounded-2xl border border-black/[0.05] bg-white/90 px-4 py-5 backdrop-blur-sm sm:px-6 sm:py-6"
-          style={{ boxShadow: "0 10px 30px -18px rgba(10,30,25,0.15)" }}
-        >
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
-            {TRUST_POINTS.map((t) => (
-              <li key={t.label} className="flex items-start gap-3">
-                <span
-                  className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                  style={{ background: "color-mix(in oklab, var(--aura-mint) 45%, white)" }}
-                >
-                  <TrustIcon name={t.icon} />
-                </span>
-                <span className="leading-tight">
-                  <span className="block text-sm font-semibold text-foreground">{t.label}</span>
-                  <span className="block text-[11.5px] leading-snug text-muted-foreground">
-                    {t.sub}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <style>{`
