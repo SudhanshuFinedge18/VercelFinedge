@@ -569,104 +569,38 @@ function WhoShouldInvestSection() {
 
 type Goal = {
   title: string;
-  description: string;
   iconSrc: string;
-  tint: keyof typeof TINT;
+  href: string;
 };
 
+// Order matches the arc, left → right
 const GOALS: Goal[] = [
-  {
-    title: "Retirement Planning",
-    description:
-      "Build a corpus that funds the life you want — long after the paycheques stop.",
-    iconSrc: goalRetirement.url,
-    tint: "mint",
-  },
-  {
-    title: "Child's Education Planning",
-    description:
-      "Plan ahead for school, college and beyond — without compromising other goals.",
-    iconSrc: goalEducation.url,
-    tint: "lavender",
-  },
-  {
-    title: "Wealth Creation",
-    description:
-      "Compound steadily over decades through a disciplined, process-led approach.",
-    iconSrc: goalWealth.url,
-    tint: "sky",
-  },
-  {
-    title: "Emergency Fund Planning",
-    description:
-      "Create a safety net that protects your long-term plan from short-term shocks.",
-    iconSrc: goalEmergency.url,
-    tint: "peach",
-  },
-  {
-    title: "Home Buying Goal",
-    description:
-      "Plan the down payment and timing so a home doesn't derail other priorities.",
-    iconSrc: goalHome.url,
-    tint: "mint",
-  },
-  {
-    title: "Debt Reduction & Loan Repayment",
-    description:
-      "Pay down debt with a structured plan that balances liquidity and growth.",
-    iconSrc: goalLoan.url,
-    tint: "lavender",
-  },
+  { title: "Retirement Planning", iconSrc: goalRetirement.url, href: "#retirement" },
+  { title: "Child's Education Planning", iconSrc: goalEducation.url, href: "#education" },
+  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, href: "#emergency" },
+  { title: "Wealth Creation", iconSrc: goalWealth.url, href: "#wealth" },
+  { title: "Home Buying Goal", iconSrc: goalHome.url, href: "#home" },
+  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, href: "#debt" },
 ];
-
-function GoalCard({ goal, index }: { goal: Goal; index: number }) {
-  const tint = TINT[goal.tint];
-  const iconSrc = goal.iconSrc;
-
-  return (
-    <article
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(255,255,255,0.6),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_1px_0_rgba(255,255,255,0.8),0_24px_50px_-20px_rgba(20,30,60,0.28)] sm:p-7"
-      style={{
-        animation: `service-card-in 700ms ${index * 70}ms cubic-bezier(0.22,1,0.36,1) both`,
-      }}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.wash }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-70"
-        style={{ background: tint.glow }}
-        aria-hidden
-      />
-      <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent" aria-hidden />
-
-      <div className="relative flex flex-col items-start gap-5">
-        <div
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 transition-transform duration-500 group-hover:scale-110"
-          style={{
-            background: tint.iconBg,
-            boxShadow: `inset 0 0 0 1px ${tint.iconRing}`,
-            color: tint.iconFg,
-          }}
-        >
-          <img src={iconSrc} alt="" className="h-7 w-7 object-contain" aria-hidden />
-        </div>
-        <div>
-          <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-            {goal.title}
-          </h3>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 function GoalsSection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActiveIdx((i) => (i + 1) % GOALS.length);
+    }, 1600);
+    return () => clearInterval(id);
+  }, []);
+
+  // 6 wedges spanning 180° from left (180°) to right (0°)
+  // Centers at 165, 135, 105, 75, 45, 15 degrees
+  const wedgeAngles = [165, 135, 105, 75, 45, 15];
+
   return (
-    <section className="relative overflow-hidden px-4 pt-8 pb-8 sm:px-6 sm:pt-10 sm:pb-10 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -685,15 +619,156 @@ function GoalsSection() {
               : { opacity: 0 }
           }
         >
-          <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] xl:text-[2rem]">
+          <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
             Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
           </h2>
         </div>
 
-        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {GOALS.map((g, i) => (
-            <GoalCard key={g.title} goal={g} index={i} />
-          ))}
+        {/* Desktop / tablet — semicircle arc */}
+        <div className="relative mx-auto mt-10 hidden h-[440px] w-full max-w-[960px] md:block lg:h-[480px]">
+          {/* Subtle dotted globe backdrop */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
+            style={{
+              width: "120%",
+              height: "70%",
+              background:
+                "radial-gradient(ellipse at 50% 100%, rgba(127,209,185,0.18) 0%, rgba(127,209,185,0.06) 35%, transparent 60%)",
+              maskImage:
+                "radial-gradient(circle at 50% 100%, black 0%, black 50%, transparent 70%)",
+            }}
+          />
+          {/* Arc connector line */}
+          <svg
+            aria-hidden
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 800 480"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <path
+              d="M 120 420 A 280 280 0 0 1 680 420"
+              fill="none"
+              stroke="rgba(127,209,185,0.35)"
+              strokeWidth="1.5"
+              strokeDasharray="2 6"
+            />
+            {wedgeAngles.map((deg, i) => {
+              const rad = (deg * Math.PI) / 180;
+              const cx = 400 + 280 * Math.cos(rad);
+              const cy = 420 - 280 * Math.sin(rad);
+              const active = activeIdx === i;
+              return (
+                <circle
+                  key={i}
+                  cx={cx}
+                  cy={cy}
+                  r={active ? 6 : 4}
+                  fill={active ? "rgb(127,209,185)" : "rgba(127,209,185,0.6)"}
+                  style={{ transition: "all 600ms cubic-bezier(0.22,1,0.36,1)" }}
+                />
+              );
+            })}
+          </svg>
+
+          {/* Centre dome */}
+          <div
+            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/80 px-10 pt-10 pb-6 text-center shadow-[0_-12px_40px_-20px_rgba(20,30,60,0.18)] backdrop-blur"
+            style={{ width: 360, height: 200 }}
+          >
+            <div className="mt-6 text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
+              FINANCIAL <span className="text-secondary">GOALS</span>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">Plan today. Achieve tomorrow.</p>
+            <div className="mx-auto mt-3 h-[2px] w-12 bg-secondary/70" />
+          </div>
+
+          {/* Goal wedges */}
+          {GOALS.map((g, i) => {
+            const deg = wedgeAngles[i];
+            const rad = (deg * Math.PI) / 180;
+            const radius = 360; // distance from arc centre
+            const cx = 400 + radius * Math.cos(rad);
+            const cy = 420 - radius * Math.sin(rad);
+            const active = activeIdx === i;
+            const isHover = hovered === i;
+            const lifted = active || isHover;
+            return (
+              <a
+                key={g.title}
+                href={g.href}
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
+                className="group absolute flex flex-col items-center justify-end gap-3 rounded-2xl border border-border bg-white/80 px-4 pt-5 pb-4 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                style={{
+                  width: 150,
+                  height: 170,
+                  left: cx,
+                  top: cy,
+                  transform: `translate(-50%, -100%) translateY(${lifted ? -6 : 0}px) scale(${lifted ? 1.04 : 1})`,
+                  borderColor: lifted ? "rgba(127,209,185,0.65)" : undefined,
+                  boxShadow: lifted
+                    ? "0 18px 40px -18px rgba(127,209,185,0.55), 0 0 0 1px rgba(127,209,185,0.35)"
+                    : "0 6px 18px -12px rgba(20,30,60,0.15)",
+                  background: lifted
+                    ? "linear-gradient(180deg, rgba(255,255,255,0.95), rgba(232,247,242,0.9))"
+                    : undefined,
+                }}
+              >
+                <div
+                  className="grid h-12 w-12 place-items-center rounded-full ring-1 transition-all duration-500"
+                  style={{
+                    background: lifted ? "rgba(127,209,185,0.18)" : "rgba(127,209,185,0.10)",
+                    boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
+                  }}
+                >
+                  <img src={g.iconSrc} alt="" className="h-7 w-7 object-contain" aria-hidden />
+                </div>
+                <span className="text-[13px] font-semibold leading-tight tracking-tight text-foreground lg:text-sm">
+                  {g.title}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Mobile — responsive grid fallback keeping the same interaction */}
+        <div className="mt-8 grid grid-cols-2 gap-4 md:hidden">
+          {GOALS.map((g, i) => {
+            const active = activeIdx === i;
+            return (
+              <a
+                key={g.title}
+                href={g.href}
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
+                className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-white/80 p-4 text-center transition-all duration-500"
+                style={{
+                  transform: active ? "translateY(-3px) scale(1.02)" : undefined,
+                  borderColor: active ? "rgba(127,209,185,0.65)" : undefined,
+                  boxShadow: active
+                    ? "0 14px 30px -16px rgba(127,209,185,0.55)"
+                    : "0 4px 14px -10px rgba(20,30,60,0.15)",
+                  background: active
+                    ? "linear-gradient(180deg, rgba(255,255,255,0.95), rgba(232,247,242,0.9))"
+                    : undefined,
+                }}
+              >
+                <div
+                  className="grid h-11 w-11 place-items-center rounded-full"
+                  style={{
+                    background: active ? "rgba(127,209,185,0.18)" : "rgba(127,209,185,0.10)",
+                    boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
+                  }}
+                >
+                  <img src={g.iconSrc} alt="" className="h-6 w-6 object-contain" aria-hidden />
+                </div>
+                <span className="text-[13px] font-semibold leading-tight text-foreground">
+                  {g.title}
+                </span>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>
