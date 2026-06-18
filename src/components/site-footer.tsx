@@ -155,9 +155,10 @@ export function SiteFooter() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-12">
         {/* Brand + Socials */}
-        <div className="mb-12 flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
+
           <a
             href="https://www.finedge.in"
             target="_blank"
@@ -195,7 +196,7 @@ export function SiteFooter() {
         </div>
 
         {/* Columns */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <ColumnHeading>Legal</ColumnHeading>
             <LinkList items={LEGAL} />
@@ -247,7 +248,7 @@ export function SiteFooter() {
         </div>
 
         {/* Explore — aligned to columns above */}
-        <div className="mt-12">
+        <div className="mt-6">
           <ColumnHeading>Explore</ColumnHeading>
           <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -264,7 +265,7 @@ export function SiteFooter() {
         </div>
 
         {/* Compliance */}
-        <div className="mt-14 space-y-3 border-t border-border pt-8 text-center text-xs leading-relaxed text-muted-foreground">
+        <div className="mt-8 space-y-3 border-t border-border pt-5 text-center text-xs leading-relaxed text-muted-foreground">
           <p>
             Mutual Fund investments are subject to market risks, read all scheme-related documents carefully. Past performance is not an indicator of future returns. FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN - 83676 (valid upto 21-10-29 &amp; SIF validity upto 25-08-28) and has held AMFI registration since October 2011. FinEdge &amp; Dreams into Action (DiA) are registered trademarks under Financial Edge Fintech Private Ltd.
           </p>
