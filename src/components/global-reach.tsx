@@ -314,28 +314,28 @@ export function GlobalReachSection() {
           </p>
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
-              <div className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                21,000+
-              </div>
-              <div className="mt-2 text-sm font-semibold uppercase tracking-widest text-foreground/55">
-                Clients
-              </div>
+              <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
+                <span className="block">22,000+</span>
+                <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
+                  Investors
+                </span>
+              </h3>
             </div>
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
-              <div className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                1,800+
-              </div>
-              <div className="mt-2 text-sm font-semibold uppercase tracking-widest text-foreground/55">
-                Cities
-              </div>
+              <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
+                <span className="block">1,800+</span>
+                <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
+                  Cities
+                </span>
+              </h3>
             </div>
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
-              <div className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                90+
-              </div>
-              <div className="mt-2 text-sm font-semibold uppercase tracking-widest text-foreground/55">
-                Countries
-              </div>
+              <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
+                <span className="block">90+</span>
+                <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
+                  Countries
+                </span>
+              </h3>
             </div>
           </div>
         </div>
