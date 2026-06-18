@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import financialGoalsDotmap from "@/assets/financial-goals-dotmap.png";
+import dottedGlobeBgAsset from "@/assets/dotted-globe-bg.png.asset.json";
+const dottedGlobeBg = dottedGlobeBgAsset.url;
 import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
 import serviceIcon33 from "@/assets/service-icon-33.png.asset.json";
 import serviceIcon34 from "@/assets/service-icon-34.png.asset.json";
@@ -613,6 +615,13 @@ function GoalsSection() {
 
   return (
     <section className="relative overflow-hidden px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8">
+      {/* Dotted globe background — full fold 2 */}
+      <img
+        src={dottedGlobeBg}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+      />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
