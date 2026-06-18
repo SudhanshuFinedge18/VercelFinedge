@@ -761,13 +761,13 @@ function GoalsSection() {
                       aria-label={g.title}
                       className="absolute focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md"
                       style={{
-                        left: `${((icon.x - 60) / VW) * 100}%`,
-                        top: `${((icon.y - 40) / VH) * 100}%`,
-                        width: `${(220 / VW) * 100}%`,
-                        height: `${(220 / VH) * 100}%`,
+                        left: `${(icon.x / VW) * 100}%`,
+                        top: `${(icon.y / VH) * 100}%`,
+                        width: `${(200 / VW) * 100}%`,
+                        height: `${(180 / VH) * 100}%`,
                         transform: "translate(-50%, 0)",
-                        marginLeft: `${(60 / VW) * 100}%`,
                       }}
+
                     >
                       <div
                         className="absolute left-1/2 -translate-x-1/2 grid place-items-center rounded-full transition-all duration-500"
