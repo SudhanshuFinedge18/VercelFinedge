@@ -186,9 +186,9 @@ function TestimonialCarousel({ items }: { items: Testimonial[] }) {
                       <img src={t.avatar} alt={t.name} className="h-full w-full object-cover" />
                     ) : null}
                   </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-foreground">{t.name}</p>
-                    <p className="truncate text-xs text-muted-foreground">{t.role}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold leading-snug text-foreground">{t.name}</p>
+                    <p className="text-xs leading-snug text-muted-foreground">{t.role}</p>
                   </div>
                 </div>
               </div>
