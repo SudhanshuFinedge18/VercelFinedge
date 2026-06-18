@@ -44,68 +44,86 @@ function GlobeIcon({ className = "" }: { className?: string }) {
 
 /* ---------- Dotted map ---------- */
 
-const COLS = 72;
-const ROWS = 32;
-const DOT = 3.2; // px diameter
-const GAP = 8.5; // px between dot centers
+const COLS = 60;
+const ROWS = 26;
+const DOT = 4.5; // px diameter — larger for crisp visibility
+const GAP = 10;  // px between dot centers
 
 function inLand(c: number, r: number): boolean {
   // North America
-  if (c >= 4 && c <= 20 && r >= 5 && r <= 13) {
-    if (r <= 8 && c >= 5 && c <= 19) return true;
-    if (r <= 11 && c >= 6 && c <= 18) return true;
-    if (r <= 13 && c >= 8 && c <= 14) return true;
+  if (c >= 3 && c <= 17 && r >= 4 && r <= 11) {
+    if (r <= 6 && c >= 4 && c <= 16) return true;
+    if (r <= 9 && c >= 5 && c <= 15) return true;
+    if (r <= 11 && c >= 7 && c <= 12) return true;
   }
   // Central America
-  if (c >= 13 && c <= 17 && r >= 14 && r <= 17) return true;
+  if (c >= 11 && c <= 14 && r >= 12 && r <= 14) return true;
   // South America
-  if (c >= 17 && c <= 24 && r >= 16 && r <= 26) {
-    if (r <= 20 && c >= 17 && c <= 23) return true;
-    if (r <= 24 && c >= 18 && c <= 22) return true;
-    if (r <= 26 && c >= 19 && c <= 21) return true;
+  if (c >= 14 && c <= 20 && r >= 14 && r <= 22) {
+    if (r <= 17 && c >= 14 && c <= 19) return true;
+    if (r <= 20 && c >= 15 && c <= 18) return true;
+    if (r <= 22 && c >= 16 && c <= 17) return true;
   }
   // Europe
-  if (c >= 32 && c <= 41 && r >= 6 && r <= 12) {
-    if (r <= 8 && c >= 33 && c <= 40) return true;
-    if (r <= 12 && c >= 32 && c <= 38) return true;
+  if (c >= 27 && c <= 34 && r >= 5 && r <= 10) {
+    if (r <= 7 && c >= 28 && c <= 33) return true;
+    if (r <= 10 && c >= 27 && c <= 32) return true;
   }
   // Africa
-  if (c >= 33 && c <= 43 && r >= 12 && r <= 24) {
-    if (r <= 16 && c >= 33 && c <= 42) return true;
-    if (r <= 20 && c >= 34 && c <= 41) return true;
-    if (r <= 24 && c >= 35 && c <= 39) return true;
+  if (c >= 28 && c <= 36 && r >= 10 && r <= 20) {
+    if (r <= 13 && c >= 28 && c <= 35) return true;
+    if (r <= 17 && c >= 29 && c <= 34) return true;
+    if (r <= 20 && c >= 30 && c <= 33) return true;
   }
   // Middle East / West Asia bridge
-  if (c >= 40 && c <= 45 && r >= 10 && r <= 14) return true;
+  if (c >= 34 && c <= 38 && r >= 8 && r <= 12) return true;
   // Asia (large)
-  if (c >= 43 && c <= 62 && r >= 5 && r <= 16) {
-    if (r <= 10 && c >= 44 && c <= 61) return true;
-    if (r <= 13 && c >= 45 && c <= 59) return true;
-    if (r <= 16 && c >= 50 && c <= 57) return true;
+  if (c >= 36 && c <= 52 && r >= 4 && r <= 13) {
+    if (r <= 8 && c >= 37 && c <= 51) return true;
+    if (r <= 11 && c >= 38 && c <= 50) return true;
+    if (r <= 13 && c >= 42 && c <= 48) return true;
   }
   // Southeast Asia / Indonesia
-  if (c >= 55 && c <= 64 && r >= 15 && r <= 19) return true;
+  if (c >= 46 && c <= 53 && r >= 13 && r <= 16) return true;
   // Australia
-  if (c >= 60 && c <= 67 && r >= 20 && r <= 25) {
-    if (r <= 24 && c >= 60 && c <= 67) return true;
-    if (r === 25 && c >= 61 && c <= 65) return true;
+  if (c >= 50 && c <= 56 && r >= 17 && r <= 21) {
+    if (r <= 20 && c >= 50 && c <= 56) return true;
+    if (r === 21 && c >= 51 && c <= 54) return true;
   }
   return false;
 }
 
 // Dense India footprint — drawn solid mint
 function inIndia(c: number, r: number): boolean {
-  // India occupies roughly c 47-53, r 12-18 in our grid
-  if (c >= 47 && c <= 53 && r >= 12 && r <= 18) {
-    if (r === 12 && c >= 48 && c <= 52) return true;
-    if (r === 13 && c >= 47 && c <= 53) return true;
-    if (r === 14 && c >= 47 && c <= 52) return true;
-    if (r === 15 && c >= 48 && c <= 51) return true;
-    if (r === 16 && c >= 48 && c <= 51) return true;
-    if (r === 17 && c >= 49 && c <= 50) return true;
-    if (r === 18 && c >= 49 && c <= 50) return true;
+  // India occupies roughly c 39-44, r 10-15 in our grid
+  if (c >= 39 && c <= 44 && r >= 10 && r <= 15) {
+    if (r === 10 && c >= 40 && c <= 43) return true;
+    if (r === 11 && c >= 39 && c <= 44) return true;
+    if (r === 12 && c >= 39 && c <= 43) return true;
+    if (r === 13 && c >= 40 && c <= 42) return true;
+    if (r === 14 && c >= 40 && c <= 42) return true;
+    if (r === 15 && c >= 41 && c <= 41) return true;
   }
   return false;
+}
+
+// Location glow spots (India, US west coast, Europe, SE Asia)
+function glowSpot(c: number, r: number): { intensity: number; color: string } | null {
+  const spots = [
+    { cx: 41.5, cy: 12.5, r: 2.8, intensity: 0.35, color: "#16A06A" }, // India
+    { cx: 9, cy: 8, r: 2.2, intensity: 0.18, color: "#16A06A" },      // US west
+    { cx: 30, cy: 7, r: 2.0, intensity: 0.15, color: "#16A06A" },    // Europe
+    { cx: 49, cy: 14, r: 1.8, intensity: 0.15, color: "#16A06A" },   // SE Asia
+  ];
+  for (const s of spots) {
+    const dx = c - s.cx;
+    const dy = r - s.cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist <= s.r) {
+      return { intensity: s.intensity * (1 - dist / s.r), color: s.color };
+    }
+  }
+  return null;
 }
 
 function DottedWorldMap() {
@@ -120,6 +138,7 @@ function DottedWorldMap() {
       if (!india && !land) continue;
       const cx = c * GAP + GAP / 2;
       const cy = r * GAP + GAP / 2;
+      const g = glowSpot(c, r);
       dots.push(
         <circle
           key={`${c}-${r}`}
@@ -127,7 +146,7 @@ function DottedWorldMap() {
           cy={cy}
           r={DOT / 2}
           fill={india ? "#0E7C53" : "#16A06A"}
-          opacity={india ? 1 : 0.5}
+          opacity={india ? 1 : g ? Math.min(0.85, 0.5 + g.intensity) : 0.5}
         />
       );
     }
