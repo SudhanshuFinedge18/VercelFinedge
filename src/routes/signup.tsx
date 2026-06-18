@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -14,6 +15,42 @@ export const Route = createFileRoute("/signup")({
   }),
   component: SignupPage,
 });
+
+type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  avatar?: string;
+};
+
+// Placeholder industry testimonials — replace with final copy & images later.
+const TESTIMONIALS: Testimonial[] = [
+  {
+    quote: "Placeholder testimonial 1 — industry quote will appear here.",
+    name: "Industry Voice 1",
+    role: "Publication / Organisation",
+  },
+  {
+    quote: "Placeholder testimonial 2 — industry quote will appear here.",
+    name: "Industry Voice 2",
+    role: "Publication / Organisation",
+  },
+  {
+    quote: "Placeholder testimonial 3 — industry quote will appear here.",
+    name: "Industry Voice 3",
+    role: "Publication / Organisation",
+  },
+  {
+    quote: "Placeholder testimonial 4 — industry quote will appear here.",
+    name: "Industry Voice 4",
+    role: "Publication / Organisation",
+  },
+  {
+    quote: "Placeholder testimonial 5 — industry quote will appear here.",
+    name: "Industry Voice 5",
+    role: "Publication / Organisation",
+  },
+];
 
 function SignupPage() {
   return (
@@ -28,17 +65,21 @@ function SignupPage() {
 
       <div className="mx-auto flex flex-1 max-w-7xl items-center px-4 sm:px-6 lg:px-10">
         <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left */}
-            <div className="flex h-full flex-col justify-between gap-10">
+            <div className="flex h-full flex-col justify-between gap-8">
               <div>
                 <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  Invest with the Bionic Advantage
+                  Invest with the
+                  <br />
+                  Bionic Advantage
                 </h1>
               </div>
 
+              <TestimonialCarousel items={TESTIMONIALS} />
+
               <div className="space-y-2">
-                <p className="pt-4 text-sm text-muted-foreground">
+                <p className="pt-2 text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link to="/login" className="font-semibold text-foreground hover:underline">
                     Log in
@@ -73,6 +114,76 @@ function SignupPage() {
     </div>
   );
 }
+
+function TestimonialCarousel({ items }: { items: Testimonial[] }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActive((i) => (i + 1) % items.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [items.length]);
+
+  return (
+    <div className="relative">
+      <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-white/40 p-6 backdrop-blur-xl sm:p-8">
+        <Quote className="h-7 w-7 text-foreground/30" aria-hidden />
+        <div className="relative mt-3 h-[180px] sm:h-[170px]">
+          {items.map((t, i) => {
+            const isActive = i === active;
+            return (
+              <div
+                key={i}
+                aria-hidden={!isActive}
+                className="absolute inset-0 transition-all duration-700 ease-out"
+                style={{
+                  opacity: isActive ? 1 : 0,
+                  transform: isActive ? "translateY(0)" : "translateY(8px)",
+                  pointerEvents: isActive ? "auto" : "none",
+                }}
+              >
+                <p className="text-base font-medium leading-relaxed text-foreground sm:text-lg">
+                  {t.quote}
+                </p>
+                <div className="mt-5 flex items-center gap-3">
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-foreground/10 ring-1 ring-white/60">
+                    {t.avatar ? (
+                      <img src={t.avatar} alt={t.name} className="h-full w-full object-cover" />
+                    ) : null}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">{t.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{t.role}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* progress bars */}
+      <div className="mt-4 flex items-center gap-2">
+        {items.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Show testimonial ${i + 1}`}
+            onClick={() => setActive(i)}
+            className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10"
+          >
+            <span
+              className="block h-full rounded-full bg-foreground/70 transition-all duration-500"
+              style={{ width: i === active ? "100%" : i < active ? "100%" : "0%", opacity: i === active ? 1 : 0.4 }}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 
 function Field({
   label,
