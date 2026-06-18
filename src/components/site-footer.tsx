@@ -259,7 +259,31 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
             <div>
               <LinkList items={EXPLORE_COL_3} />
             </div>
-            <div aria-hidden="true" />
+            <div>
+              <ColumnHeading>FinEdge App</ColumnHeading>
+              <ul className="mt-5 space-y-3 text-sm">
+                <li>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=in.finedge&hl=en_IN"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground/85 transition-colors hover:text-primary"
+                  >
+                    Google Play Store
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://apps.apple.com/in/app/finedge-plan-invest-achieve/id6754790154"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground/85 transition-colors hover:text-primary"
+                  >
+                    Apple App Store
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
