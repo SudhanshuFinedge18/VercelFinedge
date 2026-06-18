@@ -226,7 +226,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-sm font-medium text-foreground/80">{label}</span>
+      <span className="block text-sm font-semibold text-foreground">{label}</span>
       <div className="relative mt-1.5">
         <input
           type={type}
