@@ -44,67 +44,66 @@ function GlobeIcon({ className = "" }: { className?: string }) {
 
 /* ---------- Dotted map ---------- */
 
-const COLS = 60;
-const ROWS = 26;
-const DOT = 4; // px diameter
-const GAP = 10; // px between dot centers
+const COLS = 72;
+const ROWS = 32;
+const DOT = 3.2; // px diameter
+const GAP = 8.5; // px between dot centers
 
-// Coarse rectangular continent footprints (col, row indexed)
-// Each shape returns true if the (c,r) lies within a landmass mask.
 function inLand(c: number, r: number): boolean {
   // North America
-  if (c >= 3 && c <= 17 && r >= 4 && r <= 11) {
-    if (r <= 6 && c >= 4 && c <= 16) return true;
-    if (r <= 9 && c >= 5 && c <= 15) return true;
-    if (r <= 11 && c >= 7 && c <= 12) return true;
+  if (c >= 4 && c <= 20 && r >= 5 && r <= 13) {
+    if (r <= 8 && c >= 5 && c <= 19) return true;
+    if (r <= 11 && c >= 6 && c <= 18) return true;
+    if (r <= 13 && c >= 8 && c <= 14) return true;
   }
   // Central America
-  if (c >= 11 && c <= 14 && r >= 12 && r <= 14) return true;
+  if (c >= 13 && c <= 17 && r >= 14 && r <= 17) return true;
   // South America
-  if (c >= 14 && c <= 20 && r >= 14 && r <= 22) {
-    if (r <= 17 && c >= 14 && c <= 19) return true;
-    if (r <= 20 && c >= 15 && c <= 18) return true;
-    if (r <= 22 && c >= 16 && c <= 17) return true;
+  if (c >= 17 && c <= 24 && r >= 16 && r <= 26) {
+    if (r <= 20 && c >= 17 && c <= 23) return true;
+    if (r <= 24 && c >= 18 && c <= 22) return true;
+    if (r <= 26 && c >= 19 && c <= 21) return true;
   }
   // Europe
-  if (c >= 27 && c <= 34 && r >= 5 && r <= 10) {
-    if (r <= 7 && c >= 28 && c <= 33) return true;
-    if (r <= 10 && c >= 27 && c <= 32) return true;
+  if (c >= 32 && c <= 41 && r >= 6 && r <= 12) {
+    if (r <= 8 && c >= 33 && c <= 40) return true;
+    if (r <= 12 && c >= 32 && c <= 38) return true;
   }
   // Africa
-  if (c >= 28 && c <= 36 && r >= 10 && r <= 20) {
-    if (r <= 13 && c >= 28 && c <= 35) return true;
-    if (r <= 17 && c >= 29 && c <= 34) return true;
-    if (r <= 20 && c >= 30 && c <= 33) return true;
+  if (c >= 33 && c <= 43 && r >= 12 && r <= 24) {
+    if (r <= 16 && c >= 33 && c <= 42) return true;
+    if (r <= 20 && c >= 34 && c <= 41) return true;
+    if (r <= 24 && c >= 35 && c <= 39) return true;
   }
   // Middle East / West Asia bridge
-  if (c >= 34 && c <= 38 && r >= 8 && r <= 12) return true;
+  if (c >= 40 && c <= 45 && r >= 10 && r <= 14) return true;
   // Asia (large)
-  if (c >= 36 && c <= 52 && r >= 4 && r <= 13) {
-    if (r <= 8 && c >= 37 && c <= 51) return true;
-    if (r <= 11 && c >= 38 && c <= 50) return true;
-    if (r <= 13 && c >= 42 && c <= 48) return true;
+  if (c >= 43 && c <= 62 && r >= 5 && r <= 16) {
+    if (r <= 10 && c >= 44 && c <= 61) return true;
+    if (r <= 13 && c >= 45 && c <= 59) return true;
+    if (r <= 16 && c >= 50 && c <= 57) return true;
   }
   // Southeast Asia / Indonesia
-  if (c >= 46 && c <= 53 && r >= 13 && r <= 16) return true;
+  if (c >= 55 && c <= 64 && r >= 15 && r <= 19) return true;
   // Australia
-  if (c >= 50 && c <= 56 && r >= 17 && r <= 21) {
-    if (r <= 20 && c >= 50 && c <= 56) return true;
-    if (r === 21 && c >= 51 && c <= 54) return true;
+  if (c >= 60 && c <= 67 && r >= 20 && r <= 25) {
+    if (r <= 24 && c >= 60 && c <= 67) return true;
+    if (r === 25 && c >= 61 && c <= 65) return true;
   }
   return false;
 }
 
 // Dense India footprint — drawn solid mint
 function inIndia(c: number, r: number): boolean {
-  // India occupies roughly c 39-44, r 10-15 in our grid
-  if (c >= 39 && c <= 44 && r >= 10 && r <= 15) {
-    if (r === 10 && c >= 40 && c <= 43) return true;
-    if (r === 11 && c >= 39 && c <= 44) return true;
-    if (r === 12 && c >= 39 && c <= 43) return true;
-    if (r === 13 && c >= 40 && c <= 42) return true;
-    if (r === 14 && c >= 40 && c <= 42) return true;
-    if (r === 15 && c >= 41 && c <= 41) return true;
+  // India occupies roughly c 47-53, r 12-18 in our grid
+  if (c >= 47 && c <= 53 && r >= 12 && r <= 18) {
+    if (r === 12 && c >= 48 && c <= 52) return true;
+    if (r === 13 && c >= 47 && c <= 53) return true;
+    if (r === 14 && c >= 47 && c <= 52) return true;
+    if (r === 15 && c >= 48 && c <= 51) return true;
+    if (r === 16 && c >= 48 && c <= 51) return true;
+    if (r === 17 && c >= 49 && c <= 50) return true;
+    if (r === 18 && c >= 49 && c <= 50) return true;
   }
   return false;
 }
@@ -128,7 +127,7 @@ function DottedWorldMap() {
           cy={cy}
           r={DOT / 2}
           fill={india ? "#0E7C53" : "#16A06A"}
-          opacity={india ? 1 : 0.55}
+          opacity={india ? 1 : 0.5}
         />
       );
     }
@@ -174,7 +173,7 @@ function FloatingTag({
 
 function ReachMap() {
   return (
-    <div className="relative mx-auto w-full max-w-[640px]">
+    <div className="relative mx-auto w-full max-w-[680px]">
       {/* Soft halo behind map */}
       <div
         aria-hidden
@@ -197,19 +196,19 @@ function ReachMap() {
         icon={<UsersIcon className="h-4 w-4" />}
         value="22,000+"
         label="Investors"
-        className="left-[6%] top-[18%]"
+        className="left-[4%] top-[16%]"
       />
       <FloatingTag
         icon={<PinIcon className="h-4 w-4" />}
         value="1,800+"
         label="Cities"
-        className="left-[52%] top-[30%]"
+        className="left-[54%] top-[28%]"
       />
       <FloatingTag
         icon={<GlobeIcon className="h-4 w-4" />}
         value="90+"
         label="Countries"
-        className="left-[6%] bottom-[10%]"
+        className="left-[4%] bottom-[12%]"
       />
     </div>
   );
@@ -222,11 +221,11 @@ type Metric = {
   value: string;
   description: string;
   icon: React.ReactNode;
-  ring: string;
+  accent: string;
   iconBg: string;
   iconFg: string;
   valueColor: string;
-  cardBg: string;
+  borderColor: string;
 };
 
 const METRICS: Metric[] = [
@@ -235,43 +234,43 @@ const METRICS: Metric[] = [
     value: "22,000+",
     description: "Investors guided across life stages and goals.",
     icon: <UsersIcon className="h-7 w-7" />,
-    ring: "ring-[#16A06A]/25",
+    accent: "#0E7C53",
     iconBg: "bg-[#ECFBF3]",
     iconFg: "text-[#0E7C53]",
     valueColor: "text-[#0E7C53]",
-    cardBg: "bg-gradient-to-br from-[#F2FBF6] to-white",
+    borderColor: "border-l-[#0E7C53]",
   },
   {
     eyebrow: "CITIES REACHED",
     value: "1,800+",
     description: "Indian cities where our clients invest with confidence.",
     icon: <BuildingIcon className="h-7 w-7" />,
-    ring: "ring-[#2563EB]/20",
+    accent: "#2563EB",
     iconBg: "bg-[#EEF3FF]",
     iconFg: "text-[#2563EB]",
     valueColor: "text-[#1E47B5]",
-    cardBg: "bg-gradient-to-br from-[#F3F6FE] to-white",
+    borderColor: "border-l-[#2563EB]",
   },
   {
     eyebrow: "COUNTRIES SERVED",
     value: "90+",
     description: "Global presence supporting NRIs around the world.",
     icon: <GlobeIcon className="h-7 w-7" />,
-    ring: "ring-[#B97A12]/25",
+    accent: "#B97A12",
     iconBg: "bg-[#FBF1E0]",
     iconFg: "text-[#B97A12]",
     valueColor: "text-[#9A6610]",
-    cardBg: "bg-gradient-to-br from-[#FDF6EA] to-white",
+    borderColor: "border-l-[#B97A12]",
   },
 ];
 
 function MetricCard({ m, i }: { m: Metric; i: number }) {
   return (
     <article
-      className={`flex items-center gap-5 rounded-2xl ${m.cardBg} p-5 shadow-[0_18px_40px_-24px_rgba(20,60,40,0.25)] ring-1 ${m.ring} sm:p-6`}
+      className={`flex items-center gap-5 rounded-2xl bg-white p-5 shadow-[0_8px_32px_-16px_rgba(20,60,40,0.18)] border border-black/[0.04] border-l-4 ${m.borderColor} sm:p-6`}
       style={{ animation: `gr-card-in 700ms ${i * 110}ms cubic-bezier(0.22,1,0.36,1) both` }}
     >
-      <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full ${m.iconBg} ${m.iconFg} shadow-inner`}>
+      <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full ${m.iconBg} ${m.iconFg} ring-1 ring-inset ring-black/[0.06]`}>
         {m.icon}
       </div>
       <div className="min-w-0 flex-1">
@@ -301,7 +300,7 @@ export function GlobalReachSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <div className="order-2 lg:order-1">
             <ReachMap />
           </div>
