@@ -178,37 +178,39 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         }ms both`,
       }}
     >
-      {/* Top image */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden">
-        <img
-          src={service.image}
-          alt=""
-          width={1024}
-          height={640}
-          loading="lazy"
-          aria-hidden
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
-        {/* Soft gradient overlay for legibility */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(255,255,255,0.35) 100%)",
-          }}
-        />
-      </div>
+      {/* Image + icon wrapper — icon bridges image and content */}
+      <div className="relative">
+        <div className="aspect-[16/10] w-full overflow-hidden">
+          <img
+            src={service.image}
+            alt=""
+            width={1024}
+            height={640}
+            loading="lazy"
+            aria-hidden
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+          {/* Soft gradient overlay for legibility */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(255,255,255,0.35) 100%)",
+            }}
+          />
+        </div>
 
-      {/* Overlapping circular icon badge — outside image container so it isn't clipped */}
-      <div
-        className="absolute bottom-[72px] right-5 z-20 grid h-14 w-14 place-items-center rounded-full ring-4 ring-white transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
-        style={{
-          background: tint.iconBg,
-          boxShadow: `0 10px 28px -8px rgba(20,30,60,0.25), 0 0 0 1px rgba(255,255,255,0.8), inset 0 1px 0 rgba(255,255,255,0.7)`,
-        }}
-      >
-        <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
+        {/* Overlapping circular icon badge — 50/50 over image and content */}
+        <div
+          className="absolute -bottom-7 right-5 z-20 grid h-14 w-14 place-items-center rounded-full ring-4 ring-white transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-3deg]"
+          style={{
+            background: tint.iconBg,
+            boxShadow: `0 10px 28px -8px rgba(20,30,60,0.25), 0 0 0 1px rgba(255,255,255,0.8), inset 0 1px 0 rgba(255,255,255,0.7)`,
+          }}
+        >
+          <img src={iconSrc} alt="" className="size-7 object-contain" aria-hidden />
+        </div>
       </div>
 
       {/* Content */}
