@@ -1,35 +1,39 @@
-## Update Alt Text Across Why FinEdge Page
+## Add WebPage + BreadcrumbList JSON-LD to Why FinEdge
 
-Add the provided alt text values to images and icons across the Why FinEdge page. No visual or layout changes.
+Add two JSON-LD scripts to the `head()` in `src/routes/why-finedge.tsx` via a `scripts` array. Reference the existing site-wide `FinancialService` entity (already defined in `src/routes/index.tsx` with `@id: "https://www.finedge.in/#organization"`) — do NOT redefine it.
 
-### Files & changes
+### Edit: `src/routes/why-finedge.tsx`
 
-1. **`src/routes/why-finedge.tsx`**
-   - **Trade-off icons** (5 icons in hero `ol`): add alt text to each `<img>` mapped by its question label:
-     - Hyper-customisation or scale? → `Personalized investment planning tailored to individual financial goals and life stages`
-     - Human expertise or technology & AI? → `Human expertise supported by technology and AI for better investing decisions`
-     - Collaboration or convenience? → `Collaborative investing experience connecting investors, goals, portfolios and guidance`
-     - Advice-free or conflict-free? → `Conflict-free investment approach focused on investor outcomes rather than product targets`
-     - Goal-led or product-led? → `Goal-based investing framework aligned with long-term financial goals and wealth creation`
-   - **Testimonial thumbnails** (Yasser Khan, Ritu Sirohi): update `alt` on the `<img>` inside `TestimonialCard` with the provided per-person descriptions.
+Add `scripts: [...]` to the `head()` return alongside existing `meta` and `links`:
 
-2. **`src/components/operating-system-visual.tsx`**
-   - **5 P pillar icons** (People, Personalisation, Purpose, Process, Platform): update `alt` on both:
-     - desktop diagram `PillarNode` icon `<img>`
-     - mobile `MobilePillar` icon `<img>`
-   - Alt values:
-     - People → `Dedicated investment managers providing human judgement, guidance and support throughout the investing journey`
-     - Personalisation → `Personalized investment planning aligned with individual goals, timelines, cash flows and priorities`
-     - Purpose → `Goal-based investing approach connecting investments to long-term financial goals and life priorities`
-     - Process → `Disciplined investment process supporting consistent decision-making and long-term wealth creation`
-     - Platform → `Technology platform enabling collaborative investment planning, portfolio visibility and continuity`
+**1. WebPage schema** (uses final title, canonical, meta description; linked to site org via `isPartOf`/`about`/`publisher`):
 
-3. **`src/components/business-model-matters.tsx`**
-   - **Question card icons** (4 icons): update `alt` on each `<img>` inside the question cards mapped by title:
-     - How are your interests protected? → `Conflict-free investment planning focused on investor interests, transparency and long-term outcomes`
-     - Are investment decisions driven by goals or products? → `Goal-based investing approach aligned with financial goals rather than product recommendations`
-     - Are your investments truly personalised or one-size-fits-all? → `Personalized investment portfolios tailored to individual goals, timelines and financial priorities`
-     - Is advice transactional or process-driven? → `Disciplined investment process supporting consistent decisions and long-term wealth creation`
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.finedge.in/why-finedge#webpage",
+  "url": "https://www.finedge.in/why-finedge",
+  "name": "Why Choose FinEdge for Investment Planning in India",
+  "description": "Explore how FinEdge supports investors with investment planning, portfolio review, SIP planning, and long-term wealth creation.",
+  "isPartOf": { "@id": "https://www.finedge.in/#website" },
+  "about": { "@id": "https://www.finedge.in/#organization" },
+  "publisher": { "@id": "https://www.finedge.in/#organization" },
+  "inLanguage": "en-IN"
+}
+```
 
-4. **`src/components/global-reach.tsx`**
-   - **World map image**: update existing `alt` to `Investor community across India and 90+ countries supported through digital investment planning`
+**2. BreadcrumbList schema** (Home → Why FinEdge):
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.finedge.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Why FinEdge", "item": "https://www.finedge.in/why-finedge" }
+  ]
+}
+```
+
+Both injected as `{ type: "application/ld+json", children: JSON.stringify(...) }` entries in the route's `head().scripts`. No changes to root or other files — the Organization/FinancialService entity already exists site-wide and is referenced via `@id`.

@@ -57,6 +57,36 @@ export const Route = createFileRoute("/why-finedge")({
       },
     ],
     links: [{ rel: "canonical", href: "https://www.finedge.in/why-finedge" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": "https://www.finedge.in/why-finedge#webpage",
+          url: "https://www.finedge.in/why-finedge",
+          name: "Why Choose FinEdge for Investment Planning in India",
+          description:
+            "Explore how FinEdge supports investors with investment planning, portfolio review, SIP planning, and long-term wealth creation.",
+          isPartOf: { "@id": "https://www.finedge.in/#website" },
+          about: { "@id": "https://www.finedge.in/#organization" },
+          publisher: { "@id": "https://www.finedge.in/#organization" },
+          inLanguage: "en-IN",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.finedge.in/" },
+            { "@type": "ListItem", position: 2, name: "Why FinEdge", item: "https://www.finedge.in/why-finedge" },
+          ],
+        }),
+      },
+    ],
+
   }),
   component: WhyFinEdgePage,
 });
