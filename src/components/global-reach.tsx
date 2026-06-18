@@ -307,9 +307,6 @@ export function GlobalReachSection() {
             Trusted By Investors{" "}
             <span className="text-[#0E7C53]">Across India And Around The World</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-foreground/65 sm:text-lg">
-            A growing investor community across cities, countries, and life stages.
-          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
