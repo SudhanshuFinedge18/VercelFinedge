@@ -69,7 +69,7 @@ function SignupPage() {
             {/* Left */}
             <div className="flex h-full flex-col justify-between gap-8">
               <div>
-                <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.15]">
                   Invest with the
                   <br />
                   Bionic Advantage
