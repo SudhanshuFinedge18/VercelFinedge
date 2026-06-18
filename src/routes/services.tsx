@@ -706,83 +706,125 @@ type JourneyStep = {
   number: string;
   title: string;
   description: string;
+  image: string;
 };
 
 const JOURNEY_STEPS: JourneyStep[] = [
   {
     number: "01",
     title: "Personalization",
-    description:
-      "Your investments are shaped around you, not around products.",
+    description: "Your investments are shaped around you, not around products.",
+    image: serviceImg1,
   },
   {
     number: "02",
     title: "Understanding Your Finances",
     description:
       "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
+    image: serviceImg2,
   },
   {
     number: "03",
     title: "Building the Right Mindset",
     description:
       "The right expectations and risk understanding help you stay disciplined through market cycles.",
+    image: serviceImg3,
   },
   {
     number: "04",
     title: "Defining Your Goals",
-    description:
-      "A defined purpose helps you stay steady when markets fluctuate.",
+    description: "A defined purpose helps you stay steady when markets fluctuate.",
+    image: serviceImg4,
   },
   {
     number: "05",
     title: "Aligning the Right Products",
-    description:
-      "Every investment serves a clear purpose in your plan.",
+    description: "Every investment serves a clear purpose in your plan.",
+    image: serviceImg5,
   },
   {
     number: "06",
     title: "Time Bound Reviews",
-    description:
-      "As life evolves, your plan evolves with it.",
+    description: "As life evolves, your plan evolves with it.",
+    image: serviceImg6,
   },
 ];
 
-function JourneyStepCard({ step, index }: { step: JourneyStep; index: number }) {
+function JourneyExpandingRow() {
+  const [activeIndex, setActiveIndex] = useState(0);
   return (
     <div
-      className="group relative flex min-w-[260px] flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_24px_50px_-22px_rgba(20,30,60,0.25)] sm:min-w-0 sm:p-7"
-      style={{
-        animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
-          index * 80
-        }ms both`,
-      }}
+      className="flex w-full flex-col gap-3 md:h-[460px] md:flex-row md:gap-4"
+      onMouseLeave={() => setActiveIndex(0)}
     >
-      {/* Top hairline accent */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-6 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-secondary/60 to-transparent transition-transform duration-500 group-hover:scale-x-100"
-      />
-      {/* Corner glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-12 -top-12 -z-10 h-40 w-40 rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_22%,transparent)] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-      />
+      {JOURNEY_STEPS.map((step, i) => {
+        const isActive = activeIndex === i;
+        return (
+          <div
+            key={step.number}
+            onMouseEnter={() => setActiveIndex(i)}
+            onFocus={() => setActiveIndex(i)}
+            tabIndex={0}
+            className={`group relative overflow-hidden rounded-2xl border border-border bg-white outline-none transition-[flex,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-secondary/40 ${
+              isActive
+                ? "md:flex-[4] shadow-[0_24px_60px_-28px_rgba(20,30,60,0.28)] border-border-strong"
+                : "md:flex-[1] shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-22px_rgba(20,30,60,0.18)]"
+            }`}
+            style={{
+              animation: `service-card-in 0.6s cubic-bezier(0.22,1,0.36,1) ${i * 70}ms both`,
+            }}
+          >
+            <div className="relative flex h-full min-h-[180px] flex-col p-5 sm:p-6 md:min-h-0">
+              {/* Number */}
+              <span
+                className={`text-2xl font-bold tracking-tight transition-colors duration-500 sm:text-3xl ${
+                  isActive ? "text-secondary" : "text-secondary/70"
+                }`}
+              >
+                {step.number}
+              </span>
 
-      <div className="flex items-center gap-4">
-        <span className="text-3xl font-bold tracking-tight text-secondary/80">
-          {step.number}
-        </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" aria-hidden />
-      </div>
+              {/* Image — only visible for active card */}
+              <div
+                aria-hidden={!isActive}
+                className={`pointer-events-none absolute inset-x-5 top-16 bottom-[140px] overflow-hidden rounded-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:inset-x-6 ${
+                  isActive
+                    ? "opacity-100 translate-y-0 scale-100"
+                    : "opacity-0 translate-y-3 scale-95"
+                }`}
+              >
+                <img
+                  src={step.image}
+                  alt=""
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent" />
+              </div>
 
-      <div className="flex flex-col gap-2">
-        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-          {step.title}
-        </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
-          {step.description}
-        </p>
-      </div>
+              {/* Title + description pinned to bottom */}
+              <div className="mt-auto flex flex-col gap-2">
+                <h3
+                  className={`text-base font-semibold tracking-tight text-foreground transition-all duration-500 sm:text-lg ${
+                    isActive ? "md:text-xl" : ""
+                  }`}
+                >
+                  {step.title}
+                </h3>
+                <p
+                  className={`text-sm leading-relaxed text-muted-foreground transition-all duration-500 ${
+                    isActive
+                      ? "md:max-h-40 md:opacity-100"
+                      : "md:max-h-0 md:opacity-0 md:overflow-hidden"
+                  }`}
+                >
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -791,7 +833,6 @@ function JourneySection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
     <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-      {/* Soft ambient background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -811,7 +852,6 @@ function JourneySection() {
               "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 100%)",
           }}
         >
-          {/* Subtle decorative auras inside container */}
           <div
             aria-hidden
             className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full opacity-60 blur-3xl"
@@ -829,16 +869,12 @@ function JourneySection() {
             }}
           />
 
-          {/* Heading */}
           <div
             ref={headingRef}
             className="relative mx-auto max-w-3xl text-center"
             style={
               headingVisible
-                ? {
-                    animation:
-                      "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both",
-                  }
+                ? { animation: "heading-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both" }
                 : { opacity: 0 }
             }
           >
@@ -850,18 +886,10 @@ function JourneySection() {
             </p>
           </div>
 
-          {/* Scrollable cards row */}
           <div className="relative mt-12 sm:mt-16">
-            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3 lg:gap-5">
-              {JOURNEY_STEPS.map((step, i) => (
-                <div key={step.number} className="snap-start">
-                  <JourneyStepCard step={step} index={i} />
-                </div>
-              ))}
-            </div>
+            <JourneyExpandingRow />
           </div>
 
-          {/* Supporting line */}
           <p className="relative mt-10 text-center text-sm font-medium text-muted-foreground sm:mt-12 sm:text-base">
             Supported by technology. Guided by experienced Investment Managers.
           </p>
