@@ -621,7 +621,7 @@ function GoalsSection() {
               : { opacity: 0 }
           }
         >
-          <h2 className="mt-5 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+          <h2 className="mt-3 whitespace-nowrap text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.15rem]">
             Financial Goals We Help You <em className="not-italic text-foreground/90">Plan And Invest For</em>
           </h2>
         </div>
