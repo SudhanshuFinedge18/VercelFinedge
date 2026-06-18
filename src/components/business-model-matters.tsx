@@ -8,24 +8,29 @@ const QUESTIONS = [
   {
     icon: icon1.url,
     title: "How are your interests protected?",
+    alt: "Conflict-free investment planning focused on investor interests, transparency and long-term outcomes",
     accent: "var(--pop-mint)",
   },
   {
     icon: icon2.url,
     title: "Are investment decisions driven by goals or products?",
+    alt: "Goal-based investing approach aligned with financial goals rather than product recommendations",
     accent: "var(--pop-lavender)",
   },
   {
     icon: icon3.url,
     title: "Are your investments truly personalised or one-size-fits-all?",
+    alt: "Personalized investment portfolios tailored to individual goals, timelines and financial priorities",
     accent: "var(--pop-sky)",
   },
   {
     icon: icon4.url,
     title: "Is advice transactional or process-driven?",
+    alt: "Disciplined investment process supporting consistent decisions and long-term wealth creation",
     accent: "var(--pop-peach)",
   },
 ] as const;
+
 
 function animStyle(
   visible: boolean,
@@ -219,9 +224,10 @@ export function BusinessModelMattersSection() {
                         >
                           <img
                             src={q.icon}
-                            alt=""
+                            alt={q.alt}
                             className="h-6 w-6 object-contain"
                           />
+
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
