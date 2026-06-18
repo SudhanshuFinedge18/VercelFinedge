@@ -209,32 +209,242 @@ function Field({
   label,
   type = "text",
   placeholder,
+  value,
+  onChange,
+  rightSlot,
+  inputMode,
+  maxLength,
 }: {
   label: string;
   type?: string;
   placeholder?: string;
+  value?: string;
+  onChange?: (v: string) => void;
+  rightSlot?: React.ReactNode;
+  inputMode?: "text" | "numeric" | "tel" | "email";
+  maxLength?: number;
 }) {
   return (
     <label className="block">
       <span className="block text-sm font-medium text-foreground/80">{label}</span>
-      <input
-        type={type}
-        placeholder={placeholder}
-        className="mt-1.5 w-full rounded-xl border border-white/60 bg-white/70 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/40"
-      />
+      <div className="relative mt-1.5">
+        <input
+          type={type}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange?.(e.target.value)}
+          inputMode={inputMode}
+          maxLength={maxLength}
+          className="w-full rounded-xl border border-white/60 bg-white/70 px-4 py-2.5 pr-24 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/40"
+        />
+        {rightSlot ? (
+          <div className="absolute inset-y-0 right-2 flex items-center gap-2">{rightSlot}</div>
+        ) : null}
+      </div>
     </label>
   );
 }
 
-function TextArea({ label, placeholder }: { label: string; placeholder?: string }) {
+function SignupForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpVerified, setOtpVerified] = useState(false);
+  const [otpError, setOtpError] = useState<string | null>(null);
+  const [cooldown, setCooldown] = useState(0);
+  const [consent, setConsent] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  // Mock OTP for client-side validation only (no backend wired up yet)
+  const [generatedOtp, setGeneratedOtp] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const phoneValid = /^\d{10}$/.test(phone.replace(/\D/g, ""));
+  const canSubmit = name.trim().length > 1 && emailValid && phoneValid && otpVerified && consent;
+
+  const handleGenerateOtp = () => {
+    if (!phoneValid || cooldown > 0) return;
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    setGeneratedOtp(code);
+    setOtpSent(true);
+    setOtpVerified(false);
+    setOtpError(null);
+    setCooldown(30);
+    // Dev hint — surface the mocked OTP so it's testable without a backend
+    if (typeof window !== "undefined") {
+      console.info("[FinEdge] Demo OTP:", code);
+    }
+  };
+
+  const handleVerifyOtp = () => {
+    if (!otpSent) return;
+    if (otp === generatedOtp) {
+      setOtpVerified(true);
+      setOtpError(null);
+    } else {
+      setOtpError("Incorrect OTP. Please try again.");
+    }
+  };
+
+  if (submitted) {
+    return <ThankYou />;
+  }
+
   return (
-    <label className="block">
-      <span className="block text-sm font-medium text-foreground/80">{label}</span>
-      <textarea
-        rows={3}
-        placeholder={placeholder}
-        className="mt-1.5 w-full resize-none rounded-xl border border-white/60 bg-white/70 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/40"
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!canSubmit) return;
+        setSubmitted(true);
+      }}
+    >
+      <Field label="Full Name" placeholder="Your full name" value={name} onChange={setName} />
+      <Field
+        label="Email"
+        type="email"
+        placeholder="your@email.com"
+        value={email}
+        onChange={setEmail}
+        inputMode="email"
       />
-    </label>
+      <Field
+        label="Phone Number"
+        type="tel"
+        placeholder="10-digit mobile"
+        value={phone}
+        onChange={(v) => {
+          setPhone(v.replace(/\D/g, "").slice(0, 10));
+          setOtpSent(false);
+          setOtpVerified(false);
+          setOtp("");
+          setGeneratedOtp(null);
+        }}
+        inputMode="tel"
+        maxLength={10}
+      />
+
+      <Field
+        label="OTP"
+        placeholder={otpSent ? "Enter 6-digit OTP" : "Click Generate OTP"}
+        value={otp}
+        onChange={(v) => {
+          setOtp(v.replace(/\D/g, "").slice(0, 6));
+          setOtpError(null);
+        }}
+        inputMode="numeric"
+        maxLength={6}
+        rightSlot={
+          <>
+            {otpVerified ? (
+              <span
+                aria-label="OTP verified"
+                className="grid h-7 w-7 place-items-center rounded-full bg-emerald-500 text-white"
+              >
+                <Check className="h-4 w-4" />
+              </span>
+            ) : otpSent ? (
+              <button
+                type="button"
+                onClick={handleVerifyOtp}
+                disabled={otp.length !== 6}
+                className="rounded-full bg-foreground px-3 py-1 text-xs font-semibold text-background disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Verify
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={handleGenerateOtp}
+              disabled={!phoneValid || cooldown > 0 || otpVerified}
+              className="rounded-full border border-foreground/20 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {cooldown > 0
+                ? `Resend in ${cooldown}s`
+                : otpSent
+                ? "Resend OTP"
+                : "Generate OTP"}
+            </button>
+          </>
+        }
+      />
+      {otpError ? <p className="-mt-2 text-xs text-red-600">{otpError}</p> : null}
+      {otpSent && !otpVerified && !otpError ? (
+        <p className="-mt-2 text-xs text-muted-foreground">
+          OTP sent to your phone. Enter the 6-digit code and click Verify.
+        </p>
+      ) : null}
+
+      <label className="flex items-start gap-2 pt-1">
+        <input
+          type="checkbox"
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-foreground/30 accent-emerald-600"
+        />
+        <span className="text-sm text-foreground/80">
+          I confirm that I have asked FinEdge to contact me.
+        </span>
+      </label>
+
+      <button
+        type="submit"
+        disabled={!canSubmit}
+        className={[
+          "mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all",
+          canSubmit
+            ? "bg-emerald-600 text-white hover:bg-emerald-700"
+            : "cursor-not-allowed bg-foreground/20 text-foreground/50",
+        ].join(" ")}
+      >
+        Book a meeting with your Investment Manager
+        <span
+          className={[
+            "grid h-6 w-6 place-items-center rounded-full",
+            canSubmit ? "bg-white/20" : "bg-foreground/10",
+          ].join(" ")}
+        >
+          <ArrowRight className="h-3.5 w-3.5" />
+        </span>
+      </button>
+    </form>
+  );
+}
+
+function ThankYou() {
+  return (
+    <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
+      <div className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-lg">
+        <Check className="h-7 w-7" />
+      </div>
+      <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        Thank you for reaching out!
+      </h2>
+      <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/80 sm:text-base">
+        An expert Investment Manager will reach out to you shortly to set up an appointment for a
+        structured virtual meeting to get started on your investment plan.
+      </p>
+      <p className="mt-4 text-sm text-foreground/70">
+        Our working hours are <span className="font-medium text-foreground">9:30 AM to 6:30 PM, Monday to Friday</span>.
+      </p>
+      <p className="mt-2 text-sm text-foreground/70">
+        Contact us at{" "}
+        <a href="tel:01246619500" className="font-medium text-foreground hover:underline">
+          0124-6619500
+        </a>{" "}
+        or{" "}
+        <a href="mailto:info@finedge.in" className="font-medium text-foreground hover:underline">
+          info@finedge.in
+        </a>
+        .
+      </p>
+    </div>
   );
 }
