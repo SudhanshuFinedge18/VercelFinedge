@@ -9,14 +9,14 @@ const NAV: NavItem[] = [
   { label: "Why FinEdge", href: "/why-finedge", internal: true },
   { label: "Services", href: "/services", internal: true },
   { label: "Success Stories", href: "/success-stories", internal: true },
-  { label: "About Us", href: "https://www.finedge.in/about-us" },
-  { label: "Blogs", href: "https://www.finedge.in/blogs" },
+  { label: "About Us", href: "/about", internal: true },
+  { label: "Blogs", href: "/blog", internal: true },
   { label: "Careers", href: "/careers", internal: true },
-  { label: "Contact Us", href: "https://www.finedge.in/contact-us" },
+  { label: "Contact Us", href: "/contact", internal: true },
 ];
 
-const SIGNUP_URL = "https://www.finedge.in/sign-up";
-const LOGIN_URL = "https://www.finedge.in/login";
+const SIGNUP_URL = "/signup";
+const LOGIN_URL = "/login";
 const CTA_LABEL = "Sign up";
 
 export function SiteHeader() {
