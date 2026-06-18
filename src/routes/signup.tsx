@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site-header";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
@@ -15,14 +16,16 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-background text-foreground">
+    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-background text-foreground">
+      <SiteHeader />
+
       {/* Gradient backdrop: blue, mint, lavender */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_15%,#c8b6ff_0%,transparent_55%),radial-gradient(110%_75%_at_15%_85%,#b8e6d2_0%,transparent_55%),radial-gradient(120%_90%_at_50%_50%,#bcd4ff_0%,transparent_60%)]" />
         <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/30" />
       </div>
 
-      <div className="mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex flex-1 max-w-7xl items-center px-4 sm:px-6 lg:px-10">
         <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/30 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left */}

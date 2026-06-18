@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site-header";
 import logoUrl from "@/assets/finedge-logo.png";
 
 export const Route = createFileRoute("/login")({
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
       <div className="grid min-h-screen lg:grid-cols-2">
         <div className="hidden border-r border-border bg-surface-2/50 lg:flex lg:flex-col lg:justify-between lg:p-12">
           <Link to="/" aria-label="FinEdge home">
