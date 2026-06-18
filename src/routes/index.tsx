@@ -2335,12 +2335,52 @@ function IndustryLeadersSection() {
           </div>
 
 
+          {/* Active leader identity — directly under portrait */}
+          <div
+            key={`identity-${active}`}
+            className="flex flex-col items-center text-center animate-in fade-in duration-500"
+          >
+            <div className="flex items-center gap-1.5">
+              <p className="text-[15px] font-semibold text-foreground sm:text-base">
+                {leader.name}
+              </p>
+              {leader.linkedin && (
+                <a
+                  href={leader.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${leader.name} on LinkedIn`}
+                  className="inline-flex shrink-0 transition-transform hover:scale-110"
+                >
+                  <img
+                    src={linkedinLogo.url}
+                    alt="LinkedIn logo"
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-4 w-4"
+                  />
+                </a>
+              )}
+            </div>
+            <p className="mt-0.5 text-[12.5px] text-muted-foreground sm:text-[13px]">
+              {leader.role}
+              {leader.company !== "—" && (
+                <>
+                  {" · "}
+                  <span className="text-foreground/70">{leader.company}</span>
+                </>
+              )}
+            </p>
+          </div>
+
           {/* Featured quote card — wide & short, frosted editorial */}
           <article
             id="leader-quote-panel"
             role="tabpanel"
             key={`card-${active}`}
-            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 pt-3 pb-5 px-5 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:pt-4 sm:pb-6 sm:px-6 lg:max-w-[1120px] lg:pt-7 lg:pb-10 lg:px-10"
+            className="relative mx-auto w-full max-w-3xl rounded-3xl border border-white/40 bg-white/70 px-5 py-4 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:px-6 sm:py-5 lg:max-w-[1120px] lg:px-10 lg:py-6"
             style={{
               boxShadow:
                 "0 24px 60px -28px color-mix(in oklab, var(--secondary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.6) inset",
@@ -2349,12 +2389,12 @@ function IndustryLeadersSection() {
             <svg
               aria-hidden
               viewBox="0 0 32 32"
-              className="mb-3 h-6 w-6 text-primary/70"
+              className="mb-2 h-5 w-5 text-primary/70"
               fill="currentColor"
             >
               <path d="M9 8c-3.3 0-6 2.7-6 6v10h10V14H7c0-2.2 1.8-4 4-4V8H9zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8h-2z" />
             </svg>
-            <blockquote className="line-clamp-5 mx-auto max-w-[780px] text-[14.5px] font-medium leading-[1.65] text-foreground/90 sm:text-[15.5px] sm:leading-[1.7]">
+            <blockquote className="line-clamp-5 mx-auto max-w-[780px] text-[14.5px] font-medium leading-[1.6] text-foreground/90 sm:text-[15.5px] sm:leading-[1.65]">
               {leader.quote.map((seg, idx) =>
                 typeof seg === "string" ? (
                   <span key={idx}>{seg}</span>
@@ -2366,43 +2406,7 @@ function IndustryLeadersSection() {
               )}
             </blockquote>
 
-            <div className="mt-5 flex items-center justify-between gap-4 border-t border-border/40 pt-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <p className="truncate text-[14.5px] font-semibold text-foreground">
-                    {leader.name}
-                  </p>
-                  {leader.linkedin && (
-                    <a
-                      href={leader.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${leader.name} on LinkedIn`}
-                      className="inline-flex shrink-0 transition-transform hover:scale-110"
-                    >
-                      <img
-                        src={linkedinLogo.url}
-                        alt="LinkedIn logo"
-                        width={16}
-                        height={16}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-4 w-4"
-                      />
-                    </a>
-                  )}
-                </div>
-                <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">
-                  {leader.role}
-                  {leader.company !== "—" && (
-                    <>
-                      {" · "}
-                      <span className="text-foreground/70">{leader.company}</span>
-                    </>
-                  )}
-                </p>
-              </div>
-
+            <div className="mt-3 flex justify-end">
               <a
                 href="#industry-leaders"
                 className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-primary transition-colors hover:text-secondary"
@@ -2412,6 +2416,7 @@ function IndustryLeadersSection() {
               </a>
             </div>
           </article>
+
         </div>
       </div>
     </section>
