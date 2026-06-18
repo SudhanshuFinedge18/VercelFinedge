@@ -562,7 +562,6 @@ function WhoShouldInvestSection() {
 type Goal = {
   title: string;
   description: string;
-  iconSrc: string;
   tint: keyof typeof TINT;
 };
 
