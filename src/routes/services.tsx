@@ -665,9 +665,9 @@ function GoalsSection() {
             width={1670}
             height={940}
             loading="lazy"
-            className="pointer-events-none absolute left-1/2 z-0 w-[85%] max-w-[720px] -translate-x-1/2 select-none"
+            className="pointer-events-none absolute left-1/2 z-0 w-[70%] max-w-[600px] -translate-x-1/2 select-none"
             style={{
-              top: "-12%",
+              top: "-8%",
             }}
           />
           <div
