@@ -602,7 +602,7 @@ function GoalsSection() {
   const wedgeAngles = [165, 135, 105, 75, 45, 15];
 
   return (
-    <section className="relative overflow-hidden px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
