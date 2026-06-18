@@ -1233,17 +1233,6 @@ function ServicesPage() {
       <SiteHeader />
       <main>
         <ServicesHero />
-        <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              background:
-                "radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in oklab, var(--aura-mint) 12%, transparent) 0%, transparent 70%)",
-            }}
-          />
-          <HighlightedStatStrip stats={HERO_STATS} />
-        </section>
         <GoalsSection />
         <JourneySection />
         <MidJourneyCTA />
