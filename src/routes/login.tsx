@@ -29,10 +29,10 @@ function LoginPage() {
       <div className="flex min-h-[calc(100vh-80px)] items-center px-4 sm:px-6 lg:px-10">
         <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Left message with premium gradient glow */}
-          <div className="relative hidden lg:block">
+          <div className="relative hidden lg:block overflow-hidden rounded-3xl border border-white/40 bg-white/15 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl">
             {/* Primary gradient orb behind text */}
             <div
-              className="absolute -left-10 -top-14 -z-10 h-80 w-80 rounded-full opacity-80 blur-3xl"
+              className="absolute -left-10 -top-14 h-80 w-80 rounded-full opacity-80 blur-3xl"
               style={{
                 background:
                   "radial-gradient(circle at 30% 40%, #bcd4ff 0%, transparent 55%), radial-gradient(circle at 70% 60%, #b8e6d2 0%, transparent 50%), radial-gradient(circle at 50% 30%, #c8b6ff 0%, transparent 45%)",
@@ -41,13 +41,13 @@ function LoginPage() {
             {/* Secondary sharper glow closer to text */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-6 right-0 -z-10 h-56 w-[70%] opacity-90 blur-2xl"
+              className="pointer-events-none absolute -top-6 right-0 h-56 w-[70%] opacity-90 blur-2xl"
               style={{
                 background:
                   "radial-gradient(60% 70% at 70% 40%, #c8b6ff 0%, transparent 70%), radial-gradient(55% 65% at 30% 60%, #9fd6c1 0%, transparent 70%), radial-gradient(70% 80% at 80% 80%, #9ec1ff 0%, transparent 75%)",
               }}
             />
-            <h2 className="relative max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
+            <h2 className="relative z-10 max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
               Human expertise. AI intelligence. Technology infrastructure.
             </h2>
           </div>
