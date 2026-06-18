@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import financialGoalsDotmap from "@/assets/financial-goals-dotmap.png";
+import financialGoalsHemisphereAsset from "@/assets/financial-goals-hemisphere.png.asset.json";
+const financialGoalsDotmap = financialGoalsHemisphereAsset.url;
 import dottedGlobeBgAsset from "@/assets/dotted-globe-bg.png.asset.json";
 const dottedGlobeBg = dottedGlobeBgAsset.url;
 import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
@@ -662,12 +663,13 @@ function GoalsSection() {
             src={financialGoalsDotmap}
             alt=""
             aria-hidden
-            width={1670}
-            height={940}
+            width={1536}
+            height={1024}
             loading="lazy"
-            className="pointer-events-none absolute left-1/2 z-0 w-[70%] max-w-[600px] -translate-x-1/2 select-none"
+            className="pointer-events-none absolute left-1/2 z-0 w-[115%] max-w-none -translate-x-1/2 select-none"
             style={{
-              top: "-18%",
+              top: "-45%",
+              opacity: 0.9,
             }}
           />
           <div

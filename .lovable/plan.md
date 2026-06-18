@@ -1,18 +1,16 @@
 ## Goal
-Add a `FAQPage` JSON-LD schema to the Why FinEdge page, reusing the existing FAQ data so the structured data stays in sync with the visible FAQ section.
+Replace the current world-map globe background behind the Financial Goals diagram with a soft, abstract dotted hemisphere that matches the reference.
 
-## Current State
-- `src/routes/why-finedge.tsx` already contains `WebPage` and `BreadcrumbList` schemas in `head().scripts`.
-- The page has a `FAQS` array (4 Q&A items) rendered by an Accordion component — the same content as the requested FAQPage schema.
-- No `FAQPage` schema exists yet.
+## Steps
+1. **Generate a new background image** using imagegen (premium, transparent PNG):
+   - Prompt: a large soft dotted hemisphere/dome shape, halftone dot pattern, pale mint/teal dots (#A8D5BA / soft teal), low opacity, dots denser at top curve and fading toward the bottom, no continents, no world map, abstract sphere only, clean white background.
+   - Dimensions ~1536x1024, transparent background.
+2. **Upload via lovable-assets CLI** and write a new pointer file at `src/assets/financial-goals-dotted-hemisphere.png.asset.json`.
+3. **Update `src/routes/services.tsx`**:
+   - Swap the import from `financial-goals-globe.png.asset.json` to the new asset.
+   - Keep current positioning (top, size, opacity) but adjust opacity slightly if needed for the airier look.
+4. **Delete the old asset** (`financial-goals-globe.png.asset.json`) via delete_asset since it's no longer used.
 
-## Plan
-1. **Move `FAQS` array** from its current position (below route definition) to above `export const Route` so `head()` can reference it.
-2. **Add FAQPage schema** as a third entry in `head().scripts`, building `mainEntity` by mapping over `FAQS` to generate `Question` / `Answer` objects.
-3. **Preserve existing schemas** — WebPage and BreadcrumbList remain unchanged.
-4. **Verify build** compiles cleanly.
-
-## Technical Details
-- The FAQPage `@id` will be `https://www.finedge.in/why-finedge#faqpage`.
-- It will reference the same page URL and use the existing `FAQS` content, so there is zero duplication between the structured data and the DOM content.
-- No other files are touched.
+## Notes
+- Keep all card layout, heading, and section structure unchanged — visual-only swap.
+- No changes to other routes or components.
