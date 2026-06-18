@@ -762,7 +762,8 @@ function GoalsSection() {
                       className="absolute focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md"
                       style={{
                         left: `${(icon.x / VW) * 100}%`,
-                        top: `${(icon.y / VH) * 100}%`,
+                        top: `${((icon.y - 28) / VH) * 100}%`,
+
                         width: `${(200 / VW) * 100}%`,
                         height: `${(180 / VH) * 100}%`,
                         transform: "translate(-50%, 0)",
