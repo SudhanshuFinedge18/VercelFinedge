@@ -1096,9 +1096,9 @@ type StatItem = {
 };
 
 const HERO_STATS: StatItem[] = [
-  { target: 45000, prefix: "₹", suffix: "+", format: "comma", label: "Goals Under Management" },
-  { target: 8200, suffix: "+", format: "comma", label: "Retirement Plans" },
-  { target: 10200, suffix: "+", format: "comma", label: "Child Education Plans" },
+  { target: 45000, prefix: "₹", suffix: " Cr+", format: "comma", label: "Goals Under Management" },
+  { target: 8200, suffix: "+", format: "comma", label: "Retirement Goals" },
+  { target: 10200, suffix: "+", format: "comma", label: "Child Education Goals" },
 ];
 
 function HighlightedStatStrip({ stats }: { stats: StatItem[] }) {
