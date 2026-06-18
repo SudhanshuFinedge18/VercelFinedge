@@ -51,6 +51,7 @@ const journeyPersonalization = journeyPersonalizationAsset.url;
 
 
 import {
+  ChevronRight,
   Compass,
   Flag,
   Hourglass,
@@ -427,7 +428,7 @@ const AUDIENCES: Audience[] = [
 ];
 
 
-function AudienceCard({
+function JourneyStepCard({
   audience,
   index,
 }: {
@@ -435,62 +436,54 @@ function AudienceCard({
   index: number;
 }) {
   const tint = TINT[audience.tint];
-  const iconSrc = audience.iconSrc;
   return (
     <div
-      className="group relative isolate flex h-full min-h-[200px] items-start gap-6 overflow-hidden rounded-2xl border border-border bg-white p-7 shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-18px_rgba(20,30,60,0.18)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_2px_0_rgba(20,30,60,0.04),0_28px_55px_-22px_rgba(20,30,60,0.25)] sm:p-9"
+      className="flex flex-col items-center text-center"
       style={{
         animation: `service-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${
           index * 90
         }ms both`,
       }}
     >
-      {/* Tinted hover wash */}
+      {/* Icon circle */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.wash }}
-      />
-      {/* Corner glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: tint.glow }}
-      />
-      {/* Top hairline accent */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-7 top-0 h-px origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${tint.iconFg}, transparent)`,
-        }}
-      />
-
-
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-          {audience.title}
-        </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
-          {audience.description}
-        </p>
-      </div>
-
-      <div
-        className="grid h-14 w-14 shrink-0 place-items-center rounded-xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 sm:h-16 sm:w-16"
+        className="relative grid h-[88px] w-[88px] place-items-center rounded-full"
         style={{
           background: tint.iconBg,
-          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px ${tint.iconRing}`,
+          boxShadow: `0 0 0 6px white, 0 0 0 7px ${tint.iconRing}, 0 12px 32px -12px rgba(20,30,60,0.18)`,
         }}
       >
         <img
-          src={iconSrc}
+          src={audience.iconSrc}
           alt=""
-          className="size-8 object-contain sm:size-10"
+          className="h-10 w-10 object-contain"
           aria-hidden
         />
-
       </div>
+
+      {/* Number badge */}
+      <div
+        className="mt-4 grid h-7 w-7 place-items-center rounded-full text-xs font-bold text-white"
+        style={{ background: tint.iconFg }}
+      >
+        {index + 1}
+      </div>
+
+      {/* Title */}
+      <h3 className="mt-4 max-w-[220px] text-base font-semibold tracking-tight text-foreground sm:text-lg">
+        {audience.title}
+      </h3>
+
+      {/* Underline */}
+      <div
+        className="mt-2.5 h-0.5 w-10 rounded-full"
+        style={{ background: tint.iconFg }}
+      />
+
+      {/* Description */}
+      <p className="mt-3 max-w-[240px] text-sm leading-relaxed text-muted-foreground">
+        {audience.description}
+      </p>
     </div>
   );
 }
@@ -523,7 +516,6 @@ function WhoShouldInvestSection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
   return (
     <section className="relative overflow-hidden px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
-      {/* Soft ambient background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -570,19 +562,43 @@ function WhoShouldInvestSection() {
                 : { opacity: 0 }
             }
           >
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
-              {"\n"}
-            </p>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
-              Who Should{" "}
-              <span className="text-secondary">Invest with Us</span>
+            <span className="inline-block rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_20%,white)] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--pop-mint)]">
+              WHO WE HELP
+            </span>
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.5rem] lg:leading-[1.08]">
+              A journey we take <span className="text-[var(--pop-mint)]">together</span>
             </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              For every kind of serious investor
+            </p>
           </div>
 
-          {/* 2x2 grid of large horizontal cards */}
-          <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 lg:grid-cols-2">
+          {/* Desktop: horizontal row with connectors */}
+          <div className="relative mx-auto mt-14 hidden max-w-6xl items-start justify-between lg:flex">
             {AUDIENCES.map((a, i) => (
-              <AudienceCard key={a.title} audience={a} index={i} />
+              <div key={a.title} className="flex items-start">
+                <JourneyStepCard audience={a} index={i} />
+                {i < AUDIENCES.length - 1 && (
+                  <div className="flex w-16 items-center justify-center self-start pt-11 xl:w-24">
+                    <div className="relative w-full">
+                      <div
+                        className="border-t-2 border-dashed opacity-40"
+                        style={{ borderColor: TINT[a.tint].iconFg }}
+                      />
+                      <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white shadow-sm">
+                        <ChevronRight className="h-4 w-4" style={{ color: TINT[a.tint].iconFg }} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile / Tablet: grid */}
+          <div className="relative mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:hidden">
+            {AUDIENCES.map((a, i) => (
+              <JourneyStepCard key={a.title} audience={a} index={i} />
             ))}
           </div>
         </div>
