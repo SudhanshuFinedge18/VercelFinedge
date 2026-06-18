@@ -1095,7 +1095,7 @@ function ServicesPage() {
       <SiteHeader />
       <main>
         <ServicesHero />
-        <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-10"
