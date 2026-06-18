@@ -230,7 +230,7 @@ function ServicesSection() {
     return () => io.disconnect();
   }, []);
   return (
-    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+    <section className="relative overflow-hidden px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       {/* Soft ambient background */}
       <div
         aria-hidden
