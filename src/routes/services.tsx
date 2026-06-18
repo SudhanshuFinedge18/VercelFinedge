@@ -1464,7 +1464,6 @@ function ServicesPage() {
         <ServicesHero />
         <GoalsSection />
         <JourneySection />
-        <MidJourneyCTA />
         <ServicesSection />
         <WhoShouldInvestSection />
         <ServicesCTA />
