@@ -16,7 +16,7 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   return (
-    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-background text-foreground">
+    <div className="relative flex min-h-screen w-full flex-col bg-background text-foreground">
       <SiteHeader />
 
       {/* Gradient backdrop: blue, mint, lavender */}
