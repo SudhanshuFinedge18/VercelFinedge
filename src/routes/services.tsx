@@ -589,12 +589,12 @@ type Goal = {
 
 // Order matches the arc, left → right
 const GOALS: Goal[] = [
-  { title: "Retirement Planning", iconSrc: goalRetirement.url, href: "#retirement" },
-  { title: "Child's Education Planning", iconSrc: goalEducation.url, href: "#education" },
-  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, href: "#emergency" },
-  { title: "Wealth Creation", iconSrc: goalWealth.url, href: "#wealth" },
-  { title: "Home Buying Goal", iconSrc: goalHome.url, href: "#home" },
-  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, href: "#debt" },
+  { title: "Retirement Planning", iconSrc: goalRetirement.url, href: "https://www.finedge.in/retirement-planning" },
+  { title: "Child's Education Planning", iconSrc: goalEducation.url, href: "https://www.finedge.in/how-to-plan-for-your-childs-higher-education" },
+  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, href: "https://www.finedge.in/emergency-fund-planning" },
+  { title: "Wealth Creation", iconSrc: goalWealth.url, href: "https://www.finedge.in/high-growth-portfolio" },
+  { title: "Home Buying Goal", iconSrc: goalHome.url, href: "https://www.finedge.in/home-purchase-planning" },
+  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, href: "https://www.finedge.in/loan-repayment" },
 ];
 
 function GoalsSection() {
