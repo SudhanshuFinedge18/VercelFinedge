@@ -563,7 +563,7 @@ function WhoShouldInvestSection() {
             }
           >
             <span className="inline-block rounded-full bg-[color-mix(in_oklab,var(--aura-mint)_20%,white)] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--pop-mint)]">
-              WHO WE HELP
+              
             </span>
             <h2 className="mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.5rem] lg:leading-[1.08]">
               Who Should Invest With Us
