@@ -11,13 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WhyFinedgeRouteImport } from './routes/why-finedge'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CareersRouteImport } from './routes/careers'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
 const WhyFinedgeRoute = WhyFinedgeRouteImport.update({
@@ -30,39 +25,14 @@ const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
   path: '/success-stories',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -73,38 +43,23 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
-  '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
   '/services': typeof ServicesRoute
-  '/signup': typeof SignupRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/why-finedge': typeof WhyFinedgeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
-  '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
   '/services': typeof ServicesRoute
-  '/signup': typeof SignupRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/why-finedge': typeof WhyFinedgeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
-  '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
   '/services': typeof ServicesRoute
-  '/signup': typeof SignupRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/why-finedge': typeof WhyFinedgeRoute
 }
@@ -112,50 +67,25 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
-    | '/blog'
     | '/careers'
-    | '/contact'
-    | '/login'
     | '/services'
-    | '/signup'
     | '/success-stories'
     | '/why-finedge'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/about'
-    | '/blog'
-    | '/careers'
-    | '/contact'
-    | '/login'
-    | '/services'
-    | '/signup'
-    | '/success-stories'
-    | '/why-finedge'
+  to: '/' | '/careers' | '/services' | '/success-stories' | '/why-finedge'
   id:
     | '__root__'
     | '/'
-    | '/about'
-    | '/blog'
     | '/careers'
-    | '/contact'
-    | '/login'
     | '/services'
-    | '/signup'
     | '/success-stories'
     | '/why-finedge'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  BlogRoute: typeof BlogRoute
   CareersRoute: typeof CareersRoute
-  ContactRoute: typeof ContactRoute
-  LoginRoute: typeof LoginRoute
   ServicesRoute: typeof ServicesRoute
-  SignupRoute: typeof SignupRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   WhyFinedgeRoute: typeof WhyFinedgeRoute
 }
@@ -176,13 +106,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuccessStoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -190,39 +113,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/careers': {
       id: '/careers'
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -237,13 +132,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  BlogRoute: BlogRoute,
   CareersRoute: CareersRoute,
-  ContactRoute: ContactRoute,
-  LoginRoute: LoginRoute,
   ServicesRoute: ServicesRoute,
-  SignupRoute: SignupRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   WhyFinedgeRoute: WhyFinedgeRoute,
 }
