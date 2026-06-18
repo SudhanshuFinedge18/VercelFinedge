@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoUrl from "@/assets/finedge-logo.png";
+import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -13,6 +13,67 @@ export const Route = createFileRoute("/signup")({
   component: SignupPage,
 });
 
+function SignupPage() {
+  return (
+    <div className="relative h-screen w-full overflow-hidden bg-background text-foreground">
+      {/* Gradient backdrop: blue, mint, lavender */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_15%,#c8b6ff_0%,transparent_55%),radial-gradient(110%_75%_at_15%_85%,#b8e6d2_0%,transparent_55%),radial-gradient(120%_90%_at_50%_50%,#bcd4ff_0%,transparent_60%)]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/30" />
+      </div>
+
+      <div className="mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-10">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-white/40 bg-white/30 p-6 shadow-[0_30px_80px_-30px_rgba(70,80,160,0.35)] backdrop-blur-2xl sm:p-10 lg:p-14">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            {/* Left */}
+            <div className="flex h-full flex-col justify-between gap-10">
+              <div>
+                <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                  Start your journey
+                </h1>
+                <p className="mt-4 max-w-md text-base text-muted-foreground">
+                  Let&apos;s start building something great together.
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-base font-medium text-foreground/80">+91 80 4718 2222</p>
+                <p className="text-xl font-semibold text-foreground">hello@finedgeinvest.com</p>
+                <p className="pt-4 text-sm text-muted-foreground">
+                  Already have an account?{" "}
+                  <Link to="/login" className="font-semibold text-foreground hover:underline">
+                    Log in
+                  </Link>
+                </p>
+              </div>
+            </div>
+
+            {/* Right form card */}
+            <div className="rounded-2xl border border-white/50 bg-white/55 p-6 shadow-sm backdrop-blur-xl sm:p-8">
+              <form className="space-y-4">
+                <Field label="Name" placeholder="Your name" />
+                <Field label="Email" type="email" placeholder="your@email.com" />
+                <Field label="Mobile" type="tel" placeholder="+91" />
+                <TextArea label="Message" placeholder="How can we help you?" />
+
+                <button
+                  type="button"
+                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-transform hover:translate-x-0.5"
+                >
+                  Submit
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-background/15">
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Field({
   label,
   type = "text",
@@ -24,80 +85,25 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-        {label}
-      </span>
+      <span className="block text-sm font-medium text-foreground/80">{label}</span>
       <input
         type={type}
         placeholder={placeholder}
-        className="mt-2 w-full rounded-xl border border-input bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-ring"
+        className="mt-1.5 w-full rounded-xl border border-white/60 bg-white/70 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/40"
       />
     </label>
   );
 }
 
-function SignupPage() {
+function TextArea({ label, placeholder }: { label: string; placeholder?: string }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="grid min-h-screen lg:grid-cols-2">
-        <div className="hidden border-r border-border bg-surface-2/50 lg:flex lg:flex-col lg:justify-between lg:p-12">
-          <Link to="/" aria-label="FinEdge home">
-            <img src={logoUrl} alt="FinEdge" className="h-8 w-auto" />
-          </Link>
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-              Start with FinEdge
-            </p>
-            <h2 className="mt-4 max-w-md text-balance text-3xl font-semibold tracking-tight">
-              A modern investing partner built around you.
-            </h2>
-          </div>
-          <p className="text-xs text-muted-foreground">© FinEdge</p>
-        </div>
-
-        <div className="flex flex-col px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
-          <div className="lg:hidden">
-            <Link to="/" aria-label="FinEdge home">
-              <img src={logoUrl} alt="FinEdge" className="h-7 w-auto" />
-            </Link>
-          </div>
-
-          <div className="m-auto w-full max-w-md">
-            <h1 className="text-3xl font-semibold tracking-tight">Create your account</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              A few details and you&apos;re in.
-            </p>
-
-            <form className="mt-8 space-y-5">
-              <Field label="Full name" placeholder="Your name" />
-              <Field label="Email" type="email" placeholder="you@email.com" />
-              <Field label="Mobile number" type="tel" placeholder="+91" />
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Password" type="password" placeholder="••••••••" />
-                <Field label="Confirm password" type="password" placeholder="••••••••" />
-              </div>
-
-              <button
-                type="button"
-                className="inline-flex w-full items-center justify-center rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
-              >
-                Sign up
-              </button>
-
-              <p className="text-center text-xs text-muted-foreground">
-                By signing up, you agree to FinEdge&apos;s terms and privacy policy.
-              </p>
-            </form>
-
-            <p className="mt-8 text-center text-sm text-muted-foreground">
-              Already have an account?{" "}
-              <Link to="/login" className="font-semibold text-foreground hover:underline">
-                Log in
-              </Link>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <label className="block">
+      <span className="block text-sm font-medium text-foreground/80">{label}</span>
+      <textarea
+        rows={3}
+        placeholder={placeholder}
+        className="mt-1.5 w-full resize-none rounded-xl border border-white/60 bg-white/70 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/40"
+      />
+    </label>
   );
 }
