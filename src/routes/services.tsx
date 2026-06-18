@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import financialGoalsDotmap from "@/assets/financial-goals-dotmap.png";
+import financialGoalsGlobeAsset from "@/assets/financial-goals-globe.png.asset.json";
+const financialGoalsDotmap = financialGoalsGlobeAsset.url;
 import dottedGlobeBgAsset from "@/assets/dotted-globe-bg.png.asset.json";
 const dottedGlobeBg = dottedGlobeBgAsset.url;
 import serviceIcon32 from "@/assets/service-icon-32.png.asset.json";
@@ -657,23 +658,19 @@ function GoalsSection() {
 
         {/* Desktop / tablet — semicircle arc */}
         <div className="relative mx-auto mt-24 hidden h-[400px] w-full max-w-[880px] md:block lg:h-[420px]">
-          {/* Dotted world map backdrop */}
+          {/* Dotted globe backdrop — sits above and slightly behind the diagram */}
           <img
             src={financialGoalsDotmap}
             alt=""
             aria-hidden
-            width={1600}
-            height={640}
+            width={1670}
+            height={940}
             loading="lazy"
-            className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 w-[125%] -translate-x-1/2 select-none opacity-90"
+            className="pointer-events-none absolute left-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 select-none"
             style={{
-              maskImage:
-                "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
+              top: "-58%",
             }}
           />
-          {/* Subtle dotted backdrop */}
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2"
