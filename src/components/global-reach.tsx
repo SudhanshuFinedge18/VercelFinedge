@@ -342,9 +342,10 @@ export function GlobalReachSection() {
         <div className="flex items-start justify-center">
           <img
             src={globalReachMap.url}
-            alt="Map showing FinEdge investors across India and around the world: 22,000+ investors, 1,800+ cities, 90+ countries"
+            alt="Investor community across India and 90+ countries supported through digital investment planning"
             className="h-auto w-full max-w-[680px] -translate-y-[10%]"
           />
+
         </div>
       </div>
     </section>

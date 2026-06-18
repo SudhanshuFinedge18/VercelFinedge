@@ -17,6 +17,7 @@ type Pillar = {
   title: string;
   body: string;
   icon: string;
+  alt: string;
   /** Position around the central core in CSS percentages */
   pos: "top" | "right-top" | "right-bottom" | "left-top" | "left-bottom";
 };
@@ -27,6 +28,7 @@ const PILLARS: Pillar[] = [
     title: "People",
     body: "Better decisions need human judgement. Dedicated Investment Managers provide guidance, perspective, and support throughout your investing journey.",
     icon: peopleIcon.url,
+    alt: "Dedicated investment managers providing human judgement, guidance and support throughout the investing journey",
     pos: "top",
   },
   {
@@ -34,6 +36,7 @@ const PILLARS: Pillar[] = [
     title: "Personalisation",
     body: "Because no two investors are the same. Your goals, timelines, priorities, cash flows, and investing journey shape your portfolio.",
     icon: personalisationIcon.url,
+    alt: "Personalized investment planning aligned with individual goals, timelines, cash flows and priorities",
     pos: "right-top",
   },
   {
@@ -41,6 +44,7 @@ const PILLARS: Pillar[] = [
     title: "Purpose",
     body: "Goal-based investing brings clarity, commitment, and better decisions. When every investment is connected to a goal, it's easier to stay focused on what truly matters.",
     icon: purposeIcon.url,
+    alt: "Goal-based investing approach connecting investments to long-term financial goals and life priorities",
     pos: "right-bottom",
   },
   {
@@ -48,6 +52,7 @@ const PILLARS: Pillar[] = [
     title: "Process",
     body: "Discipline matters more than prediction. A disciplined review and decision framework helps reduce noise, emotional reactions, and impulsive action.",
     icon: processIcon.url,
+    alt: "Disciplined investment process supporting consistent decision-making and long-term wealth creation",
     pos: "left-bottom",
   },
   {
@@ -55,9 +60,11 @@ const PILLARS: Pillar[] = [
     title: "Platform",
     body: "Technology that keeps your investing journey connected, transparent, and collaborative. Giving you greater visibility, continuity, and support over time.",
     icon: platformIcon.url,
+    alt: "Technology platform enabling collaborative investment planning, portfolio visibility and continuity",
     pos: "left-top",
   },
 ];
+
 
 export function OperatingSystemVisual() {
   return (
@@ -301,7 +308,7 @@ function MobilePillar({ p }: { p: Pillar }) {
         className="grid h-14 w-14 place-items-center rounded-full border-2 bg-white"
         style={{ borderColor: GREEN }}
       >
-        <img src={p.icon} alt={p.title} className="h-7 w-7 object-contain" />
+        <img src={p.icon} alt={p.alt} className="h-7 w-7 object-contain" />
       </div>
       <h3 className="mt-3 text-lg font-bold text-black">{p.title}</h3>
       <p className="mt-2 max-w-[240px] text-sm leading-relaxed text-black/75">
@@ -565,7 +572,7 @@ function PillarNode({
           boxShadow: "0 4px 14px -6px rgba(43,168,74,0.25)",
         }}
       >
-        <img src={pillar.icon} alt={pillar.title} className="h-7 w-7 object-contain" />
+        <img src={pillar.icon} alt={pillar.alt} className="h-7 w-7 object-contain" />
       </div>
 
       {/* Text */}
