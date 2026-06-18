@@ -566,7 +566,7 @@ function WhoShouldInvestSection() {
               WHO WE HELP
             </span>
             <h2 className="mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.5rem] lg:leading-[1.08]">
-              A journey we take <span className="text-[var(--pop-mint)]">together</span>
+              Who Should Invest With Us
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               For every kind of serious investor
