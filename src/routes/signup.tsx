@@ -390,7 +390,7 @@ function SignupForm() {
           className="mt-0.5 h-4 w-4 rounded border-foreground/30 accent-emerald-600"
         />
         <span className="text-sm text-foreground/80">
-          I confirm that I have asked FinEdge to contact me.
+          I confirm that I have asked FinEdge to contact me
         </span>
       </label>
 
