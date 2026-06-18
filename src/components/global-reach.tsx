@@ -1,218 +1,12 @@
 /**
  * GlobalReachSection
  * "Trusted By Investors Across India And Around The World"
- * Left: dotted world + India map with floating mini metric tags and a soft
- * circular trust badge. Right: three refined metric cards. Bottom: compact
- * horizontal trust strip with five proof points.
+ * Single-column composition: heading + subhead at the top, a large dotted
+ * world map below with India highlighted in solid mint and three floating
+ * pill tags (Investors / Cities / Countries) anchored over the map.
  */
-import { useEffect, useRef, useState } from "react";
 
-type Stat = {
-  eyebrow: string;
-  value: string;
-  numeric: number;
-  suffix: string;
-  label: string;
-  icon: "users" | "building" | "globe";
-  tintFrom: string;
-  tintTo: string;
-  ring: string;
-  text: string;
-  iconBg: string;
-  iconFg: string;
-};
-
-const STATS: Stat[] = [
-  {
-    eyebrow: "Clients Trust Us",
-    value: "22,000+",
-    numeric: 22000,
-    suffix: "+",
-    label: "Investors guided across life stages and goals.",
-    icon: "users",
-    tintFrom: "color-mix(in oklab, var(--pop-mint) 28%, transparent)",
-    tintTo: "color-mix(in oklab, var(--pop-mint) 4%, transparent)",
-    ring: "var(--pop-mint)",
-    text: "var(--pop-mint)",
-    iconBg: "color-mix(in oklab, var(--aura-mint) 55%, white)",
-    iconFg: "var(--pop-mint)",
-  },
-  {
-    eyebrow: "Cities Reached",
-    value: "1,800+",
-    numeric: 1800,
-    suffix: "+",
-    label: "Indian cities where our clients invest with confidence.",
-    icon: "building",
-    tintFrom: "color-mix(in oklab, #6FA8DC 30%, transparent)",
-    tintTo: "color-mix(in oklab, #6FA8DC 4%, transparent)",
-    ring: "#3E7CB1",
-    text: "#2F6BA3",
-    iconBg: "color-mix(in oklab, #BFD7EE 60%, white)",
-    iconFg: "#2F6BA3",
-  },
-  {
-    eyebrow: "Countries Served",
-    value: "90+",
-    numeric: 90,
-    suffix: "+",
-    label: "Global presence supporting NRIs around the world.",
-    icon: "globe",
-    tintFrom: "color-mix(in oklab, #E8B86B 32%, transparent)",
-    tintTo: "color-mix(in oklab, #E8B86B 4%, transparent)",
-    ring: "#C58F3A",
-    text: "#A8762A",
-    iconBg: "color-mix(in oklab, #F4DDB1 60%, white)",
-    iconFg: "#A8762A",
-  },
-];
-
-const TRUST_POINTS = [
-  { label: "Client First", sub: "Your goals. Our only focus.", icon: "shield" as const },
-  { label: "Goal Led", sub: "Every decision aligned to your life goals.", icon: "target" as const },
-  { label: "Human Expertise", sub: "Experienced investment managers by your side.", icon: "users" as const },
-  { label: "Bionic Advantage", sub: "Technology + human insight for better outcomes.", icon: "chip" as const },
-  { label: "Proven Trust", sub: "Rated 4.7/5 by investors across the globe.", icon: "badge" as const },
-];
-
-function StatIcon({ name, color }: { name: Stat["icon"]; color: string }) {
-  const c = {
-    width: 26,
-    height: 26,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: color,
-    strokeWidth: 1.7,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  if (name === "users") {
-    return (
-      <svg {...c}>
-        <circle cx="9" cy="8" r="3" />
-        <circle cx="17" cy="9.5" r="2.2" />
-        <path d="M3 19c0-3 3-5 6-5s6 2 6 5" />
-        <path d="M15 19c0-2 1.5-3.5 3.5-3.5S22 17 22 19" />
-      </svg>
-    );
-  }
-  if (name === "building") {
-    return (
-      <svg {...c}>
-        <rect x="4" y="9" width="7" height="12" rx="0.5" />
-        <rect x="13" y="4" width="7" height="17" rx="0.5" />
-        <path d="M6 12h3M6 15h3M6 18h3M15 7h3M15 10h3M15 13h3M15 16h3" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...c}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" />
-    </svg>
-  );
-}
-
-function TrustIcon({ name }: { name: (typeof TRUST_POINTS)[number]["icon"] }) {
-  const c = {
-    width: 22,
-    height: 22,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "var(--pop-mint)",
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  switch (name) {
-    case "shield":
-      return (
-        <svg {...c}>
-          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-      );
-    case "target":
-      return (
-        <svg {...c}>
-          <circle cx="12" cy="12" r="8" />
-          <circle cx="12" cy="12" r="4.5" />
-          <circle cx="12" cy="12" r="1.5" fill="var(--pop-mint)" />
-        </svg>
-      );
-    case "users":
-      return (
-        <svg {...c}>
-          <circle cx="9" cy="8" r="3" />
-          <circle cx="17" cy="9.5" r="2.2" />
-          <path d="M3 19c0-3 3-5 6-5s6 2 6 5" />
-          <path d="M15 19c0-2 1.5-3.5 3.5-3.5S22 17 22 19" />
-        </svg>
-      );
-    case "chip":
-      return (
-        <svg {...c}>
-          <rect x="6" y="6" width="12" height="12" rx="2" />
-          <rect x="9" y="9" width="6" height="6" rx="1" />
-          <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
-        </svg>
-      );
-    case "badge":
-      return (
-        <svg {...c}>
-          <circle cx="12" cy="9" r="6" />
-          <path d="M9 14l-1.5 7L12 18l4.5 3L15 14" />
-          <path d="M10 9l1.5 1.5L14 8" />
-        </svg>
-      );
-  }
-}
-
-function formatNumber(n: number) {
-  return n.toLocaleString("en-IN");
-}
-
-function useCountUp(target: number, durationMs = 1600, startDelay = 0) {
-  const [value, setValue] = useState(0);
-  const ref = useRef<HTMLDivElement | null>(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setValue(target);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting && !started.current) {
-            started.current = true;
-            const t0 = performance.now() + startDelay;
-            const tick = (now: number) => {
-              const p = Math.max(0, Math.min(1, (now - t0) / durationMs));
-              const eased = 1 - Math.pow(1 - p, 3);
-              setValue(Math.round(target * eased));
-              if (p < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }
-        });
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [target, durationMs, startDelay]);
-
-  return { value, ref };
-}
-
-/* ---------------- Map ---------------- */
+/* ---------------- Map dot generation ---------------- */
 
 /** Deterministic pseudo-random for stable SSR markup */
 function mulberry32(seed: number) {
@@ -226,13 +20,13 @@ function mulberry32(seed: number) {
   };
 }
 
-/**
- * Painterly continent silhouettes (rough ellipses) used as a mask for
- * the dot grid. Produces an Equirectangular-style world: Americas on the
- * left, Eurasia/Africa centre, Oceania lower-right — with India highlighted.
- */
 type Blob = { cx: number; cy: number; rx: number; ry: number };
 
+/**
+ * Painterly continent silhouettes (rough ellipses) used as a mask for
+ * the dot grid. Equirectangular-style world: Americas on the left,
+ * Eurasia/Africa centre, Oceania lower-right.
+ */
 const LAND: Blob[] = [
   // North America
   { cx: 110, cy: 130, rx: 70, ry: 55 },
@@ -247,66 +41,85 @@ const LAND: Blob[] = [
   // Middle East
   { cx: 355, cy: 175, rx: 22, ry: 20 },
   // Asia (broad)
-  { cx: 415, cy: 150, rx: 75, ry: 45 },
+  { cx: 420, cy: 150, rx: 80, ry: 45 },
   // SE Asia
-  { cx: 460, cy: 215, rx: 30, ry: 22 },
+  { cx: 470, cy: 215, rx: 32, ry: 22 },
   // Oceania
-  { cx: 495, cy: 275, rx: 35, ry: 22 },
-  // India highlight (dense)
-  { cx: 405, cy: 210, rx: 22, ry: 30 },
+  { cx: 505, cy: 275, rx: 38, ry: 24 },
 ];
 
-const INDIA_INDEX = LAND.length - 1;
+/**
+ * India silhouette built from a small set of overlapping ellipses to
+ * produce the recognisable inverted-triangle landmass with a tapered
+ * peninsula. Rendered denser + brighter than the world dots.
+ */
+const INDIA: Blob[] = [
+  { cx: 392, cy: 188, rx: 26, ry: 12 }, // northern band
+  { cx: 398, cy: 200, rx: 22, ry: 14 }, // upper body
+  { cx: 400, cy: 215, rx: 18, ry: 14 }, // mid body
+  { cx: 402, cy: 230, rx: 13, ry: 12 }, // narrowing
+  { cx: 404, cy: 244, rx: 8, ry: 10 }, // peninsula
+  { cx: 405, cy: 256, rx: 5, ry: 8 }, // tip
+];
 
-function buildMapDots() {
+function inAnyBlob(x: number, y: number, blobs: Blob[]) {
+  for (const b of blobs) {
+    const dx = (x - b.cx) / b.rx;
+    const dy = (y - b.cy) / b.ry;
+    if (dx * dx + dy * dy <= 1) return true;
+  }
+  return false;
+}
+
+function buildWorldDots() {
   const W = 600;
   const H = 360;
   const STEP = 7;
   const rand = mulberry32(11);
-  const dots: { x: number; y: number; r: number; o: number; india: boolean }[] = [];
+  const dots: { x: number; y: number; r: number; o: number }[] = [];
 
   for (let y = 20; y < H - 20; y += STEP) {
     for (let x = 20; x < W - 20; x += STEP) {
-      // jitter for organic feel
-      const jx = x + (rand() - 0.5) * 1.2;
-      const jy = y + (rand() - 0.5) * 1.2;
-
-      let inLand = false;
-      let inIndia = false;
-      for (let i = 0; i < LAND.length; i++) {
-        const b = LAND[i];
-        const dx = (jx - b.cx) / b.rx;
-        const dy = (jy - b.cy) / b.ry;
-        if (dx * dx + dy * dy <= 1) {
-          inLand = true;
-          if (i === INDIA_INDEX) inIndia = true;
-          break;
-        }
-      }
-      if (!inLand) continue;
-      if (rand() > 0.92) continue; // sparse holes
+      const jx = x + (rand() - 0.5) * 1.1;
+      const jy = y + (rand() - 0.5) * 1.1;
+      if (inAnyBlob(jx, jy, INDIA)) continue; // India rendered separately
+      if (!inAnyBlob(jx, jy, LAND)) continue;
+      if (rand() > 0.93) continue; // sparse holes
       dots.push({
         x: jx,
         y: jy,
-        r: inIndia ? 1.7 : 1.4,
-        o: inIndia ? 0.95 : 0.55 + rand() * 0.25,
-        india: inIndia,
+        r: 1.55,
+        o: 0.55 + rand() * 0.2,
       });
     }
   }
   return dots;
 }
 
-const MAP_DOTS = buildMapDots();
+function buildIndiaDots() {
+  const dots: { x: number; y: number }[] = [];
+  const STEP = 4.2;
+  for (let y = 170; y < 268; y += STEP) {
+    for (let x = 360; x < 430; x += STEP) {
+      if (inAnyBlob(x, y, INDIA)) {
+        dots.push({ x, y });
+      }
+    }
+  }
+  return dots;
+}
 
-// Pulse hotspots on the map (Mumbai, Delhi, Bengaluru-ish, Dubai, Singapore)
+const WORLD_DOTS = buildWorldDots();
+const INDIA_DOTS = buildIndiaDots();
+
+// Pulse hotspots (north India, south of India, Middle East, SE Asia)
 const HOTSPOTS = [
-  { x: 400, y: 215, delay: 0 },
-  { x: 408, y: 195, delay: 0.7 },
-  { x: 405, y: 230, delay: 1.3 },
-  { x: 370, y: 195, delay: 0.4 },
-  { x: 460, y: 235, delay: 1.0 },
+  { x: 405, y: 195, delay: 0 },
+  { x: 408, y: 250, delay: 0.8 },
+  { x: 475, y: 235, delay: 1.4 },
 ];
+
+/* ---------------- Floating tag ---------------- */
 
 function FloatingTag({
   x,
@@ -323,47 +136,51 @@ function FloatingTag({
 }) {
   return (
     <div
-      className="absolute flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 shadow-[0_10px_24px_-14px_rgba(20,60,40,0.35)]"
+      className="absolute flex items-center gap-3 rounded-2xl border border-black/[0.05] bg-white px-4 py-3 shadow-[0_18px_40px_-22px_rgba(20,60,40,0.45)] backdrop-blur-sm"
       style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%,-50%)" }}
     >
-      <span
-        className="flex h-7 w-7 items-center justify-center rounded-md"
-        style={{ background: "color-mix(in oklab, var(--aura-mint) 55%, white)" }}
-      >
+      <span className="flex h-10 w-10 items-center justify-center">
         {icon === "users" && (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--pop-mint)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="9" cy="8" r="3" />
-            <circle cx="17" cy="9.5" r="2.2" />
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pop-mint)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="9" cy="8" r="3.2" />
+            <circle cx="17" cy="9.5" r="2.4" />
             <path d="M3 19c0-3 3-5 6-5s6 2 6 5" />
             <path d="M15 19c0-2 1.5-3.5 3.5-3.5S22 17 22 19" />
           </svg>
         )}
         {icon === "pin" && (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--pop-mint)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--pop-mint)" stroke="var(--pop-mint)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z" />
-            <circle cx="12" cy="9" r="2.5" />
+            <circle cx="12" cy="9" r="2.4" fill="white" stroke="white" />
           </svg>
         )}
         {icon === "globe" && (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--pop-mint)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pop-mint)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="9" />
             <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" />
           </svg>
         )}
       </span>
       <span className="leading-tight">
-        <span className="block text-[13px] font-semibold text-foreground">{value}</span>
-        <span className="block text-[11px] text-muted-foreground">{label}</span>
+        <span className="block text-[18px] font-semibold tracking-tight text-[#1a6e4f]">{value}</span>
+        <span className="block text-[13px] text-foreground/70">{label}</span>
       </span>
     </div>
   );
 }
 
+/* ---------------- Map ---------------- */
+
 function ReachMap() {
   return (
-    <div className="relative w-full">
-      <div className="relative aspect-[5/3] w-full">
-        <svg viewBox="0 0 600 360" className="absolute inset-0 h-full w-full" aria-hidden>
+    <div className="relative mx-auto w-full max-w-5xl">
+      <div className="relative aspect-[5/3.4] w-full">
+        <svg
+          viewBox="0 0 600 360"
+          preserveAspectRatio="xMidYMid meet"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden
+        >
           <defs>
             <radialGradient id="reach-halo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="var(--pop-mint)" stopOpacity="0.85" />
@@ -371,26 +188,34 @@ function ReachMap() {
               <stop offset="100%" stopColor="var(--pop-mint)" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="reach-bg" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stopColor="color-mix(in oklab, var(--aura-mint) 30%, transparent)" />
+              <stop offset="0%" stopColor="color-mix(in oklab, var(--aura-mint) 26%, transparent)" />
               <stop offset="100%" stopColor="transparent" />
             </radialGradient>
           </defs>
 
           {/* soft circular wash behind the map */}
-          <circle cx="300" cy="180" r="200" fill="url(#reach-bg)" />
-          <circle cx="300" cy="180" r="198" fill="none" stroke="color-mix(in oklab, var(--pop-mint) 18%, transparent)" strokeWidth="1" strokeDasharray="2 6" />
+          <circle cx="300" cy="180" r="210" fill="url(#reach-bg)" />
+          <circle
+            cx="300"
+            cy="180"
+            r="208"
+            fill="none"
+            stroke="color-mix(in oklab, var(--pop-mint) 22%, transparent)"
+            strokeWidth="1"
+            strokeDasharray="2 7"
+          />
 
-          {/* dotted land */}
+          {/* world dots — soft mint */}
           <g>
-            {MAP_DOTS.map((d, i) => (
-              <circle
-                key={i}
-                cx={d.x}
-                cy={d.y}
-                r={d.r}
-                fill="var(--pop-mint)"
-                opacity={d.o}
-              />
+            {WORLD_DOTS.map((d, i) => (
+              <circle key={`w-${i}`} cx={d.x} cy={d.y} r={d.r} fill="#2F8F66" opacity={d.o} />
+            ))}
+          </g>
+
+          {/* India — denser, solid mint */}
+          <g>
+            {INDIA_DOTS.map((d, i) => (
+              <circle key={`i-${i}`} cx={d.x} cy={d.y} r={1.55} fill="#0E7C53" opacity={0.95} />
             ))}
           </g>
 
@@ -404,24 +229,23 @@ function ReachMap() {
                   transformOrigin: `${h.x}px ${h.y}px`,
                 }}
               >
-                <circle cx={h.x} cy={h.y} r="14" fill="url(#reach-halo)" />
-                <circle cx={h.x} cy={h.y} r="2.6" fill="var(--pop-mint)" />
+                <circle cx={h.x} cy={h.y} r="16" fill="url(#reach-halo)" />
+                <circle cx={h.x} cy={h.y} r="3" fill="var(--pop-mint)" />
               </g>
             ))}
           </g>
         </svg>
 
-        {/* Floating mini metric tags */}
-        <FloatingTag x={18} y={28} icon="users" value="22,000+" label="Investors" />
-        <FloatingTag x={62} y={40} icon="pin" value="1,800+" label="Cities" />
-        <FloatingTag x={22} y={82} icon="globe" value="90+" label="Countries" />
-
+        {/* Floating pill tags positioned to mirror the reference layout */}
+        <FloatingTag x={22} y={28} icon="users" value="22,000+" label="Investors" />
+        <FloatingTag x={72} y={42} icon="pin" value="1,800+" label="Cities" />
+        <FloatingTag x={24} y={82} icon="globe" value="90+" label="Countries" />
       </div>
 
       <style>{`
         @keyframes reach-pulse {
           0%, 100% { opacity: 0.55; transform: scale(0.9); }
-          50%      { opacity: 1;    transform: scale(1.15); }
+          50%      { opacity: 1;    transform: scale(1.18); }
         }
         @media (prefers-reduced-motion: reduce) {
           [style*="reach-pulse"] { animation: none !important; }
@@ -431,70 +255,17 @@ function ReachMap() {
   );
 }
 
-/* ---------------- Stat card ---------------- */
-
-function StatCard({ stat, delay }: { stat: Stat; delay: number }) {
-  const { value, ref } = useCountUp(stat.numeric, 1600, delay);
-  return (
-    <div
-      ref={ref}
-      className="group relative"
-      style={{ animation: `gr-card-in 700ms ${delay}ms cubic-bezier(0.22,1,0.36,1) both` }}
-    >
-      <div
-        className="relative flex items-center gap-5 overflow-hidden rounded-2xl border border-black/[0.05] bg-white p-5 transition-all duration-500 ease-out group-hover:-translate-y-0.5 sm:p-6"
-        style={{
-          boxShadow: "0 14px 36px -18px rgba(10,30,25,0.18)",
-          backgroundImage: `linear-gradient(135deg, ${stat.tintFrom} 0%, ${stat.tintTo} 60%, transparent 100%)`,
-        }}
-      >
-        {/* Left accent rail */}
-        <span
-          aria-hidden
-          className="absolute left-0 top-0 h-full w-[3px]"
-          style={{ background: stat.ring, opacity: 0.85 }}
-        />
-
-        {/* Icon */}
-        <div
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full ring-1 ring-black/[0.04]"
-          style={{ background: stat.iconBg }}
-        >
-          <StatIcon name={stat.icon} color={stat.iconFg} />
-        </div>
-
-        {/* Text */}
-        <div className="min-w-0 flex-1">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-            {stat.eyebrow}
-          </span>
-          <div
-            className="mt-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-[2.25rem]"
-            style={{ color: stat.text }}
-          >
-            {formatNumber(value)}
-            {stat.suffix}
-          </div>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
-            {stat.label}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ---------------- Section ---------------- */
 
 export function GlobalReachSection() {
   return (
-    <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 50% at 20% 30%, color-mix(in oklab, var(--aura-mint) 22%, transparent), transparent 70%), linear-gradient(to bottom, #FBFCFB, #F4F7F4)",
+            "radial-gradient(60% 50% at 20% 25%, color-mix(in oklab, var(--aura-mint) 20%, transparent), transparent 70%), linear-gradient(to bottom, #FBFCFB, #F4F7F4)",
         }}
       />
 
@@ -510,29 +281,11 @@ export function GlobalReachSection() {
           </p>
         </div>
 
-        {/* Map + cards */}
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
-          <div className="order-2 lg:order-1">
-            <ReachMap />
-          </div>
-          <div className="order-1 flex flex-col gap-5 lg:order-2">
-            <StatCard stat={STATS[0]} delay={120} />
-            <StatCard stat={STATS[1]} delay={260} />
-            <StatCard stat={STATS[2]} delay={400} />
-          </div>
+        {/* Map */}
+        <div className="mt-10 sm:mt-14">
+          <ReachMap />
         </div>
-
       </div>
-
-      <style>{`
-        @keyframes gr-card-in {
-          0%   { opacity: 0; transform: translateY(14px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          [style*="gr-card-in"] { animation: none !important; opacity: 1 !important; transform: none !important; }
-        }
-      `}</style>
     </section>
   );
 }
