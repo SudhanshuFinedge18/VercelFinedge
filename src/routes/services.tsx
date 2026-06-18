@@ -830,7 +830,8 @@ function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: n
 function JourneyExpandingRow() {
   return (
     <div className="flex flex-col gap-4 md:gap-5">
-      <JourneyRow steps={JOURNEY_STEPS} startIndex={0} />
+      <JourneyRow steps={JOURNEY_STEPS.slice(0, 3)} startIndex={0} />
+      <JourneyRow steps={JOURNEY_STEPS.slice(3, 6)} startIndex={3} />
     </div>
   );
 }
