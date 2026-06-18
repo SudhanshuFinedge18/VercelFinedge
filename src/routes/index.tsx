@@ -2292,7 +2292,7 @@ function IndustryLeadersSection() {
                       role="tab"
                       aria-selected={isActive}
                       aria-controls="leader-quote-panel"
-                      onClick={() => setActive(sourceIndex)}
+                      onClick={() => { setUserInteracted(true); setActive(sourceIndex); }}
                       aria-label={`Show quote from ${l.name}`}
                       className={[
                         "group relative shrink-0 overflow-hidden bg-white transition-all duration-500 ease-out",
