@@ -625,8 +625,8 @@ function GoalsSection() {
           </h2>
         </div>
 
-        {/* Desktop / tablet — semicircle arc */}
-        <div className="relative mx-auto mt-6 hidden h-[340px] w-full max-w-[760px] md:block lg:h-[360px]">
+        {/* Desktop / tablet — connected semicircle wedge framework */}
+        <div className="relative mx-auto mt-4 hidden h-[440px] w-full max-w-[1180px] md:block lg:h-[480px]">
           {/* Dotted world map backdrop */}
           <img
             src={financialGoalsDotmap}
@@ -635,121 +635,186 @@ function GoalsSection() {
             width={1600}
             height={640}
             loading="lazy"
-            className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 w-[125%] -translate-x-1/2 select-none opacity-90"
+            className="pointer-events-none absolute left-1/2 top-[-6%] -z-10 w-[115%] -translate-x-1/2 select-none opacity-90"
             style={{
               maskImage:
-                "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
+                "radial-gradient(ellipse 70% 70% at 50% 30%, black 35%, transparent 75%)",
               WebkitMaskImage:
-                "radial-gradient(ellipse 70% 75% at 50% 35%, black 35%, transparent 75%)",
+                "radial-gradient(ellipse 70% 70% at 50% 30%, black 35%, transparent 75%)",
             }}
           />
-          {/* Subtle dotted backdrop */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
-            style={{
-              width: "110%",
-              height: "75%",
-              background:
-                "radial-gradient(ellipse at 50% 100%, rgba(127,209,185,0.16) 0%, rgba(127,209,185,0.05) 35%, transparent 60%)",
-              maskImage:
-                "radial-gradient(circle at 50% 100%, black 0%, black 50%, transparent 70%)",
-            }}
-          />
-          {/* Arc connector line */}
-          <svg
-            aria-hidden
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 600 360"
-            preserveAspectRatio="xMidYMid meet"
-          >
-            <path
-              d="M 120 320 A 180 180 0 0 1 480 320"
-              fill="none"
-              stroke="rgba(127,209,185,0.4)"
-              strokeWidth="1.25"
-              strokeDasharray="2 5"
-            />
-            {wedgeAngles.map((deg, i) => {
-              const rad = (deg * Math.PI) / 180;
-              const cx = 300 + 180 * Math.cos(rad);
-              const cy = 320 - 180 * Math.sin(rad);
-              const active = activeIdx === i;
-              return (
-                <circle
-                  key={i}
-                  cx={cx}
-                  cy={cy}
-                  r={active ? 5 : 3.5}
-                  fill={active ? "rgb(127,209,185)" : "rgba(127,209,185,0.6)"}
-                  style={{ transition: "all 600ms cubic-bezier(0.22,1,0.36,1)" }}
-                />
-              );
-            })}
-          </svg>
 
-          {/* Centre dome */}
-          <div
-            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-t-full border border-border bg-white/85 px-8 pt-8 pb-4 text-center shadow-[0_-10px_30px_-18px_rgba(20,30,60,0.18)] backdrop-blur"
-            style={{ width: 280, height: 150 }}
-          >
-            <div className="mt-4 text-lg font-semibold tracking-tight text-foreground lg:text-xl">
-              FINANCIAL <span className="text-secondary">GOALS</span>
-            </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">Plan today. Achieve tomorrow.</p>
-            <div className="mx-auto mt-2 h-[2px] w-10 bg-secondary/70" />
-          </div>
+          {(() => {
+            const VW = 1200;
+            const VH = 600;
+            const CX = 600;
+            const CY = 560;
+            const R_INNER = 220;
+            const R_OUTER = 540;
+            const GAP_DEG = 1.2;
+            const SPAN = 180 / GOALS.length; // 30°
+            const toRad = (d: number) => (d * Math.PI) / 180;
+            const polar = (r: number, deg: number) => ({
+              x: CX + r * Math.cos(toRad(deg)),
+              y: CY - r * Math.sin(toRad(deg)),
+            });
+            // Build annular sector path for wedge i (0 = leftmost)
+            const wedgePath = (i: number) => {
+              const a1 = 180 - i * SPAN - GAP_DEG;       // start angle (left edge)
+              const a2 = 180 - (i + 1) * SPAN + GAP_DEG; // end angle (right edge)
+              const p1 = polar(R_OUTER, a1);
+              const p2 = polar(R_OUTER, a2);
+              const p3 = polar(R_INNER, a2);
+              const p4 = polar(R_INNER, a1);
+              return `M ${p1.x} ${p1.y} A ${R_OUTER} ${R_OUTER} 0 0 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${R_INNER} ${R_INNER} 0 0 0 ${p4.x} ${p4.y} Z`;
+            };
+            const centerDeg = (i: number) => 180 - (i + 0.5) * SPAN;
 
-          {/* Goal wedges — anchored so the bottom of each card sits on the arc */}
-          {GOALS.map((g, i) => {
-            const deg = wedgeAngles[i];
-            const rad = (deg * Math.PI) / 180;
-            const radius = 235; // distance from arc centre to card bottom
-            // arc centre in container px: x=50% (380px scale-independent via left:50%+offset), y=320/360 of height
-            // We instead position relative to container using percentages of the same viewBox math.
-            const cxPct = ((300 + radius * Math.cos(rad)) / 600) * 100;
-            const cyPct = ((320 - radius * Math.sin(rad)) / 360) * 100;
-            const active = activeIdx === i;
-            const isHover = hovered === i;
-            const lifted = active || isHover;
             return (
-              <a
-                key={g.title}
-                href={g.href}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-                className="group absolute flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-white/85 px-3 py-3 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-                style={{
-                  width: 118,
-                  height: 118,
-                  left: `${cxPct}%`,
-                  top: `${cyPct}%`,
-                  transform: `translate(-50%, -100%) translateY(${lifted ? -4 : 0}px) scale(${lifted ? 1.05 : 1})`,
-                  borderColor: lifted ? "rgba(127,209,185,0.65)" : undefined,
-                  boxShadow: lifted
-                    ? "0 14px 30px -16px rgba(127,209,185,0.55), 0 0 0 1px rgba(127,209,185,0.35)"
-                    : "0 4px 14px -10px rgba(20,30,60,0.15)",
-                  background: lifted
-                    ? "linear-gradient(180deg, rgba(255,255,255,0.95), rgba(232,247,242,0.9))"
-                    : undefined,
-                }}
-              >
+              <>
+                <svg
+                  aria-hidden
+                  className="absolute inset-0 h-full w-full"
+                  viewBox={`0 0 ${VW} ${VH}`}
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <defs>
+                    <linearGradient id="wedgeFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="rgba(255,255,255,0.55)" />
+                      <stop offset="100%" stopColor="rgba(245,251,249,0.95)" />
+                    </linearGradient>
+                    <linearGradient id="wedgeFillActive" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="rgba(255,255,255,0.95)" />
+                      <stop offset="100%" stopColor="rgba(225,243,236,0.95)" />
+                    </linearGradient>
+                    <filter id="wedgeShadow" x="-10%" y="-10%" width="120%" height="120%">
+                      <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#0f3a2e" floodOpacity="0.08" />
+                    </filter>
+                  </defs>
+
+                  {/* Connected wedges */}
+                  {GOALS.map((_, i) => {
+                    const active = activeIdx === i || hovered === i;
+                    return (
+                      <path
+                        key={i}
+                        d={wedgePath(i)}
+                        fill={active ? "url(#wedgeFillActive)" : "url(#wedgeFill)"}
+                        stroke={active ? "rgba(127,209,185,0.75)" : "rgba(127,209,185,0.32)"}
+                        strokeWidth={active ? 1.5 : 1}
+                        filter="url(#wedgeShadow)"
+                        style={{ transition: "all 500ms cubic-bezier(0.22,1,0.36,1)" }}
+                      />
+                    );
+                  })}
+
+                  {/* Dotted arc above dome */}
+                  <path
+                    d={`M ${CX - R_INNER + 8} ${CY} A ${R_INNER - 8} ${R_INNER - 8} 0 0 1 ${CX + R_INNER - 8} ${CY}`}
+                    fill="none"
+                    stroke="rgba(127,209,185,0.55)"
+                    strokeWidth="1.25"
+                    strokeDasharray="2 6"
+                  />
+                  {/* Connector dots on inner arc */}
+                  {GOALS.map((_, i) => {
+                    const a = 180 - (i + 1) * SPAN;
+                    if (i === GOALS.length - 1) return null;
+                    const p = polar(R_INNER - 8, a);
+                    const active = activeIdx === i || activeIdx === i + 1;
+                    return (
+                      <circle
+                        key={`dot-${i}`}
+                        cx={p.x}
+                        cy={p.y}
+                        r={active ? 5 : 3.5}
+                        fill={active ? "rgb(127,209,185)" : "rgba(127,209,185,0.7)"}
+                        style={{ transition: "all 500ms cubic-bezier(0.22,1,0.36,1)" }}
+                      />
+                    );
+                  })}
+
+                  {/* Center dome (semi-circle base) */}
+                  <path
+                    d={`M ${CX - R_INNER + 6} ${CY} A ${R_INNER - 6} ${R_INNER - 6} 0 0 1 ${CX + R_INNER - 6} ${CY} L ${CX + R_INNER - 6} ${CY + 4} L ${CX - R_INNER + 6} ${CY + 4} Z`}
+                    fill="rgba(255,255,255,0.92)"
+                    stroke="rgba(127,209,185,0.45)"
+                    strokeWidth="1"
+                    filter="url(#wedgeShadow)"
+                  />
+                </svg>
+
+                {/* Clickable wedge overlays + content (HTML) */}
+                {GOALS.map((g, i) => {
+                  const deg = centerDeg(i);
+                  const iconR = 430; // distance from CX,CY
+                  const labelR = 340;
+                  const icon = polar(iconR, deg);
+                  const label = polar(labelR, deg);
+                  const active = activeIdx === i || hovered === i;
+                  return (
+                    <a
+                      key={g.title}
+                      href={g.href}
+                      onMouseEnter={() => setHovered(i)}
+                      onMouseLeave={() => setHovered(null)}
+                      aria-label={g.title}
+                      className="absolute focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md"
+                      style={{
+                        left: `${((icon.x - 60) / VW) * 100}%`,
+                        top: `${((icon.y - 40) / VH) * 100}%`,
+                        width: `${(220 / VW) * 100}%`,
+                        height: `${(220 / VH) * 100}%`,
+                        transform: "translate(-50%, 0)",
+                        marginLeft: `${(60 / VW) * 100}%`,
+                      }}
+                    >
+                      <div
+                        className="absolute left-1/2 -translate-x-1/2 grid place-items-center rounded-full transition-all duration-500"
+                        style={{
+                          top: 0,
+                          width: 56,
+                          height: 56,
+                          background: active ? "rgba(127,209,185,0.22)" : "rgba(127,209,185,0.12)",
+                          boxShadow: "inset 0 0 0 1px rgba(127,209,185,0.4)",
+                          transform: `translate(-50%, 0) scale(${active ? 1.08 : 1})`,
+                        }}
+                      >
+                        <img src={g.iconSrc} alt="" aria-hidden className="h-7 w-7 object-contain" />
+                      </div>
+                      <div
+                        className="absolute left-1/2 -translate-x-1/2 text-center text-[13px] font-semibold leading-tight tracking-tight text-foreground"
+                        style={{
+                          top: `${label.y - icon.y + 40}px`,
+                          width: 160,
+                          color: active ? "rgb(15,58,46)" : undefined,
+                        }}
+                      >
+                        {g.title}
+                      </div>
+                    </a>
+                  );
+                })}
+
+                {/* Center dome text */}
                 <div
-                  className="grid h-9 w-9 place-items-center rounded-full ring-1 transition-all duration-500"
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 text-center"
                   style={{
-                    background: lifted ? "rgba(127,209,185,0.20)" : "rgba(127,209,185,0.10)",
-                    boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
+                    top: `${((CY - 110) / VH) * 100}%`,
+                    width: `${((R_INNER * 2 - 30) / VW) * 100}%`,
                   }}
                 >
-                  <img src={g.iconSrc} alt="" className="h-5 w-5 object-contain" aria-hidden />
+                  <div className="text-xl font-semibold tracking-wide text-foreground lg:text-2xl">
+                    FINANCIAL <span className="text-secondary">GOALS</span>
+                  </div>
+                  <p className="mt-2 text-sm text-muted-foreground">Plan today. Achieve tomorrow.</p>
+                  <div className="mx-auto mt-3 h-[2px] w-12 bg-secondary/80" />
                 </div>
-                <span className="text-[11px] font-semibold leading-tight tracking-tight text-foreground lg:text-[12px]">
-                  {g.title}
-                </span>
-              </a>
+              </>
             );
-          })}
+          })()}
         </div>
+
 
 
         {/* Mobile — responsive grid fallback keeping the same interaction */}
