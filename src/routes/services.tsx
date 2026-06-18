@@ -750,15 +750,16 @@ const JOURNEY_STEPS: JourneyStep[] = [
   },
 ];
 
-function JourneyExpandingRow() {
+function JourneyRow({ steps, startIndex }: { steps: JourneyStep[]; startIndex: number }) {
   const [activeIndex, setActiveIndex] = useState(0);
   return (
     <div
-      className="flex w-full flex-col gap-3 md:h-[460px] md:flex-row md:gap-4"
+      className="flex w-full flex-col gap-4 md:h-[320px] md:flex-row"
       onMouseLeave={() => setActiveIndex(0)}
     >
-      {JOURNEY_STEPS.map((step, i) => {
+      {steps.map((step, i) => {
         const isActive = activeIndex === i;
+        const globalIdx = startIndex + i;
         return (
           <div
             key={step.number}
@@ -767,30 +768,41 @@ function JourneyExpandingRow() {
             tabIndex={0}
             className={`group relative overflow-hidden rounded-2xl border border-border bg-white outline-none transition-[flex,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-secondary/40 ${
               isActive
-                ? "md:flex-[4] shadow-[0_24px_60px_-28px_rgba(20,30,60,0.28)] border-border-strong"
+                ? "md:flex-[1.75] shadow-[0_24px_60px_-28px_rgba(20,30,60,0.28)] border-border-strong"
                 : "md:flex-[1] shadow-[0_1px_0_rgba(20,30,60,0.04),0_12px_30px_-22px_rgba(20,30,60,0.18)]"
             }`}
             style={{
-              animation: `service-card-in 0.6s cubic-bezier(0.22,1,0.36,1) ${i * 70}ms both`,
+              animation: `service-card-in 0.6s cubic-bezier(0.22,1,0.36,1) ${globalIdx * 70}ms both`,
             }}
           >
-            <div className="relative flex h-full min-h-[180px] flex-col p-5 sm:p-6 md:min-h-0">
-              {/* Number */}
-              <span
-                className={`text-2xl font-bold tracking-tight transition-colors duration-500 sm:text-3xl ${
-                  isActive ? "text-secondary" : "text-secondary/70"
-                }`}
-              >
-                {step.number}
-              </span>
+            <div className="relative flex h-full min-h-[260px] gap-5 p-5 sm:p-6 md:min-h-0">
+              {/* Left column: number top, title+desc bottom */}
+              <div className="relative z-10 flex h-full min-w-0 flex-1 flex-col">
+                <span
+                  className={`text-2xl font-bold tracking-tight transition-colors duration-500 sm:text-3xl ${
+                    isActive ? "text-secondary" : "text-secondary/70"
+                  }`}
+                >
+                  {step.number}
+                </span>
 
-              {/* Image — only visible for active card */}
+                <div className="mt-auto flex flex-col gap-2">
+                  <h3 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right column: portrait image — only when active */}
               <div
                 aria-hidden={!isActive}
-                className={`pointer-events-none absolute inset-x-5 top-16 bottom-[140px] overflow-hidden rounded-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:inset-x-6 ${
+                className={`pointer-events-none hidden h-full shrink-0 overflow-hidden rounded-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:block ${
                   isActive
-                    ? "opacity-100 translate-y-0 scale-100"
-                    : "opacity-0 translate-y-3 scale-95"
+                    ? "w-[55%] opacity-100 translate-x-0"
+                    : "w-0 opacity-0 translate-x-4"
                 }`}
               >
                 <img
@@ -799,27 +811,7 @@ function JourneyExpandingRow() {
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent" />
-              </div>
-
-              {/* Title + description pinned to bottom */}
-              <div className="mt-auto flex flex-col gap-2">
-                <h3
-                  className={`text-base font-semibold tracking-tight text-foreground transition-all duration-500 sm:text-lg ${
-                    isActive ? "md:text-xl" : ""
-                  }`}
-                >
-                  {step.title}
-                </h3>
-                <p
-                  className={`text-sm leading-relaxed text-muted-foreground transition-all duration-500 ${
-                    isActive
-                      ? "md:max-h-40 md:opacity-100"
-                      : "md:max-h-0 md:opacity-0 md:overflow-hidden"
-                  }`}
-                >
-                  {step.description}
-                </p>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-white/10" />
               </div>
             </div>
           </div>
@@ -828,6 +820,16 @@ function JourneyExpandingRow() {
     </div>
   );
 }
+
+function JourneyExpandingRow() {
+  return (
+    <div className="flex flex-col gap-4 md:gap-5">
+      <JourneyRow steps={JOURNEY_STEPS.slice(0, 3)} startIndex={0} />
+      <JourneyRow steps={JOURNEY_STEPS.slice(3, 6)} startIndex={3} />
+    </div>
+  );
+}
+
 
 function JourneySection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
