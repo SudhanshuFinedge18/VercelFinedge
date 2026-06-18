@@ -22,6 +22,14 @@ import goalEmergency from "@/assets/goal-emergency.png.asset.json";
 import goalHome from "@/assets/goal-home.png.asset.json";
 import goalLoan from "@/assets/goal-loan.png.asset.json";
 
+import serviceImg1 from "@/assets/service-card-1-goal.jpg";
+import serviceImg2 from "@/assets/service-card-2-plan.jpg";
+import serviceImg3 from "@/assets/service-card-3-digital.jpg";
+import serviceImg4 from "@/assets/service-card-4-review.jpg";
+import serviceImg5 from "@/assets/service-card-5-behaviour.jpg";
+import serviceImg6 from "@/assets/service-card-6-nri.jpg";
+
+
 
 import {
   Compass,
