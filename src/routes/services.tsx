@@ -674,14 +674,16 @@ function GoalsSection() {
           {/* Subtle dotted backdrop */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2"
             style={{
               width: "110%",
-              height: "85%",
+              height: "100%",
               background:
-                "radial-gradient(ellipse at 50% 115%, rgba(127,209,185,0.16) 0%, rgba(127,209,185,0.05) 35%, transparent 60%)",
+                "radial-gradient(ellipse at 50% 100%, rgba(127,209,185,0.16) 0%, rgba(127,209,185,0.05) 35%, transparent 60%)",
               maskImage:
-                "radial-gradient(circle at 50% 115%, black 0%, black 50%, transparent 70%)",
+                "radial-gradient(circle at 50% 100%, black 0%, black 50%, transparent 70%)",
+              WebkitMaskImage:
+                "radial-gradient(circle at 50% 100%, black 0%, black 50%, transparent 70%)",
             }}
           />
           {/* Arc connector line */}
