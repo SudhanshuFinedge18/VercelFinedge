@@ -69,13 +69,14 @@ type Testimonial = {
   image: string;
 };
 
-const TESTIMONIALS: Testimonial[] = [
+const TESTIMONIALS: (Testimonial & { alt: string })[] = [
   {
     name: "Yasser Khan",
     title: "Investing in India as an NRI",
     description:
       "Based in Dubai, Yasser shares how FinEdge helped him invest confidently from abroad through a personalized, goal-based process and disciplined portfolio management.",
     image: yasserAsset.url,
+    alt: "NRI investor Yasser Khan shares his experience with goal-based investing and portfolio guidance",
   },
   {
     name: "Ritu Sirohi",
@@ -83,10 +84,12 @@ const TESTIMONIALS: Testimonial[] = [
     description:
       "Ritu shares how FinEdge's customized guidance helped her manage investments effectively as a defence spouse, balancing long-term goals with a dynamic lifestyle.",
     image: rituAsset.url,
+    alt: "Defence family investor Ritu Sirohi shares her experience with personalized investment planning",
   },
 ];
 
-function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
+
+function TestimonialCard({ t, index }: { t: Testimonial & { alt: string }; index: number }) {
   return (
     <article
       className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
@@ -98,11 +101,12 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
       <div className="relative aspect-square w-full overflow-hidden bg-gray-100">
         <img
           src={t.image}
-          alt={`${t.name} – ${t.title}`}
+          alt={t.alt}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </div>
+
 
       {/* Text content */}
       <div className="flex flex-col p-5 sm:p-6">
@@ -236,11 +240,11 @@ function WhyFinEdgeHero() {
 
           <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-5">
             {[
-              { q: "Hyper-customisation or scale?", img: icon1.url },
-              { q: "Human expertise or technology & AI?", img: icon2.url },
-              { q: "Collaboration or convenience?", img: icon3.url },
-              { q: "Advice-free or conflict-free?", img: icon4.url },
-              { q: "Goal-led or product-led?", img: icon5.url },
+              { q: "Hyper-customisation or scale?", img: icon1.url, alt: "Personalized investment planning tailored to individual financial goals and life stages" },
+              { q: "Human expertise or technology & AI?", img: icon2.url, alt: "Human expertise supported by technology and AI for better investing decisions" },
+              { q: "Collaboration or convenience?", img: icon3.url, alt: "Collaborative investing experience connecting investors, goals, portfolios and guidance" },
+              { q: "Advice-free or conflict-free?", img: icon4.url, alt: "Conflict-free investment approach focused on investor outcomes rather than product targets" },
+              { q: "Goal-led or product-led?", img: icon5.url, alt: "Goal-based investing framework aligned with long-term financial goals and wealth creation" },
             ].map((item, i) => (
               <li
                 key={item.q}
@@ -253,13 +257,14 @@ function WhyFinEdgeHero() {
                   className="relative flex h-14 w-14 items-center justify-center rounded-xl border bg-white shadow-[0_1px_0_rgba(255,255,255,0.7),0_10px_24px_-14px_rgba(20,60,40,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
                   style={{ borderColor: "rgba(47,107,86,0.22)" }}
                 >
-                  <img src={item.img} alt="" className="h-8 w-8 object-contain" />
+                  <img src={item.img} alt={item.alt} className="h-8 w-8 object-contain" />
                 </div>
                 <p className="mt-5 max-w-[16rem] text-[0.95rem] font-medium leading-snug text-foreground/85">
                   {item.q}
                 </p>
               </li>
             ))}
+
           </ol>
 
         </div>
