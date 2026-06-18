@@ -112,7 +112,7 @@ function DottedWorldMap() {
   const width = COLS * GAP;
   const height = ROWS * GAP;
 
-  const dots: JSX.Element[] = [];
+  const dots: React.ReactElement[] = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const india = inIndia(c, r);
