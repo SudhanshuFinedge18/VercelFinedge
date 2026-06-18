@@ -589,12 +589,12 @@ type Goal = {
 
 // Order matches the arc, left → right
 const GOALS: Goal[] = [
-  { title: "Retirement Planning", iconSrc: goalRetirement.url, href: "#retirement" },
-  { title: "Child's Education Planning", iconSrc: goalEducation.url, href: "#education" },
-  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, href: "#emergency" },
-  { title: "Wealth Creation", iconSrc: goalWealth.url, href: "#wealth" },
-  { title: "Home Buying Goal", iconSrc: goalHome.url, href: "#home" },
-  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, href: "#debt" },
+  { title: "Retirement Planning", iconSrc: goalRetirement.url, href: "https://www.finedge.in/retirement-planning" },
+  { title: "Child's Education Planning", iconSrc: goalEducation.url, href: "https://www.finedge.in/how-to-plan-for-your-childs-higher-education" },
+  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, href: "https://www.finedge.in/emergency-fund-planning" },
+  { title: "Wealth Creation", iconSrc: goalWealth.url, href: "https://www.finedge.in/high-growth-portfolio" },
+  { title: "Home Buying Goal", iconSrc: goalHome.url, href: "https://www.finedge.in/home-purchase-planning" },
+  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, href: "https://www.finedge.in/loan-repayment" },
 ];
 
 function GoalsSection() {
@@ -736,6 +736,8 @@ function GoalsSection() {
               <a
                 key={g.title}
                 href={g.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
                 className="group absolute flex flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-white/85 px-3.5 py-3.5 text-center backdrop-blur transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
@@ -780,6 +782,8 @@ function GoalsSection() {
               <a
                 key={g.title}
                 href={g.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
                 className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-white/80 p-4 text-center transition-all duration-500"
