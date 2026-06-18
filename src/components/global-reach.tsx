@@ -301,7 +301,7 @@ function MetricCard({ m, i }: { m: Metric; i: number }) {
 
 export function GlobalReachSection() {
   return (
-    <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="relative overflow-hidden bg-white px-4 pt-16 pb-6 sm:px-6 sm:pt-20 sm:pb-8 lg:px-8 lg:pt-24 lg:pb-10">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2">
         <div>
           <h2 className="text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">

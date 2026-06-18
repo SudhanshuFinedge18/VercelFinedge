@@ -215,7 +215,7 @@ function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
 
 function TestimonialsSection() {
   return (
-    <section className="relative overflow-hidden px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8">
+    <section className="relative overflow-hidden px-4 pt-2 pb-10 sm:px-6 sm:pt-3 sm:pb-12 lg:px-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-20 bg-no-repeat bg-cover bg-center opacity-[0.35]"
