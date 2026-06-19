@@ -114,7 +114,7 @@ function CareersPage() {
           {/* Intro block */}
           <div className="mt-3 overflow-hidden rounded-[2rem] border border-border-strong bg-surface-2 px-6 py-8 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] sm:mt-4 sm:px-12 sm:py-10 lg:mt-5 lg:px-16 lg:py-12">
             <p className="mx-auto max-w-4xl text-balance text-center text-base leading-relaxed text-foreground sm:text-lg">
-              At FinEdge, we help individuals and families invest towards their most important financial goals — retirement security, children’s futures, and long-term peace of mind.
+              At FinEdge, we help individuals and families invest towards their most important financial goals retirement security, children’s futures, and long-term peace of mind.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-balance text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
               This responsibility shapes how we work, how we hire, and how we grow.
