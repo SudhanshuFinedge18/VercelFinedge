@@ -668,6 +668,7 @@ function LifeAtFinEdge() {
         <CultureCard
           src={LIFE_IMAGES[1].src}
           alt={LIFE_IMAGES[1].alt}
+          objectPosition="top center"
         />
         <CultureCard
           src={LIFE_IMAGES[5].src}
