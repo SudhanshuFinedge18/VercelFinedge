@@ -75,69 +75,6 @@ function SuccessStoriesPage() {
     <main className="bg-background">
       <SiteHeader />
 
-      <section className="relative overflow-hidden bg-background border-b border-border/40">
-        {/* faint vertical guide lines — hanging-gallery effect */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          {Array.from({ length: COLS + 1 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute inset-y-0 w-px bg-gradient-to-b from-transparent via-foreground/[0.05] to-transparent"
-              style={{ left: `${(i / COLS) * 100}%` }}
-            />
-          ))}
-        </div>
-
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-4 sm:pt-6 pb-6 sm:pb-8">
-          {/* Collage canvas — images hang from the top, text sits centred below */}
-          <div className="relative w-full h-[180px] sm:h-[200px] lg:h-[220px]">
-            {TILES.map((t, i) => {
-              const widthPct = 100 / COLS;
-              const leftPct = (t.col + 0.5) * widthPct;
-              const sizeClass =
-                t.size === "md"
-                  ? "w-[78px] sm:w-[104px] lg:w-[124px]"
-                  : "w-[60px] sm:w-[80px] lg:w-[96px]";
-              return (
-                <div
-                  key={i}
-                  className={`absolute ${sizeClass}`}
-                  style={{
-                    left: `${leftPct}%`,
-                    top: `${t.top}px`,
-                    transform: "translateX(-50%)",
-                  }}
-                >
-                  <div className="overflow-hidden rounded-[14px] bg-muted ring-1 ring-foreground/5 shadow-[0_10px_28px_-16px_rgba(15,15,35,0.22)]">
-                    <img
-                      src={t.src}
-                      alt=""
-                      loading="lazy"
-                      className="aspect-[3/4] h-auto w-full object-cover"
-                    />
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* soft fade so the cards dissolve into the headline */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-background" />
-          </div>
-
-          {/* Hero text — centred below the collage */}
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center rounded-full border border-border/70 bg-background/80 px-3 py-1 text-xs font-medium tracking-wide text-foreground/70 backdrop-blur">
-              Client Stories
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-4xl font-semibold tracking-tight text-foreground leading-[1.05]">
-              Real journeys. Real goals.{" "}
-              <span className="text-foreground/40">Real guidance.</span>
-            </h1>
-            <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-foreground/60 leading-relaxed">
-              Stories of investors who stayed aligned through life stages, market cycles, and meaningful financial decisions.
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
