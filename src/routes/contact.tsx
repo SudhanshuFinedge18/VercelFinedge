@@ -127,16 +127,22 @@ function ContactPage() {
               className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-5"
               style={{ scrollbarWidth: "none" }}
             >
-              {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="relative aspect-[16/10] w-[85vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface-2 sm:w-[60vw] md:w-[40vw] lg:w-[28vw]"
+              {socialVideos.map((v) => (
+                <a
+                  key={v.title}
+                  href={v.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={v.title}
+                  className="group relative aspect-square w-[75vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface-2 sm:w-[45vw] md:w-[30vw] lg:w-[22vw]"
                 >
-                  {/* Placeholder until images are provided */}
-                  <div className="flex h-full w-full items-center justify-center bg-surface-2 text-xs text-muted-foreground">
-                    Video thumbnail {i}
-                  </div>
-                </div>
+                  <img
+                    src={v.src}
+                    alt={v.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
               ))}
             </div>
 
