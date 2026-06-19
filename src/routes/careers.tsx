@@ -17,17 +17,17 @@ import life399 from "@/assets/life/life-399.png.asset.json";
 import life400 from "@/assets/life/life-400.png.asset.json";
 import life401 from "@/assets/life/life-401.png.asset.json";
 
-const LIFE_IMAGES: { src: string; alt: string; span?: string }[] = [
-  { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2" },
+const LIFE_IMAGES: { src: string; alt: string; span?: string; aspect?: string }[] = [
+  { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2", aspect: "aspect-square sm:aspect-auto" },
   { src: life392.url, alt: "FinEdge leadership at the office" },
   { src: life395.url, alt: "Town hall at FinEdge" },
   { src: life393.url, alt: "Team offsite in Goa", span: "sm:col-span-2" },
   { src: life400.url, alt: "Team trip to Dharamshala stadium" },
-  { src: life396.url, alt: "FinEdge team offsite at Dharamshala Skyway" },
+  { src: life396.url, alt: "FinEdge team offsite at Dharamshala Skyway", span: "sm:col-span-2" },
   { src: life397.url, alt: "Team trip to the snow" },
   { src: life401.url, alt: "Team dinner" },
   { src: life399.url, alt: "Team picnic" },
-  { src: life398.url, alt: "Sponsorship at The Brown Sahibs polo match" },
+  { src: life398.url, alt: "Sponsorship at The Brown Sahibs polo match", span: "sm:col-span-2" },
 ];
 
 export const Route = createFileRoute("/careers")({
