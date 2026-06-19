@@ -17,17 +17,17 @@ import life399 from "@/assets/life/life-399.png.asset.json";
 import life400 from "@/assets/life/life-400.png.asset.json";
 import life401 from "@/assets/life/life-401.png.asset.json";
 
-const LIFE_IMAGES: { src: string; alt: string; span?: string }[] = [
-  { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2" },
+const LIFE_IMAGES: { src: string; alt: string; span?: string; aspect?: string }[] = [
+  { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2", aspect: "aspect-square sm:aspect-auto" },
   { src: life392.url, alt: "FinEdge leadership at the office" },
   { src: life395.url, alt: "Town hall at FinEdge" },
   { src: life393.url, alt: "Team offsite in Goa", span: "sm:col-span-2" },
   { src: life400.url, alt: "Team trip to Dharamshala stadium" },
-  { src: life396.url, alt: "FinEdge team offsite at Dharamshala Skyway" },
+  { src: life396.url, alt: "FinEdge team offsite at Dharamshala Skyway", span: "sm:col-span-2" },
   { src: life397.url, alt: "Team trip to the snow" },
   { src: life401.url, alt: "Team dinner" },
   { src: life399.url, alt: "Team picnic" },
-  { src: life398.url, alt: "Sponsorship at The Brown Sahibs polo match" },
+  { src: life398.url, alt: "Sponsorship at The Brown Sahibs polo match", span: "sm:col-span-2" },
 ];
 
 export const Route = createFileRoute("/careers")({
@@ -326,45 +326,39 @@ function CareersPage() {
 
         {/* Life at FinEdge */}
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            Life at FinEdge
-          </h2>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+              Life at FinEdge
+            </h2>
+            <p className="max-w-md text-sm text-muted-foreground sm:text-base">
+              Moments from offsites, town halls, and the everyday rhythm of building FinEdge together.
+            </p>
+          </div>
 
-          <div className="mt-10 space-y-6 lg:mt-14">
-            {/* Row 1 */}
-            <div className="-mx-5 flex gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
-              {LIFE_IMAGES.slice(0, 5).map((img, i) => (
+          <div className="mt-10 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] sm:grid-cols-4 sm:gap-4 lg:auto-rows-[14rem] lg:mt-14">
+            {LIFE_IMAGES.map((img, i) => (
+              <figure
+                key={i}
+                className={`group relative overflow-hidden rounded-2xl border border-border-strong bg-surface-2 ${img.span ?? ""}`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
                 <div
-                  key={i}
-                  className="group relative aspect-[4/3] w-72 shrink-0 overflow-hidden rounded-2xl border border-border-strong bg-surface-2 sm:w-80 lg:w-96"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ))}
-            </div>
-            {/* Row 2 — offset */}
-            <div className="-mx-5 flex gap-5 overflow-x-auto px-5 pb-2 pl-12 sm:-mx-8 sm:px-8 sm:pl-20 lg:mx-0 lg:px-0 lg:pl-24">
-              {LIFE_IMAGES.slice(5).map((img, i) => (
-                <div
-                  key={i}
-                  className="group relative aspect-[4/3] w-72 shrink-0 overflow-hidden rounded-2xl border border-border-strong bg-surface-2 sm:w-80 lg:w-96"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ))}
-            </div>
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 p-4 text-sm font-medium text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:p-5 sm:text-[0.95rem]">
+                  {img.alt}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
+
 
         {/* CTA */}
         <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
