@@ -221,9 +221,9 @@ export default function GoogleReviews() {
         <div
           className="flex justify-center gap-6 max-h-[640px] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
         >
-          <ScrollColumn items={COLUMN_A} speed={20} direction="up" />
-          <ScrollColumn items={COLUMN_B} speed={26} direction="down" className="hidden md:block" />
-          <ScrollColumn items={COLUMN_C} speed={18} direction="up" className="hidden lg:block" />
+          <ScrollColumn items={COLUMN_A} speed={10} direction="up" />
+          <ScrollColumn items={COLUMN_B} speed={13} direction="down" className="hidden md:block" />
+          <ScrollColumn items={COLUMN_C} speed={9} direction="up" className="hidden lg:block" />
         </div>
       </div>
     </section>
