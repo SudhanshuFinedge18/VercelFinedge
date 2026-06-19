@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -358,32 +358,69 @@ const THRIVE_ROWS: ThriveRow[] = [
   },
 ];
 
-function ThriveTimelineRow({ row }: { row: ThriveRow }) {
+function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number }) {
   const headingId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setVisible(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const palette =
     row.tone === "emerald"
       ? {
           ring: "ring-emerald-300/80",
           bg: "bg-emerald-50",
           icon: "text-emerald-800",
-          line: "bg-emerald-400/70",
-          dot: "bg-emerald-700",
+          line: "from-emerald-300/0 via-emerald-400/70 to-emerald-300/0",
+          dot: "bg-emerald-600",
+          dotGlow: "shadow-[0_0_12px_3px_rgba(16,185,129,0.55)]",
           label: "text-emerald-800",
+          travelDot: "bg-emerald-500",
+          travelGlow: "shadow-[0_0_16px_5px_rgba(16,185,129,0.7)]",
         }
       : {
           ring: "ring-violet-300/80",
           bg: "bg-violet-50",
           icon: "text-violet-800",
-          line: "bg-violet-400/70",
-          dot: "bg-violet-700",
+          line: "from-violet-300/0 via-violet-400/70 to-violet-300/0",
+          dot: "bg-violet-600",
+          dotGlow: "shadow-[0_0_12px_3px_rgba(139,92,246,0.55)]",
           label: "text-violet-800",
+          travelDot: "bg-violet-500",
+          travelGlow: "shadow-[0_0_16px_5px_rgba(139,92,246,0.7)]",
         };
   const LeadIcon = row.leadIcon;
 
   return (
-    <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr] lg:gap-10">
-      {/* Lead block */}
-      <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+    <div
+      ref={containerRef}
+      className="relative grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr] lg:gap-10"
+    >
+      <div
+        className="flex flex-col items-center text-center lg:items-start lg:text-left"
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible ? "translateY(0)" : "translateY(16px)",
+          transition: "opacity 700ms ease-out, transform 700ms ease-out",
+          transitionDelay: `${rowIndex * 120}ms`,
+        }}
+      >
         <div
           aria-hidden="true"
           className={`flex h-20 w-20 items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
@@ -398,23 +435,53 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
         </h3>
       </div>
 
-      {/* Timeline */}
       <div className="relative">
-        {/* Connector line */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-0 right-0 top-9 hidden h-px lg:block ${palette.line}`}
-        />
+          className="pointer-events-none absolute left-0 right-0 top-9 hidden h-px overflow-visible lg:block"
+          style={{
+            opacity: visible ? 1 : 0,
+            transition: "opacity 800ms ease-out",
+            transitionDelay: `${rowIndex * 120 + 200}ms`,
+          }}
+        >
+          <div className={`h-full w-full bg-gradient-to-r ${palette.line}`} />
+          {visible && (
+            <span
+              className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full ${palette.travelDot} ${palette.travelGlow}`}
+              style={{
+                left: 0,
+                animation: `thrive-travel 5s ease-in-out ${rowIndex * 0.5}s infinite`,
+              }}
+            />
+          )}
+        </div>
         <ul
           aria-labelledby={headingId}
           className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4"
         >
           {row.items.map((item, i) => {
+            const delay = rowIndex * 120 + 350 + i * 180;
             return (
-              <li key={i} className="relative flex flex-col items-center text-center">
+              <li
+                key={i}
+                className="relative flex flex-col items-center text-center"
+                style={{
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? "translateY(0) scale(1)" : "translateY(20px) scale(0.92)",
+                  transition:
+                    "opacity 650ms ease-out, transform 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transitionDelay: `${delay}ms`,
+                }}
+              >
                 <span
                   aria-hidden="true"
-                  className={`absolute -top-2 hidden h-2.5 w-2.5 rounded-full ${palette.dot} lg:block`}
+                  className={`absolute -top-2 hidden h-2.5 w-2.5 rounded-full ${palette.dot} ${palette.dotGlow} lg:block`}
+                  style={{
+                    animation: visible
+                      ? `thrive-pulse 2.8s ease-in-out ${delay + 400}ms infinite`
+                      : undefined,
+                  }}
                 />
                 <div
                   aria-hidden="true"
@@ -454,7 +521,7 @@ function WhoThrivesSection() {
       </h2>
       <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-20">
         {THRIVE_ROWS.map((row, i) => (
-          <ThriveTimelineRow key={i} row={row} />
+          <ThriveTimelineRow key={i} row={row} rowIndex={i} />
         ))}
       </div>
     </section>
