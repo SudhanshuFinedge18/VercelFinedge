@@ -79,8 +79,15 @@ const DIFFERENTIATORS = [
 ];
 
 function CareersPage() {
+  const [applyRole, setApplyRole] = useState<string | null>(null);
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <ApplicationFormModal
+        open={applyRole !== null}
+        onOpenChange={(o) => !o && setApplyRole(null)}
+        role={applyRole ?? ""}
+      />
+
       <SiteHeader />
       <main>
         <section className="border-b border-border">
