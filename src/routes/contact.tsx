@@ -54,22 +54,7 @@ function ContactPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
-        <section className="border-b border-border bg-surface-2/30">
-          <div className="mx-auto max-w-7xl px-5 py-10 pb-6 sm:px-8 lg:py-14 lg:pb-8">
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-              Contact
-            </p>
-            <h1 className="mt-3 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-              Let&apos;s talk.
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-muted-foreground">
-              Whether you&apos;re starting your investing journey or need help with an
-              existing account, our team is here.
-            </p>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-5 pt-6 pb-12 sm:px-8 lg:pt-8 lg:pb-16">
+        <section className="mx-auto max-w-7xl px-5 py-10 pb-12 sm:px-8 lg:py-14 lg:pb-16">
           <div className="grid gap-8 lg:grid-cols-5">
             {/* Left — 40% */}
             <div className="lg:col-span-2">
