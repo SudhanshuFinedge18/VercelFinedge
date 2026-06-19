@@ -185,8 +185,8 @@ function CareersPage() {
                   icon1Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                 }`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
-                  <Landmark className="h-5 w-5 text-foreground" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-14 sm:w-14">
+                  <img src={iconRetirement.url} alt="Retirement security" className="h-7 w-7 sm:h-8 sm:w-8" />
                 </div>
                 <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
                   Retirement security
@@ -202,8 +202,8 @@ function CareersPage() {
                   icon2Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                 }`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
-                  <GraduationCap className="h-5 w-5 text-foreground" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-14 sm:w-14">
+                  <img src={iconChildrenFuture.url} alt="Children's futures" className="h-7 w-7 sm:h-8 sm:w-8" />
                 </div>
                 <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
                   Children&apos;s futures
@@ -219,12 +219,13 @@ function CareersPage() {
                   icon3Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                 }`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
-                  <Heart className="h-5 w-5 text-foreground" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-14 sm:w-14">
+                  <img src={iconLongTerm.url} alt="Long-term peace of mind" className="h-7 w-7 sm:h-8 sm:w-8" />
                 </div>
                 <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
                   Long-term peace of mind
                 </span>
+
               </div>
             </div>
             <p
