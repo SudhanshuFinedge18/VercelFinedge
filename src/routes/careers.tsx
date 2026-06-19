@@ -685,12 +685,14 @@ function CultureCard({
   heading,
   caption,
   wide = false,
+  objectPosition = "center center",
 }: {
   src: string;
   alt: string;
   heading?: string;
   caption?: string;
   wide?: boolean;
+  objectPosition?: string;
 }) {
   return (
     <div
@@ -703,7 +705,7 @@ function CultureCard({
         alt={alt}
         loading="lazy"
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-        style={{ objectPosition: "center center" }}
+        style={{ objectPosition }}
       />
       {heading && (
         <>
