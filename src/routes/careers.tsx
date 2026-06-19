@@ -303,8 +303,6 @@ function CareersPage() {
           </div>
         </section>
 
-        {/* Life at FinEdge — Apple-style hero + culture stories */}
-        <LifeAtFinEdge />
 
 
         {/* CTA */}
