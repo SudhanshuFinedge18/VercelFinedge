@@ -330,7 +330,7 @@ type ThriveRow = {
   leadIcon: typeof UserRound;
   leadLabel: string;
   tone: "emerald" | "violet";
-  items: { icon: typeof Target; text: string }[];
+  items: { iconSrc: string; text: string }[];
 };
 
 const THRIVE_ROWS: ThriveRow[] = [
@@ -339,10 +339,10 @@ const THRIVE_ROWS: ThriveRow[] = [
     leadLabel: "People who thrive at FinEdge typically:",
     tone: "emerald",
     items: [
-      { icon: Target, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
-      { icon: Users, text: "Value long-term client relationships over transactions" },
-      { icon: ClipboardCheck, text: "Are organised, thoughtful, and calm in their decision-making" },
-      { icon: Handshake, text: "Prefer working in a collaborative, structured environment" },
+      { iconSrc: iconThriveTarget, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
+      { iconSrc: iconThriveRelationships, text: "Value long-term client relationships over transactions" },
+      { iconSrc: iconThriveOrganized, text: "Are organised, thoughtful, and calm in their decision-making" },
+      { iconSrc: iconThriveCollaboration, text: "Prefer working in a collaborative, structured environment" },
     ],
   },
   {
@@ -350,10 +350,10 @@ const THRIVE_ROWS: ThriveRow[] = [
     leadLabel: "This may not be the right place if you are:",
     tone: "violet",
     items: [
-      { icon: Target, text: "Driven by sales targets" },
-      { icon: Repeat, text: "Looking for fast-paced transactional roles" },
-      { icon: BarChart3, text: "Prefer working with data rather than people" },
-      { icon: Wallet, text: "Motivated primarily by headline compensation" },
+      { iconSrc: iconThriveSales, text: "Driven by sales targets" },
+      { iconSrc: iconThriveFast, text: "Looking for fast-paced transactional roles" },
+      { iconSrc: iconThriveData, text: "Prefer working with data rather than people" },
+      { iconSrc: iconThriveWallet, text: "Motivated primarily by headline compensation" },
     ],
   },
 ];
