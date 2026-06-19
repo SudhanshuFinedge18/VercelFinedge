@@ -105,7 +105,7 @@ function CareersPage() {
           </p>
 
           {/* Desktop: compact 4-card row */}
-          <div className="mt-10 hidden justify-center gap-5 lg:flex">
+          <div className="mt-10 hidden justify-center gap-8 lg:flex lg:gap-10">
             {DIFFERENTIATORS.map((card, i) => {
               const palettes = [
                 { aura: "var(--aura-mint)", accent: "var(--secondary)" },
@@ -115,7 +115,7 @@ function CareersPage() {
               ];
               const p = palettes[i];
               return (
-                <div key={card.title} className="w-full max-w-[220px] text-center">
+                <div key={card.title} className="w-full max-w-[260px] text-center">
                   {/* Number circle + arrow connector */}
                   <div className="relative mx-auto mb-0.5 flex w-max flex-col items-center">
                     <div
