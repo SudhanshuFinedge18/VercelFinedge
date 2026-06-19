@@ -8,6 +8,21 @@ import investingTrapsImg from "@/assets/blog/investing-traps.png";
 import etfsImg from "@/assets/blog/etfs.png";
 import personalFinanceImg from "@/assets/blog/personal-finance.png";
 import investingBiasesImg from "@/assets/blog/investing-biases.png";
+import indianArmy from "@/assets/contact-videos/indian-army.png.asset.json";
+import noSalesTargets from "@/assets/contact-videos/no-sales-targets.png.asset.json";
+import personalisation from "@/assets/contact-videos/personalisation.png.asset.json";
+import misSelling from "@/assets/contact-videos/mis-selling.png.asset.json";
+import merchantNavy from "@/assets/contact-videos/merchant-navy.png.asset.json";
+import stopYourSip from "@/assets/contact-videos/stop-your-sip.png.asset.json";
+
+const JOURNEY_VIDEOS = [
+  { title: "Investment Planning for the Indian Army", src: indianArmy.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Why FinEdge has No Sales Targets", src: noSalesTargets.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Importance of Personalisation", src: personalisation.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Mis-selling in the Financial Industry", src: misSelling.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Investment Planning for the Merchant Navy", src: merchantNavy.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Should you Stop your SIP?", src: stopYourSip.url, href: "https://www.instagram.com/finedge.in/" },
+];
 import {
   Search,
   Star,
@@ -403,8 +418,76 @@ function BlogPage() {
             ))}
           </div>
         </section>
+
+        {/* ===== Investing Journey — video carousel ===== */}
+        <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Investing Is a Journey. Keep Exploring.
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+                Discover practical insights, behavioural lessons, and expert perspectives designed to help you stay aligned with your long-term goals.
+              </p>
+            </div>
+          </div>
+
+          <div className="relative mt-8 sm:mt-10">
+            <div
+              id="blog-journey-carousel"
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-5"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {JOURNEY_VIDEOS.map((v) => (
+                <a
+                  key={v.title}
+                  href={v.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={v.title}
+                  className="group relative aspect-square w-[75vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface-2 sm:w-[45vw] md:w-[30vw] lg:w-[22vw]"
+                >
+                  <img
+                    src={v.src}
+                    alt={v.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollBlogJourney("left")}
+              className="absolute -left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors hover:bg-surface-2 sm:-left-4 sm:h-11 sm:w-11"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollBlogJourney("right")}
+              className="absolute -right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors hover:bg-surface-2 sm:-right-4 sm:h-11 sm:w-11"
+              aria-label="Scroll right"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
   );
 }
+
+function scrollBlogJourney(direction: "left" | "right") {
+  const el = document.getElementById("blog-journey-carousel");
+  if (!el) return;
+  const scrollAmount = el.clientWidth * 0.85;
+  el.scrollBy({
+    left: direction === "left" ? -scrollAmount : scrollAmount,
+    behavior: "smooth",
+  });
+}
+
