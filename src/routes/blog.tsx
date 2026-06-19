@@ -8,6 +8,8 @@ import investingTrapsImg from "@/assets/blog/investing-traps.png";
 import etfsImg from "@/assets/blog/etfs.png";
 import personalFinanceImg from "@/assets/blog/personal-finance.png";
 import investingBiasesImg from "@/assets/blog/investing-biases.png";
+import aiHumanExpertiseImg from "@/assets/blog/ai-human-expertise.png";
+import coreVsSatelliteImg from "@/assets/blog/core-vs-satellite.png";
 import indianArmy from "@/assets/contact-videos/indian-army.png.asset.json";
 import noSalesTargets from "@/assets/contact-videos/no-sales-targets.png.asset.json";
 import personalisation from "@/assets/contact-videos/personalisation.png.asset.json";
@@ -137,6 +139,24 @@ const LATEST_ARTICLES = [
     readTime: "6 min read",
     image: investingBiasesImg,
     href: "https://www.finedge.in/blog/mutual-funds/investing-biases-emotional-investing-mistakes",
+  },
+  {
+    category: "MUTUAL FUNDS",
+    title: "AI and Human Expertise in Investing: Why Balance Matters",
+    excerpt: "Technology brings speed and scale, but human judgment and empathy anchor long-term financial planning. The right balance drives better outcomes.",
+    date: "May 25, 2026",
+    readTime: "5 min read",
+    image: aiHumanExpertiseImg,
+    href: "https://www.finedge.in/blog/mutual-funds/ai-and-human-expertise-in-investing",
+  },
+  {
+    category: "MUTUAL FUNDS",
+    title: "Core vs Satellite Investing: Understanding the Difference",
+    excerpt: "A core-and-satellite approach blends stability with opportunity. Learn how to structure your portfolio, pick the right funds, and avoid common mistakes.",
+    date: "May 22, 2026",
+    readTime: "5 min read",
+    image: coreVsSatelliteImg,
+    href: "https://www.finedge.in/blog/mutual-funds/core-vs-satellite-investing",
   },
 ];
 
