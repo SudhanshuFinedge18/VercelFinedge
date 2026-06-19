@@ -93,13 +93,13 @@ function CareersPage() {
       <SiteHeader />
       <main>
         {/* Fold 1 — Careers Hero */}
-        <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:pt-16">
-          <div className="grid grid-cols-1 items-center gap-8 py-10 sm:grid-cols-[1fr_auto] sm:py-14 lg:py-16">
+        <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:pt-8">
+          <div className="grid grid-cols-1 items-center gap-3 py-4 sm:grid-cols-[1fr_auto] sm:py-6">
             <div className="mx-auto max-w-lg text-center">
-              <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
                 Careers at <span className="text-primary">FinEdge</span>
               </h1>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
                 Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
               </p>
             </div>
@@ -107,15 +107,15 @@ function CareersPage() {
             <img
               src={gptwBadge.url}
               alt="Great Place to Work Certified November 2023 – November 2024 India"
-              className="mx-auto h-16 w-auto object-contain sm:mx-0 sm:h-20 lg:h-24 xl:h-28"
+              className="mx-auto h-11 w-auto object-contain sm:mx-0 sm:h-12 lg:h-14"
               loading="eager"
             />
           </div>
 
           {/* Content block — image left, info cards right */}
-          <div className="mt-3 grid grid-cols-1 gap-6 lg:mt-5 lg:grid-cols-2 lg:gap-8">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
             {/* Left: Team image */}
-            <div className="overflow-hidden rounded-[2rem]">
+            <div className="overflow-hidden rounded-[1.5rem]" style={{ maxHeight: "220px" }}>
               <img
                 src={life394.url}
                 alt="FinEdge team gathered at the office"
@@ -125,38 +125,32 @@ function CareersPage() {
             </div>
 
             {/* Right: Info cards */}
-            <div className="flex flex-col justify-center gap-0 overflow-hidden rounded-[2rem] border border-border-strong bg-surface-2">
+            <div className="flex flex-col justify-center gap-0 overflow-hidden rounded-[1.5rem] border border-border-strong bg-surface-2">
               {/* Card 1 */}
-              <div className="flex items-start gap-5 p-6 sm:p-8 lg:p-10">
+              <div className="flex items-start gap-3 p-3 sm:p-4 lg:p-5">
                 <div
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
                   style={{ backgroundColor: "color-mix(in oklab, var(--aura-sky) 20%, var(--surface))" }}
                 >
-                  <Users
-                    className="h-7 w-7"
-                    style={{ color: "var(--pop-sky)" }}
-                  />
+                  <Users className="h-5 w-5" style={{ color: "var(--pop-sky)" }} />
                 </div>
-                <p className="text-base leading-relaxed text-foreground sm:text-lg">
+                <p className="text-sm leading-snug text-foreground sm:text-base">
                   At FinEdge, we help individuals and families invest towards their most important financial goals — retirement security, children’s futures, and long-term peace of mind.
                 </p>
               </div>
 
               {/* Divider */}
-              <div className="mx-6 h-px bg-border sm:mx-8 lg:mx-10" />
+              <div className="mx-3 h-px bg-border sm:mx-4 lg:mx-5" />
 
               {/* Card 2 */}
-              <div className="flex items-start gap-5 p-6 sm:p-8 lg:p-10">
+              <div className="flex items-start gap-3 p-3 sm:p-4 lg:p-5">
                 <div
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
                   style={{ backgroundColor: "color-mix(in oklab, var(--aura-sky) 20%, var(--surface))" }}
                 >
-                  <Sprout
-                    className="h-7 w-7"
-                    style={{ color: "var(--pop-sky)" }}
-                  />
+                  <Sprout className="h-5 w-5" style={{ color: "var(--pop-sky)" }} />
                 </div>
-                <p className="text-base leading-relaxed text-foreground sm:text-lg">
+                <p className="text-sm leading-snug text-foreground sm:text-base">
                   This responsibility shapes how we work, how we hire, and how we grow.
                 </p>
               </div>
