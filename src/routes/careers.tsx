@@ -122,13 +122,13 @@ function CareersPage() {
 
                   {/* Chevron */}
                   <div
-                    className="relative flex h-28 items-center justify-center"
+                    className="relative flex h-32 items-center justify-center"
                     style={{
                       clipPath: "polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%)",
-                      backgroundColor: p.bg,
+                      backgroundColor: "oklch(0.20 0.02 250)",
                     }}
                   >
-                    <Icon className="h-9 w-9" style={{ color: p.accent }} strokeWidth={1.5} />
+                    <img src={card.icon} alt="" className="h-16 w-16 object-contain" />
                   </div>
 
                   {/* Text */}
