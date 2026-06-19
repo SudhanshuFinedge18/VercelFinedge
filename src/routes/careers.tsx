@@ -215,7 +215,7 @@ function CareersPage() {
           style={{ backgroundImage: `url(${fold1Bg.url})`, backgroundPosition: "center 65%" }}
         >
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <h2 className="text-balance text-center text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+          <h2 className="text-balance text-center text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
             What Makes{" "}
             <span className="text-[oklch(0.42_0.13_150)]">FinEdge</span>{" "}
             Different
