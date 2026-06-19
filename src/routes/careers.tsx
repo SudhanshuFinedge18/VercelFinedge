@@ -91,8 +91,8 @@ function CareersPage() {
 
           <div className="mx-auto mt-4 h-px w-16 bg-[oklch(0.42_0.13_150)]" />
 
-          <p className="mx-auto mt-5 max-w-2xl text-center text-base text-muted-foreground">
-            Our principles guide how we work, how we serve clients, and how we create long-term value.
+          <p className="mx-auto mt-5 max-w-2xl text-center text-base text-muted-foreground whitespace-pre-line">
+            {"\n"}
           </p>
 
           {/* Desktop: compact 4-card row */}
