@@ -80,10 +80,11 @@ const DIFFERENTIATORS = [
   },
 ];
 
-function TypewriterLine({ text }: { text: string }) {
+function TypewriterLine({ text, onDone }: { text: string; onDone?: () => void }) {
   const [displayed, setDisplayed] = useState("");
   const [showCursor, setShowCursor] = useState(true);
   const [started, setStarted] = useState(false);
+  const doneRef = useRef(false);
 
   useEffect(() => {
     const startTimer = setTimeout(() => setStarted(true), 600);
@@ -92,12 +93,18 @@ function TypewriterLine({ text }: { text: string }) {
 
   useEffect(() => {
     if (!started) return;
-    if (displayed.length >= text.length) return;
+    if (displayed.length >= text.length) {
+      if (!doneRef.current) {
+        doneRef.current = true;
+        onDone?.();
+      }
+      return;
+    }
     const timer = setTimeout(() => {
       setDisplayed((prev) => text.slice(0, prev.length + 1));
     }, 35);
     return () => clearTimeout(timer);
-  }, [started, displayed, text]);
+  }, [started, displayed, text, onDone]);
 
   useEffect(() => {
     const blink = setInterval(() => {
