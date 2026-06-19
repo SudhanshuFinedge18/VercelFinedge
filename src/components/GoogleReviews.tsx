@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 type Review = {
   quote: string;
@@ -159,11 +159,13 @@ function ScrollColumn({
   speed,
   direction = "up",
   className = "",
+  pausedRef,
 }: {
   items: Review[];
   speed: number;
   direction?: "up" | "down";
   className?: string;
+  pausedRef: RefObject<boolean>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -179,16 +181,17 @@ function ScrollColumn({
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      offset += (direction === "up" ? -1 : 1) * speed * dt;
-      // wrap between 0 and -50% (items are duplicated once)
-      if (direction === "up" && offset <= -50) offset += 50;
-      if (direction === "down" && offset >= 0) offset -= 50;
-      el.style.transform = `translateY(${offset}%)`;
+      if (!pausedRef.current) {
+        offset += (direction === "up" ? -1 : 1) * speed * dt;
+        if (direction === "up" && offset <= -50) offset += 50;
+        if (direction === "down" && offset >= 0) offset -= 50;
+        el.style.transform = `translateY(${offset}%)`;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [speed, direction]);
+  }, [speed, direction, pausedRef]);
 
   const loop = [...items, ...items];
 
@@ -204,6 +207,11 @@ function ScrollColumn({
 }
 
 export default function GoogleReviews() {
+  const pausedRef = useRef(false);
+  const setPaused = (v: boolean) => {
+    pausedRef.current = v;
+  };
+
   return (
     <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -220,10 +228,14 @@ export default function GoogleReviews() {
 
         <div
           className="flex justify-center gap-6 max-h-[640px] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
         >
-          <ScrollColumn items={COLUMN_A} speed={4} direction="up" />
-          <ScrollColumn items={COLUMN_B} speed={6} direction="up" className="hidden md:block" />
-          <ScrollColumn items={COLUMN_C} speed={3} direction="up" className="hidden lg:block" />
+          <ScrollColumn items={COLUMN_A} speed={5} direction="up" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_B} speed={7} direction="up" className="hidden md:block" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_C} speed={4} direction="up" className="hidden lg:block" pausedRef={pausedRef} />
         </div>
       </div>
     </section>
