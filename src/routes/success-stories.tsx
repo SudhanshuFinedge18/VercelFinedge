@@ -117,6 +117,58 @@ function SuccessStoriesPage() {
                 FINANCIAL CLARITY & BETTER DECISIONS
               </TabsTrigger>
             </TabsList>
+
+            {(["children", "retirement", "wealth", "clarity"] as const).map((key) => (
+              <TabsContent key={key} value={key} className="mt-10 lg:mt-12 focus-visible:outline-none">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                  {STORIES[key].map((story, i) => (
+                    <article
+                      key={i}
+                      className="group flex flex-col"
+                    >
+                      {/* Thumbnail with overlay */}
+                      <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
+                        <img
+                          src={story.image}
+                          alt={`${story.name}, ${story.profession}`}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.85) 100%)",
+                          }}
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 text-white">
+                          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/80">
+                            {story.name} <span className="text-white/50">·</span> {story.profession}
+                          </p>
+                          <h3 className="mt-2 text-xl lg:text-2xl leading-snug tracking-tight text-white">
+                            {story.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      {/* Below image */}
+                      <div className="mt-5 lg:mt-6 px-1">
+                        <p className="text-[15px] leading-relaxed text-muted-foreground">
+                          {story.description}
+                        </p>
+                        <a
+                          href="#"
+                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground border-b border-foreground/30 hover:border-foreground pb-0.5 transition-colors"
+                        >
+                          Read Full Story
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       </section>
