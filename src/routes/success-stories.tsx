@@ -253,30 +253,28 @@ function SuccessStoriesPage() {
                           className="absolute inset-0"
                           style={{
                             background:
-                              "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.85) 100%)",
+                              "linear-gradient(180deg, transparent 25%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.88) 100%)",
                           }}
                         />
                         <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 text-white">
                           <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/80">
                             {story.name} <span className="text-white/50">·</span> {story.profession}
                           </p>
-                          <h3 className="mt-2 text-xl lg:text-2xl leading-snug tracking-tight text-white">
+                          <h3 className="mt-2 text-xl lg:text-2xl leading-snug tracking-tight text-white font-semibold">
                             {story.title}
                           </h3>
+                          <p className="mt-2 text-[14px] leading-relaxed text-white/85">
+                            {story.description}
+                          </p>
                         </div>
-                      </div>
 
-                      {/* Below image */}
-                      <div className="mt-5 lg:mt-6 px-1">
-                        <p className="text-[15px] leading-relaxed text-muted-foreground">
-                          {story.description}
-                        </p>
+                        {/* Circled arrow */}
                         <a
                           href="#"
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground border-b border-foreground/30 hover:border-foreground pb-0.5 transition-colors"
+                          className="absolute bottom-6 right-6 lg:bottom-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full bg-white text-foreground hover:scale-105 transition-transform"
+                          aria-label="Read full story"
                         >
-                          Read Full Story
-                          <ArrowRight className="h-4 w-4" />
+                          <ArrowRight className="h-5 w-5" />
                         </a>
                       </div>
                     </article>
