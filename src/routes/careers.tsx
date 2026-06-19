@@ -521,7 +521,7 @@ function WhoThrivesSection() {
       </h2>
       <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-20">
         {THRIVE_ROWS.map((row, i) => (
-          <ThriveTimelineRow key={i} row={row} />
+          <ThriveTimelineRow key={i} row={row} rowIndex={i} />
         ))}
       </div>
     </section>
