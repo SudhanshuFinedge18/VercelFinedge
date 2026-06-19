@@ -174,6 +174,9 @@ function CareersPage() {
                 </span>
               </div>
             </div>
+            <p className="mx-auto mt-6 max-w-2xl text-center text-base font-medium leading-relaxed text-muted-foreground sm:mt-8 sm:text-lg">
+              This responsibility shapes how we work, how we hire, and how we grow.
+            </p>
           </div>
         </section>
 
