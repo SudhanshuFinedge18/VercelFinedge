@@ -87,6 +87,78 @@ function ContactPage() {
             </div>
           </div>
         </section>
+
+        {/* Fold 2 — Stay connected */}
+        <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+          {/* Header row */}
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Stay connected!
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
+                Discover our social media content to explore more about our company and our way
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <SocialButton
+                href="https://www.instagram.com/finedge.in/"
+                label="Instagram"
+                icon={<InstagramIcon />}
+              />
+              <SocialButton
+                href="https://www.linkedin.com/company/finedge/"
+                label="LinkedIn"
+                icon={<LinkedInIcon />}
+              />
+              <SocialButton
+                href="https://www.facebook.com/finedge.in/"
+                label="Facebook"
+                icon={<FacebookIcon />}
+              />
+            </div>
+          </div>
+
+          {/* Carousel */}
+          <div className="relative mt-8 sm:mt-10">
+            <div
+              id="social-carousel"
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-5"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {[1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="relative aspect-[16/10] w-[85vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface-2 sm:w-[60vw] md:w-[40vw] lg:w-[28vw]"
+                >
+                  {/* Placeholder until images are provided */}
+                  <div className="flex h-full w-full items-center justify-center bg-surface-2 text-xs text-muted-foreground">
+                    Video thumbnail {i}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Arrows */}
+            <button
+              type="button"
+              onClick={() => scrollCarousel("left")}
+              className="absolute -left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors hover:bg-surface-2 sm:-left-4 sm:h-11 sm:w-11"
+              aria-label="Scroll left"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCarousel("right")}
+              className="absolute -right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors hover:bg-surface-2 sm:-right-4 sm:h-11 sm:w-11"
+              aria-label="Scroll right"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
