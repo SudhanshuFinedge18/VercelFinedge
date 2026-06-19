@@ -234,7 +234,7 @@ function CareersPage() {
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
             {/* Card 1 — Associate Investment Manager */}
-            <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10">
+            <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:bg-surface hover:shadow-[0_20px_60px_-16px_rgba(0,0,0,0.14),0_0_0_1px_rgba(0,0,0,0.05)] sm:p-8 lg:p-10">
               <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
                 Associate Investment Manager (AIM)
               </h3>
