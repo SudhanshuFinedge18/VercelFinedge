@@ -171,10 +171,10 @@ function CareersPage() {
                       0{i + 1}
                     </div>
                     <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                      style={{ backgroundColor: p.bg, color: p.accent }}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: "oklch(0.20 0.02 250)" }}
                     >
-                      <Icon className="h-5 w-5" strokeWidth={2} />
+                      <img src={card.icon} alt="" className="h-8 w-8 object-contain" />
                     </div>
                   </div>
 
