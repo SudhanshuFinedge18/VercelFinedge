@@ -253,76 +253,84 @@ function SuccessStoriesPage() {
           <h2 className="text-3xl lg:text-4xl tracking-tight text-foreground text-center">
             Explore Client Journeys by Goals
           </h2>
-          {(() => {
-            const SECTIONS: { key: keyof typeof STORIES; id: string; label: string }[] = [
-              { key: "children", id: "childrens-future", label: "CHILDREN'S FUTURE" },
-              { key: "retirement", id: "retirement-long-term-security", label: "RETIREMENT & LONG-TERM SECURITY" },
-              { key: "wealth", id: "wealth-creation-life-goals", label: "WEALTH CREATION & LIFE GOALS" },
-              { key: "clarity", id: "financial-clarity-better-decisions", label: "FINANCIAL CLARITY & BETTER DECISIONS" },
-            ];
-            return (
-              <>
-                <nav aria-label="Story categories" className="mt-8 flex flex-wrap gap-2">
-                  {SECTIONS.map((s) => (
-                    <a
-                      key={s.id}
-                      href={`#${s.id}`}
-                      className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-colors"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </nav>
+          <Tabs defaultValue="children" className="mt-8">
+            <TabsList className="flex flex-wrap h-auto gap-2 bg-transparent p-0">
+              <TabsTrigger
+                value="children"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                CHILDREN'S FUTURE
+              </TabsTrigger>
+              <TabsTrigger
+                value="retirement"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                RETIREMENT & LONG-TERM SECURITY
+              </TabsTrigger>
+              <TabsTrigger
+                value="wealth"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                WEALTH CREATION & LIFE GOALS
+              </TabsTrigger>
+              <TabsTrigger
+                value="clarity"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                FINANCIAL CLARITY & BETTER DECISIONS
+              </TabsTrigger>
+            </TabsList>
 
-                {SECTIONS.map((s) => (
-                  <section key={s.id} id={s.id} className="mt-12 lg:mt-16 scroll-mt-24">
-                    <h3 className="text-xl lg:text-2xl font-semibold tracking-tight text-foreground mb-6 lg:mb-8">
-                      {s.label}
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                      {STORIES[s.key].map((story, i) => (
-                        <article key={i} className="group flex flex-col">
-                          <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
-                            <img
-                              src={story.image}
-                              alt={`${story.name}, ${story.profession}`}
-                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                              loading="lazy"
-                            />
-                            <div
-                              className="absolute inset-0"
-                              style={{
-                                background:
-                                  "linear-gradient(180deg, transparent 25%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.88) 100%)",
-                              }}
-                            />
-                            <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 text-white">
-                              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/80">
-                                {story.name} <span className="text-white/50">·</span> {story.profession}
-                              </p>
-                              <h4 className="mt-2 text-xl lg:text-2xl leading-snug tracking-tight text-white font-semibold">
-                                {story.title}
-                              </h4>
-                              <p className="mt-2 text-[14px] leading-relaxed text-white/85">
-                                {story.description}
-                              </p>
-                            </div>
-                            <a
-                              href="#"
-                              className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white hover:scale-105 transition-transform"
-                              aria-label={`Read full story: ${story.name}`}
-                            >
-                              <ArrowRight className="h-5 w-5" />
-                            </a>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  </section>
-                ))}
-              </>
-            );
-          })()}
+            {(["children", "retirement", "wealth", "clarity"] as const).map((key) => (
+              <TabsContent key={key} value={key} className="mt-10 lg:mt-12 focus-visible:outline-none">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                  {STORIES[key].map((story, i) => (
+                    <article
+                      key={i}
+                      className="group flex flex-col"
+                    >
+                      {/* Thumbnail with overlay */}
+                      <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
+                        <img
+                          src={story.image}
+                          alt={`${story.name}, ${story.profession}`}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(180deg, transparent 25%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.88) 100%)",
+                          }}
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 text-white">
+                          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/80">
+                            {story.name} <span className="text-white/50">·</span> {story.profession}
+                          </p>
+                          <h3 className="mt-2 text-xl lg:text-2xl leading-snug tracking-tight text-white font-semibold">
+                            {story.title}
+                          </h3>
+                          <p className="mt-2 text-[14px] leading-relaxed text-white/85">
+                            {story.description}
+                          </p>
+                        </div>
+
+                        {/* Circled arrow */}
+                        <a
+                          href="#"
+                          className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white hover:scale-105 transition-transform"
+                          aria-label="Read full story"
+                        >
+                          <ArrowRight className="h-5 w-5" />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </TabsContent>
+            ))}
+          </Tabs>
         </div>
       </section>
     </main>
