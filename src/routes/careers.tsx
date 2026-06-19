@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
+import careersFold1Bg from "@/assets/careers-fold1-bg.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
 import { ArrowRight } from "lucide-react";
 import iconRetirement from "@/assets/retirement.png.asset.json";
