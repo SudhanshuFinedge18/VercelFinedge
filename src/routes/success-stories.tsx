@@ -1,18 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
-import c1 from "@/assets/clients/image-314.png.asset.json";
-import c2 from "@/assets/clients/image-315.png.asset.json";
-import c3 from "@/assets/clients/image-316.png.asset.json";
-import c4 from "@/assets/clients/image-317.png.asset.json";
-import c5 from "@/assets/clients/image-318.png.asset.json";
-import c6 from "@/assets/clients/image-319.png.asset.json";
-import c7 from "@/assets/clients/image-320.png.asset.json";
-import c8 from "@/assets/clients/image-321.png.asset.json";
-import c9 from "@/assets/clients/WhatsApp_Image_2024-08-12_at_12.40.04_PM_2.jpeg.asset.json";
-import c10 from "@/assets/clients/picture_2.jpg.asset.json";
-import c11 from "@/assets/clients/client-family-1.png.asset.json";
-import c12 from "@/assets/clients/client-family-2.png.asset.json";
-import c13 from "@/assets/clients/client-family-3.png.asset.json";
 
 
 export const Route = createFileRoute("/success-stories")({
