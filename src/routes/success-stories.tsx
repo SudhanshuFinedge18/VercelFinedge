@@ -34,28 +34,44 @@ type Story = {
 const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]> = {
   children: [
     {
-      name: "Ananya & Rohan Mehta",
-      profession: "Doctor & Architect",
-      title: "Securing a future our daughter can dream into",
+      name: "Sham Ramesh Wagle",
+      profession: "Retired Professional",
+      title: "Planning milestones with peace of mind",
       description:
-        "A structured education plan helped them stay invested through volatility and protect their daughter's long-term goals.",
-      image: c1.url,
+        "Sham planned for his daughter's education and marriage while also preparing for retirement.",
+      image: shamWagle.url,
     },
     {
-      name: "Vikram Iyer",
-      profession: "IT Director",
-      title: "Two children, two timelines, one clear plan",
+      name: "Shabani Hassanwalia",
+      profession: "Chief Editor, The Third Eye at Nirantar",
+      title: "Preparing for her daughter's future",
       description:
-        "From scattered SIPs to a goal-mapped portfolio, his children's milestones now sit on a calm, intentional roadmap.",
-      image: c2.url,
+        "Shabani began planning for her daughter even before adoption was complete, with foresight and care.",
+      image: shabaniHassanwalia.url,
     },
     {
-      name: "Neha Kapoor",
-      profession: "Founder, Studio Practice",
-      title: "Building an education corpus without anxiety",
+      name: "Madhumathy Sundararaj",
+      profession: "Director – Recruitments, Tekarch",
+      title: "Planning for her son's future",
       description:
-        "Behavioural coaching kept her invested through three market corrections — the corpus is now ahead of plan.",
-      image: c3.url,
+        "Madhumathy continued investing for her son's education while building retirement security alongside it.",
+      image: madhumathySundararaj.url,
+    },
+    {
+      name: "Girish Kumar",
+      profession: "AGM HR, Admin & Security, Silox India",
+      title: "Supporting his children's dreams",
+      description:
+        "Girish planned for his children's education while staying committed to his family's long-term goals.",
+      image: girishKumar.url,
+    },
+    {
+      name: "B S Dhadwal",
+      profession: "Retired, Ministry of Defence",
+      title: "Planning for his sons' milestones",
+      description:
+        "Mr. Dhadwal planned for his sons' education, career needs, marriage goals, and his own retirement.",
+      image: bsDhadwal.url,
     },
   ],
   retirement: [
