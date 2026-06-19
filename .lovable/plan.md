@@ -1,34 +1,28 @@
-## Goal
-Auto-cascade the 6 "How The Journey Works" boxes on the Services page: start all closed, open box 1, then box 2 (box 1 stays open), continuing through box 6 at ~3s intervals. Run once on page load. Hover pauses the sequence; removing the cursor resumes from where it left off.
+## Plan: SEO-Safe Tab Navigation for Success Stories
 
-## Changes (all in `src/routes/services.tsx`)
+### Overview
+Restructure the "Explore Client Journeys by Goals" section so that the tab interface is purely visual and does not hide content from search engine crawlers. All story cards and their text will be present in the rendered HTML at all times.
 
-1. **Lift state to the parent of both `JourneyRow`s**
-   - Replace each row's local `activeIndex` with a shared `openIndices: Set<number>` (indices 0–5 spanning both rows) owned by the parent section.
-   - Pass `openIndices` + a hover handler down to both `JourneyRow`s, which pass to each box.
+### Changes
 
-2. **Change box "active" semantics**
-   - `isActive` becomes `openIndices.has(globalIdx)` instead of `activeIndex === i`.
-   - Removes the current exclusive behavior so previously opened boxes stay open.
+#### 1. Replace Radix Tabs with Anchor-Based Navigation
+- Remove the `<Tabs>`, `<TabsList>`, `<TabsTrigger>`, and `<TabsContent>` primitives.
+- Render all four story sections (`children`, `retirement`, `wealth`, `clarity`) as visible `<section>` elements stacked vertically on the page.
+- Retain the pill-shaped tab buttons at the top. When clicked, they smooth-scroll to the corresponding section using `element.scrollIntoView()` or anchor hash navigation.
+- Add `id` attributes to each section (e.g., `id="children-future"`) so the buttons have valid href targets.
 
-3. **Auto-play controller (parent)**
-   - `useEffect` with a recursive `setTimeout` (3000ms) that adds the next index to the set.
-   - State: `nextIndex` (0 → 6), `isPaused` (boolean), `hasCompleted` (boolean, prevents re-run).
-   - Stops once `nextIndex === 6`. Does not loop.
-   - Start trigger: on mount (after a small initial delay, e.g. 400ms, so the section is visible before box 1 pops).
-   - Optional polish: gate start with an `IntersectionObserver` so the cascade begins when the section enters the viewport rather than on raw mount — confirm if you want this or pure on-load.
+#### 2. Keep All Content in the DOM
+- Every story card, name, profession, title, and description will be rendered in the initial HTML without conditional display logic.
+- No lazy loading of tab panels. No `display: none` or `hidden` attributes that could signal to crawlers that content is suppressed.
 
-4. **Hover pause/resume**
-   - `onMouseEnter` on any box → `setIsPaused(true)` (clears the pending timeout).
-   - `onMouseLeave` → `setIsPaused(false)` (re-arms the timeout for the next index).
-   - Hover does NOT open a box ahead of schedule; it only freezes progression. Already-open boxes remain open.
+#### 3. Visual Polish
+- Keep the current pill-button styling for the navigation bar.
+- Optionally add a subtle sticky behavior to the tab bar so it remains accessible while scrolling through long sections.
+- Preserve the existing card layout, overlay text, and circled arrow buttons exactly as they are.
 
-5. **Accessibility / reduced motion**
-   - Respect `prefers-reduced-motion: reduce` → open all 6 immediately, skip the cascade.
+### Outcome
+Googlebot (and other crawlers) will see the complete page content without executing JavaScript to reveal hidden panels. Users will still experience a clean, tab-like navigation that jumps between goal categories.
 
-## Out of scope
-- No visual / layout / copy changes to the boxes themselves.
-- No change to the two-row grid structure (still two `JourneyRow`s rendered, just sharing state).
-
-## Open question
-- Trigger timing: start cascade **on mount** (simple) or **when the section scrolls into view** (better UX if the section is below the fold)? Default: on mount per your "on page load" wording.
+### Files to Modify
+- `src/routes/success-stories.tsx`
+- `src/components/ui/tabs.tsx` (remove imports, no longer needed on this page)
