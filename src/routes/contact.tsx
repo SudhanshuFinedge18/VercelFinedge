@@ -14,6 +14,21 @@ import {
   Sparkles,
   LifeBuoy,
 } from "lucide-react";
+import indianArmy from "@/assets/contact-videos/indian-army.png.asset.json";
+import noSalesTargets from "@/assets/contact-videos/no-sales-targets.png.asset.json";
+import personalisation from "@/assets/contact-videos/personalisation.png.asset.json";
+import misSelling from "@/assets/contact-videos/mis-selling.png.asset.json";
+import merchantNavy from "@/assets/contact-videos/merchant-navy.png.asset.json";
+import stopYourSip from "@/assets/contact-videos/stop-your-sip.png.asset.json";
+
+const socialVideos = [
+  { title: "Investment Planning for the Indian Army", src: indianArmy.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Why FinEdge has No Sales Targets", src: noSalesTargets.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Importance of Personalisation", src: personalisation.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Mis-selling in the Financial Industry", src: misSelling.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Investment Planning for the Merchant Navy", src: merchantNavy.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Should you Stop your SIP?", src: stopYourSip.url, href: "https://www.instagram.com/finedge.in/" },
+];
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -101,23 +116,6 @@ function ContactPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <SocialButton
-                href="https://www.instagram.com/finedge.in/"
-                label="Instagram"
-                icon={<InstagramIcon />}
-              />
-              <SocialButton
-                href="https://www.linkedin.com/company/finedge/"
-                label="LinkedIn"
-                icon={<LinkedInIcon />}
-              />
-              <SocialButton
-                href="https://www.facebook.com/finedge.in/"
-                label="Facebook"
-                icon={<FacebookIcon />}
-              />
-            </div>
           </div>
 
           {/* Carousel */}
@@ -127,16 +125,22 @@ function ContactPage() {
               className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-5"
               style={{ scrollbarWidth: "none" }}
             >
-              {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="relative aspect-[16/10] w-[85vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface-2 sm:w-[60vw] md:w-[40vw] lg:w-[28vw]"
+              {socialVideos.map((v) => (
+                <a
+                  key={v.title}
+                  href={v.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={v.title}
+                  className="group relative aspect-square w-[75vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface-2 sm:w-[45vw] md:w-[30vw] lg:w-[22vw]"
                 >
-                  {/* Placeholder until images are provided */}
-                  <div className="flex h-full w-full items-center justify-center bg-surface-2 text-xs text-muted-foreground">
-                    Video thumbnail {i}
-                  </div>
-                </div>
+                  <img
+                    src={v.src}
+                    alt={v.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
               ))}
             </div>
 
@@ -175,51 +179,6 @@ function scrollCarousel(direction: "left" | "right") {
   });
 }
 
-function SocialButton({
-  href,
-  label,
-  icon,
-}: {
-  href: string;
-  label: string;
-  icon: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90 sm:h-12 sm:w-12"
-    >
-      {icon}
-    </a>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-    </svg>
-  );
-}
 
 function ModeChooser({ onSelect }: { onSelect: (m: Mode) => void }) {
   return (
