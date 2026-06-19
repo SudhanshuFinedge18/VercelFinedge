@@ -271,7 +271,9 @@ function CareersPage() {
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        </CareersFold3Bg>
+
 
         {/* Who Thrives at FinEdge — timeline-style */}
         <WhoThrivesSection />
