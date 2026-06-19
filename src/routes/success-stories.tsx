@@ -22,13 +22,13 @@ function SuccessStoriesPage() {
     <main className="bg-white">
       <SiteHeader />
 
-      <section className="flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] items-center">
+      <section className="flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] items-center bg-gradient-to-br from-[oklch(0.92_0.08_165)] via-[oklch(0.88_0.07_290)] to-[oklch(0.90_0.06_230)]">
         <div className="mx-auto max-w-7xl px-6 py-8 lg:py-12 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Left: copy */}
             <div className="text-foreground">
               <h1 className="text-4xl lg:text-5xl xl:text-6xl leading-[1.05] tracking-tight text-foreground">
-                Client <span className="italic">Stories</span>
+                Client Stories
               </h1>
               <p className="mt-4 lg:mt-5 text-lg lg:text-xl font-semibold text-foreground/80 max-w-xl">
                 Real client experiences shaped by purpose, discipline, and guidance.
