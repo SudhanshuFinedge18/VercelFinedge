@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import useEmblaCarousel from "embla-carousel-react";
+import goalBasedSipImg from "@/assets/blog/goal-based-sip.png";
 import {
   Search,
   Star,
@@ -13,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -73,11 +75,13 @@ const FEATURED_ARTICLES = [
 
 const LATEST_ARTICLES = [
   {
-    category: "GOAL BASED INVESTING",
-    title: "The Power of Starting Small But Staying Consistent",
-    excerpt: "Consistency beats intensity. Here's why small, regular investments can create meaningful long-term wealth.",
-    date: "Jun 07, 2026",
-    readTime: "4 min read",
+    category: "MUTUAL FUNDS",
+    title: "Why Long-Term SIP Investing Works Better When It Is Linked to Real Goals",
+    excerpt: "Goal-based SIPs help investors stay disciplined through market volatility. Purpose drives the behaviour that compounds long-term wealth.",
+    date: "Jun 11, 2026",
+    readTime: "3 min read",
+    image: goalBasedSipImg,
+    href: "https://www.finedge.in/blog/mutual-funds/goal-based-sip-investing",
   },
   {
     category: "RETIREMENT PLANNING",
@@ -345,8 +349,24 @@ function BlogPage() {
                 key={i}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-border-strong"
               >
-                {/* image placeholder */}
-                <div className="aspect-[16/10] bg-surface-2" />
+                {/* image */}
+                {article.image ? (
+                  <a
+                    href={article.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block aspect-[16/10] overflow-hidden bg-surface-2"
+                  >
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </a>
+                ) : (
+                  <div className="aspect-[16/10] bg-surface-2" />
+                )}
                 {/* content */}
                 <div className="flex flex-1 flex-col p-5">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">
