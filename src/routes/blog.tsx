@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import useEmblaCarousel from "embla-carousel-react";
 import goalBasedSipImg from "@/assets/blog/goal-based-sip.png";
-import investingTrapsImg from "@/assets/blog/investing-traps.png";
+
 import etfsImg from "@/assets/blog/etfs.png";
 import personalFinanceImg from "@/assets/blog/personal-finance.png";
 import investingBiasesImg from "@/assets/blog/investing-biases.png";
