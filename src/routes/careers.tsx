@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ShieldCheck, Cpu, Clock, HeartHandshake, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
+import iconTech from "@/assets/careers/tech.png.asset.json";
+import iconHours from "@/assets/careers/hours.png.asset.json";
+import iconCulture from "@/assets/careers/culture.png.asset.json";
 import life392 from "@/assets/life/life-392.png.asset.json";
 import life393 from "@/assets/life/life-393.png.asset.json";
 import life394 from "@/assets/life/life-394.png.asset.json";
