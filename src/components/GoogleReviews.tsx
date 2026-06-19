@@ -233,9 +233,9 @@ export default function GoogleReviews() {
           onFocusCapture={() => setPaused(true)}
           onBlurCapture={() => setPaused(false)}
         >
-          <ScrollColumn items={COLUMN_A} speed={1.5} direction="up" pausedRef={pausedRef} />
-          <ScrollColumn items={COLUMN_B} speed={1} direction="up" className="hidden md:block" pausedRef={pausedRef} />
-          <ScrollColumn items={COLUMN_C} speed={1.5} direction="up" className="hidden lg:block" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_A} speed={5} direction="up" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_B} speed={4} direction="up" className="hidden md:block" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_C} speed={4} direction="up" className="hidden lg:block" pausedRef={pausedRef} />
         </div>
       </div>
     </section>
