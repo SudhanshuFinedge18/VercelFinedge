@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
+import { ApplicationFormModal } from "@/components/application-form-modal";
 import { ArrowRight, UserRound } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
@@ -78,8 +79,15 @@ const DIFFERENTIATORS = [
 ];
 
 function CareersPage() {
+  const [applyRole, setApplyRole] = useState<string | null>(null);
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <ApplicationFormModal
+        open={applyRole !== null}
+        onOpenChange={(o) => !o && setApplyRole(null)}
+        role={applyRole ?? ""}
+      />
+
       <SiteHeader />
       <main>
         <section className="border-b border-border">
@@ -243,7 +251,10 @@ function CareersPage() {
               </p>
 
               <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
+                <button
+                  onClick={() => setApplyRole("Associate Investment Manager (AIM)")}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+                >
                   Apply
                 </button>
                 <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
@@ -262,7 +273,10 @@ function CareersPage() {
               </p>
 
               <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
+                <button
+                  onClick={() => setApplyRole("Investment Manager (IM)")}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+                >
                   Apply
                 </button>
                 <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
