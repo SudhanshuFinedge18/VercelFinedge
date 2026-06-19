@@ -138,7 +138,7 @@ function CareersPage() {
 
                   {/* Text */}
                   <h3
-                    className="mt-3 text-sm font-semibold tracking-tight"
+                    className="mt-3 min-h-[2.75rem] text-sm font-semibold tracking-tight"
                     style={{ color: p.accent }}
                   >
                     {card.title}
