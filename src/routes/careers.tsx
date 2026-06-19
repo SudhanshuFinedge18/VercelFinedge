@@ -337,7 +337,7 @@ type ThriveRow = {
 
 const THRIVE_ROWS: ThriveRow[] = [
   {
-    leadIcon: UserRound,
+    leadIconSrc: iconThriveLead,
     leadLabel: "People who thrive at FinEdge typically:",
     tone: "emerald",
     items: [
