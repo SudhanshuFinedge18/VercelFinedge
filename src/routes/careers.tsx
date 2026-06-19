@@ -621,8 +621,8 @@ function CultureCard({
 }: {
   src: string;
   alt: string;
-  heading: string;
-  caption: string;
+  heading?: string;
+  caption?: string;
   wide?: boolean;
 }) {
   return (
@@ -637,16 +637,20 @@ function CultureCard({
         loading="lazy"
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
-      />
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-        <h3 className="text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.65rem]">
-          {heading}
-        </h3>
-        <p className="mt-1.5 text-sm text-white/85 sm:text-base">{caption}</p>
-      </div>
+      {heading && (
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+          />
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+            <h3 className="text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.65rem]">
+              {heading}
+            </h3>
+            <p className="mt-1.5 text-sm text-white/85 sm:text-base">{caption}</p>
+          </div>
+        </>
+      )}
     </div>
   );
 }
