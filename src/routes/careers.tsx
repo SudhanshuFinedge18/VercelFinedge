@@ -80,6 +80,49 @@ const DIFFERENTIATORS = [
   },
 ];
 
+function TypewriterLine({ text }: { text: string }) {
+  const [displayed, setDisplayed] = useState("");
+  const [showCursor, setShowCursor] = useState(true);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const startTimer = setTimeout(() => setStarted(true), 600);
+    return () => clearTimeout(startTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!started) return;
+    if (displayed.length >= text.length) return;
+    const timer = setTimeout(() => {
+      setDisplayed((prev) => text.slice(0, prev.length + 1));
+    }, 35);
+    return () => clearTimeout(timer);
+  }, [started, displayed, text]);
+
+  useEffect(() => {
+    const blink = setInterval(() => {
+      setShowCursor((v) => !v);
+    }, 530);
+    return () => clearInterval(blink);
+  }, []);
+
+  return (
+    <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-foreground sm:text-lg">
+      {displayed}
+      <span
+        className="inline-block w-[2px] align-middle"
+        style={{
+          height: "1.1em",
+          backgroundColor: "var(--primary)",
+          marginLeft: "1px",
+          opacity: showCursor ? 1 : 0,
+          transition: "opacity 0.08s",
+        }}
+      />
+    </p>
+  );
+}
+
 function CareersPage() {
   const [applyRole, setApplyRole] = useState<string | null>(null);
   return (
