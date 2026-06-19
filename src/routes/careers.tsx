@@ -608,15 +608,6 @@ function LifeAtFinEdge() {
         />
       </div>
 
-      <div className="mt-6">
-        <CultureCard
-          src={LIFE_IMAGES[3].src}
-          alt={LIFE_IMAGES[3].alt}
-          heading="Moments That Build Culture"
-          caption="Offsites, town halls, and the everyday in-between."
-          wide
-        />
-      </div>
     </section>
   );
 }
