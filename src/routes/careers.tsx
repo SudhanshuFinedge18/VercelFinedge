@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import { ArrowRight, UserRound } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
