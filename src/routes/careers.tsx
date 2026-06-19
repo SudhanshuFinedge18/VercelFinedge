@@ -171,10 +171,17 @@ function CareersPage() {
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
               Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
             </p>
-            <TypewriterLine text="At FinEdge, we help individuals and families invest towards their most important financial goals" />
+            <TypewriterLine
+              text="At FinEdge, we help individuals and families invest towards their most important financial goals"
+              onDone={() => setTypewriterDone(true)}
+            />
 
             <div className="mt-6 flex items-center justify-center gap-1 sm:mt-8 sm:gap-2">
-              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+              <div
+                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
+                  icon1Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
                   <Landmark className="h-5 w-5 text-foreground" />
                 </div>
@@ -182,8 +189,16 @@ function CareersPage() {
                   Retirement security
                 </span>
               </div>
-              <div className="hidden h-0 w-6 border-t border-dashed border-border-strong sm:block lg:w-10" />
-              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+              <div
+                className={`hidden h-0 w-6 border-t border-dashed border-border-strong transition-opacity duration-500 sm:block lg:w-10 ${
+                  icon2Visible ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              <div
+                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
+                  icon2Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
                   <GraduationCap className="h-5 w-5 text-foreground" />
                 </div>
@@ -191,8 +206,16 @@ function CareersPage() {
                   Children&apos;s futures
                 </span>
               </div>
-              <div className="hidden h-0 w-6 border-t border-dashed border-border-strong sm:block lg:w-10" />
-              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+              <div
+                className={`hidden h-0 w-6 border-t border-dashed border-border-strong transition-opacity duration-500 sm:block lg:w-10 ${
+                  icon3Visible ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              <div
+                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
+                  icon3Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
                   <Heart className="h-5 w-5 text-foreground" />
                 </div>
@@ -201,7 +224,11 @@ function CareersPage() {
                 </span>
               </div>
             </div>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-base font-medium leading-relaxed text-muted-foreground sm:mt-8 sm:text-lg">
+            <p
+              className={`mx-auto mt-6 max-w-2xl text-center text-base font-medium leading-relaxed text-muted-foreground transition-all duration-500 ease-out sm:mt-8 sm:text-lg ${
+                finalVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+              }`}
+            >
               This responsibility shapes how we work, how we hire, and how we grow.
             </p>
           </div>
