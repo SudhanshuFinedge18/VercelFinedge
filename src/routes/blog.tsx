@@ -349,8 +349,24 @@ function BlogPage() {
                 key={i}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-border-strong"
               >
-                {/* image placeholder */}
-                <div className="aspect-[16/10] bg-surface-2" />
+                {/* image */}
+                {article.image ? (
+                  <a
+                    href={article.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block aspect-[16/10] overflow-hidden bg-surface-2"
+                  >
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </a>
+                ) : (
+                  <div className="aspect-[16/10] bg-surface-2" />
+                )}
                 {/* content */}
                 <div className="flex flex-1 flex-col p-5">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">
