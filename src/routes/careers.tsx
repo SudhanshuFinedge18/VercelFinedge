@@ -132,6 +132,26 @@ function TypewriterLine({ text, onDone }: { text: string; onDone?: () => void })
 
 function CareersPage() {
   const [applyRole, setApplyRole] = useState<string | null>(null);
+  const [typewriterDone, setTypewriterDone] = useState(false);
+  const [icon1Visible, setIcon1Visible] = useState(false);
+  const [icon2Visible, setIcon2Visible] = useState(false);
+  const [icon3Visible, setIcon3Visible] = useState(false);
+  const [finalVisible, setFinalVisible] = useState(false);
+
+  useEffect(() => {
+    if (!typewriterDone) return;
+    const t1 = setTimeout(() => setIcon1Visible(true), 300);
+    const t2 = setTimeout(() => setIcon2Visible(true), 800);
+    const t3 = setTimeout(() => setIcon3Visible(true), 1300);
+    const t4 = setTimeout(() => setFinalVisible(true), 1900);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
+    };
+  }, [typewriterDone]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <ApplicationFormModal
