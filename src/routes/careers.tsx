@@ -79,30 +79,111 @@ function CareersPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            What Makes FinEdge Different
+          <h2 className="text-balance text-center text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+            What Makes{" "}
+            <span className="text-[oklch(0.42_0.13_150)]">FinEdge</span>{" "}
+            Different
           </h2>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
-            {DIFFERENTIATORS.map((card) => {
+          <div className="mx-auto mt-4 h-px w-16 bg-[oklch(0.42_0.13_150)]" />
+
+          <p className="mx-auto mt-5 max-w-2xl text-center text-base text-muted-foreground">
+            Our principles guide how we work, how we serve clients, and how we create long-term value.
+          </p>
+
+          {/* Desktop: horizontal chevron pipeline */}
+          <div className="mt-12 hidden lg:flex">
+            {DIFFERENTIATORS.map((card, i) => {
               const Icon = card.icon;
+              const palettes = [
+                { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
+                { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
+                { bg: "oklch(0.94 0.03 260)", accent: "oklch(0.35 0.08 260)" },
+                { bg: "oklch(0.92 0.06 290)", accent: "oklch(0.55 0.14 290)" },
+              ];
+              const p = palettes[i];
+              return (
+                <div key={card.title} className="flex-1 px-1 text-center">
+                  {/* Number circle + connector */}
+                  <div className="relative mx-auto mb-1 flex w-max flex-col items-center">
+                    <div
+                      className="flex h-11 w-11 items-center justify-center rounded-full border-2 bg-background text-sm font-bold"
+                      style={{ borderColor: p.accent, color: p.accent }}
+                    >
+                      0{i + 1}
+                    </div>
+                    <div className="h-4 w-px" style={{ backgroundColor: p.accent }} />
+                    <div className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: p.accent }} />
+                  </div>
+
+                  {/* Chevron */}
+                  <div
+                    className="relative flex h-28 items-center justify-center"
+                    style={{
+                      clipPath: "polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%)",
+                      backgroundColor: p.bg,
+                    }}
+                  >
+                    <Icon className="h-9 w-9" style={{ color: p.accent }} strokeWidth={1.5} />
+                  </div>
+
+                  {/* Text */}
+                  <h3
+                    className="mt-5 px-1 text-base font-semibold tracking-tight sm:text-lg"
+                    style={{ color: p.accent }}
+                  >
+                    {card.title}
+                  </h3>
+                  <div className="mx-auto mt-3 h-px w-10" style={{ backgroundColor: p.accent }} />
+                  <p className="mt-4 px-2 text-sm leading-relaxed text-muted-foreground">
+                    {card.body}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile / Tablet: stacked cards with coloured accents */}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:hidden">
+            {DIFFERENTIATORS.map((card, i) => {
+              const Icon = card.icon;
+              const palettes = [
+                { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
+                { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
+                { bg: "oklch(0.94 0.03 260)", accent: "oklch(0.35 0.08 260)" },
+                { bg: "oklch(0.92 0.06 290)", accent: "oklch(0.55 0.14 290)" },
+              ];
+              const p = palettes[i];
               return (
                 <div
                   key={card.title}
-                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10"
+                  className="relative flex flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface-2/60 p-6 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <div
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                      style={{ backgroundColor: p.accent }}
+                    >
+                      0{i + 1}
+                    </div>
+                    <div
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: p.bg, color: p.accent }}
+                    >
                       <Icon className="h-5 w-5" strokeWidth={2} />
                     </div>
-                    <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
-                      {card.title}
-                    </h3>
                   </div>
 
-                  <div className="mt-4 h-px w-full bg-border-strong" />
+                  <h3
+                    className="mt-4 text-base font-semibold tracking-tight sm:text-lg"
+                    style={{ color: p.accent }}
+                  >
+                    {card.title}
+                  </h3>
 
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <div className="mt-3 h-px w-10" style={{ backgroundColor: p.accent }} />
+
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {card.body}
                   </p>
                 </div>
