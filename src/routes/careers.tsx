@@ -92,41 +92,23 @@ function CareersPage() {
       <SiteHeader />
       <main>
         {/* Fold 1 — Careers Hero */}
-        <section className="mx-auto max-w-7xl px-5 pt-6 sm:px-8 lg:pt-10">
-          {/* Hero frame */}
-          <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
-            {/* Background image */}
-            <div className="relative aspect-[16/9] w-full sm:aspect-[21/9]">
-              <img
-                src={life394.url}
-                alt="FinEdge team at the office"
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
-              {/* Dark overlay for readability */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.15_0.03_260/0.80)] via-[oklch(0.15_0.03_260/0.50)] to-[oklch(0.15_0.03_260/0.20)]" />
+        <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:pt-16">
+          <div className="flex flex-col items-start justify-between gap-8 py-10 sm:flex-row sm:items-center sm:py-14 lg:py-20">
+            <div className="max-w-lg">
+              <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                Careers at <span className="text-primary">FinEdge</span>
+              </h1>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
+              </p>
             </div>
 
-            {/* Content */}
-            <div className="absolute inset-0 flex items-center">
-              <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-center gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
-                <div className="max-w-lg">
-                  <h1 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                    Careers at <span className="text-primary">FinEdge</span>
-                  </h1>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
-                    Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
-                  </p>
-                </div>
-
-                <img
-                  src={gptwBadge.url}
-                  alt="Great Place to Work Certified November 2023 – November 2024 India"
-                  className="h-16 w-auto object-contain drop-shadow-lg sm:h-20 lg:h-24 xl:h-28"
-                  loading="eager"
-                />
-              </div>
-            </div>
+            <img
+              src={gptwBadge.url}
+              alt="Great Place to Work Certified November 2023 – November 2024 India"
+              className="h-16 w-auto object-contain sm:h-20 lg:h-24 xl:h-28"
+              loading="eager"
+            />
           </div>
 
           {/* Intro block */}
