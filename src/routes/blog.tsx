@@ -106,15 +106,6 @@ const LATEST_ARTICLES = [
   },
   {
     category: "MUTUAL FUNDS",
-    title: "5 Investing Traps That Can Derail Long-Term Wealth Creation",
-    excerpt: "From chasing past returns to timing the market, these common traps quietly erode wealth. Awareness is the first step to avoiding them.",
-    date: "Jun 09, 2026",
-    readTime: "6 min read",
-    image: investingTrapsImg,
-    href: "https://www.finedge.in/blog/mutual-funds/investing-traps",
-  },
-  {
-    category: "MUTUAL FUNDS",
     title: "What Are ETFs? Meaning, Benefits and How They Work",
     excerpt: "A simple guide to Exchange Traded Funds — how they work, why they matter, and where they fit in a long-term investing portfolio.",
     date: "Jun 04, 2026",
