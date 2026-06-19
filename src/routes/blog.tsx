@@ -8,6 +8,8 @@ import investingTrapsImg from "@/assets/blog/investing-traps.png";
 import etfsImg from "@/assets/blog/etfs.png";
 import personalFinanceImg from "@/assets/blog/personal-finance.png";
 import investingBiasesImg from "@/assets/blog/investing-biases.png";
+import aiHumanExpertiseImg from "@/assets/blog/ai-human-expertise.png";
+import coreVsSatelliteImg from "@/assets/blog/core-vs-satellite.png";
 import indianArmy from "@/assets/contact-videos/indian-army.png.asset.json";
 import noSalesTargets from "@/assets/contact-videos/no-sales-targets.png.asset.json";
 import personalisation from "@/assets/contact-videos/personalisation.png.asset.json";
