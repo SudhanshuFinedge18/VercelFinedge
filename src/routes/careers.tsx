@@ -244,64 +244,30 @@ function CareersPage() {
             Who Thrives at FinEdge
           </h2>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
-            {/* Left card — People who thrive */}
-            <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10">
-              <h3 className="text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
-                People who thrive at FinEdge typically:
-              </h3>
-
-              <div className="mt-4 h-px w-full bg-border-strong" />
-
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Believe that managing money and the dreams attached to it is a serious responsibility
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Value long-term client relationships over transactions
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Are organised, thoughtful, and calm in their decision-making
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Prefer working in a collaborative, structured environment
-                </li>
-              </ul>
-            </div>
-
-            {/* Right card — Not the right place */}
-            <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10">
-              <h3 className="text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
-                This may not be the right place if you are:
-              </h3>
-
-              <div className="mt-4 h-px w-full bg-border-strong" />
-
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Driven by sales targets
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Looking for fast-paced transactional roles
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Prefer working with data rather than people
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  Motivated primarily by headline compensation
-                </li>
-              </ul>
-            </div>
+          <div className="mt-12 space-y-14 lg:mt-16 lg:space-y-20">
+            <ThriveRow
+              variant="thrive"
+              leadLabel={<>People who thrive<br />at FinEdge typically:</>}
+              items={[
+                { icon: Target, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
+                { icon: Users, text: "Value long-term client relationships over transactions" },
+                { icon: ClipboardCheck, text: "Are organised, thoughtful, and calm in their decision-making" },
+                { icon: Handshake, text: "Prefer working in a collaborative, structured environment" },
+              ]}
+            />
+            <ThriveRow
+              variant="misfit"
+              leadLabel={<>This may not be<br />the right place if you are:</>}
+              items={[
+                { icon: Target, text: "Driven by sales targets" },
+                { icon: Repeat, text: "Looking for fast-paced transactional roles" },
+                { icon: BarChart3, text: "Prefer working with data rather than people" },
+                { icon: Wallet, text: "Motivated primarily by headline compensation" },
+              ]}
+            />
           </div>
         </section>
+
 
 
 
