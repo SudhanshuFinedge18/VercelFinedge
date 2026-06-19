@@ -22,50 +22,52 @@ function SuccessStoriesPage() {
     <main className="bg-white">
       <SiteHeader />
 
-      <section className="mx-auto max-w-7xl px-6 pt-16 pb-24 lg:pt-24 lg:pb-32">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: copy */}
-          <div className="text-foreground">
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-foreground">
-              Client <span className="italic">Stories</span>
-            </h1>
-            <p className="mt-6 text-lg lg:text-xl text-foreground/80 max-w-xl">
-              Real client experiences shaped by purpose, discipline, and guidance.
-            </p>
-            <p className="mt-6 text-base text-muted-foreground max-w-xl leading-relaxed">
-              Every investment journey is personal. These stories reflect the real experiences of FinEdge clients: individuals and families navigating decisions, uncertainty, and market cycles over time.
-            </p>
-          </div>
-
-          {/* Right: two staggered image columns */}
-          <div className="grid grid-cols-2 gap-4 lg:gap-6">
-            <div className="flex flex-col gap-4 lg:gap-6 pt-10 lg:pt-16">
-              <img
-                src={c1.url}
-                alt="FinEdge client"
-                className="w-full aspect-[3/4] object-cover rounded-2xl"
-                loading="lazy"
-              />
-              <img
-                src={c2.url}
-                alt="FinEdge client"
-                className="w-full aspect-[4/5] object-cover rounded-2xl"
-                loading="lazy"
-              />
+      <section className="flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] items-center">
+        <div className="mx-auto max-w-7xl px-6 py-8 lg:py-12 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* Left: copy */}
+            <div className="text-foreground">
+              <h1 className="font-serif text-4xl lg:text-5xl xl:text-6xl leading-[1.05] tracking-tight text-foreground">
+                Client <span className="italic">Stories</span>
+              </h1>
+              <p className="mt-4 lg:mt-5 text-lg lg:text-xl text-foreground/80 max-w-xl">
+                Real client experiences shaped by purpose, discipline, and guidance.
+              </p>
+              <p className="mt-4 text-base text-muted-foreground max-w-xl leading-relaxed">
+                Every investment journey is personal. These stories reflect the real experiences of FinEdge clients: individuals and families navigating decisions, uncertainty, and market cycles over time.
+              </p>
             </div>
-            <div className="flex flex-col gap-4 lg:gap-6">
-              <img
-                src={c3.url}
-                alt="FinEdge client"
-                className="w-full aspect-[4/5] object-cover rounded-2xl"
-                loading="lazy"
-              />
-              <img
-                src={c4.url}
-                alt="FinEdge client"
-                className="w-full aspect-[3/4] object-cover rounded-2xl"
-                loading="lazy"
-              />
+
+            {/* Right: two staggered image columns */}
+            <div className="grid grid-cols-2 gap-3 lg:gap-4">
+              <div className="flex flex-col gap-3 lg:gap-4 pt-6 lg:pt-10">
+                <img
+                  src={c1.url}
+                  alt="FinEdge client"
+                  className="w-full max-h-[28vh] aspect-[3/4] object-cover rounded-2xl"
+                  loading="lazy"
+                />
+                <img
+                  src={c2.url}
+                  alt="FinEdge client"
+                  className="w-full max-h-[28vh] aspect-[4/5] object-cover rounded-2xl"
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex flex-col gap-3 lg:gap-4">
+                <img
+                  src={c3.url}
+                  alt="FinEdge client"
+                  className="w-full max-h-[28vh] aspect-[4/5] object-cover rounded-2xl"
+                  loading="lazy"
+                />
+                <img
+                  src={c4.url}
+                  alt="FinEdge client"
+                  className="w-full max-h-[28vh] aspect-[3/4] object-cover rounded-2xl"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>
