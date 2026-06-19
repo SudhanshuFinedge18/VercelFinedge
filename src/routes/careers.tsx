@@ -107,7 +107,7 @@ function CareersPage() {
               const p = palettes[i];
               return (
                 <div key={card.title} className="w-full max-w-[220px] text-center">
-                  {/* Number circle + connector */}
+                  {/* Number circle + arrow connector */}
                   <div className="relative mx-auto mb-0.5 flex w-max flex-col items-center">
                     <div
                       className="flex h-9 w-9 items-center justify-center rounded-full border-2 bg-background text-xs font-bold"
@@ -116,10 +116,11 @@ function CareersPage() {
                       0{i + 1}
                     </div>
                     <div className="h-2.5 w-px" style={{ backgroundColor: p.accent }} />
-                    <div className="h-1 w-1 rounded-full" style={{ backgroundColor: p.accent }} />
+                    <div
+                      className="h-0 w-0 border-l-[5px] border-r-[5px] border-t-[7px] border-l-transparent border-r-transparent"
+                      style={{ borderTopColor: p.accent }}
+                    />
                   </div>
-
-                  {/* Icon tile */}
                   <div
                     className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-2xl border border-border-strong bg-surface-2 shadow-[0_1px_8px_-4px_rgba(0,0,0,0.04)]"
                     style={{
