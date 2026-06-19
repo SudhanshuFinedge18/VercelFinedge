@@ -329,7 +329,7 @@ const HERO_SETS: { src: string; alt: string }[][] = [
 ];
 
 type ThriveRow = {
-  leadIcon: typeof UserRound;
+  leadIconSrc: string;
   leadLabel: string;
   tone: "emerald" | "violet";
   items: { iconSrc: string; text: string }[];
