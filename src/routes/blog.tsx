@@ -424,10 +424,10 @@ function BlogPage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Investing Is a Journey. Keep Exploring.
+                Explore More Investing Insights
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-                Discover practical insights, behavioural lessons, and expert perspectives designed to help you stay aligned with your long-term goals.
+                From behavioural finance to goal-based investing, continue your learning journey through our latest content.
               </p>
             </div>
           </div>
