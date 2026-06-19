@@ -334,6 +334,7 @@ function SuccessStoriesPage() {
           </Tabs>
         </div>
       </section>
+      <GoogleReviews />
     </main>
   );
 }
