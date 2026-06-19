@@ -289,7 +289,7 @@ function SupportForm() {
 function OfficeCard() {
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_1px_0_rgba(0,0,0,0.02),0_24px_60px_-30px_rgba(15,30,60,0.18)]">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-2">
+      <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-2">
         <iframe
           title="FinEdge head office — Gurugram"
           src={OFFICE.embedUrl}
