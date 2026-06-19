@@ -316,6 +316,29 @@ function CareersPage() {
         {/* Life at FinEdge — Apple-style hero + culture stories */}
         <LifeAtFinEdge />
 
+        {/* Great Place to Work stripe */}
+        <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:pb-14">
+          <div className="flex items-center gap-5 rounded-2xl border border-border-strong bg-surface-2 px-5 py-4 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.15)] sm:gap-6 sm:px-7 sm:py-5">
+            <img
+              src={gptwBadge.url}
+              alt="Great Place to Work Certified 2023"
+              loading="lazy"
+              className="h-14 w-auto flex-shrink-0 sm:h-16"
+            />
+            <div className="h-12 w-px bg-primary/40 sm:h-14" aria-hidden />
+            <div className="min-w-0">
+              <h3 className="text-base font-semibold tracking-tight text-primary sm:text-lg">
+                Great Place to Work — 2023
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+                Certified as one of India's most trusted workplaces.
+              </p>
+            </div>
+          </div>
+        </section>
+
+
+
 
         {/* CTA */}
         <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
