@@ -80,10 +80,11 @@ const DIFFERENTIATORS = [
   },
 ];
 
-function TypewriterLine({ text }: { text: string }) {
+function TypewriterLine({ text, onDone }: { text: string; onDone?: () => void }) {
   const [displayed, setDisplayed] = useState("");
   const [showCursor, setShowCursor] = useState(true);
   const [started, setStarted] = useState(false);
+  const doneRef = useRef(false);
 
   useEffect(() => {
     const startTimer = setTimeout(() => setStarted(true), 600);
@@ -92,12 +93,18 @@ function TypewriterLine({ text }: { text: string }) {
 
   useEffect(() => {
     if (!started) return;
-    if (displayed.length >= text.length) return;
+    if (displayed.length >= text.length) {
+      if (!doneRef.current) {
+        doneRef.current = true;
+        onDone?.();
+      }
+      return;
+    }
     const timer = setTimeout(() => {
       setDisplayed((prev) => text.slice(0, prev.length + 1));
     }, 35);
     return () => clearTimeout(timer);
-  }, [started, displayed, text]);
+  }, [started, displayed, text, onDone]);
 
   useEffect(() => {
     const blink = setInterval(() => {
@@ -125,6 +132,26 @@ function TypewriterLine({ text }: { text: string }) {
 
 function CareersPage() {
   const [applyRole, setApplyRole] = useState<string | null>(null);
+  const [typewriterDone, setTypewriterDone] = useState(false);
+  const [icon1Visible, setIcon1Visible] = useState(false);
+  const [icon2Visible, setIcon2Visible] = useState(false);
+  const [icon3Visible, setIcon3Visible] = useState(false);
+  const [finalVisible, setFinalVisible] = useState(false);
+
+  useEffect(() => {
+    if (!typewriterDone) return;
+    const t1 = setTimeout(() => setIcon1Visible(true), 300);
+    const t2 = setTimeout(() => setIcon2Visible(true), 800);
+    const t3 = setTimeout(() => setIcon3Visible(true), 1300);
+    const t4 = setTimeout(() => setFinalVisible(true), 1900);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
+    };
+  }, [typewriterDone]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <ApplicationFormModal
@@ -144,10 +171,17 @@ function CareersPage() {
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
               Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
             </p>
-            <TypewriterLine text="At FinEdge, we help individuals and families invest towards their most important financial goals" />
+            <TypewriterLine
+              text="At FinEdge, we help individuals and families invest towards their most important financial goals"
+              onDone={() => setTypewriterDone(true)}
+            />
 
             <div className="mt-6 flex items-center justify-center gap-1 sm:mt-8 sm:gap-2">
-              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+              <div
+                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
+                  icon1Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
                   <Landmark className="h-5 w-5 text-foreground" />
                 </div>
@@ -155,8 +189,16 @@ function CareersPage() {
                   Retirement security
                 </span>
               </div>
-              <div className="hidden h-0 w-6 border-t border-dashed border-border-strong sm:block lg:w-10" />
-              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+              <div
+                className={`hidden h-0 w-6 border-t border-dashed border-border-strong transition-opacity duration-500 sm:block lg:w-10 ${
+                  icon2Visible ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              <div
+                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
+                  icon2Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
                   <GraduationCap className="h-5 w-5 text-foreground" />
                 </div>
@@ -164,8 +206,16 @@ function CareersPage() {
                   Children&apos;s futures
                 </span>
               </div>
-              <div className="hidden h-0 w-6 border-t border-dashed border-border-strong sm:block lg:w-10" />
-              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+              <div
+                className={`hidden h-0 w-6 border-t border-dashed border-border-strong transition-opacity duration-500 sm:block lg:w-10 ${
+                  icon3Visible ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              <div
+                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
+                  icon3Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
                   <Heart className="h-5 w-5 text-foreground" />
                 </div>
@@ -174,7 +224,11 @@ function CareersPage() {
                 </span>
               </div>
             </div>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-base font-medium leading-relaxed text-muted-foreground sm:mt-8 sm:text-lg">
+            <p
+              className={`mx-auto mt-6 max-w-2xl text-center text-base font-medium leading-relaxed text-muted-foreground transition-all duration-500 ease-out sm:mt-8 sm:text-lg ${
+                finalVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+              }`}
+            >
               This responsibility shapes how we work, how we hire, and how we grow.
             </p>
           </div>
