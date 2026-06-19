@@ -640,7 +640,8 @@ function LifeAtFinEdge() {
                     src={img.src}
                     alt={img.alt}
                     loading={i === 0 ? "eager" : "lazy"}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: "center center" }}
                   />
                 </div>
               ))}
@@ -701,7 +702,8 @@ function CultureCard({
         src={src}
         alt={alt}
         loading="lazy"
-        className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        style={{ objectPosition: "center center" }}
       />
       {heading && (
         <>
