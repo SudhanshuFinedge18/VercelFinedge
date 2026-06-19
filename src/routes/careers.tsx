@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { CareersFold3Bg } from "@/components/careers-fold3-bg";
+
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
 import { ArrowRight, UserRound } from "lucide-react";
