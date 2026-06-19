@@ -28,12 +28,23 @@ export const Route = createFileRoute("/blog")({
 
 const CATEGORIES = [
   "All",
-  "Goal Based Investing",
-  "SIP Investing",
-  "Market Insights",
-  "Personal Finance",
-  "Behaviour & Mindset",
+  "Correct Investing Practices",
+  "ELSS",
+  "Financial Advisor / Role of an Advisor",
+  "Financial Goals",
+  "Financial Planning",
+  "Health Insurance",
+  "Investing Behaviour",
+  "Markets",
+  "Mutual Funds",
+  "NRI Investing",
+  "Portfolio Review",
   "Retirement Planning",
+  "Risk Management",
+  "SIP Investing",
+  "Technology & Investing",
+  "Videos",
+  "Women & Investing",
 ];
 
 const FEATURED_ARTICLES = [
