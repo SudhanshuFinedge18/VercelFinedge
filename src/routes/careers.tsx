@@ -485,7 +485,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
                 />
                 <div
                   aria-hidden="true"
-                  className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
+                  className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-2xl ${palette.bg} ring-1 ${palette.ring}`}
                 >
                   <img
                     src={item.iconSrc}
