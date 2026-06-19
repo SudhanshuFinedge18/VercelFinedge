@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { CareersFold3Bg } from "@/components/careers-fold3-bg";
+
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
 import { ArrowRight, UserRound } from "lucide-react";
@@ -256,11 +256,9 @@ function CareersPage() {
             })}
           </div>
         </section>
-        </div>
 
         {/* Current Job Openings */}
-        <CareersFold3Bg>
-          <section id="current-openings" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <section id="current-openings" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
 
           <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
             Current Job Openings
@@ -311,8 +309,8 @@ function CareersPage() {
               </div>
             </div>
           </div>
-          </section>
-        </CareersFold3Bg>
+        </section>
+        </div>
 
 
         {/* Who Thrives at FinEdge — timeline-style */}
