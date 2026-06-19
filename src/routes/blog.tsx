@@ -1,6 +1,18 @@
+import { useState, useCallback, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import useEmblaCarousel from "embla-carousel-react";
+import {
+  Search,
+  Star,
+  FileText,
+  Calendar,
+  Clock,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -14,62 +26,342 @@ export const Route = createFileRoute("/blog")({
   component: BlogPage,
 });
 
-const CATEGORIES = ["All", "Investing", "Behavior", "Markets", "Planning", "FinEdge Notes"];
+const CATEGORIES = [
+  "All",
+  "Goal Based Investing",
+  "SIP Investing",
+  "Market Insights",
+  "Personal Finance",
+  "Behaviour & Mindset",
+  "Retirement Planning",
+];
 
+const FEATURED_ARTICLES = [
+  {
+    tag: "FEATURED",
+    tagColor: "bg-primary text-primary-foreground",
+    title: "One Surplus, Three Goals: How a Structured Financial Plan Can Help Pursue Multiple Life Goals",
+    date: "Jun 16, 2026",
+    readTime: "6 min read",
+  },
+  {
+    tag: "SIP INVESTING",
+    tagColor: "bg-primary text-primary-foreground",
+    title: "Why Long-Term SIP Investing Works Better When It Is Linked to Real Goals",
+    date: "Jun 11, 2026",
+    readTime: "5 min read",
+  },
+  {
+    tag: "MARKET INSIGHTS",
+    tagColor: "bg-primary text-primary-foreground",
+    title: "Market Volatility: Managing Emotions, Not Just Portfolios",
+    date: "Jun 15, 2026",
+    readTime: "5 min read",
+  },
+];
+
+const LATEST_ARTICLES = [
+  {
+    category: "GOAL BASED INVESTING",
+    title: "The Power of Starting Small But Staying Consistent",
+    excerpt: "Consistency beats intensity. Here's why small, regular investments can create meaningful long-term wealth.",
+    date: "Jun 07, 2026",
+    readTime: "4 min read",
+  },
+  {
+    category: "RETIREMENT PLANNING",
+    title: "Retirement Planning: Beyond Corpus, Towards Financial Freedom",
+    excerpt: "Retirement is not the end goal—financial freedom is. Plan for a life you love, not just a number you save.",
+    date: "Jun 02, 2026",
+    readTime: "7 min read",
+  },
+  {
+    category: "BEHAVIOUR & MINDSET",
+    title: "5 Investing Traps That Can Quietly Derail Long-Term Wealth Creation",
+    excerpt: "Avoid these common mistakes that investors make—and stay on track toward your financial goals.",
+    date: "Jun 01, 2026",
+    readTime: "6 min read",
+  },
+  {
+    category: "MARKET INSIGHTS",
+    title: "Market Corrections: A Normal Part of Long-Term Investing",
+    excerpt: "Understanding corrections and staying invested is the key to compounding wealth over time.",
+    date: "May 28, 2026",
+    readTime: "5 min read",
+  },
+  {
+    category: "PERSONAL FINANCE",
+    title: "Emergency Fund: Your First Line of Financial Defence",
+    excerpt: "Why an emergency fund is non-negotiable and how much you should ideally keep aside.",
+    date: "May 24, 2026",
+    readTime: "5 min read",
+  },
+  {
+    category: "GOAL BASED INVESTING",
+    title: "Child's Education Planning: Start Early, Stay Prepared",
+    excerpt: "The power of early planning and compounding can make quality education affordable.",
+    date: "May 20, 2026",
+    readTime: "6 min read",
+  },
+];
+
+/* ---------- decorative wave background ---------- */
+function WaveBg() {
+  return (
+    <svg
+      className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 opacity-40"
+      width="520"
+      height="320"
+      viewBox="0 0 520 320"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M60 280 C 120 200, 200 120, 320 100 S 480 160, 500 80"
+        stroke="var(--primary)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.35"
+      />
+      <path
+        d="M40 260 C 100 180, 180 100, 300 80 S 460 140, 480 60"
+        stroke="var(--secondary)"
+        strokeWidth="1"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.25"
+      />
+      <path
+        d="M80 300 C 140 220, 220 140, 340 120 S 500 180, 520 100"
+        stroke="var(--primary)"
+        strokeWidth="1"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.2"
+      />
+      <circle cx="480" cy="80" r="3" fill="var(--primary)" opacity="0.3" />
+      <circle cx="460" cy="140" r="2" fill="var(--secondary)" opacity="0.25" />
+      <circle cx="500" cy="100" r="2.5" fill="var(--primary)" opacity="0.2" />
+    </svg>
+  );
+}
+
+/* ---------- featured carousel ---------- */
+function FeaturedCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
+  const [selected, setSelected] = useState(0);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    onSelect();
+    return () => { emblaApi.off("select", onSelect); };
+  }, [emblaApi]);
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-5">
+          {FEATURED_ARTICLES.map((article, i) => (
+            <div key={i} className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_48%] lg:flex-[0_0_32%]">
+              <article className="group relative overflow-hidden rounded-2xl border border-border bg-card">
+                {/* image placeholder */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  <span className={`absolute left-4 top-4 rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${article.tagColor}`}>
+                    {article.tag}
+                  </span>
+                </div>
+                {/* text */}
+                <div className="p-5">
+                  <h3 className="text-base font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+                    {article.title}
+                  </h3>
+                  <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="h-3 w-3" />
+                      {article.date}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      {article.readTime}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* arrows */}
+      <button
+        onClick={scrollPrev}
+        className="absolute -left-3 top-1/3 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background shadow-sm transition-colors hover:bg-surface-2"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft className="h-4 w-4 text-foreground" />
+      </button>
+      <button
+        onClick={scrollNext}
+        className="absolute -right-3 top-1/3 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background shadow-sm transition-colors hover:bg-surface-2"
+        aria-label="Next slide"
+      >
+        <ChevronRight className="h-4 w-4 text-foreground" />
+      </button>
+
+      {/* dots */}
+      <div className="mt-5 flex justify-center gap-2">
+        {FEATURED_ARTICLES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => emblaApi?.scrollTo(i)}
+            className={`h-1.5 rounded-full transition-all ${
+              i === selected ? "w-6 bg-primary" : "w-1.5 bg-border-strong"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- page ---------- */
 function BlogPage() {
+  const [activeCategory, setActiveCategory] = useState(0);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Blog</p>
-            <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-              Ideas worth compounding.
-            </h1>
-            <p className="mt-5 max-w-xl text-base text-muted-foreground">
-              A fresh blog architecture. Articles, categories, and curation will live here.
-            </p>
-          </div>
-        </section>
-
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((c, i) => (
-                <button
-                  key={c}
-                  type="button"
-                  className={
-                    "rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-colors " +
-                    (i === 0
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border-strong text-foreground/70 hover:text-foreground")
-                  }
-                >
-                  {c}
-                </button>
-              ))}
+        {/* ===== Hero ===== */}
+        <section className="relative overflow-hidden border-b border-border">
+          <WaveBg />
+          <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+            <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+              {/* left: heading */}
+              <div className="max-w-lg">
+                <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl">
+                  Blog<span className="text-primary">s</span>
+                </h1>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">
+                  Practical insights, real strategies, and timeless principles to help you invest with clarity, discipline, and purpose.
+                </p>
+              </div>
+              {/* right: search */}
+              <div className="w-full max-w-sm lg:mt-2">
+                <div className="flex items-center gap-2 rounded-full border border-border-strong bg-surface-2/60 px-4 py-2.5 backdrop-blur-sm">
+                  <Search className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <input
+                    type="text"
+                    placeholder="Search articles..."
+                    className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
+                  />
+                  <button className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90">
+                    <Search className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        {/* ===== Category pills ===== */}
+        <section className="border-b border-border">
+          <div className="mx-auto max-w-7xl px-5 py-4 sm:px-8">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+              {CATEGORIES.map((c, i) => (
+                <button
+                  key={c}
+                  onClick={() => setActiveCategory(i)}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-medium tracking-wide transition-colors ${
+                    i === activeCategory
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border-strong text-foreground/70 hover:text-foreground hover:border-border"
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+              <button className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground transition-colors">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== Featured Insights ===== */}
+        <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2">
+              <Star className="h-4 w-4 text-primary fill-primary" />
+              <h2 className="text-sm font-semibold tracking-tight text-foreground">Featured Insights</h2>
+            </div>
+          </div>
+          <FeaturedCarousel />
+        </section>
+
+        {/* divider */}
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="h-px bg-border" />
+        </div>
+
+        {/* ===== Latest Articles ===== */}
+        <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-2">
+              <FileText className="h-4 w-4 text-primary" />
+              <h2 className="text-sm font-semibold tracking-tight text-foreground">Latest Articles</h2>
+            </div>
+            <a
+              href="#"
+              className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+            >
+              View all articles
+              <ArrowRight className="h-3 w-3" />
+            </a>
+          </div>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
+            {LATEST_ARTICLES.map((article, i) => (
               <article
                 key={i}
-                className="overflow-hidden rounded-2xl border border-dashed border-border-strong bg-surface-2/40 transition-colors hover:bg-surface-2/70"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-border-strong"
               >
-                <div className="aspect-[16/10] border-b border-dashed border-border-strong bg-surface-2/60" />
-                <div className="p-6">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                    Category
+                {/* image placeholder */}
+                <div className="aspect-[16/10] bg-surface-2" />
+                {/* content */}
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">
+                    {article.category}
                   </span>
-                  <h3 className="mt-2 text-lg font-semibold tracking-tight">Article title placeholder</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Short excerpt placeholder — replaced when content is published.
+                  <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+                    {article.excerpt}
                   </p>
+                  <div className="mt-auto pt-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {article.date}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {article.readTime}
+                      </span>
+                    </div>
+                    <button className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
