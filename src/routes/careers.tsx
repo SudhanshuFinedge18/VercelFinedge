@@ -348,7 +348,7 @@ const THRIVE_ROWS: ThriveRow[] = [
     ],
   },
   {
-    leadIcon: UserRound,
+    leadIconSrc: iconNotfitLead,
     leadLabel: "This may not be the right place if you are:",
     tone: "violet",
     items: [
