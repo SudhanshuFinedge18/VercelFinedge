@@ -167,7 +167,10 @@ function CareersPage() {
       <SiteHeader />
       <main>
         {/* Fold 1 — Careers Hero */}
-        <section className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col items-center justify-center px-5 sm:px-8">
+        <section
+          className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-5 sm:px-8"
+          style={{ backgroundImage: `url(${careersFold1Bg.url})` }}
+        >
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Careers at <span className="text-primary">FinEdge</span>
