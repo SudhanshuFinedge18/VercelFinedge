@@ -4,6 +4,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import useEmblaCarousel from "embla-carousel-react";
 import goalBasedSipImg from "@/assets/blog/goal-based-sip.png";
+import investingTrapsImg from "@/assets/blog/investing-traps.png";
+import etfsImg from "@/assets/blog/etfs.png";
+import personalFinanceImg from "@/assets/blog/personal-finance.png";
+import investingBiasesImg from "@/assets/blog/investing-biases.png";
 import {
   Search,
   Star,
@@ -84,39 +88,40 @@ const LATEST_ARTICLES = [
     href: "https://www.finedge.in/blog/mutual-funds/goal-based-sip-investing",
   },
   {
-    category: "RETIREMENT PLANNING",
-    title: "Retirement Planning: Beyond Corpus, Towards Financial Freedom",
-    excerpt: "Retirement is not the end goal—financial freedom is. Plan for a life you love, not just a number you save.",
-    date: "Jun 02, 2026",
-    readTime: "7 min read",
-  },
-  {
-    category: "BEHAVIOUR & MINDSET",
-    title: "5 Investing Traps That Can Quietly Derail Long-Term Wealth Creation",
-    excerpt: "Avoid these common mistakes that investors make—and stay on track toward your financial goals.",
-    date: "Jun 01, 2026",
+    category: "MUTUAL FUNDS",
+    title: "5 Investing Traps That Can Derail Long-Term Wealth Creation",
+    excerpt: "From chasing past returns to timing the market, these common traps quietly erode wealth. Awareness is the first step to avoiding them.",
+    date: "Jun 09, 2026",
     readTime: "6 min read",
+    image: investingTrapsImg,
+    href: "https://www.finedge.in/blog/mutual-funds/investing-traps",
   },
   {
-    category: "MARKET INSIGHTS",
-    title: "Market Corrections: A Normal Part of Long-Term Investing",
-    excerpt: "Understanding corrections and staying invested is the key to compounding wealth over time.",
+    category: "MUTUAL FUNDS",
+    title: "What Are ETFs? Meaning, Benefits and How They Work",
+    excerpt: "A simple guide to Exchange Traded Funds — how they work, why they matter, and where they fit in a long-term investing portfolio.",
+    date: "Jun 04, 2026",
+    readTime: "5 min read",
+    image: etfsImg,
+    href: "https://www.finedge.in/blog/mutual-funds/exchange-traded-funds",
+  },
+  {
+    category: "MUTUAL FUNDS",
+    title: "The Right Way to Think About Personal Finance Decisions",
+    excerpt: "Personal finance is less about products and more about clarity. Learn the mindset that makes every money decision easier.",
+    date: "Jun 03, 2026",
+    readTime: "5 min read",
+    image: personalFinanceImg,
+    href: "https://www.finedge.in/blog/mutual-funds/personal-finance-decisions",
+  },
+  {
+    category: "MUTUAL FUNDS",
+    title: "Investing Biases: Emotional Investing Mistakes to Avoid",
+    excerpt: "Behavioural biases quietly shape investing outcomes. Recognising them is the foundation of disciplined, long-term wealth creation.",
     date: "May 28, 2026",
-    readTime: "5 min read",
-  },
-  {
-    category: "PERSONAL FINANCE",
-    title: "Emergency Fund: Your First Line of Financial Defence",
-    excerpt: "Why an emergency fund is non-negotiable and how much you should ideally keep aside.",
-    date: "May 24, 2026",
-    readTime: "5 min read",
-  },
-  {
-    category: "GOAL BASED INVESTING",
-    title: "Child's Education Planning: Start Early, Stay Prepared",
-    excerpt: "The power of early planning and compounding can make quality education affordable.",
-    date: "May 20, 2026",
     readTime: "6 min read",
+    image: investingBiasesImg,
+    href: "https://www.finedge.in/blog/mutual-funds/investing-biases-emotional-investing-mistakes",
   },
 ];
 
