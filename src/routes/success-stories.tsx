@@ -82,6 +82,43 @@ function SuccessStoriesPage() {
           </div>
         </div>
       </section>
+
+      {/* Second fold — Explore Client Journeys by Goals */}
+      <section className="relative bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:py-24">
+          <h2 className="text-3xl lg:text-4xl tracking-tight text-foreground">
+            Explore Client Journeys by Goals
+          </h2>
+          <Tabs defaultValue="children" className="mt-8">
+            <TabsList className="flex flex-wrap h-auto gap-2 bg-transparent p-0">
+              <TabsTrigger
+                value="children"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                CHILDREN'S FUTURE
+              </TabsTrigger>
+              <TabsTrigger
+                value="retirement"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                RETIREMENT & LONG-TERM SECURITY
+              </TabsTrigger>
+              <TabsTrigger
+                value="wealth"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                WEALTH CREATION & LIFE GOALS
+              </TabsTrigger>
+              <TabsTrigger
+                value="clarity"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:border-foreground transition-colors"
+              >
+                FINANCIAL CLARITY & BETTER DECISIONS
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      </section>
     </main>
   );
 }
