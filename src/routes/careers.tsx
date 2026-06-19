@@ -44,22 +44,22 @@ export const Route = createFileRoute("/careers")({
 
 const DIFFERENTIATORS = [
   {
-    icon: ShieldCheck,
+    icon: iconNoSales.url,
     title: "No Sales Targets, No Product Pushing",
     body: "Performance is not measured based on revenue or product sales. Success is defined by client engagement, trust, and quality of work.",
   },
   {
-    icon: Cpu,
+    icon: iconTech.url,
     title: "Technology that Supports Judgement",
     body: "Our platform, Dreams into Action (DiA), enables structured decision-making and behavioural discipline. Technology at FinEdge supports human judgement, it does not replace it.",
   },
   {
-    icon: Clock,
+    icon: iconHours.url,
     title: "Structured Work, Predictable Hours",
     body: "Work at FinEdge is planned and calendarised. We operate with fixed working hours, no escalation during market volatility, and fully digital, office-based roles, with no field work.",
   },
   {
-    icon: HeartHandshake,
+    icon: iconCulture.url,
     title: "A Serious, Respectful Work Culture",
     body: "Managing people's money is not a low-impact role. We value responsibility and empathy. Learning, mentoring, and accountability are core to how we work and grow.",
   },
