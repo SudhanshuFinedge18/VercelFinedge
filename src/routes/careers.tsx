@@ -1,7 +1,30 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ShieldCheck, Cpu, Clock, HeartHandshake } from "lucide-react";
+import { ShieldCheck, Cpu, Clock, HeartHandshake, ArrowRight } from "lucide-react";
+import life392 from "@/assets/life/life-392.png.asset.json";
+import life393 from "@/assets/life/life-393.png.asset.json";
+import life394 from "@/assets/life/life-394.png.asset.json";
+import life395 from "@/assets/life/life-395.png.asset.json";
+import life396 from "@/assets/life/life-396.png.asset.json";
+import life397 from "@/assets/life/life-397.png.asset.json";
+import life398 from "@/assets/life/life-398.png.asset.json";
+import life399 from "@/assets/life/life-399.png.asset.json";
+import life400 from "@/assets/life/life-400.png.asset.json";
+import life401 from "@/assets/life/life-401.png.asset.json";
+
+const LIFE_IMAGES: { src: string; alt: string; span?: string }[] = [
+  { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2" },
+  { src: life392.url, alt: "FinEdge leadership at the office" },
+  { src: life395.url, alt: "Town hall at FinEdge" },
+  { src: life393.url, alt: "Team offsite in Goa", span: "sm:col-span-2" },
+  { src: life400.url, alt: "Team trip to Dharamshala stadium" },
+  { src: life396.url, alt: "FinEdge team offsite at Dharamshala Skyway" },
+  { src: life397.url, alt: "Team trip to the snow" },
+  { src: life401.url, alt: "Team dinner" },
+  { src: life399.url, alt: "Team picnic" },
+  { src: life398.url, alt: "Sponsorship at The Brown Sahibs polo match" },
+];
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
@@ -202,9 +225,68 @@ function CareersPage() {
 
         {/* Life at FinEdge */}
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            Life at FinEdge
-          </h2>
+          <div className="max-w-3xl">
+            <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+              Life at FinEdge
+            </h2>
+            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+              Beyond the work — offsites, town halls, celebrations, and the everyday moments that shape our culture.
+            </p>
+          </div>
+
+          <div className="mt-10 grid auto-rows-[200px] grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-14 lg:auto-rows-[240px]">
+            {LIFE_IMAGES.map((img, i) => (
+              <div
+                key={i}
+                className={`group relative overflow-hidden rounded-2xl border border-border-strong bg-surface-2 ${img.span ?? ""}`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
+          <div className="relative overflow-hidden rounded-3xl border border-border-strong bg-gradient-to-br from-primary/10 via-surface-2 to-surface-2 px-7 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-primary/10 blur-3xl"
+            />
+
+            <div className="relative grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+              <div>
+                <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+                  Build a serious, long-term career at FinEdge.
+                </h2>
+                <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+                  If our philosophy resonates with you, we'd like to hear from you. Apply for an open role or write to us about how you'd like to contribute.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 lg:justify-end">
+                <button className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
+                  View Open Roles
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <Link
+                  to="/contact"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  Contact Us
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
       <SiteFooter />
