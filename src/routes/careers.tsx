@@ -7,16 +7,6 @@ import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
 import iconCulture from "@/assets/careers/culture.png.asset.json";
-import life392 from "@/assets/life/life-392.png.asset.json";
-import life393 from "@/assets/life/life-393.png.asset.json";
-import life394 from "@/assets/life/life-394.png.asset.json";
-import life395 from "@/assets/life/life-395.png.asset.json";
-import life396 from "@/assets/life/life-396.png.asset.json";
-import life397 from "@/assets/life/life-397.png.asset.json";
-import life398 from "@/assets/life/life-398.png.asset.json";
-import life399 from "@/assets/life/life-399.png.asset.json";
-import life400 from "@/assets/life/life-400.png.asset.json";
-import life401 from "@/assets/life/life-401.png.asset.json";
 
 const LIFE_IMAGES: { src: string; alt: string; span?: string }[] = [
   { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2" },
