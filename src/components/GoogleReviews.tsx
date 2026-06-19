@@ -159,11 +159,13 @@ function ScrollColumn({
   speed,
   direction = "up",
   className = "",
+  pausedRef,
 }: {
   items: Review[];
   speed: number;
   direction?: "up" | "down";
   className?: string;
+  pausedRef: RefObject<boolean>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -179,16 +181,17 @@ function ScrollColumn({
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      offset += (direction === "up" ? -1 : 1) * speed * dt;
-      // wrap between 0 and -50% (items are duplicated once)
-      if (direction === "up" && offset <= -50) offset += 50;
-      if (direction === "down" && offset >= 0) offset -= 50;
-      el.style.transform = `translateY(${offset}%)`;
+      if (!pausedRef.current) {
+        offset += (direction === "up" ? -1 : 1) * speed * dt;
+        if (direction === "up" && offset <= -50) offset += 50;
+        if (direction === "down" && offset >= 0) offset -= 50;
+        el.style.transform = `translateY(${offset}%)`;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [speed, direction]);
+  }, [speed, direction, pausedRef]);
 
   const loop = [...items, ...items];
 
