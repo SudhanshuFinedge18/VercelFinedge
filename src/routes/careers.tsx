@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
-import { ArrowRight, Sprout, UserRound, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
@@ -93,68 +93,14 @@ function CareersPage() {
       <SiteHeader />
       <main>
         {/* Fold 1 — Careers Hero */}
-        <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:pt-8">
-          <div className="grid grid-cols-1 items-center gap-3 py-4 sm:grid-cols-[1fr_auto] sm:py-6">
-            <div className="mx-auto max-w-lg text-center">
-              <h1 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-                Careers at <span className="text-primary">FinEdge</span>
-              </h1>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
-              </p>
-            </div>
-
-            <img
-              src={gptwBadge.url}
-              alt="Great Place to Work Certified November 2023 – November 2024 India"
-              className="mx-auto h-11 w-auto object-contain sm:mx-0 sm:h-12 lg:h-14"
-              loading="eager"
-            />
-          </div>
-
-          {/* Content block — image left, info cards right */}
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-            {/* Left: Team image */}
-            <div className="overflow-hidden rounded-[1.5rem]" style={{ maxHeight: "220px" }}>
-              <img
-                src={life394.url}
-                alt="FinEdge team gathered at the office"
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
-            </div>
-
-            {/* Right: Info cards */}
-            <div className="flex flex-col justify-center gap-0 overflow-hidden rounded-[1.5rem] border border-border-strong bg-surface-2">
-              {/* Card 1 */}
-              <div className="flex items-start gap-3 p-3 sm:p-4 lg:p-5">
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-                  style={{ backgroundColor: "color-mix(in oklab, var(--aura-sky) 20%, var(--surface))" }}
-                >
-                  <Users className="h-5 w-5" style={{ color: "var(--pop-sky)" }} />
-                </div>
-                <p className="text-sm leading-snug text-foreground sm:text-base">
-                  At FinEdge, we help individuals and families invest towards their most important financial goals — retirement security, children’s futures, and long-term peace of mind.
-                </p>
-              </div>
-
-              {/* Divider */}
-              <div className="mx-3 h-px bg-border sm:mx-4 lg:mx-5" />
-
-              {/* Card 2 */}
-              <div className="flex items-start gap-3 p-3 sm:p-4 lg:p-5">
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-                  style={{ backgroundColor: "color-mix(in oklab, var(--aura-sky) 20%, var(--surface))" }}
-                >
-                  <Sprout className="h-5 w-5" style={{ color: "var(--pop-sky)" }} />
-                </div>
-                <p className="text-sm leading-snug text-foreground sm:text-base">
-                  This responsibility shapes how we work, how we hire, and how we grow.
-                </p>
-              </div>
-            </div>
+        <section className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col items-center justify-center px-5 sm:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Careers at <span className="text-primary">FinEdge</span>
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
+              Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
+            </p>
           </div>
         </section>
 
