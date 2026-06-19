@@ -407,7 +407,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
           travelDot: "bg-violet-500",
           travelGlow: "shadow-[0_0_16px_5px_rgba(139,92,246,0.7)]",
         };
-  const LeadIcon = row.leadIcon;
+  const leadIconSrc = row.leadIconSrc;
 
   return (
     <div
