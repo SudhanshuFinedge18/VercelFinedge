@@ -80,6 +80,94 @@ const DIFFERENTIATORS = [
   },
 ];
 
+const TIMELINE_ITEMS = [
+  { label: "Retirement security", color: "var(--secondary)" },
+  { label: "Children's futures", color: "var(--pop-sky)" },
+  { label: "Long-term peace of mind", color: "var(--pop-lavender)" },
+];
+
+function CareersFold1Hero() {
+  const line1 = "At FinEdge, we help individuals and families invest towards their most important financial goals";
+  const { displayed: typed1, done: line1Done } = useTypewriter(line1, 35, 300);
+
+  return (
+    <section className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-6xl flex-col items-center justify-center px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-5xl text-center">
+        {/* Line 1 — typewriter */}
+        <h1 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+          {typed1}
+          {!line1Done && <span className="career-cursor" aria-hidden="true" />}
+        </h1>
+
+        {/* Line 2 — three timeline boxes */}
+        <div
+          className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-4 sm:mt-10 sm:flex-row sm:items-stretch sm:gap-0 lg:mt-12"
+          style={{ opacity: line1Done ? 1 : 0, transition: "opacity 0.5s ease" }}
+        >
+          {TIMELINE_ITEMS.map((item, i) => (
+            <div key={item.label} className="flex w-full items-center sm:w-auto sm:flex-1">
+              {/* Connector line (left) */}
+              {i > 0 && (
+                <div
+                  className="career-line hidden h-px w-6 flex-shrink-0 bg-border-strong sm:block lg:w-10"
+                  style={{
+                    animationDelay: `${600 + i * 350}ms`,
+                    background: `linear-gradient(90deg, var(--border-strong), ${item.color})`,
+                  }}
+                />
+              )}
+              {/* Box */}
+              <div
+                className="career-box flex w-full items-center justify-center rounded-2xl border border-border-strong bg-surface-2 px-5 py-5 text-center sm:min-h-[120px] sm:px-4 lg:min-h-[140px] lg:px-6 lg:py-6"
+                style={{
+                  borderColor: `color-mix(in oklab, ${item.color} 35%, var(--border-strong))`,
+                  background: `color-mix(in oklab, ${item.color} 8%, var(--surface-2))`,
+                  animationDelay: `${500 + i * 350}ms`,
+                }}
+              >
+                <div>
+                  <div
+                    className="career-dot mx-auto mb-2 h-2 w-2 rounded-full sm:mb-3"
+                    style={{
+                      backgroundColor: item.color,
+                      animationDelay: `${700 + i * 350}ms`,
+                    }}
+                  />
+                  <span
+                    className="text-balance text-sm font-semibold tracking-tight sm:text-base lg:text-lg"
+                    style={{ color: item.color }}
+                  >
+                    {item.label}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile-only vertical connector dots */}
+        <div
+          className="mx-auto mt-1 flex w-px flex-col items-center gap-2 sm:hidden"
+          style={{ opacity: line1Done ? 1 : 0 }}
+        >
+          <div className="h-4 w-px bg-border-strong" />
+        </div>
+
+        {/* Line 3 — fade up */}
+        <p
+          className="career-fade-up mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mt-10"
+          style={{
+            animationDelay: line1Done ? "1400ms" : "0ms",
+            opacity: line1Done ? undefined : 0,
+          }}
+        >
+          This responsibility shapes how we work, how we hire, and how we grow.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function useTypewriter(text: string, speed = 40, delay = 400) {
   const [displayed, setDisplayed] = useState("");
   const [done, setDone] = useState(false);
