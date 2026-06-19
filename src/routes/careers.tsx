@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
+import careersFold1Bg from "@/assets/careers-fold1-bg.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
 import { ArrowRight } from "lucide-react";
 import iconRetirement from "@/assets/retirement.png.asset.json";
@@ -166,7 +167,10 @@ function CareersPage() {
       <SiteHeader />
       <main>
         {/* Fold 1 — Careers Hero */}
-        <section className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col items-center justify-center px-5 sm:px-8">
+        <section
+          className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-5 sm:px-8"
+          style={{ backgroundImage: `url(${careersFold1Bg.url})` }}
+        >
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Careers at <span className="text-primary">FinEdge</span>
