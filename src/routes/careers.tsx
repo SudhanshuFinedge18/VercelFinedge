@@ -128,7 +128,12 @@ function CareersPage() {
                       borderColor: `color-mix(in oklab, ${p.aura} 30%, var(--border-strong))`,
                     }}
                   >
-                    <img src={card.icon} alt="" className="h-14 w-14 object-contain" />
+                    <img
+                      src={card.icon}
+                      alt=""
+                      className="h-14 w-14 object-contain"
+                      style={{ filter: "brightness(0) invert(0.15)" }}
+                    />
                   </div>
 
                   {/* Text */}
@@ -180,7 +185,12 @@ function CareersPage() {
                         borderColor: `color-mix(in oklab, ${p.aura} 30%, white)`,
                       }}
                     >
-                      <img src={card.icon} alt="" className="h-7 w-7 object-contain" />
+                      <img
+                        src={card.icon}
+                        alt=""
+                        className="h-7 w-7 object-contain"
+                        style={{ filter: "brightness(0) invert(0.15)" }}
+                      />
                     </div>
                   </div>
 
