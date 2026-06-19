@@ -1,106 +1,376 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SignupForm } from "@/routes/signup";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  MapPin,
+  Mail,
+  Phone,
+  Navigation,
+  Sparkles,
+  LifeBuoy,
+} from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact Us — FinEdge" },
-      { name: "description", content: "Get in touch with FinEdge. Reach our team for advisory enquiries, support, or partnerships." },
+      {
+        name: "description",
+        content:
+          "Get in touch with FinEdge. Start investing or get support for your existing account. Visit our Gurugram head office or request a callback.",
+      },
       { property: "og:title", content: "Contact Us — FinEdge" },
-      { property: "og:description", content: "Get in touch with FinEdge." },
+      {
+        property: "og:description",
+        content:
+          "Reach FinEdge to start investing or get support with your existing account.",
+      },
     ],
   }),
   component: ContactPage,
 });
 
-function Field({
-  label,
-  type = "text",
-  textarea = false,
-  placeholder,
-}: {
-  label: string;
-  type?: string;
-  textarea?: boolean;
-  placeholder?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="block text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-        {label}
-      </span>
-      {textarea ? (
-        <textarea
-          rows={4}
-          placeholder={placeholder}
-          className="mt-2 w-full rounded-xl border border-input bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-ring"
-        />
-      ) : (
-        <input
-          type={type}
-          placeholder={placeholder}
-          className="mt-2 w-full rounded-xl border border-input bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-ring"
-        />
-      )}
-    </label>
-  );
-}
+const OFFICE = {
+  address: "Plot No. 14, 3rd Floor, Sector 44, Gurugram, Haryana 122003",
+  phoneDisplay: "+91 124 6619500",
+  phoneTel: "+911246619500",
+  email: "info@finedge.in",
+  mapsUrl: "https://maps.app.goo.gl/9FSSJXhmfZfqRdAS9",
+  embedUrl:
+    "https://www.google.com/maps?q=Plot+No.+14,+3rd+Floor,+Sector+44,+Gurugram,+Haryana+122003&output=embed",
+};
+
+type Mode = null | "invest" | "support";
 
 function ContactPage() {
+  const [mode, setMode] = useState<Mode>(null);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Contact</p>
-            <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+        <section className="border-b border-border bg-surface-2/30">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Contact
+            </p>
+            <h1 className="mt-3 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
               Let&apos;s talk.
             </h1>
-            <p className="mt-5 max-w-xl text-base text-muted-foreground">
-              Tell us a little about you. Our team will get back to you shortly.
+            <p className="mt-4 max-w-xl text-base text-muted-foreground">
+              Whether you&apos;re starting your investing journey or need help with an
+              existing account, our team is here.
             </p>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
-            <form className="rounded-3xl border border-border bg-surface p-6 sm:p-10 shadow-[0_1px_0_rgba(0,0,0,0.02),0_24px_60px_-30px_rgba(15,30,60,0.18)]">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Full name" placeholder="Your name" />
-                <Field label="Email" type="email" placeholder="you@email.com" />
-                <Field label="Mobile" type="tel" placeholder="+91" />
-                <Field label="Subject" placeholder="How can we help?" />
+        <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+          <div className="grid gap-8 lg:grid-cols-5">
+            {/* Left — 40% */}
+            <div className="lg:col-span-2">
+              <div className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-[0_1px_0_rgba(0,0,0,0.02),0_24px_60px_-30px_rgba(15,30,60,0.18)]">
+                {mode === null && <ModeChooser onSelect={setMode} />}
+                {mode === "invest" && (
+                  <ModePanel
+                    title="Start investing with FinEdge"
+                    subtitle="Create your account and a dedicated Investment Manager will reach out to set up a structured virtual meeting."
+                    onBack={() => setMode(null)}
+                  >
+                    <SignupForm />
+                  </ModePanel>
+                )}
+                {mode === "support" && (
+                  <ModePanel
+                    title="Support for your existing account"
+                    subtitle="Share your details and our service team will call you back."
+                    onBack={() => setMode(null)}
+                  >
+                    <SupportForm />
+                  </ModePanel>
+                )}
               </div>
-              <div className="mt-5">
-                <Field label="Message" textarea placeholder="Share a few details…" />
-              </div>
-              <button
-                type="button"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
-              >
-                Send message
-              </button>
-            </form>
+            </div>
 
-            <div className="space-y-6">
-              <div className="rounded-3xl border border-dashed border-border-strong bg-surface-2/40 p-8">
-                <span className="text-xs font-medium tracking-[0.22em] text-muted-foreground">CONTACT INFO</span>
-                <p className="mt-3 text-sm text-muted-foreground">Email, phone, and direct lines to be added.</p>
-              </div>
-              <div className="rounded-3xl border border-dashed border-border-strong bg-surface-2/40 p-8">
-                <span className="text-xs font-medium tracking-[0.22em] text-muted-foreground">OFFICES</span>
-                <p className="mt-3 text-sm text-muted-foreground">Office addresses and regional presence.</p>
-              </div>
-              <div className="rounded-3xl border border-dashed border-border-strong bg-surface-2/40 p-8 aspect-[4/3] flex items-center justify-center">
-                <span className="text-xs font-medium tracking-[0.22em] text-muted-foreground">MAP</span>
-              </div>
+            {/* Right — 60% */}
+            <div className="lg:col-span-3">
+              <OfficeCard />
             </div>
           </div>
         </section>
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+function ModeChooser({ onSelect }: { onSelect: (m: Mode) => void }) {
+  return (
+    <div>
+      <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+        How can we help?
+      </p>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+        Choose what brings you here
+      </h2>
+      <div className="mt-6 grid gap-3">
+        <button
+          type="button"
+          onClick={() => onSelect("invest")}
+          className="group flex items-start gap-4 rounded-2xl border border-border bg-surface-2/40 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-2 hover:shadow-md"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <Sparkles className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-foreground">
+              I want to start investing
+            </span>
+            <span className="mt-1 block text-sm text-muted-foreground">
+              Sign up and connect with an Investment Manager.
+            </span>
+          </span>
+          <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSelect("support")}
+          className="group flex items-start gap-4 rounded-2xl border border-border bg-surface-2/40 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-2 hover:shadow-md"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <LifeBuoy className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-foreground">
+              I need support with my existing account
+            </span>
+            <span className="mt-1 block text-sm text-muted-foreground">
+              Request a callback from our service team.
+            </span>
+          </span>
+          <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ModePanel({
+  title,
+  subtitle,
+  onBack,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  onBack: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        Back
+      </button>
+      <h2 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
+      <p className="mt-1.5 text-sm text-muted-foreground">{subtitle}</p>
+      <div className="mt-6">{children}</div>
+    </div>
+  );
+}
+
+function SupportForm() {
+  // Simple math captcha
+  const captcha = useMemo(() => {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 8) + 1;
+    return { a, b, answer: a + b };
+  }, []);
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [captchaInput, setCaptchaInput] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const phoneDigits = phone.replace(/\D/g, "");
+  const canSubmit =
+    name.trim().length > 1 && /^\d{10}$/.test(phoneDigits) && captchaInput.length > 0;
+
+  if (submitted) {
+    return (
+      <div className="flex flex-col items-center py-6 text-center">
+        <div className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white shadow">
+          <Check className="h-6 w-6" />
+        </div>
+        <h3 className="text-lg font-semibold tracking-tight">Callback requested</h3>
+        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+          Our service team will reach you shortly on{" "}
+          <span className="font-medium text-foreground">+91 {phoneDigits}</span>.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!canSubmit) return;
+        if (parseInt(captchaInput, 10) !== captcha.answer) {
+          setError("Captcha doesn't match. Please try again.");
+          return;
+        }
+        setError(null);
+        setSubmitted(true);
+      }}
+    >
+      <label className="block">
+        <span className="block text-sm font-semibold text-foreground">Full Name</span>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Your full name"
+          className="mt-1.5 w-full rounded-xl border border-input bg-surface px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-ring"
+        />
+      </label>
+
+      <label className="block">
+        <span className="block text-sm font-semibold text-foreground">Contact Number</span>
+        <div className="mt-1.5 flex overflow-hidden rounded-xl border border-input bg-surface focus-within:border-ring">
+          <span className="flex shrink-0 items-center border-r border-border bg-surface-2/60 px-3 text-sm font-medium text-foreground">
+            +91
+          </span>
+          <input
+            type="tel"
+            inputMode="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+            placeholder="10-digit mobile"
+            className="flex-1 bg-transparent px-4 py-2.5 text-sm text-foreground outline-none"
+          />
+        </div>
+      </label>
+
+      <label className="block">
+        <span className="block text-sm font-semibold text-foreground">Captcha</span>
+        <div className="mt-1.5 flex items-center gap-3">
+          <span className="select-none rounded-lg border border-border bg-surface-2/60 px-4 py-2.5 font-mono text-sm font-semibold tracking-wider text-foreground">
+            {captcha.a} + {captcha.b} = ?
+          </span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={captchaInput}
+            onChange={(e) => {
+              setCaptchaInput(e.target.value.replace(/\D/g, "").slice(0, 3));
+              setError(null);
+            }}
+            placeholder="Answer"
+            className="w-28 rounded-xl border border-input bg-surface px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-ring"
+          />
+        </div>
+        {error ? <p className="mt-1.5 text-xs text-red-600">{error}</p> : null}
+      </label>
+
+      <button
+        type="submit"
+        disabled={!canSubmit}
+        className={[
+          "inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all",
+          canSubmit
+            ? "bg-foreground text-background hover:bg-foreground/90"
+            : "cursor-not-allowed bg-foreground/15 text-foreground/50",
+        ].join(" ")}
+      >
+        Submit a callback
+        <ArrowRight className="h-4 w-4" />
+      </button>
+    </form>
+  );
+}
+
+function OfficeCard() {
+  return (
+    <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_1px_0_rgba(0,0,0,0.02),0_24px_60px_-30px_rgba(15,30,60,0.18)]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-2">
+        <iframe
+          title="FinEdge head office — Gurugram"
+          src={OFFICE.embedUrl}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-full w-full border-0"
+          allowFullScreen
+        />
+      </div>
+      <div className="p-6 sm:p-8">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          Our head office
+        </p>
+        <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+          FinEdge, Gurugram
+        </h2>
+
+        <ul className="mt-6 space-y-4">
+          <li className="flex items-start gap-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+              <MapPin className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Address
+              </p>
+              <p className="mt-1 text-sm text-foreground">{OFFICE.address}</p>
+            </div>
+          </li>
+          <li className="flex items-start gap-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+              <Mail className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Email
+              </p>
+              <a
+                href={`mailto:${OFFICE.email}`}
+                className="mt-1 block text-sm text-foreground hover:text-primary"
+              >
+                {OFFICE.email}
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={`tel:${OFFICE.phoneTel}`}
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
+          >
+            <Phone className="h-4 w-4" />
+            Call now · {OFFICE.phoneDisplay}
+          </a>
+          <a
+            href={OFFICE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
+          >
+            <Navigation className="h-4 w-4" />
+            Get Directions
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
