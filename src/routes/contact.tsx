@@ -116,23 +116,6 @@ function ContactPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <SocialButton
-                href="https://www.instagram.com/finedge.in/"
-                label="Instagram"
-                icon={<InstagramIcon />}
-              />
-              <SocialButton
-                href="https://www.linkedin.com/company/finedge/"
-                label="LinkedIn"
-                icon={<LinkedInIcon />}
-              />
-              <SocialButton
-                href="https://www.facebook.com/finedge.in/"
-                label="Facebook"
-                icon={<FacebookIcon />}
-              />
-            </div>
           </div>
 
           {/* Carousel */}
