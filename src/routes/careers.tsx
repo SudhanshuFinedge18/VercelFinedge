@@ -314,7 +314,7 @@ function CareersPage() {
   );
 }
 
-type ThriveItem = { icon: React.ComponentType<{ className?: string }>; text: string };
+type ThriveItem = { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; text: string };
 
 function ThriveRow({
   variant,
