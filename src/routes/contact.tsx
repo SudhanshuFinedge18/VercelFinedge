@@ -55,7 +55,7 @@ function ContactPage() {
       <SiteHeader />
       <main>
         <section className="border-b border-border bg-surface-2/30">
-          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+          <div className="mx-auto max-w-7xl px-5 py-10 pb-6 sm:px-8 lg:py-14 lg:pb-8">
             <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
               Contact
             </p>
@@ -69,7 +69,7 @@ function ContactPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+        <section className="mx-auto max-w-7xl px-5 pt-6 pb-12 sm:px-8 lg:pt-8 lg:pb-16">
           <div className="grid gap-8 lg:grid-cols-5">
             {/* Left — 40% */}
             <div className="lg:col-span-2">
