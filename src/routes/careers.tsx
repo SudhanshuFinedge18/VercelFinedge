@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ShieldCheck, Cpu, Clock, HeartHandshake, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
+import iconTech from "@/assets/careers/tech.png.asset.json";
+import iconHours from "@/assets/careers/hours.png.asset.json";
+import iconCulture from "@/assets/careers/culture.png.asset.json";
 import life392 from "@/assets/life/life-392.png.asset.json";
 import life393 from "@/assets/life/life-393.png.asset.json";
 import life394 from "@/assets/life/life-394.png.asset.json";
@@ -40,22 +44,22 @@ export const Route = createFileRoute("/careers")({
 
 const DIFFERENTIATORS = [
   {
-    icon: ShieldCheck,
+    icon: iconNoSales.url,
     title: "No Sales Targets, No Product Pushing",
     body: "Performance is not measured based on revenue or product sales. Success is defined by client engagement, trust, and quality of work.",
   },
   {
-    icon: Cpu,
+    icon: iconTech.url,
     title: "Technology that Supports Judgement",
     body: "Our platform, Dreams into Action (DiA), enables structured decision-making and behavioural discipline. Technology at FinEdge supports human judgement, it does not replace it.",
   },
   {
-    icon: Clock,
+    icon: iconHours.url,
     title: "Structured Work, Predictable Hours",
     body: "Work at FinEdge is planned and calendarised. We operate with fixed working hours, no escalation during market volatility, and fully digital, office-based roles, with no field work.",
   },
   {
-    icon: HeartHandshake,
+    icon: iconCulture.url,
     title: "A Serious, Respectful Work Culture",
     body: "Managing people's money is not a low-impact role. We value responsibility and empathy. Learning, mentoring, and accountability are core to how we work and grow.",
   },
@@ -94,7 +98,6 @@ function CareersPage() {
           {/* Desktop: horizontal chevron pipeline */}
           <div className="mt-12 hidden lg:flex">
             {DIFFERENTIATORS.map((card, i) => {
-              const Icon = card.icon;
               const palettes = [
                 { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
                 { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
@@ -118,13 +121,13 @@ function CareersPage() {
 
                   {/* Chevron */}
                   <div
-                    className="relative flex h-28 items-center justify-center"
+                    className="relative flex h-32 items-center justify-center"
                     style={{
                       clipPath: "polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%)",
-                      backgroundColor: p.bg,
+                      backgroundColor: "oklch(0.20 0.02 250)",
                     }}
                   >
-                    <Icon className="h-9 w-9" style={{ color: p.accent }} strokeWidth={1.5} />
+                    <img src={card.icon} alt="" className="h-16 w-16 object-contain" />
                   </div>
 
                   {/* Text */}
@@ -146,7 +149,6 @@ function CareersPage() {
           {/* Mobile / Tablet: stacked cards with coloured accents */}
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:hidden">
             {DIFFERENTIATORS.map((card, i) => {
-              const Icon = card.icon;
               const palettes = [
                 { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
                 { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
@@ -167,10 +169,10 @@ function CareersPage() {
                       0{i + 1}
                     </div>
                     <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                      style={{ backgroundColor: p.bg, color: p.accent }}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: "oklch(0.20 0.02 250)" }}
                     >
-                      <Icon className="h-5 w-5" strokeWidth={2} />
+                      <img src={card.icon} alt="" className="h-8 w-8 object-contain" />
                     </div>
                   </div>
 
