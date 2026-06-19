@@ -101,8 +101,8 @@ function CareersPage() {
               const palettes = [
                 { aura: "var(--aura-mint)", accent: "var(--secondary)" },
                 { aura: "var(--aura-sky)", accent: "var(--pop-sky)" },
+                { aura: "oklch(0.88 0.03 240)", accent: "oklch(0.40 0.07 240)" },
                 { aura: "var(--aura-lavender)", accent: "var(--pop-lavender)" },
-                { aura: "var(--aura-mint)", accent: "var(--secondary)" },
               ];
               const p = palettes[i];
               return (
