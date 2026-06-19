@@ -234,7 +234,7 @@ function CareersPage() {
 
         {/* Current Job Openings */}
         <CareersFold3Bg>
-          <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+          <section id="current-openings" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
 
           <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
             Current Job Openings
@@ -320,7 +320,10 @@ function CareersPage() {
               </div>
 
               <div className="flex flex-wrap gap-3 lg:justify-end">
-                <button className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
+                <button
+                  onClick={() => document.getElementById("current-openings")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+                >
                   View Open Roles
                   <ArrowRight className="h-4 w-4" />
                 </button>
