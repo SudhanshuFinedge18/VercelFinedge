@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ArrowRight } from "lucide-react";
 import c1 from "@/assets/clients/image-314.png.asset.json";
 import c2 from "@/assets/clients/image-315.png.asset.json";
