@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Landmark, GraduationCap, Heart } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
@@ -145,6 +145,35 @@ function CareersPage() {
               Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
             </p>
             <TypewriterLine text="At FinEdge, we help individuals and families invest towards their most important financial goals" />
+
+            <div className="mt-6 flex items-center justify-center gap-1 sm:mt-8 sm:gap-2">
+              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
+                  <Landmark className="h-5 w-5 text-foreground" />
+                </div>
+                <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
+                  Retirement security
+                </span>
+              </div>
+              <div className="hidden h-0 w-6 border-t border-dashed border-border-strong sm:block lg:w-10" />
+              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
+                  <GraduationCap className="h-5 w-5 text-foreground" />
+                </div>
+                <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
+                  Children&apos;s futures
+                </span>
+              </div>
+              <div className="hidden h-0 w-6 border-t border-dashed border-border-strong sm:block lg:w-10" />
+              <div className="flex w-24 flex-col items-center gap-1.5 sm:w-28">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-11 sm:w-11">
+                  <Heart className="h-5 w-5 text-foreground" />
+                </div>
+                <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
+                  Long-term peace of mind
+                </span>
+              </div>
+            </div>
           </div>
         </section>
 
