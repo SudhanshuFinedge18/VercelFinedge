@@ -6,6 +6,11 @@ import c1 from "@/assets/clients/image-314.png.asset.json";
 import c2 from "@/assets/clients/image-315.png.asset.json";
 import c3 from "@/assets/clients/image-316.png.asset.json";
 import c4 from "@/assets/clients/image-317.png.asset.json";
+import shamWagle from "@/assets/stories/sham-wagle.png.asset.json";
+import shabaniHassanwalia from "@/assets/stories/shabani-hassanwalia.png.asset.json";
+import madhumathySundararaj from "@/assets/stories/madhumathy-sundararaj.png.asset.json";
+import girishKumar from "@/assets/stories/girish-kumar.png.asset.json";
+import bsDhadwal from "@/assets/stories/bs-dhadwal.jpeg.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
