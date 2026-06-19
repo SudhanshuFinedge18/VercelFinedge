@@ -138,7 +138,7 @@ function CareersPage() {
                     {card.title}
                   </h3>
                   <div className="mx-auto mt-2 h-px w-8" style={{ backgroundColor: p.accent }} />
-                  <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                     {card.body}
                   </p>
                 </div>
