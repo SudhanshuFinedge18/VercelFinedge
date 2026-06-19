@@ -652,7 +652,7 @@ function CultureCard({
         src={src}
         alt={alt}
         loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
       />
       {heading && (
         <>
