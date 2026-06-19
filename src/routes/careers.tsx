@@ -123,6 +123,10 @@ function CareersPage() {
           </div>
         </section>
 
+        <div
+          className="relative overflow-hidden bg-cover bg-no-repeat"
+          style={{ backgroundImage: `url(${fold1Bg.url})`, backgroundPosition: "center 65%" }}
+        >
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <h2 className="text-balance text-center text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
             What Makes{" "}
