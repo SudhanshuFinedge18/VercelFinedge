@@ -146,43 +146,53 @@ function CareersPage() {
             })}
           </div>
 
-          {/* Mobile / Tablet: stacked cards with coloured accents */}
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:hidden">
+          {/* Mobile / Tablet: compact stacked cards */}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:hidden">
             {DIFFERENTIATORS.map((card, i) => {
               const palettes = [
-                { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
-                { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
-                { bg: "oklch(0.94 0.03 260)", accent: "oklch(0.35 0.08 260)" },
-                { bg: "oklch(0.92 0.06 290)", accent: "oklch(0.55 0.14 290)" },
+                { aura: "var(--aura-mint)", accent: "var(--secondary)" },
+                { aura: "var(--aura-sky)", accent: "var(--pop-sky)" },
+                { aura: "oklch(0.88 0.03 240)", accent: "oklch(0.40 0.07 240)" },
+                { aura: "var(--aura-lavender)", accent: "var(--pop-lavender)" },
               ];
               const p = palettes[i];
               return (
                 <div
                   key={card.title}
-                  className="relative flex flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface-2/60 p-6 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)]"
+                  className="relative flex flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface-2/60 p-5 shadow-[0_1px_8px_-4px_rgba(0,0,0,0.03)]"
+                  style={{
+                    background: `color-mix(in oklab, ${p.aura} 8%, var(--surface-2))`,
+                    borderColor: `color-mix(in oklab, ${p.aura} 25%, var(--border-strong))`,
+                  }}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
                       style={{ backgroundColor: p.accent }}
                     >
                       0{i + 1}
                     </div>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/40 bg-primary/15">
-                      <img src={card.icon} alt="" className="h-8 w-8 object-contain" />
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface"
+                      style={{
+                        background: `color-mix(in oklab, ${p.aura} 12%, white)`,
+                        borderColor: `color-mix(in oklab, ${p.aura} 30%, white)`,
+                      }}
+                    >
+                      <img src={card.icon} alt="" className="h-7 w-7 object-contain" />
                     </div>
                   </div>
 
                   <h3
-                    className="mt-4 text-base font-semibold tracking-tight sm:text-lg"
+                    className="mt-3 text-sm font-semibold tracking-tight"
                     style={{ color: p.accent }}
                   >
                     {card.title}
                   </h3>
 
-                  <div className="mt-3 h-px w-10" style={{ backgroundColor: p.accent }} />
+                  <div className="mt-2 h-px w-8" style={{ backgroundColor: p.accent }} />
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                     {card.body}
                   </p>
                 </div>
