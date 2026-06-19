@@ -207,6 +207,11 @@ function ScrollColumn({
 }
 
 export default function GoogleReviews() {
+  const pausedRef = useRef(false);
+  const setPaused = (v: boolean) => {
+    pausedRef.current = v;
+  };
+
   return (
     <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -223,10 +228,14 @@ export default function GoogleReviews() {
 
         <div
           className="flex justify-center gap-6 max-h-[640px] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
         >
-          <ScrollColumn items={COLUMN_A} speed={4} direction="up" />
-          <ScrollColumn items={COLUMN_B} speed={6} direction="up" className="hidden md:block" />
-          <ScrollColumn items={COLUMN_C} speed={3} direction="up" className="hidden lg:block" />
+          <ScrollColumn items={COLUMN_A} speed={5} direction="up" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_B} speed={7} direction="up" className="hidden md:block" pausedRef={pausedRef} />
+          <ScrollColumn items={COLUMN_C} speed={4} direction="up" className="hidden lg:block" pausedRef={pausedRef} />
         </div>
       </div>
     </section>
