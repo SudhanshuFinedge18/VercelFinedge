@@ -172,7 +172,7 @@ function CareersPage() {
           style={{ backgroundImage: `url(${careersFold1Bg.url})` }}
         >
           <div className="absolute inset-0 bg-background/60" aria-hidden="true" />
-          <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-16">
+          <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-16 -mt-8 lg:-mt-12">
             {/* Left 40% */}
             <div className="text-left">
               <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
