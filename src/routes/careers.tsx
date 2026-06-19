@@ -29,6 +29,7 @@ import life398 from "@/assets/life/life-398.png.asset.json";
 import life399 from "@/assets/life/life-399.png.asset.json";
 import life400 from "@/assets/life/life-400.png.asset.json";
 import life401 from "@/assets/life/life-401.png.asset.json";
+import gptwBadge from "@/assets/awards/gptw.png.asset.json";
 
 const LIFE_IMAGES: { src: string; alt: string; span?: string }[] = [
   { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2" },
