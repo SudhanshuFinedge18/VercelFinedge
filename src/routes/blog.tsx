@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import useEmblaCarousel from "embla-carousel-react";
+import goalBasedSipImg from "@/assets/blog/goal-based-sip.png";
 import {
   Search,
   Star,
@@ -13,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
