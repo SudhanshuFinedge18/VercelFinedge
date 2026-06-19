@@ -397,6 +397,7 @@ const HERO_SETS: { src: string; alt: string }[][] = [
   [LIFE_IMAGES[0], LIFE_IMAGES[1], LIFE_IMAGES[2]],
   [LIFE_IMAGES[3], LIFE_IMAGES[4], LIFE_IMAGES[5]],
   [LIFE_IMAGES[6], LIFE_IMAGES[7], LIFE_IMAGES[8]],
+  [LIFE_IMAGES[9], LIFE_IMAGES[0], LIFE_IMAGES[3]],
 ];
 
 type ThriveRow = {
@@ -605,13 +606,22 @@ function WhoThrivesSection() {
 
 function LifeAtFinEdge() {
   const [activeSet, setActiveSet] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused) return;
     const id = setInterval(() => {
       setActiveSet((s) => (s + 1) % HERO_SETS.length);
-    }, 5000);
+    }, 4500);
     return () => clearInterval(id);
-  }, []);
+  }, [paused]);
+
+  const pauseProps = {
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onTouchStart: () => setPaused(true),
+    onTouchEnd: () => setPaused(false),
+  };
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
@@ -619,35 +629,43 @@ function LifeAtFinEdge() {
         Life at FinEdge
       </h2>
 
-      {/* Hero rotating frame */}
-      <div className="relative mt-10 overflow-hidden rounded-3xl border border-border-strong bg-surface-2 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.25)] lg:mt-14">
+      {/* Hero rotating frame — sets of 3 */}
+      <div
+        className="relative mt-10 overflow-hidden rounded-3xl border border-border-strong bg-surface-2 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.25)] lg:mt-14"
+        {...pauseProps}
+      >
         <div className="relative aspect-[16/9] w-full sm:aspect-[21/9] lg:aspect-[24/9]">
           {HERO_SETS.map((set, i) => (
             <div
               key={i}
-              className={`absolute inset-0 grid grid-cols-3 gap-0.5 transition-all duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
+              className={`absolute inset-0 grid grid-cols-3 gap-1 transition-all duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
                 i === activeSet
                   ? "translate-x-0 opacity-100"
                   : i === (activeSet - 1 + HERO_SETS.length) % HERO_SETS.length
-                    ? "-translate-x-8 opacity-0"
-                    : "translate-x-8 opacity-0"
+                    ? "-translate-x-10 opacity-0"
+                    : "translate-x-10 opacity-0"
               }`}
               aria-hidden={i !== activeSet}
             >
               {set.map((img, j) => (
-                <div key={j} className="relative h-full w-full overflow-hidden bg-black">
+                <figure
+                  key={j}
+                  className="group relative h-full w-full overflow-hidden bg-black"
+                >
                   <img
                     src={img.src}
                     alt={img.alt}
                     loading={i === 0 ? "eager" : "lazy"}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.05] group-hover:brightness-110"
                     style={{ objectPosition: "center center" }}
                   />
-                </div>
+                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/70 via-black/25 to-transparent px-4 py-3 text-xs font-medium text-white/95 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
+                    {img.alt}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           ))}
-
 
           {/* Progress dots */}
           <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
@@ -663,65 +681,82 @@ function LifeAtFinEdge() {
         </div>
       </div>
 
-      {/* Below: culture story cards */}
+      {/* Below: culture story cards — 2 side by side, then 1 wide */}
       <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-2">
-        <CultureCard
-          src={LIFE_IMAGES[1].src}
-          alt={LIFE_IMAGES[1].alt}
-          objectPosition="top center"
-        />
-        <CultureCard
-          src={LIFE_IMAGES[5].src}
-          alt={LIFE_IMAGES[5].alt}
-        />
+        <RotatingCultureCard pool={LIFE_IMAGES} startIndex={1} interval={5200} paused={paused} pauseProps={pauseProps} />
+        <RotatingCultureCard pool={LIFE_IMAGES} startIndex={4} interval={5600} paused={paused} pauseProps={pauseProps} objectPosition="top center" />
       </div>
-
+      <div className="mt-6 sm:mt-8">
+        <RotatingCultureCard pool={LIFE_IMAGES} startIndex={7} interval={6000} paused={paused} pauseProps={pauseProps} wide />
+      </div>
     </section>
   );
 }
 
-function CultureCard({
-  src,
-  alt,
-  heading,
-  caption,
+function RotatingCultureCard({
+  pool,
+  startIndex,
+  interval,
+  paused,
+  pauseProps,
   wide = false,
   objectPosition = "center center",
 }: {
-  src: string;
-  alt: string;
-  heading?: string;
-  caption?: string;
+  pool: { src: string; alt: string }[];
+  startIndex: number;
+  interval: number;
+  paused: boolean;
+  pauseProps: {
+    onMouseEnter: () => void;
+    onMouseLeave: () => void;
+    onTouchStart: () => void;
+    onTouchEnd: () => void;
+  };
   wide?: boolean;
   objectPosition?: string;
 }) {
+  const [idx, setIdx] = useState(startIndex % pool.length);
+  const [prevIdx, setPrevIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => {
+      setIdx((current) => {
+        setPrevIdx(current);
+        return (current + 1) % pool.length;
+      });
+    }, interval);
+    return () => clearInterval(id);
+  }, [paused, interval, pool.length]);
+
   return (
     <div
-      className={`group relative overflow-hidden rounded-3xl border border-border-strong bg-surface-2 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.2)] ${
+      className={`group relative overflow-hidden rounded-3xl border border-border-strong bg-surface-2 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.2)] transition-shadow duration-500 hover:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.35)] ${
         wide ? "aspect-[21/9]" : "aspect-[4/3]"
       }`}
+      {...pauseProps}
     >
+      {prevIdx !== null && (
+        <img
+          key={`prev-${prevIdx}`}
+          src={pool[prevIdx].src}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full -translate-x-10 object-cover opacity-0 transition-all duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
+          style={{ objectPosition }}
+        />
+      )}
       <img
-        src={src}
-        alt={alt}
+        key={`cur-${idx}`}
+        src={pool[idx].src}
+        alt={pool[idx].alt}
         loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        className="absolute inset-0 h-full w-full object-cover opacity-100 transition-all duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-[1.04] group-hover:brightness-110"
         style={{ objectPosition }}
       />
-      {heading && (
-        <>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
-          />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-            <h3 className="text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.65rem]">
-              {heading}
-            </h3>
-            <p className="mt-1.5 text-sm text-white/85 sm:text-base">{caption}</p>
-          </div>
-        </>
-      )}
+      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/70 via-black/20 to-transparent px-5 py-4 text-sm font-medium text-white/95 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        {pool[idx].alt}
+      </figcaption>
     </div>
   );
 }
