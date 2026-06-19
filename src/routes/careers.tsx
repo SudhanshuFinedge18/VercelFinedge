@@ -273,7 +273,10 @@ function CareersPage() {
               </p>
 
               <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
+                <button
+                  onClick={() => setApplyRole("Investment Manager (IM)")}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+                >
                   Apply
                 </button>
                 <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
