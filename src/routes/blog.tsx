@@ -75,11 +75,13 @@ const FEATURED_ARTICLES = [
 
 const LATEST_ARTICLES = [
   {
-    category: "GOAL BASED INVESTING",
-    title: "The Power of Starting Small But Staying Consistent",
-    excerpt: "Consistency beats intensity. Here's why small, regular investments can create meaningful long-term wealth.",
-    date: "Jun 07, 2026",
-    readTime: "4 min read",
+    category: "MUTUAL FUNDS",
+    title: "Why Long-Term SIP Investing Works Better When It Is Linked to Real Goals",
+    excerpt: "Goal-based SIPs help investors stay disciplined through market volatility. Purpose drives the behaviour that compounds long-term wealth.",
+    date: "Jun 11, 2026",
+    readTime: "3 min read",
+    image: goalBasedSipImg,
+    href: "https://www.finedge.in/blog/mutual-funds/goal-based-sip-investing",
   },
   {
     category: "RETIREMENT PLANNING",
