@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,7 +7,29 @@ import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
 import iconCulture from "@/assets/careers/culture.png.asset.json";
+import life392 from "@/assets/life/life-392.png.asset.json";
+import life393 from "@/assets/life/life-393.png.asset.json";
+import life394 from "@/assets/life/life-394.png.asset.json";
+import life395 from "@/assets/life/life-395.png.asset.json";
+import life396 from "@/assets/life/life-396.png.asset.json";
+import life397 from "@/assets/life/life-397.png.asset.json";
+import life398 from "@/assets/life/life-398.png.asset.json";
+import life399 from "@/assets/life/life-399.png.asset.json";
+import life400 from "@/assets/life/life-400.png.asset.json";
+import life401 from "@/assets/life/life-401.png.asset.json";
 
+const LIFE_IMAGES: { src: string; alt: string; span?: string }[] = [
+  { src: life394.url, alt: "FinEdge team gathered at the office", span: "sm:col-span-2 sm:row-span-2" },
+  { src: life392.url, alt: "FinEdge leadership at the office" },
+  { src: life395.url, alt: "Town hall at FinEdge" },
+  { src: life393.url, alt: "Team offsite in Goa", span: "sm:col-span-2" },
+  { src: life400.url, alt: "Team trip to Dharamshala stadium" },
+  { src: life396.url, alt: "FinEdge team offsite at Dharamshala Skyway" },
+  { src: life397.url, alt: "Team trip to the snow" },
+  { src: life401.url, alt: "Team dinner" },
+  { src: life399.url, alt: "Team picnic" },
+  { src: life398.url, alt: "Sponsorship at The Brown Sahibs polo match" },
+];
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
@@ -303,6 +325,8 @@ function CareersPage() {
           </div>
         </section>
 
+        {/* Life at FinEdge — Apple-style hero + culture stories */}
+        <LifeAtFinEdge />
 
 
         {/* CTA */}
@@ -348,4 +372,152 @@ function CareersPage() {
   );
 }
 
+// Image sets for the rotating hero (3 images per set)
+const HERO_SETS: { src: string; alt: string }[][] = [
+  [LIFE_IMAGES[0], LIFE_IMAGES[1], LIFE_IMAGES[2]],
+  [LIFE_IMAGES[3], LIFE_IMAGES[4], LIFE_IMAGES[5]],
+  [LIFE_IMAGES[6], LIFE_IMAGES[7], LIFE_IMAGES[8]],
+];
+
+function LifeAtFinEdge() {
+  const [activeSet, setActiveSet] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActiveSet((s) => (s + 1) % HERO_SETS.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+        Life at FinEdge
+      </h2>
+
+      {/* Hero rotating frame */}
+      <div className="relative mt-10 overflow-hidden rounded-3xl border border-border-strong bg-surface-2 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.25)] lg:mt-14">
+        <div className="relative aspect-[16/9] w-full sm:aspect-[21/9] lg:aspect-[24/9]">
+          {HERO_SETS.map((set, i) => (
+            <div
+              key={i}
+              className={`absolute inset-0 grid grid-cols-3 gap-0.5 transition-all duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
+                i === activeSet
+                  ? "translate-x-0 opacity-100"
+                  : i === (activeSet - 1 + HERO_SETS.length) % HERO_SETS.length
+                    ? "-translate-x-8 opacity-0"
+                    : "translate-x-8 opacity-0"
+              }`}
+              aria-hidden={i !== activeSet}
+            >
+              {set.map((img, j) => (
+                <div key={j} className="relative h-full w-full overflow-hidden bg-black">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+
+          {/* Soft gradient for text readability */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/45"
+          />
+
+          {/* Centered text overlay */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+            <h3 className="text-balance text-3xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-5xl">
+              Life at FinEdge
+            </h3>
+            <p className="mt-3 max-w-xl text-balance text-sm text-white/90 sm:text-base lg:text-lg">
+              Where learning, responsibility, and collaboration shape everyday work.
+            </p>
+          </div>
+
+          {/* Progress dots */}
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+            {HERO_SETS.map((_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 rounded-full transition-all duration-500 ${
+                  i === activeSet ? "w-6 bg-white" : "w-1.5 bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Below: culture story cards */}
+      <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-2">
+        <CultureCard
+          src={LIFE_IMAGES[1].src}
+          alt={LIFE_IMAGES[1].alt}
+          heading="Learning Together"
+          caption="Weekly forums, deep-dives, and peer reviews."
+        />
+        <CultureCard
+          src={LIFE_IMAGES[5].src}
+          alt={LIFE_IMAGES[5].alt}
+          heading="Mentorship & Growth"
+          caption="Structured guidance from day one."
+        />
+      </div>
+
+      <div className="mt-6">
+        <CultureCard
+          src={LIFE_IMAGES[3].src}
+          alt={LIFE_IMAGES[3].alt}
+          heading="Moments That Build Culture"
+          caption="Offsites, town halls, and the everyday in-between."
+          wide
+        />
+      </div>
+    </section>
+  );
+}
+
+function CultureCard({
+  src,
+  alt,
+  heading,
+  caption,
+  wide = false,
+}: {
+  src: string;
+  alt: string;
+  heading: string;
+  caption: string;
+  wide?: boolean;
+}) {
+  return (
+    <div
+      className={`group relative overflow-hidden rounded-3xl border border-border-strong bg-surface-2 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.2)] ${
+        wide ? "aspect-[21/9]" : "aspect-[4/3]"
+      }`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+      />
+      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+        <h3 className="text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.65rem]">
+          {heading}
+        </h3>
+        <p className="mt-1.5 text-sm text-white/85 sm:text-base">{caption}</p>
+      </div>
+    </div>
+  );
+}
 
