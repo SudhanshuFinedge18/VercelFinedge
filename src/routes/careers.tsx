@@ -410,7 +410,6 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
           className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4"
         >
           {row.items.map((item, i) => {
-            const Icon = item.icon;
             return (
               <li key={i} className="relative flex flex-col items-center text-center">
                 <span
@@ -421,7 +420,13 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
                   aria-hidden="true"
                   className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
                 >
-                  <Icon className={`h-7 w-7 ${palette.icon}`} strokeWidth={1.5} aria-hidden="true" focusable="false" />
+                  <img
+                    src={item.iconSrc}
+                    alt=""
+                    className="h-8 w-8 object-contain"
+                    style={{ filter: "brightness(0) invert(0.15)" }}
+                    aria-hidden="true"
+                  />
                 </div>
                 <p className="mt-4 max-w-[12rem] text-pretty text-sm leading-relaxed text-foreground">
                   {item.text}
