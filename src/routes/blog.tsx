@@ -139,7 +139,6 @@ const LATEST_ARTICLES = [
     readTime: "6 min read",
     image: investingBiasesImg,
     href: "https://www.finedge.in/blog/mutual-funds/investing-biases-emotional-investing-mistakes",
-    href: "https://www.finedge.in/blog/mutual-funds/investing-biases-emotional-investing-mistakes",
   },
   {
     category: "MUTUAL FUNDS",
