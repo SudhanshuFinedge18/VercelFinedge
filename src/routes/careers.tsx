@@ -427,7 +427,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
           aria-hidden="true"
           className={`flex h-20 w-20 items-center justify-center rounded-2xl ${palette.bg} ring-1 ${palette.ring}`}
         >
-          <LeadIcon className={`h-9 w-9 ${palette.icon}`} strokeWidth={1.6} aria-hidden="true" focusable="false" />
+          <img src={leadIconSrc} alt="" className="h-12 w-12 object-contain" loading="lazy" decoding="async" />
         </div>
         <h3
           id={headingId}
