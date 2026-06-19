@@ -428,6 +428,18 @@ function BlogPage() {
               </article>
             ))}
           </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href="https://www.finedge.in/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              View all articles
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </section>
 
         {/* ===== Investing Journey — video carousel ===== */}
