@@ -581,21 +581,6 @@ function LifeAtFinEdge() {
             </div>
           ))}
 
-          {/* Soft gradient for text readability */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/45"
-          />
-
-          {/* Centered text overlay */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-            <h3 className="text-balance text-3xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-5xl">
-              Life at FinEdge
-            </h3>
-            <p className="mt-3 max-w-xl text-balance text-sm text-white/90 sm:text-base lg:text-lg">
-              Where learning, responsibility, and collaboration shape everyday work.
-            </p>
-          </div>
 
           {/* Progress dots */}
           <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
@@ -616,26 +601,13 @@ function LifeAtFinEdge() {
         <CultureCard
           src={LIFE_IMAGES[1].src}
           alt={LIFE_IMAGES[1].alt}
-          heading="Learning Together"
-          caption="Weekly forums, deep-dives, and peer reviews."
         />
         <CultureCard
           src={LIFE_IMAGES[5].src}
           alt={LIFE_IMAGES[5].alt}
-          heading="Mentorship & Growth"
-          caption="Structured guidance from day one."
         />
       </div>
 
-      <div className="mt-6">
-        <CultureCard
-          src={LIFE_IMAGES[3].src}
-          alt={LIFE_IMAGES[3].alt}
-          heading="Moments That Build Culture"
-          caption="Offsites, town halls, and the everyday in-between."
-          wide
-        />
-      </div>
     </section>
   );
 }
@@ -649,8 +621,8 @@ function CultureCard({
 }: {
   src: string;
   alt: string;
-  heading: string;
-  caption: string;
+  heading?: string;
+  caption?: string;
   wide?: boolean;
 }) {
   return (
@@ -665,16 +637,20 @@ function CultureCard({
         loading="lazy"
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
-      />
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-        <h3 className="text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.65rem]">
-          {heading}
-        </h3>
-        <p className="mt-1.5 text-sm text-white/85 sm:text-base">{caption}</p>
-      </div>
+      {heading && (
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+          />
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+            <h3 className="text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.65rem]">
+              {heading}
+            </h3>
+            <p className="mt-1.5 text-sm text-white/85 sm:text-base">{caption}</p>
+          </div>
+        </>
+      )}
     </div>
   );
 }
