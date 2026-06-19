@@ -80,6 +80,33 @@ const DIFFERENTIATORS = [
   },
 ];
 
+function useTypewriter(text: string, speed = 40, delay = 400) {
+  const [displayed, setDisplayed] = useState("");
+  const [done, setDone] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const startTimer = setTimeout(() => setStarted(true), delay);
+    return () => clearTimeout(startTimer);
+  }, [delay]);
+
+  useEffect(() => {
+    if (!started) return;
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 1;
+      setDisplayed(text.slice(0, i));
+      if (i >= text.length) {
+        clearInterval(timer);
+        setDone(true);
+      }
+    }, speed);
+    return () => clearInterval(timer);
+  }, [started, text, speed]);
+
+  return { displayed, done };
+}
+
 function CareersPage() {
   const [applyRole, setApplyRole] = useState<string | null>(null);
   return (
