@@ -22,8 +22,17 @@ function SuccessStoriesPage() {
     <main className="bg-white">
       <SiteHeader />
 
-      <section className="flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] items-center bg-gradient-to-br from-[oklch(0.92_0.08_165)] via-[oklch(0.88_0.07_290)] to-[oklch(0.90_0.06_230)]">
-        <div className="mx-auto max-w-7xl px-6 py-8 lg:py-12 w-full">
+      <section className="relative flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] items-center overflow-hidden">
+        {/* Localized gradient glow behind left content */}
+        <div
+          className="pointer-events-none absolute -top-20 left-0 w-[120%] h-[140%] opacity-60"
+          style={{
+            background: 'radial-gradient(ellipse 60% 50% at 45% 35%, oklch(0.92 0.08 165) 0%, oklch(0.88 0.07 290) 40%, oklch(0.90 0.06 230) 70%, transparent 100%)',
+            filter: 'blur(60px)',
+          }}
+        />
+
+        <div className="relative mx-auto max-w-7xl px-6 py-8 lg:py-12 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Left: copy */}
             <div className="text-foreground">
