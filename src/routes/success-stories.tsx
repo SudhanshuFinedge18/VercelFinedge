@@ -17,6 +17,11 @@ import gururajLaxman from "@/assets/stories/gururaj-laxman.png.asset.json";
 import pratheeshGangadhar from "@/assets/stories/pratheesh-gangadhar.png.asset.json";
 import radhikaBelapurkar from "@/assets/stories/radhika-belapurkar.png.asset.json";
 import rupeshMane from "@/assets/stories/rupesh-mane.jpg.asset.json";
+import kvSunil from "@/assets/stories/kv-sunil.png.asset.json";
+import rajeshKumar from "@/assets/stories/rajesh-kumar.png.asset.json";
+import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
+import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
+import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
