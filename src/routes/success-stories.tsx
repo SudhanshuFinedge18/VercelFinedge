@@ -23,6 +23,63 @@ import rajeshKumar from "@/assets/stories/rajesh-kumar.png.asset.json";
 import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
 import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
 import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
+import orgGovtIndia from "@/assets/orgs/govt-india.png.asset.json";
+import orgTata from "@/assets/orgs/tata.png.asset.json";
+import orgAmazon from "@/assets/orgs/amazon.png.asset.json";
+import orgGoogle from "@/assets/orgs/google.png.asset.json";
+import orgHdfc from "@/assets/orgs/hdfc.png.asset.json";
+import orgInfosys from "@/assets/orgs/infosys.png.asset.json";
+import orgLinkedin from "@/assets/orgs/linkedin.png.asset.json";
+import orgOracle from "@/assets/orgs/oracle.png.asset.json";
+import orgAccenture from "@/assets/orgs/accenture.png.asset.json";
+import orgCognizant from "@/assets/orgs/cognizant.png.asset.json";
+
+const ORGANIZATIONS = [
+  { name: "Government of India", src: orgGovtIndia.url },
+  { name: "Tata", src: orgTata.url },
+  { name: "Amazon", src: orgAmazon.url },
+  { name: "Google", src: orgGoogle.url },
+  { name: "HDFC Bank", src: orgHdfc.url },
+  { name: "Infosys", src: orgInfosys.url },
+  { name: "LinkedIn", src: orgLinkedin.url },
+  { name: "Oracle", src: orgOracle.url },
+  { name: "Accenture", src: orgAccenture.url },
+  { name: "Cognizant", src: orgCognizant.url },
+];
+
+function TrustedOrganizationsStrip() {
+  const items = [...ORGANIZATIONS, ...ORGANIZATIONS];
+  return (
+    <section aria-label="Trusted by professionals across leading organizations" className="relative z-10 bg-white">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 lg:pb-10">
+        <div className="flex flex-col items-center gap-3">
+          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
+            Trusted by professionals across leading organizations
+          </h2>
+          <div className="h-px w-40 bg-gradient-to-r from-transparent via-[rgba(20,30,60,0.20)] to-transparent" />
+        </div>
+        <div className="featured-in-mask relative overflow-hidden py-6 sm:py-8 lg:py-10 mt-2">
+          <div className="featured-in-track flex w-max items-center gap-16 sm:gap-24 lg:gap-32">
+            {items.map((logo, i) => (
+              <div
+                key={`${logo.name}-${i}`}
+                className="flex shrink-0 items-center justify-center px-6 sm:px-8 lg:px-10"
+              >
+                <img
+                  src={logo.src}
+                  alt={`${logo.name} logo`}
+                  className="h-16 sm:h-20 lg:h-24 w-auto max-w-[220px] sm:max-w-[260px] lg:max-w-[300px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
@@ -334,6 +391,7 @@ function SuccessStoriesPage() {
           </Tabs>
         </div>
       </section>
+      <TrustedOrganizationsStrip />
       <GoogleReviews />
     </main>
   );
