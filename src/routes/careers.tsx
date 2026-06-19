@@ -1,9 +1,8 @@
 
-import type React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight, User, Target, Users, ClipboardCheck, Handshake, Repeat, BarChart3, Wallet } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
@@ -245,30 +244,64 @@ function CareersPage() {
             Who Thrives at FinEdge
           </h2>
 
-          <div className="mt-12 space-y-14 lg:mt-16 lg:space-y-20">
-            <ThriveRow
-              variant="thrive"
-              leadLabel={<>People who thrive<br />at FinEdge typically:</>}
-              items={[
-                { icon: Target, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
-                { icon: Users, text: "Value long-term client relationships over transactions" },
-                { icon: ClipboardCheck, text: "Are organised, thoughtful, and calm in their decision-making" },
-                { icon: Handshake, text: "Prefer working in a collaborative, structured environment" },
-              ]}
-            />
-            <ThriveRow
-              variant="misfit"
-              leadLabel={<>This may not be<br />the right place if you are:</>}
-              items={[
-                { icon: Target, text: "Driven by sales targets" },
-                { icon: Repeat, text: "Looking for fast-paced transactional roles" },
-                { icon: BarChart3, text: "Prefer working with data rather than people" },
-                { icon: Wallet, text: "Motivated primarily by headline compensation" },
-              ]}
-            />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
+            {/* Left card — People who thrive */}
+            <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10">
+              <h3 className="text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
+                People who thrive at FinEdge typically:
+              </h3>
+
+              <div className="mt-4 h-px w-full bg-border-strong" />
+
+              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Believe that managing money and the dreams attached to it is a serious responsibility
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Value long-term client relationships over transactions
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Are organised, thoughtful, and calm in their decision-making
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Prefer working in a collaborative, structured environment
+                </li>
+              </ul>
+            </div>
+
+            {/* Right card — Not the right place */}
+            <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10">
+              <h3 className="text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
+                This may not be the right place if you are:
+              </h3>
+
+              <div className="mt-4 h-px w-full bg-border-strong" />
+
+              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Driven by sales targets
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Looking for fast-paced transactional roles
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Prefer working with data rather than people
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Motivated primarily by headline compensation
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
-
 
 
 
@@ -314,122 +347,5 @@ function CareersPage() {
     </div>
   );
 }
-
-type ThriveItem = { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; text: string };
-
-function ThriveRow({
-  variant,
-  leadLabel,
-  items,
-}: {
-  variant: "thrive" | "misfit";
-  leadLabel: React.ReactNode;
-  items: ThriveItem[];
-}) {
-  const accent =
-    variant === "thrive" ? "oklch(0.52 0.14 150)" : "oklch(0.45 0.18 285)";
-  const soft =
-    variant === "thrive" ? "oklch(0.95 0.04 150)" : "oklch(0.95 0.04 285)";
-  const line =
-    variant === "thrive" ? "oklch(0.82 0.08 150)" : "oklch(0.82 0.08 285)";
-
-  return (
-    <div>
-      {/* Desktop / tablet: timeline */}
-      <div className="hidden md:block">
-        <div className="grid grid-cols-5 items-start gap-4 lg:gap-6">
-          {/* Lead cell */}
-          <div className="relative flex flex-col items-center text-center">
-            <div
-              className="flex h-20 w-20 items-center justify-center rounded-full"
-              style={{ backgroundColor: soft }}
-            >
-              <User className="h-9 w-9" style={{ color: accent }} strokeWidth={1.5} />
-            </div>
-            <p
-              className="mt-5 text-sm font-semibold leading-snug lg:text-base"
-              style={{ color: accent }}
-            >
-              {leadLabel}
-            </p>
-          </div>
-
-          {items.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <div key={i} className="relative flex flex-col items-center text-center">
-                {/* connector line */}
-                <div
-                  aria-hidden
-                  className="absolute left-[-50%] right-1/2 top-10 h-px"
-                  style={{ backgroundColor: line }}
-                />
-                {/* node dot on the line */}
-                <div
-                  aria-hidden
-                  className="absolute left-0 top-[34px] h-3 w-3 -translate-x-1/2 rounded-full"
-                  style={{ backgroundColor: accent }}
-                />
-                {/* icon circle */}
-                <div
-                  className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full"
-                  style={{ backgroundColor: soft }}
-                >
-                  <Icon className="h-9 w-9" style={{ color: accent }} strokeWidth={1.5} />
-                </div>
-                {/* stem */}
-                <div
-                  aria-hidden
-                  className="h-4 w-px"
-                  style={{ backgroundColor: line }}
-                />
-                <p className="mt-2 max-w-[14rem] text-balance text-sm leading-relaxed text-foreground/80">
-                  {item.text}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Mobile: vertical timeline */}
-      <div className="md:hidden">
-        <div className="flex items-center gap-4">
-          <div
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
-            style={{ backgroundColor: soft }}
-          >
-            <User className="h-6 w-6" style={{ color: accent }} strokeWidth={1.5} />
-          </div>
-          <p className="text-sm font-semibold leading-snug" style={{ color: accent }}>
-            {leadLabel}
-          </p>
-        </div>
-        <ol className="mt-5 space-y-4 border-l-2 pl-5" style={{ borderColor: line }}>
-          {items.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <li key={i} className="relative flex items-start gap-3">
-                <span
-                  aria-hidden
-                  className="absolute -left-[27px] top-2 h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: accent }}
-                />
-                <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
-                  style={{ backgroundColor: soft }}
-                >
-                  <Icon className="h-5 w-5" style={{ color: accent }} strokeWidth={1.5} />
-                </div>
-                <p className="pt-1 text-sm leading-relaxed text-foreground/80">{item.text}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
 
 
