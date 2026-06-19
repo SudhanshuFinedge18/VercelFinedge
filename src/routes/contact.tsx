@@ -14,6 +14,21 @@ import {
   Sparkles,
   LifeBuoy,
 } from "lucide-react";
+import indianArmy from "@/assets/contact-videos/indian-army.png.asset.json";
+import noSalesTargets from "@/assets/contact-videos/no-sales-targets.png.asset.json";
+import personalisation from "@/assets/contact-videos/personalisation.png.asset.json";
+import misSelling from "@/assets/contact-videos/mis-selling.png.asset.json";
+import merchantNavy from "@/assets/contact-videos/merchant-navy.png.asset.json";
+import stopYourSip from "@/assets/contact-videos/stop-your-sip.png.asset.json";
+
+const socialVideos = [
+  { title: "Investment Planning for the Indian Army", src: indianArmy.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Why FinEdge has No Sales Targets", src: noSalesTargets.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Importance of Personalisation", src: personalisation.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Mis-selling in the Financial Industry", src: misSelling.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Investment Planning for the Merchant Navy", src: merchantNavy.url, href: "https://www.instagram.com/finedge.in/" },
+  { title: "Should you Stop your SIP?", src: stopYourSip.url, href: "https://www.instagram.com/finedge.in/" },
+];
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
