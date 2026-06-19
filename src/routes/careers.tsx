@@ -397,6 +397,7 @@ const HERO_SETS: { src: string; alt: string }[][] = [
   [LIFE_IMAGES[0], LIFE_IMAGES[1], LIFE_IMAGES[2]],
   [LIFE_IMAGES[3], LIFE_IMAGES[4], LIFE_IMAGES[5]],
   [LIFE_IMAGES[6], LIFE_IMAGES[7], LIFE_IMAGES[8]],
+  [LIFE_IMAGES[9], LIFE_IMAGES[0], LIFE_IMAGES[3]],
 ];
 
 type ThriveRow = {
