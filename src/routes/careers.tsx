@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -351,23 +351,24 @@ const THRIVE_ROWS: ThriveRow[] = [
 ];
 
 function ThriveTimelineRow({ row }: { row: ThriveRow }) {
+  const headingId = useId();
   const palette =
     row.tone === "emerald"
       ? {
-          ring: "ring-emerald-200/70",
+          ring: "ring-emerald-300/80",
           bg: "bg-emerald-50",
-          icon: "text-emerald-700",
-          line: "bg-emerald-300/60",
-          dot: "bg-emerald-600",
-          label: "text-emerald-700",
+          icon: "text-emerald-800",
+          line: "bg-emerald-400/70",
+          dot: "bg-emerald-700",
+          label: "text-emerald-800",
         }
       : {
-          ring: "ring-violet-200/70",
+          ring: "ring-violet-300/80",
           bg: "bg-violet-50",
-          icon: "text-violet-700",
-          line: "bg-violet-300/60",
-          dot: "bg-violet-600",
-          label: "text-violet-700",
+          icon: "text-violet-800",
+          line: "bg-violet-400/70",
+          dot: "bg-violet-700",
+          label: "text-violet-800",
         };
   const LeadIcon = row.leadIcon;
 
@@ -375,34 +376,46 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
     <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr] lg:gap-10">
       {/* Lead block */}
       <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-        <div className={`flex h-20 w-20 items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}>
-          <LeadIcon className={`h-9 w-9 ${palette.icon}`} strokeWidth={1.6} />
+        <div
+          aria-hidden="true"
+          className={`flex h-20 w-20 items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
+        >
+          <LeadIcon className={`h-9 w-9 ${palette.icon}`} strokeWidth={1.6} aria-hidden="true" focusable="false" />
         </div>
-        <p className={`mt-4 max-w-[14rem] text-base font-semibold leading-snug ${palette.label}`}>
+        <h3
+          id={headingId}
+          className={`mt-4 max-w-[14rem] text-base font-semibold leading-snug ${palette.label}`}
+        >
           {row.leadLabel}
-        </p>
+        </h3>
       </div>
 
       {/* Timeline */}
       <div className="relative">
         {/* Connector line */}
         <div
-          aria-hidden
+          aria-hidden="true"
           className={`pointer-events-none absolute left-0 right-0 top-9 hidden h-px lg:block ${palette.line}`}
         />
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4">
+        <ul
+          aria-labelledby={headingId}
+          className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4"
+        >
           {row.items.map((item, i) => {
             const Icon = item.icon;
             return (
               <li key={i} className="relative flex flex-col items-center text-center">
                 <span
-                  aria-hidden
+                  aria-hidden="true"
                   className={`absolute -top-2 hidden h-2.5 w-2.5 rounded-full ${palette.dot} lg:block`}
                 />
-                <div className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}>
-                  <Icon className={`h-7 w-7 ${palette.icon}`} strokeWidth={1.5} />
+                <div
+                  aria-hidden="true"
+                  className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
+                >
+                  <Icon className={`h-7 w-7 ${palette.icon}`} strokeWidth={1.5} aria-hidden="true" focusable="false" />
                 </div>
-                <p className="mt-4 max-w-[12rem] text-pretty text-sm leading-relaxed text-foreground/80">
+                <p className="mt-4 max-w-[12rem] text-pretty text-sm leading-relaxed text-foreground">
                   {item.text}
                 </p>
               </li>
@@ -416,8 +429,14 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
 
 function WhoThrivesSection() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-      <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+    <section
+      aria-labelledby="who-thrives-heading"
+      className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24"
+    >
+      <h2
+        id="who-thrives-heading"
+        className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]"
+      >
         Who Thrives at FinEdge
       </h2>
       <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-20">
@@ -428,6 +447,7 @@ function WhoThrivesSection() {
     </section>
   );
 }
+
 
 
 function LifeAtFinEdge() {
