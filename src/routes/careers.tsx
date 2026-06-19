@@ -98,7 +98,6 @@ function CareersPage() {
           {/* Desktop: horizontal chevron pipeline */}
           <div className="mt-12 hidden lg:flex">
             {DIFFERENTIATORS.map((card, i) => {
-              const Icon = card.icon;
               const palettes = [
                 { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
                 { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
@@ -150,7 +149,6 @@ function CareersPage() {
           {/* Mobile / Tablet: stacked cards with coloured accents */}
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:hidden">
             {DIFFERENTIATORS.map((card, i) => {
-              const Icon = card.icon;
               const palettes = [
                 { bg: "oklch(0.94 0.06 165)", accent: "oklch(0.42 0.13 150)" },
                 { bg: "oklch(0.94 0.05 230)", accent: "oklch(0.45 0.10 230)" },
