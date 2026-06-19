@@ -15,6 +15,8 @@ import iconThriveSales from "@/assets/careers/thrive-sales.png";
 import iconThriveFast from "@/assets/careers/thrive-fast.png";
 import iconThriveData from "@/assets/careers/thrive-data.png";
 import iconThriveWallet from "@/assets/careers/thrive-wallet.png";
+import iconThriveLead from "@/assets/careers/thrive-lead.png";
+import iconNotfitLead from "@/assets/careers/notfit-lead.png";
 import life392 from "@/assets/life/life-392.png.asset.json";
 import life393 from "@/assets/life/life-393.png.asset.json";
 import life394 from "@/assets/life/life-394.png.asset.json";
@@ -327,7 +329,7 @@ const HERO_SETS: { src: string; alt: string }[][] = [
 ];
 
 type ThriveRow = {
-  leadIcon: typeof UserRound;
+  leadIconSrc: string;
   leadLabel: string;
   tone: "emerald" | "violet";
   items: { iconSrc: string; text: string }[];
@@ -335,7 +337,7 @@ type ThriveRow = {
 
 const THRIVE_ROWS: ThriveRow[] = [
   {
-    leadIcon: UserRound,
+    leadIconSrc: iconThriveLead,
     leadLabel: "People who thrive at FinEdge typically:",
     tone: "emerald",
     items: [
@@ -346,7 +348,7 @@ const THRIVE_ROWS: ThriveRow[] = [
     ],
   },
   {
-    leadIcon: UserRound,
+    leadIconSrc: iconNotfitLead,
     leadLabel: "This may not be the right place if you are:",
     tone: "violet",
     items: [
@@ -405,7 +407,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
           travelDot: "bg-violet-500",
           travelGlow: "shadow-[0_0_16px_5px_rgba(139,92,246,0.7)]",
         };
-  const LeadIcon = row.leadIcon;
+  const leadIconSrc = row.leadIconSrc;
 
   return (
     <div
@@ -425,7 +427,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
           aria-hidden="true"
           className={`flex h-20 w-20 items-center justify-center rounded-2xl ${palette.bg} ring-1 ${palette.ring}`}
         >
-          <LeadIcon className={`h-9 w-9 ${palette.icon}`} strokeWidth={1.6} aria-hidden="true" focusable="false" />
+          <img src={leadIconSrc} alt="" className="h-12 w-12 object-contain" loading="lazy" decoding="async" />
         </div>
         <h3
           id={headingId}
