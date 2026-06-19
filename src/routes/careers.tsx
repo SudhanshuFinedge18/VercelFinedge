@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ShieldCheck, Cpu, Clock, HeartHandshake } from "lucide-react";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
@@ -14,13 +15,27 @@ export const Route = createFileRoute("/careers")({
   component: CareersPage,
 });
 
-const SECTIONS = [
-  { eyebrow: "01", label: "Hero / Why Work at FinEdge" },
-  { eyebrow: "02", label: "Culture & Values" },
-  { eyebrow: "03", label: "Teams & Functions" },
-  { eyebrow: "04", label: "Open Roles" },
-  { eyebrow: "05", label: "Hiring Process" },
-  { eyebrow: "06", label: "Closing CTA" },
+const DIFFERENTIATORS = [
+  {
+    icon: ShieldCheck,
+    title: "No Sales Targets, No Product Pushing",
+    body: "Performance is not measured based on revenue or product sales. Success is defined by client engagement, trust, and quality of work.",
+  },
+  {
+    icon: Cpu,
+    title: "Technology that Supports Judgement",
+    body: "Our platform, Dreams into Action (DiA), enables structured decision-making and behavioural discipline. Technology at FinEdge supports human judgement, it does not replace it.",
+  },
+  {
+    icon: Clock,
+    title: "Structured Work, Predictable Hours",
+    body: "Work at FinEdge is planned and calendarised. We operate with fixed working hours, no escalation during market volatility, and fully digital, office-based roles, with no field work.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "A Serious, Respectful Work Culture",
+    body: "Managing people's money is not a low-impact role. We value responsibility and empathy. Learning, mentoring, and accountability are core to how we work and grow.",
+  },
 ];
 
 function CareersPage() {
@@ -41,19 +56,35 @@ function CareersPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="grid gap-5 sm:grid-cols-2">
-            {SECTIONS.map((s) => (
-              <div
-                key={s.eyebrow}
-                className="rounded-2xl border border-dashed border-border-strong bg-surface-2/40 p-8 transition-colors hover:bg-surface-2/70"
-              >
-                <span className="text-xs font-medium tracking-[0.22em] text-muted-foreground">
-                  {s.eyebrow}
-                </span>
-                <h2 className="mt-3 text-xl font-semibold tracking-tight">{s.label}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Section placeholder.</p>
-              </div>
-            ))}
+          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+            What Makes FinEdge Different
+          </h2>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
+            {DIFFERENTIATORS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface-2/60 p-7 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" strokeWidth={2} />
+                    </div>
+                    <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
+                      {card.title}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 h-px w-full bg-border-strong" />
+
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {card.body}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </section>
       </main>
