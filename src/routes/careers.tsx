@@ -94,7 +94,7 @@ function CareersFold1Hero() {
     <section className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-6xl flex-col items-center justify-center px-5 sm:px-8">
       <div className="mx-auto w-full max-w-5xl text-center">
         {/* Line 1 — typewriter */}
-        <h1 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+        <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
           {typed1}
           {!line1Done && <span className="career-cursor" aria-hidden="true" />}
         </h1>
