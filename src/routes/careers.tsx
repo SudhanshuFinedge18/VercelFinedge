@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
-import { ArrowRight, UserRound } from "lucide-react";
+import { ArrowRight, Sprout, UserRound, Users } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
@@ -112,14 +112,55 @@ function CareersPage() {
             />
           </div>
 
-          {/* Intro block */}
-          <div className="mt-3 overflow-hidden rounded-[2rem] border border-border-strong bg-surface-2 px-6 py-8 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] sm:mt-4 sm:px-12 sm:py-10 lg:mt-5 lg:px-16 lg:py-12">
-            <p className="mx-auto max-w-4xl text-balance text-center text-base leading-relaxed text-foreground sm:text-lg">
-              At FinEdge, we help individuals and families invest towards their most important financial goals retirement security, children’s futures, and long-term peace of mind.
-            </p>
-            <p className="mx-auto mt-4 max-w-3xl text-balance text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
-              This responsibility shapes how we work, how we hire, and how we grow.
-            </p>
+          {/* Content block — image left, info cards right */}
+          <div className="mt-3 grid grid-cols-1 gap-6 lg:mt-5 lg:grid-cols-2 lg:gap-8">
+            {/* Left: Team image */}
+            <div className="overflow-hidden rounded-[2rem]">
+              <img
+                src={life394.url}
+                alt="FinEdge team gathered at the office"
+                className="h-full w-full object-cover"
+                loading="eager"
+              />
+            </div>
+
+            {/* Right: Info cards */}
+            <div className="flex flex-col justify-center gap-0 overflow-hidden rounded-[2rem] border border-border-strong bg-surface-2">
+              {/* Card 1 */}
+              <div className="flex items-start gap-5 p-6 sm:p-8 lg:p-10">
+                <div
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+                  style={{ backgroundColor: "color-mix(in oklab, var(--aura-sky) 20%, var(--surface))" }}
+                >
+                  <Users
+                    className="h-7 w-7"
+                    style={{ color: "var(--pop-sky)" }}
+                  />
+                </div>
+                <p className="text-base leading-relaxed text-foreground sm:text-lg">
+                  At FinEdge, we help individuals and families invest towards their most important financial goals — retirement security, children’s futures, and long-term peace of mind.
+                </p>
+              </div>
+
+              {/* Divider */}
+              <div className="mx-6 h-px bg-border sm:mx-8 lg:mx-10" />
+
+              {/* Card 2 */}
+              <div className="flex items-start gap-5 p-6 sm:p-8 lg:p-10">
+                <div
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+                  style={{ backgroundColor: "color-mix(in oklab, var(--aura-sky) 20%, var(--surface))" }}
+                >
+                  <Sprout
+                    className="h-7 w-7"
+                    style={{ color: "var(--pop-sky)" }}
+                  />
+                </div>
+                <p className="text-base leading-relaxed text-foreground sm:text-lg">
+                  This responsibility shapes how we work, how we hire, and how we grow.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
