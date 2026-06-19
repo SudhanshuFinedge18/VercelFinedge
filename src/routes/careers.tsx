@@ -225,7 +225,9 @@ function CareersPage() {
         </section>
 
         {/* Current Job Openings */}
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <CareersFold3Bg>
+          <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+
           <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
             Current Job Openings
           </h2>
