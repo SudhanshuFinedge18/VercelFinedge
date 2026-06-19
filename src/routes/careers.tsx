@@ -328,10 +328,10 @@ function CareersPage() {
             <div className="h-12 w-px bg-primary/40 sm:h-14" aria-hidden />
             <div className="min-w-0">
               <h3 className="text-base font-semibold tracking-tight text-primary sm:text-lg">
-                Great Place to Work — 2023
+                Great Place to Work® Certified
               </h3>
               <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-                Certified as one of India's most trusted workplaces.
+                Recognised for a culture built on trust, responsibility, and long-term growth
               </p>
             </div>
           </div>
