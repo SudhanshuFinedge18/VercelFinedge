@@ -555,7 +555,7 @@ function WhoThrivesSection() {
   return (
     <section
       aria-labelledby="who-thrives-heading"
-      className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24"
+      className="mx-auto max-w-7xl px-5 pt-16 pb-6 sm:px-8 lg:pt-24 lg:pb-10"
     >
       <h2
         id="who-thrives-heading"
