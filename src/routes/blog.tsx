@@ -248,7 +248,7 @@ function BlogPage() {
               {/* left: heading */}
               <div className="max-w-lg">
                 <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl">
-                  Blog<span className="text-primary">s</span>
+                  Blogs
                 </h1>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">
                   Practical insights, real strategies, and timeless principles to help you invest with clarity, discipline, and purpose.
