@@ -314,4 +314,121 @@ function CareersPage() {
   );
 }
 
+type ThriveItem = { icon: React.ComponentType<{ className?: string }>; text: string };
+
+function ThriveRow({
+  variant,
+  leadLabel,
+  items,
+}: {
+  variant: "thrive" | "misfit";
+  leadLabel: React.ReactNode;
+  items: ThriveItem[];
+}) {
+  const accent =
+    variant === "thrive" ? "oklch(0.52 0.14 150)" : "oklch(0.45 0.18 285)";
+  const soft =
+    variant === "thrive" ? "oklch(0.95 0.04 150)" : "oklch(0.95 0.04 285)";
+  const line =
+    variant === "thrive" ? "oklch(0.82 0.08 150)" : "oklch(0.82 0.08 285)";
+
+  return (
+    <div>
+      {/* Desktop / tablet: timeline */}
+      <div className="hidden md:block">
+        <div className="grid grid-cols-5 items-start gap-4 lg:gap-6">
+          {/* Lead cell */}
+          <div className="relative flex flex-col items-center text-center">
+            <div
+              className="flex h-20 w-20 items-center justify-center rounded-full"
+              style={{ backgroundColor: soft }}
+            >
+              <User className="h-9 w-9" style={{ color: accent }} strokeWidth={1.5} />
+            </div>
+            <p
+              className="mt-5 text-sm font-semibold leading-snug lg:text-base"
+              style={{ color: accent }}
+            >
+              {leadLabel}
+            </p>
+          </div>
+
+          {items.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <div key={i} className="relative flex flex-col items-center text-center">
+                {/* connector line */}
+                <div
+                  aria-hidden
+                  className="absolute left-[-50%] right-1/2 top-10 h-px"
+                  style={{ backgroundColor: line }}
+                />
+                {/* node dot on the line */}
+                <div
+                  aria-hidden
+                  className="absolute left-0 top-[34px] h-3 w-3 -translate-x-1/2 rounded-full"
+                  style={{ backgroundColor: accent }}
+                />
+                {/* icon circle */}
+                <div
+                  className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full"
+                  style={{ backgroundColor: soft }}
+                >
+                  <Icon className="h-9 w-9" style={{ color: accent }} strokeWidth={1.5} />
+                </div>
+                {/* stem */}
+                <div
+                  aria-hidden
+                  className="h-4 w-px"
+                  style={{ backgroundColor: line }}
+                />
+                <p className="mt-2 max-w-[14rem] text-balance text-sm leading-relaxed text-foreground/80">
+                  {item.text}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Mobile: vertical timeline */}
+      <div className="md:hidden">
+        <div className="flex items-center gap-4">
+          <div
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+            style={{ backgroundColor: soft }}
+          >
+            <User className="h-6 w-6" style={{ color: accent }} strokeWidth={1.5} />
+          </div>
+          <p className="text-sm font-semibold leading-snug" style={{ color: accent }}>
+            {leadLabel}
+          </p>
+        </div>
+        <ol className="mt-5 space-y-4 border-l-2 pl-5" style={{ borderColor: line }}>
+          {items.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <li key={i} className="relative flex items-start gap-3">
+                <span
+                  aria-hidden
+                  className="absolute -left-[27px] top-2 h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: accent }}
+                />
+                <div
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                  style={{ backgroundColor: soft }}
+                >
+                  <Icon className="h-5 w-5" style={{ color: accent }} strokeWidth={1.5} />
+                </div>
+                <p className="pt-1 text-sm leading-relaxed text-foreground/80">{item.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+
 
