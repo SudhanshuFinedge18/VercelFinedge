@@ -17,6 +17,11 @@ import gururajLaxman from "@/assets/stories/gururaj-laxman.png.asset.json";
 import pratheeshGangadhar from "@/assets/stories/pratheesh-gangadhar.png.asset.json";
 import radhikaBelapurkar from "@/assets/stories/radhika-belapurkar.png.asset.json";
 import rupeshMane from "@/assets/stories/rupesh-mane.jpg.asset.json";
+import kvSunil from "@/assets/stories/kv-sunil.png.asset.json";
+import rajeshKumar from "@/assets/stories/rajesh-kumar.png.asset.json";
+import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
+import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
+import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
@@ -134,28 +139,44 @@ const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]>
   ],
   clarity: [
     {
-      name: "Karthik Menon",
-      profession: "DIY Investor, 12 Years",
-      title: "From 27 funds to a portfolio that makes sense",
+      name: "Kurupati Venkata Sunil",
+      profession: "Senior Principal Software Engineer, Dell Computers",
+      title: "Taking control of finances",
       description:
-        "A full portfolio audit removed overlap and concentration risk — and gave him a framework he understands.",
-      image: c2.url,
+        "Sunil worked toward reducing liabilities, improving discipline, and bringing clarity to future goals.",
+      image: kvSunil.url,
     },
     {
-      name: "Sneha & Rahul Verma",
-      profession: "Dual-Income Professionals",
-      title: "One household, one financial language",
+      name: "Rajesh Kumar",
+      profession: "Deputy General Manager, Prabha Energy Ltd.",
+      title: "Finding support during uncertainty",
       description:
-        "Joint goal-setting and a shared dashboard ended years of parallel, uncoordinated investing decisions.",
-      image: c3.url,
+        "Rajesh navigated a difficult career phase with better liquidity planning and emergency preparation.",
+      image: rajeshKumar.url,
     },
     {
-      name: "Rajesh Nair",
-      profession: "NRI, Singapore",
-      title: "Bringing order to investments across geographies",
+      name: "Ankur Arya",
+      profession: "Captain, Merchant Navy",
+      title: "Trust built through the right process",
       description:
-        "A unified India + offshore view gave him control, tax clarity, and a long-term plan he can actually follow.",
-      image: c4.url,
+        "Ankur's story reflects aligned guidance, thoughtful decisions, and a process focused on his goals.",
+      image: ankurArya.url,
+    },
+    {
+      name: "Manish Kumar",
+      profession: "Associate Vice President, WNS Global Services",
+      title: "Understanding his finances better",
+      description:
+        "Manish gained better visibility into his financial situation and started making more informed decisions.",
+      image: manishKumar.url,
+    },
+    {
+      name: "Sujith Mangattu",
+      profession: "Zonal Head, Pfizer",
+      title: "Managing debt with discipline",
+      description:
+        "Sujith worked on reducing debt while continuing to plan for retirement and his son's marriage.",
+      image: sujithMangattu.url,
     },
   ],
 };
