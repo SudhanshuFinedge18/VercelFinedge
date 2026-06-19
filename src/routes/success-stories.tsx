@@ -14,6 +14,9 @@ import bsDhadwal from "@/assets/stories/bs-dhadwal.jpeg.asset.json";
 import vikrantVerma from "@/assets/stories/vikrant-verma.png.asset.json";
 import rGanesan from "@/assets/stories/r-ganesan.png.asset.json";
 import gururajLaxman from "@/assets/stories/gururaj-laxman.png.asset.json";
+import pratheeshGangadhar from "@/assets/stories/pratheesh-gangadhar.png.asset.json";
+import radhikaBelapurkar from "@/assets/stories/radhika-belapurkar.png.asset.json";
+import rupeshMane from "@/assets/stories/rupesh-mane.jpg.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
@@ -105,28 +108,28 @@ const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]>
   ],
   wealth: [
     {
-      name: "Arjun Khanna",
-      profession: "Product Leader",
-      title: "Turning RSUs and bonuses into lasting wealth",
+      name: "Pratheesh Gangadhar",
+      profession: "Software Development Manager, Texas Instruments India",
+      title: "Buying a home with clarity",
       description:
-        "Disciplined allocation across cycles transformed concentrated equity into a diversified long-term portfolio.",
-      image: c3.url,
+        "Pratheesh aligned his investments to his home purchase goal and later planned for other family goals.",
+      image: pratheeshGangadhar.url,
     },
     {
-      name: "Priya Desai",
-      profession: "Marketing Director",
-      title: "A second home, funded the right way",
+      name: "Radhika Belapurkar",
+      profession: "Assistant Professor of Law",
+      title: "Turning a dream home into reality",
       description:
-        "A dedicated goal portfolio funded her family's second home without disturbing retirement or children's plans.",
-      image: c4.url,
+        "Radhika planned for her own home through disciplined investing and then began working on loan repayment.",
+      image: radhikaBelapurkar.url,
     },
     {
-      name: "The Shah Family",
-      profession: "Family Office Clients",
-      title: "Wealth that compounds across generations",
+      name: "Rupesh Mane",
+      profession: "Global Head of Technical Engineering, Proventeq India",
+      title: "Balancing multiple life goals",
       description:
-        "A multi-bucket framework now anchors lifestyle, growth, and legacy goals under a single coherent plan.",
-      image: c1.url,
+        "Rupesh planned across loan repayment, retirement, and his daughters' education and marriage goals.",
+      image: rupeshMane.url,
     },
   ],
   clarity: [
