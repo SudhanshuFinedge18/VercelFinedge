@@ -11,6 +11,9 @@ import shabaniHassanwalia from "@/assets/stories/shabani-hassanwalia.png.asset.j
 import madhumathySundararaj from "@/assets/stories/madhumathy-sundararaj.png.asset.json";
 import girishKumar from "@/assets/stories/girish-kumar.png.asset.json";
 import bsDhadwal from "@/assets/stories/bs-dhadwal.jpeg.asset.json";
+import vikrantVerma from "@/assets/stories/vikrant-verma.png.asset.json";
+import rGanesan from "@/assets/stories/r-ganesan.png.asset.json";
+import gururajLaxman from "@/assets/stories/gururaj-laxman.png.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
@@ -76,28 +79,28 @@ const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]>
   ],
   retirement: [
     {
-      name: "Suresh & Lata Rao",
-      profession: "Engineer (Retd.) & Educator",
-      title: "Retiring without compromising lifestyle",
+      name: "Vikrant Verma",
+      profession: "Project Manager, Zones Corporate",
+      title: "Learning to stay invested",
       description:
-        "A withdrawal-aware portfolio gave them income certainty and the freedom to spend without second-guessing.",
-      image: c4.url,
+        "Vikrant stayed focused during market uncertainty while planning for retirement and his daughter's education.",
+      image: vikrantVerma.url,
     },
     {
-      name: "Aditya Sharma",
-      profession: "Senior VP, Manufacturing",
-      title: "From confusion at 50 to clarity at 55",
+      name: "R Ganesan",
+      profession: "Partner, Consulting Firm",
+      title: "Staying disciplined for retirement",
       description:
-        "Consolidating legacy investments into a single long-term framework reshaped his post-retirement outlook.",
-      image: c1.url,
+        "R Ganesan planned for his retirement villa while staying aligned through volatility and uncertainty.",
+      image: rGanesan.url,
     },
     {
-      name: "Meera Pillai",
-      profession: "Independent Consultant",
-      title: "An early retirement plan, designed to last",
+      name: "Gururaj Laxman",
+      profession: "Self-Employed Professional",
+      title: "Balancing retirement and family milestones",
       description:
-        "A staged transition portfolio is funding her sabbatical years while preserving the long-term core.",
-      image: c2.url,
+        "Gururaj planned for his daughter's wedding while steadily building his retirement corpus.",
+      image: gururajLaxman.url,
     },
   ],
   wealth: [
