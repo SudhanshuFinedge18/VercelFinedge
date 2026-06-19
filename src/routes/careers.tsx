@@ -423,7 +423,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
       >
         <div
           aria-hidden="true"
-          className={`flex h-20 w-20 items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
+          className={`flex h-20 w-20 items-center justify-center rounded-2xl ${palette.bg} ring-1 ${palette.ring}`}
         >
           <LeadIcon className={`h-9 w-9 ${palette.icon}`} strokeWidth={1.6} aria-hidden="true" focusable="false" />
         </div>
@@ -485,7 +485,7 @@ function ThriveTimelineRow({ row, rowIndex }: { row: ThriveRow; rowIndex: number
                 />
                 <div
                   aria-hidden="true"
-                  className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
+                  className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-2xl ${palette.bg} ring-1 ${palette.ring}`}
                 >
                   <img
                     src={item.iconSrc}
