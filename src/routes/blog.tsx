@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import useEmblaCarousel from "embla-carousel-react";
 import goalBasedSipImg from "@/assets/blog/goal-based-sip.png";
-import investingTrapsImg from "@/assets/blog/investing-traps.png";
+
 import etfsImg from "@/assets/blog/etfs.png";
 import personalFinanceImg from "@/assets/blog/personal-finance.png";
 import investingBiasesImg from "@/assets/blog/investing-biases.png";
@@ -103,15 +103,6 @@ const LATEST_ARTICLES = [
     readTime: "3 min read",
     image: goalBasedSipImg,
     href: "https://www.finedge.in/blog/mutual-funds/goal-based-sip-investing",
-  },
-  {
-    category: "MUTUAL FUNDS",
-    title: "5 Investing Traps That Can Derail Long-Term Wealth Creation",
-    excerpt: "From chasing past returns to timing the market, these common traps quietly erode wealth. Awareness is the first step to avoiding them.",
-    date: "Jun 09, 2026",
-    readTime: "6 min read",
-    image: investingTrapsImg,
-    href: "https://www.finedge.in/blog/mutual-funds/investing-traps",
   },
   {
     category: "MUTUAL FUNDS",
@@ -436,6 +427,18 @@ function BlogPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href="https://www.finedge.in/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              View all articles
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
         </section>
 
