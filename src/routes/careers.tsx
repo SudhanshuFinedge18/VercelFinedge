@@ -93,12 +93,12 @@ function CareersPage() {
       <main>
         {/* Fold 1 — Careers Hero */}
         <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:pt-16">
-          <div className="flex flex-col items-start justify-between gap-8 py-10 sm:flex-row sm:items-center sm:py-14 lg:py-20">
-            <div className="max-w-lg">
+          <div className="grid grid-cols-1 items-center gap-8 py-10 sm:grid-cols-[1fr_auto] sm:py-14 lg:py-16">
+            <div className="mx-auto max-w-lg text-center">
               <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 Careers at <span className="text-primary">FinEdge</span>
               </h1>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
                 Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
               </p>
             </div>
@@ -106,13 +106,13 @@ function CareersPage() {
             <img
               src={gptwBadge.url}
               alt="Great Place to Work Certified November 2023 – November 2024 India"
-              className="h-16 w-auto object-contain sm:h-20 lg:h-24 xl:h-28"
+              className="mx-auto h-16 w-auto object-contain sm:mx-0 sm:h-20 lg:h-24 xl:h-28"
               loading="eager"
             />
           </div>
 
           {/* Intro block */}
-          <div className="mt-6 overflow-hidden rounded-[2rem] border border-border-strong bg-surface-2 px-6 py-10 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] sm:mt-8 sm:px-12 sm:py-14 lg:mt-10 lg:px-16 lg:py-16">
+          <div className="mt-3 overflow-hidden rounded-[2rem] border border-border-strong bg-surface-2 px-6 py-8 shadow-[0_1px_12px_-4px_rgba(0,0,0,0.04)] sm:mt-4 sm:px-12 sm:py-10 lg:mt-5 lg:px-16 lg:py-12">
             <p className="mx-auto max-w-4xl text-balance text-center text-base leading-relaxed text-foreground sm:text-lg">
               At FinEdge, we help individuals and families invest towards their most important financial goals — retirement security, children’s futures, and long-term peace of mind.
             </p>
