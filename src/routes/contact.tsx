@@ -111,7 +111,7 @@ function ContactPage() {
               <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 Stay connected!
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
+              <p className="mt-2 text-sm text-muted-foreground whitespace-nowrap sm:text-base">
                 Discover our social media content to explore more about our company and our way
               </p>
             </div>
