@@ -27,10 +27,10 @@ function SuccessStoriesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Left: copy */}
             <div className="text-foreground">
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl leading-[1.05] tracking-tight text-foreground font-bold">
-                Client Stories
+              <h1 className="text-4xl lg:text-5xl xl:text-6xl leading-[1.05] tracking-tight text-foreground">
+                Client <span className="italic">Stories</span>
               </h1>
-              <p className="mt-4 lg:mt-5 text-lg lg:text-xl font-semibold text-secondary max-w-xl">
+              <p className="mt-4 lg:mt-5 text-lg lg:text-xl font-semibold text-foreground/80 max-w-xl">
                 Real client experiences shaped by purpose, discipline, and guidance.
               </p>
               <p className="mt-4 text-base text-muted-foreground max-w-xl leading-relaxed">
