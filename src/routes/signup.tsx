@@ -248,7 +248,7 @@ function Field({
   );
 }
 
-function SignupForm() {
+export function SignupForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
