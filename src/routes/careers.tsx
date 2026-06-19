@@ -591,7 +591,7 @@ function LifeAtFinEdge() {
                     src={img.src}
                     alt={img.alt}
                     loading={i === 0 ? "eager" : "lazy"}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               ))}
