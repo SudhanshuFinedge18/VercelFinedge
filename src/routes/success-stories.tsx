@@ -18,6 +18,121 @@ export const Route = createFileRoute("/success-stories")({
   }),
   component: SuccessStoriesPage,
 });
+type Story = {
+  name: string;
+  profession: string;
+  title: string;
+  description: string;
+  image: string;
+};
+
+const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]> = {
+  children: [
+    {
+      name: "Ananya & Rohan Mehta",
+      profession: "Doctor & Architect",
+      title: "Securing a future our daughter can dream into",
+      description:
+        "A structured education plan helped them stay invested through volatility and protect their daughter's long-term goals.",
+      image: c1.url,
+    },
+    {
+      name: "Vikram Iyer",
+      profession: "IT Director",
+      title: "Two children, two timelines, one clear plan",
+      description:
+        "From scattered SIPs to a goal-mapped portfolio, his children's milestones now sit on a calm, intentional roadmap.",
+      image: c2.url,
+    },
+    {
+      name: "Neha Kapoor",
+      profession: "Founder, Studio Practice",
+      title: "Building an education corpus without anxiety",
+      description:
+        "Behavioural coaching kept her invested through three market corrections — the corpus is now ahead of plan.",
+      image: c3.url,
+    },
+  ],
+  retirement: [
+    {
+      name: "Suresh & Lata Rao",
+      profession: "Engineer (Retd.) & Educator",
+      title: "Retiring without compromising lifestyle",
+      description:
+        "A withdrawal-aware portfolio gave them income certainty and the freedom to spend without second-guessing.",
+      image: c4.url,
+    },
+    {
+      name: "Aditya Sharma",
+      profession: "Senior VP, Manufacturing",
+      title: "From confusion at 50 to clarity at 55",
+      description:
+        "Consolidating legacy investments into a single long-term framework reshaped his post-retirement outlook.",
+      image: c1.url,
+    },
+    {
+      name: "Meera Pillai",
+      profession: "Independent Consultant",
+      title: "An early retirement plan, designed to last",
+      description:
+        "A staged transition portfolio is funding her sabbatical years while preserving the long-term core.",
+      image: c2.url,
+    },
+  ],
+  wealth: [
+    {
+      name: "Arjun Khanna",
+      profession: "Product Leader",
+      title: "Turning RSUs and bonuses into lasting wealth",
+      description:
+        "Disciplined allocation across cycles transformed concentrated equity into a diversified long-term portfolio.",
+      image: c3.url,
+    },
+    {
+      name: "Priya Desai",
+      profession: "Marketing Director",
+      title: "A second home, funded the right way",
+      description:
+        "A dedicated goal portfolio funded her family's second home without disturbing retirement or children's plans.",
+      image: c4.url,
+    },
+    {
+      name: "The Shah Family",
+      profession: "Family Office Clients",
+      title: "Wealth that compounds across generations",
+      description:
+        "A multi-bucket framework now anchors lifestyle, growth, and legacy goals under a single coherent plan.",
+      image: c1.url,
+    },
+  ],
+  clarity: [
+    {
+      name: "Karthik Menon",
+      profession: "DIY Investor, 12 Years",
+      title: "From 27 funds to a portfolio that makes sense",
+      description:
+        "A full portfolio audit removed overlap and concentration risk — and gave him a framework he understands.",
+      image: c2.url,
+    },
+    {
+      name: "Sneha & Rahul Verma",
+      profession: "Dual-Income Professionals",
+      title: "One household, one financial language",
+      description:
+        "Joint goal-setting and a shared dashboard ended years of parallel, uncoordinated investing decisions.",
+      image: c3.url,
+    },
+    {
+      name: "Rajesh Nair",
+      profession: "NRI, Singapore",
+      title: "Bringing order to investments across geographies",
+      description:
+        "A unified India + offshore view gave him control, tax clarity, and a long-term plan he can actually follow.",
+      image: c4.url,
+    },
+  ],
+};
+
 
 function SuccessStoriesPage() {
   return (
@@ -117,6 +232,58 @@ function SuccessStoriesPage() {
                 FINANCIAL CLARITY & BETTER DECISIONS
               </TabsTrigger>
             </TabsList>
+
+            {(["children", "retirement", "wealth", "clarity"] as const).map((key) => (
+              <TabsContent key={key} value={key} className="mt-10 lg:mt-12 focus-visible:outline-none">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                  {STORIES[key].map((story, i) => (
+                    <article
+                      key={i}
+                      className="group flex flex-col"
+                    >
+                      {/* Thumbnail with overlay */}
+                      <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
+                        <img
+                          src={story.image}
+                          alt={`${story.name}, ${story.profession}`}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.85) 100%)",
+                          }}
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 text-white">
+                          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/80">
+                            {story.name} <span className="text-white/50">·</span> {story.profession}
+                          </p>
+                          <h3 className="mt-2 text-xl lg:text-2xl leading-snug tracking-tight text-white">
+                            {story.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      {/* Below image */}
+                      <div className="mt-5 lg:mt-6 px-1">
+                        <p className="text-[15px] leading-relaxed text-muted-foreground">
+                          {story.description}
+                        </p>
+                        <a
+                          href="#"
+                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground border-b border-foreground/30 hover:border-foreground pb-0.5 transition-colors"
+                        >
+                          Read Full Story
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       </section>
