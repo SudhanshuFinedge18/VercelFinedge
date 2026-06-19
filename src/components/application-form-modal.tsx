@@ -135,17 +135,32 @@ export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFo
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-12 items-center gap-2 rounded-xl border border-border-strong bg-primary/10 px-4">
-                <span
-                  className="select-none font-mono text-base font-semibold tracking-[0.25em] text-foreground"
-                  style={{ textDecoration: "line-through", textDecorationStyle: "wavy", textDecorationColor: "hsl(var(--primary))" }}
-                >
-                  {captcha}
+              <div className="relative flex h-12 items-center gap-2 overflow-hidden rounded-xl border border-border-strong bg-surface-2 px-4">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 opacity-40"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(0deg,transparent,transparent 2px,hsl(var(--border)) 2px,hsl(var(--border)) 3px),repeating-linear-gradient(90deg,transparent,transparent 2px,hsl(var(--border)) 2px,hsl(var(--border)) 3px)",
+                  }}
+                />
+                <span className="relative select-none font-mono text-base font-semibold tracking-[0.35em] text-foreground">
+                  {captcha.split("").map((ch, i) => (
+                    <span
+                      key={i}
+                      className="inline-block"
+                      style={{
+                        transform: `translateY(${i % 2 === 0 ? "-1px" : "1px"}) rotate(${i % 2 === 0 ? "-3deg" : "3deg"})`,
+                      }}
+                    >
+                      {ch}
+                    </span>
+                  ))}
                 </span>
                 <button
                   type="button"
                   onClick={() => setCaptcha(generateCaptcha())}
-                  className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                  className="relative rounded-md p-1 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
                   aria-label="Refresh captcha"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
