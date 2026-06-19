@@ -119,14 +119,8 @@ function CareersPage() {
                     <div className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: p.accent }} />
                   </div>
 
-                  {/* Chevron */}
-                  <div
-                    className="relative flex h-32 items-center justify-center"
-                    style={{
-                      clipPath: "polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%)",
-                      backgroundColor: "oklch(0.20 0.02 250)",
-                    }}
-                  >
+                  {/* Rounded tile */}
+                  <div className="relative mx-2 flex h-32 items-center justify-center rounded-3xl border border-primary/40 bg-primary/15 shadow-[0_2px_16px_-6px_oklch(0.85_0.18_125_/_0.35)]">
                     <img src={card.icon} alt="" className="h-16 w-16 object-contain" />
                   </div>
 
