@@ -271,7 +271,7 @@ function SuccessStoriesPage() {
                         {/* Circled arrow */}
                         <a
                           href="#"
-                          className="absolute bottom-6 right-6 lg:bottom-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full bg-white text-foreground hover:scale-105 transition-transform"
+                          className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white hover:scale-105 transition-transform"
                           aria-label="Read full story"
                         >
                           <ArrowRight className="h-5 w-5" />
