@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
+import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
 import { ArrowRight, UserRound } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
@@ -122,6 +123,10 @@ function CareersPage() {
           </div>
         </section>
 
+        <div
+          className="relative overflow-hidden bg-cover bg-no-repeat"
+          style={{ backgroundImage: `url(${fold1Bg.url})`, backgroundPosition: "center 65%" }}
+        >
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <h2 className="text-balance text-center text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
             What Makes{" "}
@@ -251,6 +256,7 @@ function CareersPage() {
             })}
           </div>
         </section>
+        </div>
 
         {/* Current Job Openings */}
         <CareersFold3Bg>
