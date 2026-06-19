@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CareersFold3Bg } from "@/components/careers-fold3-bg";
 import fold1Bg from "@/assets/fold1-hero-bg-v2.png.asset.json";
 import { ApplicationFormModal } from "@/components/application-form-modal";
-import { ArrowRight, Sprout, UserRound, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
