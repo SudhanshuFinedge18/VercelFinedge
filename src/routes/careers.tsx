@@ -367,12 +367,20 @@ function CareersPage() {
                     </div>
                   </div>
 
-                  <h3
-                    className="mt-3 text-sm font-semibold tracking-tight"
-                    style={{ color: p.accent }}
+                  <div
+                    className="mt-3 flex items-center rounded-xl border border-border-strong px-3 py-2"
+                    style={{
+                      background: `color-mix(in oklab, ${p.aura} 12%, var(--surface-2))`,
+                      borderColor: `color-mix(in oklab, ${p.aura} 30%, var(--border-strong))`,
+                    }}
                   >
-                    {card.title}
-                  </h3>
+                    <h3
+                      className="text-sm font-semibold tracking-tight"
+                      style={{ color: p.accent }}
+                    >
+                      {card.title}
+                    </h3>
+                  </div>
 
                   <div className="mt-2 h-px w-8" style={{ backgroundColor: p.accent }} />
 
