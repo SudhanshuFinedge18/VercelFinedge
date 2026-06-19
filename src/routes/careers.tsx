@@ -318,6 +318,118 @@ const HERO_SETS: { src: string; alt: string }[][] = [
   [LIFE_IMAGES[6], LIFE_IMAGES[7], LIFE_IMAGES[8]],
 ];
 
+type ThriveRow = {
+  leadIcon: typeof UserRound;
+  leadLabel: string;
+  tone: "emerald" | "violet";
+  items: { icon: typeof Target; text: string }[];
+};
+
+const THRIVE_ROWS: ThriveRow[] = [
+  {
+    leadIcon: UserRound,
+    leadLabel: "People who thrive at FinEdge typically:",
+    tone: "emerald",
+    items: [
+      { icon: Target, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
+      { icon: Users, text: "Value long-term client relationships over transactions" },
+      { icon: ClipboardCheck, text: "Are organised, thoughtful, and calm in their decision-making" },
+      { icon: Handshake, text: "Prefer working in a collaborative, structured environment" },
+    ],
+  },
+  {
+    leadIcon: UserRound,
+    leadLabel: "This may not be the right place if you are:",
+    tone: "violet",
+    items: [
+      { icon: Target, text: "Driven by sales targets" },
+      { icon: Repeat, text: "Looking for fast-paced transactional roles" },
+      { icon: BarChart3, text: "Prefer working with data rather than people" },
+      { icon: Wallet, text: "Motivated primarily by headline compensation" },
+    ],
+  },
+];
+
+function ThriveTimelineRow({ row }: { row: ThriveRow }) {
+  const palette =
+    row.tone === "emerald"
+      ? {
+          ring: "ring-emerald-200/70",
+          bg: "bg-emerald-50",
+          icon: "text-emerald-700",
+          line: "bg-emerald-300/60",
+          dot: "bg-emerald-600",
+          label: "text-emerald-700",
+        }
+      : {
+          ring: "ring-violet-200/70",
+          bg: "bg-violet-50",
+          icon: "text-violet-700",
+          line: "bg-violet-300/60",
+          dot: "bg-violet-600",
+          label: "text-violet-700",
+        };
+  const LeadIcon = row.leadIcon;
+
+  return (
+    <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr] lg:gap-10">
+      {/* Lead block */}
+      <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+        <div className={`flex h-20 w-20 items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}>
+          <LeadIcon className={`h-9 w-9 ${palette.icon}`} strokeWidth={1.6} />
+        </div>
+        <p className={`mt-4 max-w-[14rem] text-base font-semibold leading-snug ${palette.label}`}>
+          {row.leadLabel}
+        </p>
+      </div>
+
+      {/* Timeline */}
+      <div className="relative">
+        {/* Connector line */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute left-0 right-0 top-9 hidden h-px lg:block ${palette.line}`}
+        />
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4">
+          {row.items.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <li key={i} className="relative flex flex-col items-center text-center">
+                <span
+                  aria-hidden
+                  className={`absolute -top-2 hidden h-2.5 w-2.5 rounded-full ${palette.dot} lg:block`}
+                />
+                <div className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}>
+                  <Icon className={`h-7 w-7 ${palette.icon}`} strokeWidth={1.5} />
+                </div>
+                <p className="mt-4 max-w-[12rem] text-pretty text-sm leading-relaxed text-foreground/80">
+                  {item.text}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function WhoThrivesSection() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+        Who Thrives at FinEdge
+      </h2>
+      <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-20">
+        {THRIVE_ROWS.map((row, i) => (
+          <ThriveTimelineRow key={i} row={row} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
 function LifeAtFinEdge() {
   const [activeSet, setActiveSet] = useState(0);
 
