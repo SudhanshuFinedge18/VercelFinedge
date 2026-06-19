@@ -601,14 +601,10 @@ function LifeAtFinEdge() {
         <CultureCard
           src={LIFE_IMAGES[1].src}
           alt={LIFE_IMAGES[1].alt}
-          heading="Learning Together"
-          caption="Weekly forums, deep-dives, and peer reviews."
         />
         <CultureCard
           src={LIFE_IMAGES[5].src}
           alt={LIFE_IMAGES[5].alt}
-          heading="Mentorship & Growth"
-          caption="Structured guidance from day one."
         />
       </div>
 
