@@ -256,6 +256,7 @@ function CareersPage() {
             })}
           </div>
         </section>
+        </div>
 
         {/* Current Job Openings */}
         <CareersFold3Bg>
