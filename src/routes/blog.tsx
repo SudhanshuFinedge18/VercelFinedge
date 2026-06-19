@@ -139,6 +139,25 @@ const LATEST_ARTICLES = [
     readTime: "6 min read",
     image: investingBiasesImg,
     href: "https://www.finedge.in/blog/mutual-funds/investing-biases-emotional-investing-mistakes",
+    href: "https://www.finedge.in/blog/mutual-funds/investing-biases-emotional-investing-mistakes",
+  },
+  {
+    category: "MUTUAL FUNDS",
+    title: "AI and Human Expertise in Investing: Why Balance Matters",
+    excerpt: "Technology brings speed and scale, but human judgment and empathy anchor long-term financial planning. The right balance drives better outcomes.",
+    date: "May 25, 2026",
+    readTime: "5 min read",
+    image: aiHumanExpertiseImg,
+    href: "https://www.finedge.in/blog/mutual-funds/ai-and-human-expertise-in-investing",
+  },
+  {
+    category: "MUTUAL FUNDS",
+    title: "Core vs Satellite Investing: Understanding the Difference",
+    excerpt: "A core-and-satellite approach blends stability with opportunity. Learn how to structure your portfolio, pick the right funds, and avoid common mistakes.",
+    date: "May 22, 2026",
+    readTime: "5 min read",
+    image: coreVsSatelliteImg,
+    href: "https://www.finedge.in/blog/mutual-funds/core-vs-satellite-investing",
   },
 ];
 
