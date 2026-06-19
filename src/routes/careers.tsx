@@ -2,11 +2,19 @@ import { useEffect, useId, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight, UserRound, Target, Users, ClipboardCheck, Handshake, Repeat, BarChart3, Wallet } from "lucide-react";
+import { ArrowRight, UserRound } from "lucide-react";
 import iconNoSales from "@/assets/careers/no-sales.png.asset.json";
 import iconTech from "@/assets/careers/tech.png.asset.json";
 import iconHours from "@/assets/careers/hours.png.asset.json";
 import iconCulture from "@/assets/careers/culture.png.asset.json";
+import iconThriveTarget from "@/assets/careers/thrive-target.png";
+import iconThriveRelationships from "@/assets/careers/thrive-relationships.png";
+import iconThriveOrganized from "@/assets/careers/thrive-organized.png";
+import iconThriveCollaboration from "@/assets/careers/thrive-collaboration.png";
+import iconThriveSales from "@/assets/careers/thrive-sales.png";
+import iconThriveFast from "@/assets/careers/thrive-fast.png";
+import iconThriveData from "@/assets/careers/thrive-data.png";
+import iconThriveWallet from "@/assets/careers/thrive-wallet.png";
 import life392 from "@/assets/life/life-392.png.asset.json";
 import life393 from "@/assets/life/life-393.png.asset.json";
 import life394 from "@/assets/life/life-394.png.asset.json";
@@ -322,7 +330,7 @@ type ThriveRow = {
   leadIcon: typeof UserRound;
   leadLabel: string;
   tone: "emerald" | "violet";
-  items: { icon: typeof Target; text: string }[];
+  items: { iconSrc: string; text: string }[];
 };
 
 const THRIVE_ROWS: ThriveRow[] = [
@@ -331,10 +339,10 @@ const THRIVE_ROWS: ThriveRow[] = [
     leadLabel: "People who thrive at FinEdge typically:",
     tone: "emerald",
     items: [
-      { icon: Target, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
-      { icon: Users, text: "Value long-term client relationships over transactions" },
-      { icon: ClipboardCheck, text: "Are organised, thoughtful, and calm in their decision-making" },
-      { icon: Handshake, text: "Prefer working in a collaborative, structured environment" },
+      { iconSrc: iconThriveTarget, text: "Believe that managing money and the dreams attached to it is a serious responsibility" },
+      { iconSrc: iconThriveRelationships, text: "Value long-term client relationships over transactions" },
+      { iconSrc: iconThriveOrganized, text: "Are organised, thoughtful, and calm in their decision-making" },
+      { iconSrc: iconThriveCollaboration, text: "Prefer working in a collaborative, structured environment" },
     ],
   },
   {
@@ -342,10 +350,10 @@ const THRIVE_ROWS: ThriveRow[] = [
     leadLabel: "This may not be the right place if you are:",
     tone: "violet",
     items: [
-      { icon: Target, text: "Driven by sales targets" },
-      { icon: Repeat, text: "Looking for fast-paced transactional roles" },
-      { icon: BarChart3, text: "Prefer working with data rather than people" },
-      { icon: Wallet, text: "Motivated primarily by headline compensation" },
+      { iconSrc: iconThriveSales, text: "Driven by sales targets" },
+      { iconSrc: iconThriveFast, text: "Looking for fast-paced transactional roles" },
+      { iconSrc: iconThriveData, text: "Prefer working with data rather than people" },
+      { iconSrc: iconThriveWallet, text: "Motivated primarily by headline compensation" },
     ],
   },
 ];
@@ -402,7 +410,6 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
           className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4"
         >
           {row.items.map((item, i) => {
-            const Icon = item.icon;
             return (
               <li key={i} className="relative flex flex-col items-center text-center">
                 <span
@@ -413,7 +420,13 @@ function ThriveTimelineRow({ row }: { row: ThriveRow }) {
                   aria-hidden="true"
                   className={`flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full ${palette.bg} ring-1 ${palette.ring}`}
                 >
-                  <Icon className={`h-7 w-7 ${palette.icon}`} strokeWidth={1.5} aria-hidden="true" focusable="false" />
+                  <img
+                    src={item.iconSrc}
+                    alt=""
+                    className="h-8 w-8 object-contain"
+                    style={{ filter: "brightness(0) invert(0.15)" }}
+                    aria-hidden="true"
+                  />
                 </div>
                 <p className="mt-4 max-w-[12rem] text-pretty text-sm leading-relaxed text-foreground">
                   {item.text}
