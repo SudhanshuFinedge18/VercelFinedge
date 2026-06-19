@@ -65,12 +65,12 @@ export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFo
           <form onSubmit={handleSubmit} className="relative space-y-4 px-7 pb-8 pt-6 sm:px-9 sm:pb-10">
             <div>
               <Label htmlFor="role" className="sr-only">Role</Label>
-              <Input
+              <div
                 id="role"
-                value={role}
-                readOnly
-                className="h-12 rounded-xl border-border-strong bg-surface-2/60 font-medium text-foreground"
-              />
+                className="flex h-12 items-center rounded-xl border border-border-strong bg-surface-2/60 px-3 text-sm font-medium text-foreground"
+              >
+                {role}
+              </div>
             </div>
 
             <div>
