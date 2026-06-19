@@ -101,6 +101,7 @@ function CareersPage() {
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
               Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
             </p>
+            <TypewriterLine text="At FinEdge, we help individuals and families invest towards their most important financial goals" />
           </div>
         </section>
 
