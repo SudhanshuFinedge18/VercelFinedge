@@ -324,47 +324,9 @@ function CareersPage() {
           </div>
         </section>
 
-        {/* Life at FinEdge */}
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            Life at FinEdge
-          </h2>
+        {/* Life at FinEdge — Apple-style hero + culture stories */}
+        <LifeAtFinEdge />
 
-          <div className="mt-10 space-y-6 lg:mt-14">
-            {/* Row 1 */}
-            <div className="-mx-5 flex gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
-              {LIFE_IMAGES.slice(0, 5).map((img, i) => (
-                <div
-                  key={i}
-                  className="group relative aspect-[4/3] w-72 shrink-0 overflow-hidden rounded-2xl border border-border-strong bg-surface-2 sm:w-80 lg:w-96"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ))}
-            </div>
-            {/* Row 2 — offset */}
-            <div className="-mx-5 flex gap-5 overflow-x-auto px-5 pb-2 pl-12 sm:-mx-8 sm:px-8 sm:pl-20 lg:mx-0 lg:px-0 lg:pl-24">
-              {LIFE_IMAGES.slice(5).map((img, i) => (
-                <div
-                  key={i}
-                  className="group relative aspect-[4/3] w-72 shrink-0 overflow-hidden rounded-2xl border border-border-strong bg-surface-2 sm:w-80 lg:w-96"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* CTA */}
         <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
