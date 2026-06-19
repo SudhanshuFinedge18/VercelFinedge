@@ -15,6 +15,8 @@ import iconThriveSales from "@/assets/careers/thrive-sales.png";
 import iconThriveFast from "@/assets/careers/thrive-fast.png";
 import iconThriveData from "@/assets/careers/thrive-data.png";
 import iconThriveWallet from "@/assets/careers/thrive-wallet.png";
+import iconThriveLead from "@/assets/careers/thrive-lead.png";
+import iconNotfitLead from "@/assets/careers/notfit-lead.png";
 import life392 from "@/assets/life/life-392.png.asset.json";
 import life393 from "@/assets/life/life-393.png.asset.json";
 import life394 from "@/assets/life/life-394.png.asset.json";
