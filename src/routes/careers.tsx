@@ -168,78 +168,61 @@ function CareersPage() {
       <main>
         {/* Fold 1 — Careers Hero */}
         <section
-          className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat"
+          className="relative flex min-h-[calc(100dvh-4rem)] w-full items-center bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${careersFold1Bg.url})` }}
         >
           <div className="absolute inset-0 bg-background/60" aria-hidden="true" />
-          <div className="relative z-10 mx-auto w-full max-w-3xl px-5 text-center sm:px-8">
-            <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Careers at <span className="text-primary">FinEdge</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
-              Be a part of a company where financial decisions are not about transactions, but about people and their long-term goals.
-            </p>
-            <TypewriterLine
-              text="At FinEdge, we help individuals and families invest towards their most important financial goals"
-              onDone={() => setTypewriterDone(true)}
-            />
-
-            <div className="mt-6 flex items-center justify-center gap-1 sm:mt-8 sm:gap-2">
-              <div
-                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
-                  icon1Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-                }`}
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-14 sm:w-14">
-                  <img src={iconRetirement.url} alt="Retirement security" className="h-7 w-7 sm:h-8 sm:w-8" />
-                </div>
-                <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
-                  Retirement security
-                </span>
-              </div>
-              <div
-                className={`hidden h-0 w-6 border-t border-dashed border-border-strong transition-opacity duration-500 sm:block lg:w-10 ${
-                  icon2Visible ? "opacity-100" : "opacity-0"
-                }`}
-              />
-              <div
-                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
-                  icon2Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-                }`}
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-14 sm:w-14">
-                  <img src={iconChildrenFuture.url} alt="Children's futures" className="h-7 w-7 sm:h-8 sm:w-8" />
-                </div>
-                <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
-                  Children&apos;s futures
-                </span>
-              </div>
-              <div
-                className={`hidden h-0 w-6 border-t border-dashed border-border-strong transition-opacity duration-500 sm:block lg:w-10 ${
-                  icon3Visible ? "opacity-100" : "opacity-0"
-                }`}
-              />
-              <div
-                className={`flex w-24 flex-col items-center gap-1.5 transition-all duration-500 ease-out sm:w-28 ${
-                  icon3Visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-                }`}
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-2 shadow-sm sm:h-14 sm:w-14">
-                  <img src={iconLongTerm.url} alt="Long-term peace of mind" className="h-7 w-7 sm:h-8 sm:w-8" />
-                </div>
-                <span className="text-balance text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
-                  Long-term peace of mind
-                </span>
-
-              </div>
+          <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-16">
+            {/* Left 40% */}
+            <div className="text-left">
+              <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Careers at <span className="text-primary">FinEdge</span>
+              </h1>
+              <div className="mt-4 h-1 w-16 rounded-full bg-primary" />
+              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Be a part of a company where financial decisions are not about transactions,
+                <br className="hidden sm:block" />
+                {" "}but about people and their long-term goals.
+              </p>
             </div>
-            <p
-              className={`mx-auto mt-6 max-w-2xl text-center text-base font-medium leading-relaxed text-muted-foreground transition-all duration-500 ease-out sm:mt-8 sm:text-lg ${
-                finalVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-              }`}
-            >
-              This responsibility shapes how we work, how we hire, and how we grow.
-            </p>
+
+            {/* Right 60% */}
+            <div className="text-left">
+              <TypewriterLine
+                text="At FinEdge, we help individuals and families invest towards their most important financial goals."
+                onDone={() => setTypewriterDone(true)}
+              />
+
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
+                {[
+                  { visible: icon1Visible, icon: iconRetirement.url, label: "Retirement security" },
+                  { visible: icon2Visible, icon: iconChildrenFuture.url, label: "Children's futures" },
+                  { visible: icon3Visible, icon: iconLongTerm.url, label: "Long-term peace of mind" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className={`flex items-center gap-3 rounded-2xl border border-border bg-surface-1/80 p-4 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.12)] backdrop-blur-sm transition-all duration-500 ease-out sm:flex-col sm:items-center sm:gap-2 sm:text-center ${
+                      item.visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                    }`}
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface-2 sm:h-14 sm:w-14">
+                      <img src={item.icon} alt={item.label} className="h-7 w-7 sm:h-8 sm:w-8" />
+                    </div>
+                    <span className="text-sm font-medium leading-tight text-foreground sm:text-[13px]">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p
+                className={`mt-6 max-w-2xl text-base font-medium leading-relaxed text-muted-foreground transition-all duration-500 ease-out sm:mt-8 sm:text-lg ${
+                  finalVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                }`}
+              >
+                This responsibility shapes how we work, how we hire, and how we grow.
+              </p>
+            </div>
           </div>
         </section>
 
