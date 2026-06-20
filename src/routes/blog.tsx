@@ -72,25 +72,28 @@ const CATEGORIES = [
 
 const FEATURED_ARTICLES = [
   {
-    tag: "FEATURED",
+    tag: "RECOGNITION",
     tagColor: "bg-primary text-primary-foreground",
-    title: "One Surplus, Three Goals: How a Structured Financial Plan Can Help Pursue Multiple Life Goals",
-    date: "Jun 16, 2026",
-    readTime: "6 min read",
+    title: "FinEdge Recognised Among ET Edge Bharat's Best to a Billion",
+    date: "Mar 27, 2026",
+    readTime: "4 min read",
+    href: "https://www.finedge.in/blog/mutual-funds/et-bharats-best-to-a-billion-finedge-recognition",
   },
   {
-    tag: "SIP INVESTING",
+    tag: "AWARDS",
     tagColor: "bg-primary text-primary-foreground",
-    title: "Why Long-Term SIP Investing Works Better When It Is Linked to Real Goals",
-    date: "Jun 11, 2026",
-    readTime: "5 min read",
+    title: "FinEdge's 'DiA' Wins Economic Times BFSI FinNext 2025 Award for Innovative Wealth Planning",
+    date: "Jun 23, 2025",
+    readTime: "3 min read",
+    href: "https://www.finedge.in/blog/financial-planning/wealth-planning-platform-dia-et-bfsi-award",
   },
   {
-    tag: "MARKET INSIGHTS",
+    tag: "TECHNOLOGY",
     tagColor: "bg-primary text-primary-foreground",
-    title: "Market Volatility: Managing Emotions, Not Just Portfolios",
-    date: "Jun 15, 2026",
-    readTime: "5 min read",
+    title: "FinEdge App: Invest With Clarity, Stay Disciplined, Achieve Your Goals",
+    date: "Dec 8, 2025",
+    readTime: "4 min read",
+    href: "https://www.finedge.in/blog/technology-investing/finedge-app",
   },
 ];
 
@@ -213,9 +216,9 @@ function FeaturedCarousel() {
     <div className="relative">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex gap-5">
-          {FEATURED_ARTICLES.map((article, i) => (
-            <div key={i} className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_48%] lg:flex-[0_0_32%]">
-              <article className="group relative overflow-hidden rounded-2xl border border-border bg-card">
+          {FEATURED_ARTICLES.map((article, i) => {
+            const cardContent = (
+              <>
                 {/* image placeholder */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
@@ -239,9 +242,27 @@ function FeaturedCarousel() {
                     </span>
                   </div>
                 </div>
-              </article>
-            </div>
-          ))}
+              </>
+            );
+            return (
+              <div key={i} className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_48%] lg:flex-[0_0_32%]">
+                {article.href ? (
+                  <a
+                    href={article.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative block overflow-hidden rounded-2xl border border-border bg-card"
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <article className="group relative overflow-hidden rounded-2xl border border-border bg-card">
+                    {cardContent}
+                  </article>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
