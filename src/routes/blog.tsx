@@ -225,9 +225,17 @@ function FeaturedCarousel() {
           {FEATURED_ARTICLES.map((article, i) => {
             const cardContent = (
               <>
-                {/* image placeholder */}
+                {/* image */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  {article.image && (
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                   <span className={`absolute left-4 top-4 rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${article.tagColor}`}>
                     {article.tag}
                   </span>
