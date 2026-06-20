@@ -402,9 +402,14 @@ function CareersPage() {
                 >
                   Apply
                 </button>
-                <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
+                <a
+                  href="https://www.finedge.in/current-openings/associate-investment-manager-aim"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
                   Job Description
-                </button>
+                </a>
               </div>
             </div>
 
@@ -424,9 +429,14 @@ function CareersPage() {
                 >
                   Apply
                 </button>
-                <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
+                <a
+                  href="https://www.finedge.in/current-openings/investment-manager-im"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-background px-7 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
                   Job Description
-                </button>
+                </a>
               </div>
             </div>
           </div>
