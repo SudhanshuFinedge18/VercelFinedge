@@ -2,14 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
-import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
-
-const BRAND = "#2F6B56";
-const BRAND_SOFT = "rgba(47,107,86,0.08)";
-const BRAND_BORDER = "rgba(47,107,86,0.22)";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -69,79 +64,21 @@ function AboutPage() {
         <NoteSection />
       </main>
       <SiteFooter />
-
-      <style>{`
-        @keyframes ab-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes ab-fade { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes ab-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        .ab-in { animation: ab-fade-up 800ms cubic-bezier(0.22,1,0.36,1) both; }
-        .ab-fade { animation: ab-fade 900ms ease-out both; }
-        .ab-underline::after {
-          content: "";
-          display: block;
-          height: 2px;
-          width: 56px;
-          margin-top: 14px;
-          background: ${BRAND};
-          transform-origin: left center;
-          animation: ab-line-grow 900ms 200ms cubic-bezier(0.22,1,0.36,1) both;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .ab-in, .ab-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
-          .ab-underline::after { animation: none !important; transform: none !important; }
-        }
-      `}</style>
     </div>
   );
 }
 
-/* ---------- Shared bits ---------- */
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <span
-      className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]"
-      style={{ background: BRAND_SOFT, color: BRAND, border: `1px solid ${BRAND_BORDER}` }}
-    >
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: BRAND }} />
-      {children}
-    </span>
-  );
-}
-
-/* ---------------- 1. Hero ---------------- */
+/* ---------------- 1. Hero / Identity Statement ---------------- */
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20 bg-no-repeat bg-cover bg-center opacity-[0.22]"
-        style={{ backgroundImage: `url(${circuitBg.url})` }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 12% 0%, rgba(127,209,185,0.18), transparent 60%), radial-gradient(50% 40% at 90% 100%, rgba(212,200,236,0.18), transparent 60%)",
-        }}
-      />
+    <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-        <div className="ab-in">
-          <Eyebrow>About FinEdge</Eyebrow>
-        </div>
-        <h1
-          className="ab-underline mt-6 max-w-4xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ab-in"
-          style={{ animationDelay: "120ms" }}
-        >
-          Investing is not just numbers; life is not an{" "}
-          <span style={{ color: BRAND }}>Excel sheet</span>.
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">About</p>
+        <h1 className="mt-6 max-w-4xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+          Investing is not just numbers; life is not an Excel sheet.
         </h1>
-        <p
-          className="mt-8 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground ab-in"
-          style={{ animationDelay: "240ms" }}
-        >
+        <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">
           Great portfolios must account for dreams, emotions, and the realities of the investor.
         </p>
       </div>
@@ -149,16 +86,15 @@ function HeroSection() {
   );
 }
 
-/* ---------------- 2. Why We Built ---------------- */
+/* ---------------- 2. Why We Built FinEdge ---------------- */
 
 function WhyBuiltSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="ab-in">
-            <Eyebrow>Our Origin</Eyebrow>
-            <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <div>
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Why we built FinEdge
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
@@ -174,23 +110,15 @@ function WhyBuiltSection() {
             </div>
           </div>
 
-          <div className="ab-in" style={{ animationDelay: "120ms" }}>
-            <Eyebrow>What We Believe</Eyebrow>
-            <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              Principles, not slogans
+          <div>
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              What we believe
             </h2>
             <div className="mt-6 space-y-8">
-              {BELIEFS.map((b, i) => (
-                <div
-                  key={b.title}
-                  className="flex gap-4 ab-in"
-                  style={{ animationDelay: `${200 + i * 90}ms` }}
-                >
-                  <div
-                    className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                    style={{ background: BRAND_SOFT, color: BRAND, border: `1px solid ${BRAND_BORDER}` }}
-                  >
-                    <b.icon size={16} strokeWidth={1.75} />
+              {BELIEFS.map((b) => (
+                <div key={b.title} className="flex gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
+                    <b.icon size={16} strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="font-display text-base font-semibold tracking-tight">{b.title}</h3>
@@ -229,32 +157,24 @@ const BELIEFS = [
   },
 ];
 
-/* ---------------- 3. Beliefs grid ---------------- */
+/* ---------------- 3. What We Believe (full card grid) ---------------- */
 
 function BeliefsSection() {
   return (
-    <section className="border-b border-border bg-surface-2/40">
+    <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="ab-in">
-          <Eyebrow>Our Philosophy</Eyebrow>
-        </div>
-        <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl ab-in" style={{ animationDelay: "80ms" }}>
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Our Philosophy</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           Principles that shape every decision we make
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BELIEFS.map((b, i) => (
             <div
               key={i}
-              className="group flex flex-col rounded-2xl border border-border bg-background p-6 shadow-[0_1px_0_rgba(255,255,255,0.7),0_10px_24px_-18px_rgba(20,60,40,0.25)] transition-all duration-300 hover:-translate-y-1 ab-in"
-              style={{ animationDelay: `${120 + i * 90}ms`, borderColor: undefined }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = BRAND_BORDER)}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = "")}
+              className="flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong"
             >
-              <div
-                className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                style={{ background: BRAND_SOFT, color: BRAND, border: `1px solid ${BRAND_BORDER}` }}
-              >
-                <b.icon size={20} strokeWidth={1.75} />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
+                <b.icon size={20} strokeWidth={1.5} />
               </div>
               <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{b.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
@@ -266,7 +186,7 @@ function BeliefsSection() {
   );
 }
 
-/* ---------------- 4. For Clients ---------------- */
+/* ---------------- 4. What This Means For Clients ---------------- */
 
 const CLIENT_MEANS = [
   {
@@ -291,24 +211,16 @@ function MeansForClientsSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="ab-in">
-          <Eyebrow>For Clients</Eyebrow>
-        </div>
-        <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl ab-in" style={{ animationDelay: "80ms" }}>
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">For Clients</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           What this means for you
         </h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {CLIENT_MEANS.map((item, i) => (
             <div
               key={i}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-surface-2/40 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface-2/70 sm:p-8 ab-in"
-              style={{ animationDelay: `${120 + i * 90}ms` }}
+              className="rounded-2xl border border-border bg-surface-2/30 p-6 transition-colors hover:bg-surface-2/60 sm:p-8"
             >
-              <span
-                aria-hidden
-                className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 transition-transform duration-500 group-hover:scale-y-100"
-                style={{ background: BRAND }}
-              />
               <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
             </div>
@@ -319,7 +231,7 @@ function MeansForClientsSection() {
   );
 }
 
-/* ---------------- 5. Ecosystem ---------------- */
+/* ---------------- 5. The Ecosystem Around You ---------------- */
 
 const ECOSYSTEM = [
   {
@@ -342,32 +254,19 @@ const ECOSYSTEM = [
 
 function EcosystemSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-surface-2/40">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.18] bg-no-repeat bg-cover bg-center"
-        style={{ backgroundImage: `url(${circuitBg.url})` }}
-      />
+    <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="ab-in">
-          <Eyebrow>The Ecosystem</Eyebrow>
-        </div>
-        <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl ab-in" style={{ animationDelay: "80ms" }}>
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">The Ecosystem</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           The ecosystem around you
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ECOSYSTEM.map((item, i) => (
             <div
               key={i}
-              className="group flex flex-col rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 ab-in"
-              style={{ animationDelay: `${120 + i * 90}ms` }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = BRAND_BORDER)}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = "")}
+              className="flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong"
             >
-              <div
-                className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                style={{ background: BRAND_SOFT, color: BRAND, border: `1px solid ${BRAND_BORDER}` }}
-              >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
                 <span className="font-display text-sm font-semibold">0{i + 1}</span>
               </div>
               <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
@@ -383,23 +282,17 @@ function EcosystemSection() {
 /* ---------------- 6. Quiet Proof ---------------- */
 
 function QuietProofSection() {
-  const stats = [
-    { n: "21,000+", l: "Clients" },
-    { n: "1,800+", l: "Locations in India" },
-    { n: "90+", l: "Countries" },
-    { n: "2,000+", l: "Google Reviews" },
-  ];
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="ab-in">
-          <Eyebrow>Quiet Proof</Eyebrow>
-        </div>
-        <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl ab-in" style={{ animationDelay: "80ms" }}>
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Quiet Proof</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           Trust is never built through positioning alone
         </h2>
-        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground ab-in" style={{ animationDelay: "160ms" }}>
-          <p>It is built slowly, through experience, consistency, and the quality of relationships over time.</p>
+        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+          <p>
+            It is built slowly, through experience, consistency, and the quality of relationships over time.
+          </p>
           <p>
             Over the years, thousands of people have chosen to invest through FinEdge, including clients across 1,800 locations in India and NRIs across 90 countries. We see that trust reflected not only in our scale, but in the way clients stay with us, review with us, and refer others to us.
           </p>
@@ -409,16 +302,14 @@ function QuietProofSection() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-10 sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <div
-              key={s.l}
-              className="text-left ab-in"
-              style={{ animationDelay: `${120 + i * 100}ms` }}
-            >
-              <p
-                className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
-                style={{ color: BRAND }}
-              >
+          {[
+            { n: "21,000+", l: "Clients" },
+            { n: "1,800+", l: "Locations in India" },
+            { n: "90+", l: "Countries" },
+            { n: "2,000+", l: "Google Reviews" },
+          ].map((s) => (
+            <div key={s.l} className="text-left">
+              <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {s.n}
               </p>
               <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">{s.l}</p>
@@ -430,19 +321,17 @@ function QuietProofSection() {
   );
 }
 
-/* ---------------- 7. Conviction ---------------- */
+/* ---------------- 7. The Conviction Behind FinEdge ---------------- */
 
 function ConvictionSection() {
   return (
-    <section className="border-b border-border bg-surface-2/40">
+    <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="ab-in">
-          <Eyebrow>Our Conviction</Eyebrow>
-        </div>
-        <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl ab-in" style={{ animationDelay: "80ms" }}>
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Our Conviction</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           The conviction behind FinEdge
         </h2>
-        <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground ab-in" style={{ animationDelay: "160ms" }}>
+        <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
           <p>
             FinEdge was built on a simple but deeply held belief: long-term investing deserves better than product-pushing, fragmented guidance, or short-term thinking.
           </p>
@@ -454,54 +343,40 @@ function ConvictionSection() {
           </p>
         </div>
 
-        <blockquote
-          className="relative mt-12 overflow-hidden rounded-2xl border bg-background p-6 sm:p-10 lg:p-12 ab-in"
-          style={{ animationDelay: "240ms", borderColor: BRAND_BORDER }}
-        >
-          <span
-            aria-hidden
-            className="absolute inset-y-0 left-0 w-1"
-            style={{ background: BRAND }}
-          />
-          <MessageSquare className="h-6 w-6" style={{ color: BRAND }} strokeWidth={1.75} />
+        <blockquote className="mt-12 rounded-2xl border border-border bg-background p-6 sm:p-10 lg:p-12">
+          <MessageSquare className="h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
           <p className="mt-5 font-display text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
             &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
           </p>
           <div className="mt-6 flex flex-col gap-1">
             <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
-            <span className="text-sm" style={{ color: BRAND }}>Co-founder &amp; CEO</span>
+            <span className="text-sm text-muted-foreground">Co-founder &amp; CEO</span>
           </div>
         </blockquote>
 
-        <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right ab-in" style={{ animationDelay: "320ms" }}>
+        <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
           <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
-          <span className="text-sm" style={{ color: BRAND }}>Co-founder &amp; COO</span>
+          <span className="text-sm text-muted-foreground">Co-founder &amp; COO</span>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- 8. Note + CTA ---------------- */
+/* ---------------- 8. A Note From Us ---------------- */
 
 function NoteSection() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(50% 60% at 50% 0%, rgba(127,209,185,0.18), transparent 70%)",
-        }}
-      />
+    <section>
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-3xl text-center ab-in">
+        <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             A note from us
           </h2>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-            <p>We know that choosing who to trust with your long-term financial goals is never a small decision.</p>
+            <p>
+              We know that choosing who to trust with your long-term financial goals is never a small decision.
+            </p>
             <p>
               It is shaped not only by performance or technology, but by whether you feel the people behind the model are thoughtful, aligned, and serious about what they are building. That matters to us deeply.
             </p>
@@ -512,16 +387,13 @@ function NoteSection() {
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={SIGNUP_URL}
-              className="group inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(47,107,86,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-12px_rgba(47,107,86,0.65)]"
-              style={{ background: `linear-gradient(135deg, ${BRAND}, #3d8a70)` }}
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
             >
-              Get your Investment Plan
-              <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+              Get your Investment Plan <ArrowRight size={16} />
             </a>
             <a
               href={CONTACT_URL}
-              className="inline-flex items-center gap-2 rounded-full border px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
-              style={{ borderColor: BRAND_BORDER, color: BRAND }}
+              className="inline-flex items-center gap-2 rounded-full border border-border-strong px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
             >
               Contact Us
             </a>
