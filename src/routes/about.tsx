@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
+
+const SIGNUP_URL = "https://www.finedge.in/sign-up";
+const CONTACT_URL = "https://www.finedge.in/contact-us";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -10,54 +14,392 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About Us — FinEdge" },
       { property: "og:description", content: "About FinEdge — a modern intelligent investing ecosystem." },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About FinEdge",
+          description: "FinEdge is a human-led, AI-enabled, technology-powered investing ecosystem built for long-term wealth creation.",
+          url: "https://www.finedge.in/about-us",
+          mainEntity: {
+            "@type": "Organization",
+            name: "FinEdge",
+            legalName: "Financial Edge Fintech Pvt. Ltd.",
+            url: "https://www.finedge.in/",
+            foundingDate: "2011",
+            founder: [
+              { "@type": "Person", name: "Harsh Gahlaut", jobTitle: "CEO" },
+              { "@type": "Person", name: "Mayank Bhatnagar", jobTitle: "COO" },
+            ],
+          },
+        }),
+      },
+    ],
   }),
   component: AboutPage,
 });
 
-const SECTIONS = [
-  { eyebrow: "01", label: "Hero / Identity Statement" },
-  { eyebrow: "02", label: "Our Philosophy" },
-  { eyebrow: "03", label: "The FinEdge Operating Model" },
-  { eyebrow: "04", label: "Leadership & People" },
-  { eyebrow: "05", label: "Milestones & Recognition" },
-  { eyebrow: "06", label: "Closing CTA" },
-];
+/* ------------------------------------------------------------------ */
 
 function AboutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      <main>
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">About</p>
-            <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-              About FinEdge
-            </h1>
-            <p className="mt-5 max-w-xl text-base text-muted-foreground">
-              This page is a clean canvas. Content will be authored fresh, aligned with the new FinEdge narrative.
-            </p>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="grid gap-5 sm:grid-cols-2">
-            {SECTIONS.map((s) => (
-              <div
-                key={s.eyebrow}
-                className="rounded-2xl border border-dashed border-border-strong bg-surface-2/40 p-8 transition-colors hover:bg-surface-2/70"
-              >
-                <span className="text-xs font-medium tracking-[0.22em] text-muted-foreground">
-                  {s.eyebrow}
-                </span>
-                <h2 className="mt-3 text-xl font-semibold tracking-tight">{s.label}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Section placeholder.</p>
-              </div>
-            ))}
-          </div>
-        </section>
+      <main id="main">
+        <HeroSection />
+        <WhyBuiltSection />
+        <BeliefsSection />
+        <MeansForClientsSection />
+        <EcosystemSection />
+        <QuietProofSection />
+        <ConvictionSection />
+        <NoteSection />
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+/* ---------------- 1. Hero / Identity Statement ---------------- */
+
+function HeroSection() {
+  return (
+    <section className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">About</p>
+        <h1 className="mt-6 max-w-4xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+          Investing is not just numbers; life is not an Excel sheet.
+        </h1>
+        <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">
+          Great portfolios must account for dreams, emotions, and the realities of the investor.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- 2. Why We Built FinEdge ---------------- */
+
+function WhyBuiltSection() {
+  return (
+    <section className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              Why we built FinEdge
+            </h2>
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
+              <p>
+                We built FinEdge because we believed investing deserved to feel more thoughtful, more aligned, and more human.
+              </p>
+              <p>
+                For all the access, products, and information available, too many investors were still left to solve the hardest part on their own: how to stay clear, disciplined, and aligned with what really matters over the long term. Too many journeys begin with products, noise, and sales pressure rather than purpose, process, and genuine guidance.
+              </p>
+              <p>
+                We wanted to build something different, a model that combines human judgement, structured processes, proprietary platforms, and AI-enabled intelligence to serve investors with greater clarity, continuity, and care.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              What we believe
+            </h2>
+            <div className="mt-6 space-y-8">
+              {BELIEFS.map((b) => (
+                <div key={b.title} className="flex gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
+                    <b.icon size={16} strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-base font-semibold tracking-tight">{b.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const BELIEFS = [
+  {
+    title: "Advice should begin with people, not products.",
+    body: "Goals, responsibilities, and real-life context should shape the journey before any investment decision does.",
+    icon: Users,
+  },
+  {
+    title: "Process matters as much as outcomes.",
+    body: "Good investing is not built on noise or short-term reactions. It is built on clarity, discipline, and continuity over time.",
+    icon: Target,
+  },
+  {
+    title: "Behaviour matters as much as asset allocation.",
+    body: "Long-term wealth is shaped not just by what you invest in, but by how steadily and thoughtfully you stay the course.",
+    icon: Heart,
+  },
+  {
+    title: "Technology should support judgement, not replace it.",
+    body: "Used well, it should bring structure, continuity, and intelligence to the investing journey — while human judgement remains central.",
+    icon: Brain,
+  },
+];
+
+/* ---------------- 3. What We Believe (full card grid) ---------------- */
+
+function BeliefsSection() {
+  return (
+    <section className="border-b border-border bg-surface-2/30">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Our Philosophy</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          Principles that shape every decision we make
+        </h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {BELIEFS.map((b, i) => (
+            <div
+              key={i}
+              className="flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
+                <b.icon size={20} strokeWidth={1.5} />
+              </div>
+              <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{b.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- 4. What This Means For Clients ---------------- */
+
+const CLIENT_MEANS = [
+  {
+    title: "Conversations begin with your goals, not with a product.",
+    body: "We start by understanding what you are trying to build, what you are responsible for, and what decisions matter most in your life.",
+  },
+  {
+    title: "Reviews are built on discipline, not just market noise.",
+    body: "Our engagement is designed around continuity and thoughtful review, not only around moments of volatility or reaction.",
+  },
+  {
+    title: "Guidance is supported by judgment, process, and systems.",
+    body: "Human expertise remains central, while our platforms and intelligence layers help preserve context, consistency, and clarity over time.",
+  },
+  {
+    title: "The investments stay aligned with your interests.",
+    body: "Our client-facing teams do not work under sales, product, or revenue targets. That changes the nature of the relationship and helps keep the focus where it should be — on suitability, long-term alignment, and better decisions.",
+  },
+];
+
+function MeansForClientsSection() {
+  return (
+    <section className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">For Clients</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          What this means for you
+        </h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {CLIENT_MEANS.map((item, i) => (
+            <div
+              key={i}
+              className="rounded-2xl border border-border bg-surface-2/30 p-6 transition-colors hover:bg-surface-2/60 sm:p-8"
+            >
+              <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- 5. The Ecosystem Around You ---------------- */
+
+const ECOSYSTEM = [
+  {
+    title: "Your Investment Manager remains central.",
+    body: "The relationship begins with a real person who understands your goals, context, concerns, and the decisions that matter most in your life.",
+  },
+  {
+    title: "Dreams into Action (DiA) brings structure to the journey.",
+    body: "Our proprietary platform helps translate goals, priorities, and possibilities into a more collaborative and visible investing experience.",
+  },
+  {
+    title: "Continuity is built into the system.",
+    body: "Our processes, platforms, and review frameworks help preserve context and keep the journey thoughtful, not fragmented or reactive.",
+  },
+  {
+    title: "Intelligence helps us stay aligned over time.",
+    body: "Our technology and AI-enabled systems help strengthen reviews, communication, and continuity, so the experience remains steady, relevant, and dependable as life and markets evolve.",
+  },
+];
+
+function EcosystemSection() {
+  return (
+    <section className="border-b border-border bg-surface-2/30">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">The Ecosystem</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          The ecosystem around you
+        </h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ECOSYSTEM.map((item, i) => (
+            <div
+              key={i}
+              className="flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
+                <span className="font-display text-sm font-semibold">0{i + 1}</span>
+              </div>
+              <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- 6. Quiet Proof ---------------- */
+
+function QuietProofSection() {
+  return (
+    <section className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Quiet Proof</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          Trust is never built through positioning alone
+        </h2>
+        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+          <p>
+            It is built slowly, through experience, consistency, and the quality of relationships over time.
+          </p>
+          <p>
+            Over the years, thousands of people have chosen to invest through FinEdge, including clients across 1,800 locations in India and NRIs across 90 countries. We see that trust reflected not only in our scale, but in the way clients stay with us, review with us, and refer others to us.
+          </p>
+          <p>
+            More than any recognition, what matters most to us is this: that clients feel we are serious about their goals, careful in our guidance, and consistent in how we show up for them.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-10 sm:grid-cols-4">
+          {[
+            { n: "21,000+", l: "Clients" },
+            { n: "1,800+", l: "Locations in India" },
+            { n: "90+", l: "Countries" },
+            { n: "2,000+", l: "Google Reviews" },
+          ].map((s) => (
+            <div key={s.l} className="text-left">
+              <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                {s.n}
+              </p>
+              <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">{s.l}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- 7. The Conviction Behind FinEdge ---------------- */
+
+function ConvictionSection() {
+  return (
+    <section className="border-b border-border bg-surface-2/30">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Our Conviction</p>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          The conviction behind FinEdge
+        </h2>
+        <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+          <p>
+            FinEdge was built on a simple but deeply held belief: long-term investing deserves better than product-pushing, fragmented guidance, or short-term thinking.
+          </p>
+          <p>
+            What began as a response to the advice gap in investing grew into a broader commitment: to build a model that stays client-first, thoughtful, and deeply aligned even as it scales. That is why our processes, platforms, review culture, and no-sales-target philosophy were all built with intention.
+          </p>
+          <p>
+            The aim was never just to make investing easier. It was to make it more meaningful, more disciplined, and more trustworthy for the people who place their long-term goals in our hands.
+          </p>
+        </div>
+
+        <blockquote className="mt-12 rounded-2xl border border-border bg-background p-6 sm:p-10 lg:p-12">
+          <MessageSquare className="h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
+          <p className="mt-5 font-display text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
+            &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
+          </p>
+          <div className="mt-6 flex flex-col gap-1">
+            <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
+            <span className="text-sm text-muted-foreground">Co-founder &amp; CEO</span>
+          </div>
+        </blockquote>
+
+        <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
+          <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
+          <span className="text-sm text-muted-foreground">Co-founder &amp; COO</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- 8. A Note From Us ---------------- */
+
+function NoteSection() {
+  return (
+    <section>
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            A note from us
+          </h2>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
+            <p>
+              We know that choosing who to trust with your long-term financial goals is never a small decision.
+            </p>
+            <p>
+              It is shaped not only by performance or technology, but by whether you feel the people behind the model are thoughtful, aligned, and serious about what they are building. That matters to us deeply.
+            </p>
+            <p>
+              If you choose to begin your journey with FinEdge, we hope what you feel over time is simple: that you are being guided with clarity, supported with care, and treated with the seriousness your goals deserve.
+            </p>
+          </div>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={SIGNUP_URL}
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
+            >
+              Get your Investment Plan <ArrowRight size={16} />
+            </a>
+            <a
+              href={CONTACT_URL}
+              className="inline-flex items-center gap-2 rounded-full border border-border-strong px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
