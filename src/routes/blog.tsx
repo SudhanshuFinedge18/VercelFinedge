@@ -216,9 +216,9 @@ function FeaturedCarousel() {
     <div className="relative">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex gap-5">
-          {FEATURED_ARTICLES.map((article, i) => (
-            <div key={i} className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_48%] lg:flex-[0_0_32%]">
-              <article className="group relative overflow-hidden rounded-2xl border border-border bg-card">
+          {FEATURED_ARTICLES.map((article, i) => {
+            const cardContent = (
+              <>
                 {/* image placeholder */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
@@ -242,9 +242,27 @@ function FeaturedCarousel() {
                     </span>
                   </div>
                 </div>
-              </article>
-            </div>
-          ))}
+              </>
+            );
+            return (
+              <div key={i} className="min-w-0 flex-[0_0_100%] sm:flex-[0_0_48%] lg:flex-[0_0_32%]">
+                {article.href ? (
+                  <a
+                    href={article.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative block overflow-hidden rounded-2xl border border-border bg-card"
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <article className="group relative overflow-hidden rounded-2xl border border-border bg-card">
+                    {cardContent}
+                  </article>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
