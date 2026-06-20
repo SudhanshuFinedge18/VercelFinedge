@@ -72,25 +72,28 @@ const CATEGORIES = [
 
 const FEATURED_ARTICLES = [
   {
-    tag: "FEATURED",
+    tag: "RECOGNITION",
     tagColor: "bg-primary text-primary-foreground",
-    title: "One Surplus, Three Goals: How a Structured Financial Plan Can Help Pursue Multiple Life Goals",
-    date: "Jun 16, 2026",
-    readTime: "6 min read",
+    title: "FinEdge Recognised Among ET Edge Bharat's Best to a Billion",
+    date: "Mar 27, 2026",
+    readTime: "4 min read",
+    href: "https://www.finedge.in/blog/mutual-funds/et-bharats-best-to-a-billion-finedge-recognition",
   },
   {
-    tag: "SIP INVESTING",
+    tag: "AWARDS",
     tagColor: "bg-primary text-primary-foreground",
-    title: "Why Long-Term SIP Investing Works Better When It Is Linked to Real Goals",
-    date: "Jun 11, 2026",
-    readTime: "5 min read",
+    title: "FinEdge's 'DiA' Wins Economic Times BFSI FinNext 2025 Award for Innovative Wealth Planning",
+    date: "Jun 23, 2025",
+    readTime: "3 min read",
+    href: "https://www.finedge.in/blog/financial-planning/wealth-planning-platform-dia-et-bfsi-award",
   },
   {
-    tag: "MARKET INSIGHTS",
+    tag: "TECHNOLOGY",
     tagColor: "bg-primary text-primary-foreground",
-    title: "Market Volatility: Managing Emotions, Not Just Portfolios",
-    date: "Jun 15, 2026",
-    readTime: "5 min read",
+    title: "FinEdge App: Invest With Clarity, Stay Disciplined, Achieve Your Goals",
+    date: "Dec 8, 2025",
+    readTime: "4 min read",
+    href: "https://www.finedge.in/blog/technology-investing/finedge-app",
   },
 ];
 
