@@ -16,6 +16,9 @@ import personalisation from "@/assets/contact-videos/personalisation.png.asset.j
 import misSelling from "@/assets/contact-videos/mis-selling.png.asset.json";
 import merchantNavy from "@/assets/contact-videos/merchant-navy.png.asset.json";
 import stopYourSip from "@/assets/contact-videos/stop-your-sip.png.asset.json";
+import etAwardImg from "@/assets/blog/et-award.png.asset.json";
+import diaAwardImg from "@/assets/blog/dia-award.jpg.asset.json";
+import finedgeAppImg from "@/assets/blog/finedge-app.png.asset.json";
 
 const JOURNEY_VIDEOS = [
   { title: "Investment Planning for the Indian Army", src: indianArmy.url, href: "https://www.instagram.com/finedge.in/" },
