@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const SIGNUP_URL = "https://www.finedge.in/sign-up";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
@@ -68,19 +69,107 @@ function AboutPage() {
   );
 }
 
+/* ---------------- Reveal helper: scroll-triggered fade-in ---------------- */
+
+function Reveal({
+  children,
+  delay = 0,
+  className = "",
+  as: Tag = "div",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  as?: "div" | "section" | "li" | "article";
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setShown(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const Comp = Tag as React.ElementType;
+  return (
+    <Comp
+      ref={ref as React.RefObject<HTMLDivElement>}
+      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+      className={[
+        "transition-all duration-700 ease-out motion-reduce:transition-none",
+        shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
+        className,
+      ].join(" ")}
+    >
+      {children}
+    </Comp>
+  );
+}
+
 /* ---------------- 1. Hero / Identity Statement ---------------- */
 
 function HeroSection() {
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">About</p>
-        <h1 className="mt-6 max-w-4xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
-          Investing is not just numbers; life is not an Excel sheet.
-        </h1>
-        <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">
-          Great portfolios must account for dreams, emotions, and the realities of the investor.
-        </p>
+    <section className="relative overflow-hidden border-b border-border">
+      {/* Soft accent aura */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 -right-24 h-[520px] w-[520px] rounded-full opacity-60 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            About
+          </p>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 className="mt-6 max-w-4xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+            Investing is not just numbers;{" "}
+            <span className="relative inline-block">
+              life is not an Excel sheet.
+              <span
+                aria-hidden
+                className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full"
+                style={{
+                  background:
+                    "linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary) 30%, transparent))",
+                }}
+              />
+            </span>
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">
+            Great portfolios must account for dreams, emotions, and the realities of the investor.
+          </p>
+        </Reveal>
       </div>
     </section>
   );
@@ -93,7 +182,7 @@ function WhyBuiltSection() {
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <Reveal>
             <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Why we built FinEdge
             </h2>
@@ -108,26 +197,26 @@ function WhyBuiltSection() {
                 We wanted to build something different, a model that combines human judgement, structured processes, proprietary platforms, and AI-enabled intelligence to serve investors with greater clarity, continuity, and care.
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={120}>
             <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               What we believe
             </h2>
             <div className="mt-6 space-y-8">
-              {BELIEFS.map((b) => (
-                <div key={b.title} className="flex gap-4">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
-                    <b.icon size={16} strokeWidth={1.5} />
+              {BELIEFS.map((b, i) => (
+                <Reveal key={b.title} delay={160 + i * 80} className="flex gap-4">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/25">
+                    <b.icon size={16} strokeWidth={1.75} />
                   </div>
                   <div>
                     <h3 className="font-display text-base font-semibold tracking-tight">{b.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -163,22 +252,30 @@ function BeliefsSection() {
   return (
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Our Philosophy</p>
-        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          Principles that shape every decision we make
-        </h2>
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            Our Philosophy
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Principles that shape every decision we make
+          </h2>
+        </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BELIEFS.map((b, i) => (
-            <div
-              key={i}
-              className="flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
-                <b.icon size={20} strokeWidth={1.5} />
+            <Reveal key={i} delay={i * 90}>
+              <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-primary to-primary/40 transition-transform duration-500 group-hover:scale-x-100"
+                />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105">
+                  <b.icon size={20} strokeWidth={1.75} />
+                </div>
+                <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{b.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
               </div>
-              <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{b.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -211,19 +308,24 @@ function MeansForClientsSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">For Clients</p>
-        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          What this means for you
-        </h2>
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            For Clients
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            What this means for you
+          </h2>
+        </Reveal>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {CLIENT_MEANS.map((item, i) => (
-            <div
-              key={i}
-              className="rounded-2xl border border-border bg-surface-2/30 p-6 transition-colors hover:bg-surface-2/60 sm:p-8"
-            >
-              <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-            </div>
+            <Reveal key={i} delay={i * 90}>
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-surface-2/30 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-2/60 sm:p-8">
+                <span className="absolute left-0 top-6 h-10 w-[3px] rounded-r-full bg-primary/70 transition-all duration-300 group-hover:h-14" />
+                <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -256,22 +358,26 @@ function EcosystemSection() {
   return (
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">The Ecosystem</p>
-        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          The ecosystem around you
-        </h2>
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            The Ecosystem
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            The ecosystem around you
+          </h2>
+        </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ECOSYSTEM.map((item, i) => (
-            <div
-              key={i}
-              className="flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
-                <span className="font-display text-sm font-semibold">0{i + 1}</span>
+            <Reveal key={i} delay={i * 90}>
+              <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105">
+                  <span className="font-display text-sm font-semibold">0{i + 1}</span>
+                </div>
+                <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
               </div>
-              <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -285,21 +391,28 @@ function QuietProofSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Quiet Proof</p>
-        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          Trust is never built through positioning alone
-        </h2>
-        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
-          <p>
-            It is built slowly, through experience, consistency, and the quality of relationships over time.
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            Quiet Proof
           </p>
-          <p>
-            Over the years, thousands of people have chosen to invest through FinEdge, including clients across 1,800 locations in India and NRIs across 90 countries. We see that trust reflected not only in our scale, but in the way clients stay with us, review with us, and refer others to us.
-          </p>
-          <p>
-            More than any recognition, what matters most to us is this: that clients feel we are serious about their goals, careful in our guidance, and consistent in how we show up for them.
-          </p>
-        </div>
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Trust is never built through positioning alone
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+            <p>
+              It is built slowly, through experience, consistency, and the quality of relationships over time.
+            </p>
+            <p>
+              Over the years, thousands of people have chosen to invest through FinEdge, including clients across 1,800 locations in India and NRIs across 90 countries. We see that trust reflected not only in our scale, but in the way clients stay with us, review with us, and refer others to us.
+            </p>
+            <p>
+              More than any recognition, what matters most to us is this: that clients feel we are serious about their goals, careful in our guidance, and consistent in how we show up for them.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-10 sm:grid-cols-4">
           {[
@@ -307,13 +420,24 @@ function QuietProofSection() {
             { n: "1,800+", l: "Locations in India" },
             { n: "90+", l: "Countries" },
             { n: "2,000+", l: "Google Reviews" },
-          ].map((s) => (
-            <div key={s.l} className="text-left">
-              <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                {s.n}
-              </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">{s.l}</p>
-            </div>
+          ].map((s, i) => (
+            <Reveal key={s.l} delay={i * 100}>
+              <div className="text-left">
+                <p
+                  className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(135deg, var(--foreground), color-mix(in oklab, var(--primary) 70%, var(--foreground)))",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    color: "transparent",
+                  }}
+                >
+                  {s.n}
+                </p>
+                <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">{s.l}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -327,37 +451,64 @@ function ConvictionSection() {
   return (
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Our Conviction</p>
-        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          The conviction behind FinEdge
-        </h2>
-        <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
-          <p>
-            FinEdge was built on a simple but deeply held belief: long-term investing deserves better than product-pushing, fragmented guidance, or short-term thinking.
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            Our Conviction
           </p>
-          <p>
-            What began as a response to the advice gap in investing grew into a broader commitment: to build a model that stays client-first, thoughtful, and deeply aligned even as it scales. That is why our processes, platforms, review culture, and no-sales-target philosophy were all built with intention.
-          </p>
-          <p>
-            The aim was never just to make investing easier. It was to make it more meaningful, more disciplined, and more trustworthy for the people who place their long-term goals in our hands.
-          </p>
-        </div>
-
-        <blockquote className="mt-12 rounded-2xl border border-border bg-background p-6 sm:p-10 lg:p-12">
-          <MessageSquare className="h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
-          <p className="mt-5 font-display text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
-            &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
-          </p>
-          <div className="mt-6 flex flex-col gap-1">
-            <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
-            <span className="text-sm text-muted-foreground">Co-founder &amp; CEO</span>
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            The conviction behind FinEdge
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+            <p>
+              FinEdge was built on a simple but deeply held belief: long-term investing deserves better than product-pushing, fragmented guidance, or short-term thinking.
+            </p>
+            <p>
+              What began as a response to the advice gap in investing grew into a broader commitment: to build a model that stays client-first, thoughtful, and deeply aligned even as it scales. That is why our processes, platforms, review culture, and no-sales-target philosophy were all built with intention.
+            </p>
+            <p>
+              The aim was never just to make investing easier. It was to make it more meaningful, more disciplined, and more trustworthy for the people who place their long-term goals in our hands.
+            </p>
           </div>
-        </blockquote>
+        </Reveal>
 
-        <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
-          <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
-          <span className="text-sm text-muted-foreground">Co-founder &amp; COO</span>
-        </div>
+        <Reveal delay={150}>
+          <blockquote
+            className="relative mt-12 overflow-hidden rounded-2xl border border-border bg-background p-6 sm:p-10 lg:p-12"
+            style={{
+              boxShadow:
+                "0 30px 60px -40px color-mix(in oklab, var(--primary) 55%, transparent)",
+            }}
+          >
+            <span
+              aria-hidden
+              className="absolute left-0 top-0 h-full w-1"
+              style={{
+                background:
+                  "linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary) 20%, transparent))",
+              }}
+            />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/25">
+              <MessageSquare className="h-5 w-5" strokeWidth={1.75} />
+            </div>
+            <p className="mt-5 font-display text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
+              &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
+            </p>
+            <div className="mt-6 flex flex-col gap-1">
+              <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
+              <span className="text-sm text-muted-foreground">Co-founder &amp; CEO</span>
+            </div>
+          </blockquote>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
+            <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
+            <span className="text-sm text-muted-foreground">Co-founder &amp; COO</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -367,37 +518,52 @@ function ConvictionSection() {
 
 function NoteSection() {
   return (
-    <section>
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+    <section className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            A note from us
-          </h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-            <p>
-              We know that choosing who to trust with your long-term financial goals is never a small decision.
-            </p>
-            <p>
-              It is shaped not only by performance or technology, but by whether you feel the people behind the model are thoughtful, aligned, and serious about what they are building. That matters to us deeply.
-            </p>
-            <p>
-              If you choose to begin your journey with FinEdge, we hope what you feel over time is simple: that you are being guided with clarity, supported with care, and treated with the seriousness your goals deserve.
-            </p>
-          </div>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={SIGNUP_URL}
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
-            >
-              Get your Investment Plan <ArrowRight size={16} />
-            </a>
-            <a
-              href={CONTACT_URL}
-              className="inline-flex items-center gap-2 rounded-full border border-border-strong px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
-            >
-              Contact Us
-            </a>
-          </div>
+          <Reveal>
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              A note from us
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
+              <p>
+                We know that choosing who to trust with your long-term financial goals is never a small decision.
+              </p>
+              <p>
+                It is shaped not only by performance or technology, but by whether you feel the people behind the model are thoughtful, aligned, and serious about what they are building. That matters to us deeply.
+              </p>
+              <p>
+                If you choose to begin your journey with FinEdge, we hope what you feel over time is simple: that you are being guided with clarity, supported with care, and treated with the seriousness your goals deserve.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={180}>
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href={SIGNUP_URL}
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground shadow-[0_14px_36px_-14px_color-mix(in_oklab,var(--primary)_70%,transparent)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-14px_color-mix(in_oklab,var(--primary)_85%,transparent)]"
+              >
+                Get your Investment Plan
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href={CONTACT_URL}
+                className="inline-flex items-center gap-2 rounded-full border border-border-strong px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground"
+              >
+                Contact Us
+              </a>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
