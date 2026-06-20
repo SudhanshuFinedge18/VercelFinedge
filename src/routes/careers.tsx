@@ -795,13 +795,13 @@ function LifeAtFinEdge() {
       {/* Below: culture story cards */}
       <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-2">
         <CultureCard
-          src={LIFE_IMAGES[1].src}
-          alt={LIFE_IMAGES[1].alt}
+          src={LIFE_IMAGES[8].src}
+          alt={LIFE_IMAGES[8].alt}
           objectPosition="top center"
         />
         <CultureCard
-          src={LIFE_IMAGES[5].src}
-          alt={LIFE_IMAGES[5].alt}
+          src={LIFE_IMAGES[9].src}
+          alt={LIFE_IMAGES[9].alt}
         />
       </div>
 
