@@ -16,6 +16,9 @@ import personalisation from "@/assets/contact-videos/personalisation.png.asset.j
 import misSelling from "@/assets/contact-videos/mis-selling.png.asset.json";
 import merchantNavy from "@/assets/contact-videos/merchant-navy.png.asset.json";
 import stopYourSip from "@/assets/contact-videos/stop-your-sip.png.asset.json";
+import etAwardImg from "@/assets/blog/et-award.png.asset.json";
+import diaAwardImg from "@/assets/blog/dia-award.jpg.asset.json";
+import finedgeAppImg from "@/assets/blog/finedge-app.png.asset.json";
 
 const JOURNEY_VIDEOS = [
   { title: "Investment Planning for the Indian Army", src: indianArmy.url, href: "https://www.instagram.com/finedge.in/" },
@@ -75,24 +78,27 @@ const FEATURED_ARTICLES = [
     tag: "RECOGNITION",
     tagColor: "bg-primary text-primary-foreground",
     title: "FinEdge Recognised Among ET Edge Bharat's Best to a Billion",
-    date: "Mar 27, 2026",
+    date: "27th March 2026",
     readTime: "4 min read",
+    image: etAwardImg.url,
     href: "https://www.finedge.in/blog/mutual-funds/et-bharats-best-to-a-billion-finedge-recognition",
   },
   {
     tag: "AWARDS",
     tagColor: "bg-primary text-primary-foreground",
     title: "FinEdge's 'DiA' Wins Economic Times BFSI FinNext 2025 Award for Innovative Wealth Planning",
-    date: "Jun 23, 2025",
+    date: "23rd June 2025",
     readTime: "3 min read",
+    image: diaAwardImg.url,
     href: "https://www.finedge.in/blog/financial-planning/wealth-planning-platform-dia-et-bfsi-award",
   },
   {
     tag: "TECHNOLOGY",
     tagColor: "bg-primary text-primary-foreground",
     title: "FinEdge App: Invest With Clarity, Stay Disciplined, Achieve Your Goals",
-    date: "Dec 8, 2025",
+    date: "8th December 2025",
     readTime: "4 min read",
+    image: finedgeAppImg.url,
     href: "https://www.finedge.in/blog/technology-investing/finedge-app",
   },
 ];
@@ -219,9 +225,17 @@ function FeaturedCarousel() {
           {FEATURED_ARTICLES.map((article, i) => {
             const cardContent = (
               <>
-                {/* image placeholder */}
+                {/* image */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  {article.image && (
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                   <span className={`absolute left-4 top-4 rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${article.tagColor}`}>
                     {article.tag}
                   </span>
