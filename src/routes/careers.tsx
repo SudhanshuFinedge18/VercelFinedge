@@ -525,7 +525,7 @@ function CareersPage() {
 const HERO_SETS: { src: string; alt: string }[][] = [
   [LIFE_IMAGES[0], LIFE_IMAGES[1], LIFE_IMAGES[2]],
   [LIFE_IMAGES[3], LIFE_IMAGES[4], LIFE_IMAGES[5]],
-  [LIFE_IMAGES[6], LIFE_IMAGES[7], LIFE_IMAGES[8]],
+  [LIFE_IMAGES[6], LIFE_IMAGES[7], LIFE_IMAGES[0]],
 ];
 
 type ThriveRow = {
@@ -795,13 +795,13 @@ function LifeAtFinEdge() {
       {/* Below: culture story cards */}
       <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-2">
         <CultureCard
-          src={LIFE_IMAGES[1].src}
-          alt={LIFE_IMAGES[1].alt}
+          src={LIFE_IMAGES[8].src}
+          alt={LIFE_IMAGES[8].alt}
           objectPosition="top center"
         />
         <CultureCard
-          src={LIFE_IMAGES[5].src}
-          alt={LIFE_IMAGES[5].alt}
+          src={LIFE_IMAGES[9].src}
+          alt={LIFE_IMAGES[9].alt}
         />
       </div>
 
