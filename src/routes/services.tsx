@@ -804,9 +804,9 @@ function GoalsSection() {
                 >
                   <img src={g.iconSrc} alt="" className="h-6 w-6 object-contain" aria-hidden />
                 </div>
-                <span className="text-[12px] font-semibold leading-tight tracking-tight text-foreground lg:text-[13px]">
+                <h3 className="text-[12px] font-semibold leading-tight tracking-tight text-foreground lg:text-[13px]">
                   {g.title}
-                </span>
+                </h3>
               </a>
             );
           })}
