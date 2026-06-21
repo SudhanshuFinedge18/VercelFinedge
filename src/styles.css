@@ -691,7 +691,11 @@ html, body {
   animation: logo-marquee 45s linear infinite;
   will-change: transform;
 }
-.logo-marquee-track:hover {
+.logo-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.logo-marquee-mask:hover .logo-marquee-track {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
