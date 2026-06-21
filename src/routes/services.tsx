@@ -182,20 +182,6 @@ export const Route = createFileRoute("/services")({
           ],
         }),
       },
-
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "@id": "https://www.finedge.in/services#faqpage",
-          mainEntity: FAQS.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: { "@type": "Answer", text: f.answer },
-          })),
-        }),
-      },
     ],
   }),
   component: ServicesPage,
