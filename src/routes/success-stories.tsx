@@ -336,7 +336,6 @@ function SuccessStoriesPage() {
         </div>
       </section>
       <GoogleReviews />
-      <LogoStrip />
     </main>
   );
 }
