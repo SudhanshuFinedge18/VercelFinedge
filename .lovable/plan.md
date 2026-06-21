@@ -1,39 +1,24 @@
-## Fix the Trusted By logo strip on the success-stories page
+## Fix logo backgrounds and clipping
 
-### Problem
-- Logos look too small (currently capped at 40px height)
-- Some logos appear cut off or clipped in the marquee
+Re-process all 10 logo images to remove the black background and ensure no edge clipping, then re-upload as transparent PNGs.
 
-### Likely causes
-1. `h-10` (40px) and `max-w-[160px]` are too restrictive for brand wordmarks
-2. The CSS mask gradient (`transparent 8% → black 92% → transparent`) creates a hard fade zone that clips wide logos as they scroll near the edges
-3. Some uploaded SVGs may have viewBox/padding issues that cause the rendered mark to sit off-center or be cropped at small sizes
+### Steps
 
-### Plan
+1. **Extract & clean each logo** (`/tmp/clean_logos.py`):
+   - Download each current PNG from its CDN URL (from the existing `.asset.json` pointers).
+   - Use PIL to:
+     - Convert to RGBA.
+     - Detect near-black pixels (R,G,B all < ~40) and make them transparent.
+     - Auto-crop to the non-transparent bounding box (removes any padding that was causing the "cut from the side" feel and guarantees the full wordmark is preserved).
+     - Add a small uniform transparent padding (~8px) so logos breathe inside the strip.
+   - Save cleaned PNGs to `/tmp/logos_clean/`.
 
-1. **Increase logo display size**
-   - Change `h-10` → `h-14` (56px) 
-   - Change `max-w-[160px]` → `max-w-[220px]`
-   - Increase gap from `gap-14 lg:gap-20` → `gap-16 lg:gap-24`
+2. **Re-upload via `lovable-assets create`** for all 10 logos, overwriting the existing `.asset.json` pointers in `src/assets/logos/`:
+   - Accenture, Amazon, Armed_Forces, Cognizant, Gencpact, Google, Govt_of_India, HDFC_Bank, Infosys, LinkedIn.
 
-2. **Soften the edge mask**
-   - Reduce the transparent fade zone from `8%/92%` to `4%/96%`
-   - Add `-webkit-mask-image` fallback (currently missing)
-   - Add horizontal padding inside the track so logos begin/end away from the mask zone
+3. **No code changes needed** in `src/components/LogoStrip.tsx` — imports stay the same since we overwrite the same `.png.asset.json` files. The existing `h-14 lg:h-16 w-auto object-contain shrink-0` classes already handle natural-width scaling, so the auto-cropped transparent PNGs will render correctly inside the white section with no black box and no clipping.
 
-3. **Audit SVG assets**
-   - Download each uploaded SVG and inspect `viewBox` / `width` / `height`
-   - For any SVG with excessive transparent padding or incorrect aspect ratio, either:
-     - request a corrected version from the user, or
-     - apply a per-logo wrapper with `overflow: visible` and custom sizing
-
-4. **Verify responsive behaviour**
-   - Confirm the marquee track is wide enough on mobile (≥664px) so the duplicated loop always overflows the viewport
-   - Test with `prefers-reduced-motion` off and on
-
-### Files to edit
-- `src/components/LogoStrip.tsx`
-- `src/styles.css`
-
-### Open question before implementing
-Can you send a screenshot of what the current strip looks like in your preview? That will confirm whether the clipping is the mask gradient or an issue with specific SVG files, so we don't need to audit all 10 assets blindly.
+### Outcome
+- Black backgrounds gone (transparent PNGs over the white section).
+- Full wordmarks visible end-to-end (auto-crop guarantees nothing is cut).
+- No component/CSS changes; only the underlying image assets are replaced.
