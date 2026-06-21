@@ -1,50 +1,45 @@
-import accenture from "@/assets/logos/Accenture.png.asset.json";
-import amazon from "@/assets/logos/Amazon.png.asset.json";
-import armedForces from "@/assets/logos/Armed_Forces.png.asset.json";
-import cognizant from "@/assets/logos/Cognizant.png.asset.json";
-import genpact from "@/assets/logos/Gencpact.png.asset.json";
-import google from "@/assets/logos/Google.png.asset.json";
-import govtOfIndia from "@/assets/logos/Govt_of_India.png.asset.json";
-import hdfc from "@/assets/logos/HDFC_Bank.png.asset.json";
-import infosys from "@/assets/logos/Infosys.png.asset.json";
-import linkedin from "@/assets/logos/LinkedIn.png.asset.json";
-
-type Logo = { name: string; src: string };
+type Logo = { name: string; label: string; variant?: "accent" | "blue" | "deep" };
 
 const LOGOS: Logo[] = [
-  { name: "Govt of India", src: govtOfIndia.url },
-  { name: "Amazon", src: amazon.url },
-  { name: "Google", src: google.url },
-  { name: "HDFC Bank", src: hdfc.url },
-  { name: "Infosys", src: infosys.url },
-  { name: "LinkedIn", src: linkedin.url },
-  { name: "Accenture", src: accenture.url },
-  { name: "Cognizant", src: cognizant.url },
-  { name: "Armed Forces", src: armedForces.url },
-  { name: "Genpact", src: genpact.url },
+  { name: "Govt of India", label: "Government of India", variant: "deep" },
+  { name: "Amazon", label: "amazon", variant: "deep" },
+  { name: "Google", label: "Google", variant: "blue" },
+  { name: "HDFC Bank", label: "HDFC Bank", variant: "deep" },
+  { name: "Infosys", label: "Infosys", variant: "blue" },
+  { name: "LinkedIn", label: "LinkedIn", variant: "blue" },
+  { name: "Accenture", label: "accenture", variant: "deep" },
+  { name: "Cognizant", label: "cognizant", variant: "deep" },
+  { name: "Armed Forces", label: "Armed Forces", variant: "accent" },
+  { name: "Genpact", label: "Genpact", variant: "deep" },
 ];
 
-export default function LogoStrip() {
-  const loop = [...LOGOS, ...LOGOS];
+const variantClass: Record<NonNullable<Logo["variant"]>, string> = {
+  accent: "text-secondary",
+  blue: "text-[oklch(0.52_0.16_245)]",
+  deep: "text-foreground",
+};
 
+export default function LogoStrip() {
   return (
-    <section className="relative bg-white py-16 lg:py-20 overflow-hidden">
+    <section className="relative bg-background py-16 lg:py-20 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
           Trusted by professionals across leading organizations
         </h2>
-      </div>
 
-      <div className="mt-12 relative overflow-hidden logo-marquee-mask">
-        <div className="flex w-max gap-16 lg:gap-24 items-center logo-marquee-track">
-          {loop.map((logo, i) => (
-            <img
-              key={`${logo.name}-${i}`}
-              src={logo.src}
-              alt={`${logo.name} logo`}
-              loading="lazy"
-              className="h-14 lg:h-16 w-auto object-contain shrink-0"
-            />
+        <div className="mt-10 grid grid-cols-2 items-center gap-x-6 gap-y-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
+          {LOGOS.map((logo) => (
+            <div
+              key={logo.name}
+              aria-label={`${logo.name} logo`}
+              className="flex h-12 min-w-0 items-center justify-center px-2 sm:h-14"
+            >
+              <span
+                className={`block max-w-full truncate text-center font-semibold leading-none tracking-normal ${variantClass[logo.variant ?? "deep"]} text-[clamp(1rem,2.2vw,1.55rem)]`}
+              >
+                {logo.label}
+              </span>
+            </div>
           ))}
         </div>
       </div>
