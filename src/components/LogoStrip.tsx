@@ -34,15 +34,15 @@ export default function LogoStrip() {
           Trusted by professionals across leading organizations
         </h2>
 
-        <div className="mt-12 relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <div className="flex w-max gap-14 lg:gap-20 items-center logo-marquee-track">
+        <div className="mt-12 relative logo-marquee-mask">
+          <div className="flex w-max gap-16 lg:gap-24 items-center logo-marquee-track px-8">
             {loop.map((logo, i) => (
               <img
                 key={`${logo.name}-${i}`}
                 src={logo.src}
                 alt={`${logo.name} logo`}
                 loading="lazy"
-                className="h-10 w-auto max-w-[160px] object-contain shrink-0"
+                className="h-14 lg:h-16 w-auto max-w-[220px] object-contain shrink-0"
               />
             ))}
           </div>
