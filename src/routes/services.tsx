@@ -64,8 +64,35 @@ import {
   Banknote,
   type LucideIcon,
 } from "lucide-react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
 
-
+const FAQS = [
+  {
+    question: "How does FinEdge help me invest?",
+    answer:
+      "At FinEdge, investing begins with understanding you, your cash flows, financial commitments, and overall financial health. From there, we help define clear, long-term goals and set realistic expectations around them. Our approach is process-driven. Every investment is aligned with your specific goals and personal situation, rather than being driven by products or trends. Along the way, we stay closely engaged through regular conversations, portfolio reviews, and guidance, especially during uncertain market phases, helping you remain disciplined and focused on what truly matters.",
+  },
+  {
+    question: "What are FinEdge’s services?",
+    answer:
+      "FinEdge’s services include understanding your financial situation, goals, and cash flows, and using that to create a customized investment roadmap aligned to what you want to achieve. Investments are then structured through a goal-based approach, ensuring every decision fits into a larger purpose. Along the way, we provide ongoing portfolio reviews and make course corrections when needed, supported by regular conversations and guidance through changing market conditions. A key part of our approach is that our investment managers do not have sales targets, ensuring every recommendation is made purely in the client’s best interest.",
+  },
+  {
+    question: "How is FinEdge’s approach to investing different from doing it on my own?",
+    answer:
+      "Today, access to products and information has made investing easier than ever, yet staying consistent and building long-term wealth remains a challenge for many. FinEdge’s approach is designed to address this gap. Every investment is personalized to your financial situation and goals, and you are guided by experienced investing experts rather than navigating decisions alone. With no sales targets, recommendations remain fully aligned with your interests. Your portfolio is regularly reviewed and adapted as your life and markets evolve, but most importantly, we help you stay on track, cutting through noise, avoiding emotional decisions, and ensuring your investments remain focused on the goals you set out to achieve.",
+  },
+  {
+    question: "Do I get ongoing support and portfolio reviews with FinEdge?",
+    answer:
+      "Yes, ongoing support is a core part of how we work with our clients. We maintain regular conversations to stay aligned with your goals and provide guidance as needed. Your portfolio is reviewed periodically to ensure it continues to reflect your evolving financial situation. These reviews are not just time-bound, they are also triggered by meaningful life changes, such as shifts in income, expenses, or responsibilities. Over time, this ongoing engagement helps build a long-term relationship, ensuring that your investment journey remains aligned, relevant, and steady.",
+  },
+];
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -81,6 +108,21 @@ export const Route = createFileRoute("/services")({
         property: "og:description",
         content:
           "How FinEdge enables goal-based investing through a Human + AI + Technology operating model.",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://www.finedge.in/services#faqpage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }),
       },
     ],
   }),
@@ -905,7 +947,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
   },
   {
     number: "05",
-    title: "Aligning the Right Products",
+    title: "Aligning Investments With Your Goals",
     description:
       "Every investment serves a clear purpose in your plan.",
     image: serviceImg4,
@@ -1471,6 +1513,49 @@ function MidJourneyCTA() {
   );
 }
 
+function FaqSection() {
+  return (
+    <section
+      aria-label="Frequently asked questions"
+      className="relative overflow-hidden px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-24"
+    >
+      <div className="mx-auto max-w-3xl">
+        <div className="text-center">
+          <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
+            Frequently Asked Questions
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+            Clear answers to the questions that matter most to serious investors.
+          </p>
+        </div>
+        <div className="mt-10 sm:mt-12">
+          <Accordion
+            type="single"
+            collapsible
+            aria-label="Frequently asked questions"
+            className="w-full"
+          >
+            {FAQS.map((faq, i) => (
+              <AccordionItem
+                key={i}
+                value={`faq-${i}`}
+                className="overflow-hidden rounded-2xl border border-border/60 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md mb-4 last:mb-0"
+              >
+                <AccordionTrigger className="min-h-11 px-5 py-5 text-left text-base font-semibold text-foreground hover:no-underline sm:px-6 sm:py-5.5 sm:text-[1.05rem]">
+                  <span className="pr-4">{faq.question}</span>
+                </AccordionTrigger>
+                <AccordionContent className="px-5 pb-5 text-[0.95rem] leading-relaxed text-muted-foreground sm:px-6 sm:pb-6">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -1482,6 +1567,7 @@ function ServicesPage() {
         <ServicesSection />
         <WhoShouldInvestSection />
         <ServicesCTA />
+        <FaqSection />
       </main>
       <SiteFooter />
     </div>
