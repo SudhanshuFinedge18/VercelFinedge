@@ -538,10 +538,17 @@ function JourneyStepCard({
 
 function useInView<T extends HTMLElement>(threshold = 0.2) {
   const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
+  // Default to visible so SSR / pre-hydration HTML renders content (SEO + a11y).
+  // After mount, briefly hide and observe for scroll-triggered animation.
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return; // keep visible, skip animation
+    setVisible(false);
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -559,6 +566,7 @@ function useInView<T extends HTMLElement>(threshold = 0.2) {
   }, [threshold]);
   return { ref, visible };
 }
+
 
 function WhoShouldInvestSection() {
   const { ref: headingRef, visible: headingVisible } = useInView<HTMLDivElement>(0.2);
@@ -1280,9 +1288,10 @@ function HighlightedStatStrip({ stats }: { stats: StatItem[] }) {
   return (
     <div
       ref={stripRef}
-      className="mx-auto grid max-w-4xl grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-y-0 opacity-0"
-      style={{ animation: active ? "service-card-in 1000ms cubic-bezier(0.22,1,0.36,1) both" : undefined }}
+      className="mx-auto grid max-w-4xl grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-y-0"
+      style={active ? { animation: "service-card-in 1000ms cubic-bezier(0.22,1,0.36,1) both" } : undefined}
     >
+
       {stats.map((s, i) => (
         <div
           key={s.label}
@@ -1430,24 +1439,16 @@ function ServicesHero() {
 
 
       <div className="relative mx-auto max-w-4xl text-center">
-        <h1
-          className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] opacity-0"
-          style={{ animation: "service-card-in 1000ms 250ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
+        <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
           <span className="text-black">Investing Built Around Your</span>{" "}
           <span className="text-secondary">Financial Goals</span>
         </h1>
-        <p
-          className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg opacity-0"
-          style={{ animation: "service-card-in 1000ms 450ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
+        <p className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Whether you are planning for retirement, your child’s education, financial independence, buying a home, or long-term wealth creation, FinEdge helps you invest with purpose, structure, and discipline.
         </p>
 
-        <div
-          className="mt-9 flex justify-center opacity-0"
-          style={{ animation: "service-card-in 900ms 650ms cubic-bezier(0.22,1,0.36,1) both" }}
-        >
+        <div className="mt-9 flex justify-center">
+
           <a
             href="#contact"
             className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-peach)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
