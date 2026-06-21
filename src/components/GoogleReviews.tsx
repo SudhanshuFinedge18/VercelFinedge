@@ -216,7 +216,7 @@ export default function GoogleReviews() {
     <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground">
+          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
             What Clients Also Share
           </h2>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
