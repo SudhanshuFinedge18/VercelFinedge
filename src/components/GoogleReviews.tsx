@@ -3,106 +3,133 @@ import { useEffect, useRef, type RefObject } from "react";
 type Review = {
   quote: string;
   name: string;
-  title: string;
-  initial: string;
+  imageUrl: string;
+  reviewUrl: string;
 };
 
 const COLUMN_A: Review[] = [
   {
     quote:
-      "FinEdge brought structure to my finances. The team helped me align my investments to clear life goals and stay disciplined during volatile markets.",
-    name: "Aditya Sharma",
-    title: "Senior Product Manager",
-    initial: "A",
+      "They consistently provide timely suggestions and feedback based on market conditions, helping me make informed decisions.",
+    name: "Amol Hingane",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocLCyxYfCSvl7TMvugpYFLsICHdYEkfRO98Sto6rJd5q4bLP7g=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/106696420243293633622/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@23.4774223,75.4984099,1635924m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s106696420243293633622!3m1!1e1?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
+  },
+  {
+    quote: "The team's advisory and support services are truly wonderful.",
+    name: "Rohit Gulati",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocLNfzRrQrrRJOnn-h778Kf26QftyKmhhgte-nZDvRh7Xd59ug=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/112659634369493855018/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@21.9133448,76.7584436,3309419m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s112659634369493855018!3m1!1e1?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "What stands out is the process. Every conversation is rooted in my goals, not in selling products. That clarity has been invaluable.",
-    name: "Meera Iyer",
-    title: "Architect",
-    initial: "M",
+      "Their human outreach, intimate care for personal sensibilities and sagacious advice, is a source of great comfort and security.",
+    name: "Sanjiv Langer",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocKEuCXKrckHDDweA1aZEToJFAZ33KklJzYh4ELkPZmkw19CoA=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/107427704498255853368/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@28.5250998,77.1004634,24485m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s107427704498255853368!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "I have been investing with FinEdge for over six years. The reviews are thorough and the team is patient with every question.",
-    name: "Rohan Bhatia",
-    title: "Engineering Lead",
-    initial: "R",
-  },
-  {
-    quote:
-      "The combination of human advisors with their technology gives me confidence that nothing in my plan is overlooked.",
-    name: "Sneha Kulkarni",
-    title: "Consultant",
-    initial: "S",
+      "The team is highly qualified and always reachable for any discussion or clarification.",
+    name: "Dabade Koustubh",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjUag1y8A7ou0g7_imvS7gENVe_ULWeil-ShudzNrODuUemAZs9O2Q=w45-h45-p-rp-mo-ba12-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/114237806881744947185/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@31.9171647,42.2689171,6055685m/data=!3m1!1e3!4m4!1m3!8m2!1e1!2s114237806881744947185?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
 ];
 
 const COLUMN_B: Review[] = [
   {
     quote:
-      "Honest, transparent and process-driven. FinEdge does not chase trends. They build long-term plans that actually work.",
-    name: "Vikram Menon",
-    title: "Operations Director",
-    initial: "V",
+      "FinEdge is an exceptional financial advisory company who has truly transformed my financial future.",
+    name: "deepak priyolkar",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjVIYH1FJZ7J1OfnO99TK9cVyMK9bnxbfhR9XyCczPPpjsAumNrIrg=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/107956449223055934760/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@28.4533104,71.7948233,1568128m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s107956449223055934760!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "I came in confused about insurance, loans and investments. They helped me see the full picture and prioritise what mattered most.",
-    name: "Priya Raghavan",
-    title: "Doctor",
-    initial: "P",
+      "I highly recommend Finedge to anyone looking for a reliable and customer focused partner.",
+    name: "Jennifer Curran",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjXlYlwFiiltHU9nllXNIXnhMYUHRBUDKLSJ81nPncun7QussHiv=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/105489032804549598860/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@22.9439826,77.7274281,1642469m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s105489032804549598860!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "Goal-based investing finally made sense to me after my first review meeting. It changed how I think about money.",
-    name: "Karthik Subramanian",
-    title: "Founder",
-    initial: "K",
+      "The investment managers have been extremely helpful, offering expert advice tailored specifically to my financial goals.",
+    name: "harish kumar",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocLXxT8JeaZeKxpAhX0h9fpIvUqE2uo5IYYR4DcqKrTmcxFJ-w=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/101621309645800692021/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@28.4533104,71.7948233,1568128m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s101621309645800692021!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
-    quote:
-      "The team is always reachable and responses are detailed. It feels like having a CFO for my personal finances.",
-    name: "Neha Gupta",
-    title: "Marketing Head",
-    initial: "N",
+    quote: "I'm happy that I stayed the course and will continue doing so.",
+    name: "vivek landry",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjWKailSmD-J6GVQGkVEKl-aSWQtS3BpZOwgn6UZ6Idvnpn17JHFCg=w45-h45-p-rp-mo-ba12-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/103746287068459209274/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@20.0726094,77.3431232,3350473m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s103746287068459209274!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
 ];
 
 const COLUMN_C: Review[] = [
   {
     quote:
-      "Their goal-tracking and review process keeps me accountable. I am closer to my retirement target than I ever expected to be.",
-    name: "Sandeep Rao",
-    title: "Senior Engineer",
-    initial: "S",
+      "The team is highly professional, and their advice has consistently helped me make informed financial decisions.",
+    name: "Shivasishh Daas",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocJaPsbqnNoscGBmvufFkLRmtRx8IXEO1RRh3IsSY1iBpDOk=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/111158361683838046492/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@28.4533104,55.9745108,6272513m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s111158361683838046492!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "Behavioural coaching during the 2020 correction kept me invested. That single decision compounded into significant gains.",
-    name: "Anjali Verma",
-    title: "Finance Manager",
-    initial: "A",
+      "The team at FinEdge is professional and provides guidance at every step to achieve your financial goals.",
+    name: "Ramesh Bindroo",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjU0_XZw0e59jhDD7Spgwa0ljfKJvF--B8_6UIcgbOUFQyUUJaW1sQ=w45-h45-p-rp-mo-ba12-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/116645162101667883752/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@23.4823894,75.4148542,1635863m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s116645162101667883752!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "I value how FinEdge balances technology with a real human relationship. The advice always feels personalised.",
-    name: "Harish Nair",
-    title: "Principal Scientist",
-    initial: "H",
+      "I have been associated with Finedge for over 10 years now, and my experience has consistently been excellent.",
+    name: "ratul dhar",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjWe6taT-5FmFLt_Rs_IPZ299yu0Cr2DgqrhmpTxVt-enFQ9JFQD=w45-h45-p-rp-mo-ba12-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/112081801729787018862/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@28.4533104,71.7948233,1568128m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s112081801729787018862!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     quote:
-      "From education planning for my children to retirement, every goal has a clear roadmap. The clarity is what I appreciate most.",
-    name: "Divya Pillai",
-    title: "Academic",
-    initial: "D",
+      "I never feel that I am talking to an investment advisor rather I feel talking to a friend I trust.",
+    name: "Kabya Bhattacharyya",
+    imageUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocKbaCKWJ_wkny_xBgt7PCMxUNDYPa_cd1YJLXmoZepKAmU2lA=w45-h45-p-rp-mo-br100",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/112194586981832837859/place/ChIJi1f7jB4DDTkR_nmNh_1v99k/@28.4533104,77.0682608,766m/data=!3m1!1e3!4m6!1m5!8m4!1e1!2s112194586981832837859!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D",
   },
 ];
 
 function ReviewCard({ r }: { r: Review }) {
   return (
-    <div className="rounded-xl border border-border/60 bg-white p-6 shadow-sm">
+    <a
+      href={r.reviewUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block rounded-xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
+    >
       <div className="flex items-center gap-1 mb-3" aria-label="5 star rating">
         {[0, 1, 2, 3, 4].map((i) => (
           <svg
@@ -119,12 +146,14 @@ function ReviewCard({ r }: { r: Review }) {
       </div>
       <p className="text-foreground/80 leading-relaxed text-[15px]">{r.quote}</p>
       <div className="mt-5 flex items-center gap-3">
-        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-sm font-semibold text-slate-700">
-          {r.initial}
-        </div>
+        <img
+          src={r.imageUrl}
+          alt={`${r.name}'s Google profile photo`}
+          className="h-10 w-10 rounded-full object-cover"
+          loading="lazy"
+        />
         <div className="flex-1 min-w-0">
           <p className="font-medium text-foreground text-sm truncate">{r.name}</p>
-          <p className="text-xs text-muted-foreground truncate">{r.title}</p>
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -150,7 +179,7 @@ function ReviewCard({ r }: { r: Review }) {
           />
         </svg>
       </div>
-    </div>
+    </a>
   );
 }
 
