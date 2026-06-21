@@ -251,7 +251,7 @@ function SuccessStoriesPage() {
       {/* Second fold — Explore Client Journeys by Goals */}
       <section className="relative bg-white">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:py-24">
-          <h2 className="text-3xl lg:text-4xl tracking-tight text-foreground text-center">
+          <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
             Explore Client Journeys by Goals
           </h2>
           <Tabs defaultValue="children" className="mt-8">
