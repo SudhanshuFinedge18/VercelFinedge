@@ -97,18 +97,22 @@ const FAQS = [
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — How FinEdge Enables Goal-Based Investing" },
+      { title: "Our Services: Goal-Based Investing, Portfolio Reviews and Expert-Led Planning" },
       {
         name: "description",
         content:
-          "Goal-based investing, customised plans, the DiA platform, periodic portfolio reviews, behavioural coaching through market cycles, and NRI investing — the services that make up the FinEdge ecosystem.",
+          "Explore FinEdge's expert-led services for goal-based investing, portfolio reviews, and financial planning to build, protect, and grow wealth over time.",
       },
-      { property: "og:title", content: "Services — FinEdge" },
+      { property: "og:title", content: "Our Services: Goal-Based Investing, Portfolio Reviews and Expert-Led Planning" },
       {
         property: "og:description",
         content:
-          "How FinEdge enables goal-based investing through a Human + AI + Technology operating model.",
+          "Explore FinEdge's expert-led services for goal-based investing, portfolio reviews, and financial planning to build, protect, and grow wealth over time.",
       },
+      { property: "og:url", content: "https://www.finedge.in/services" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://www.finedge.in/services" },
     ],
     scripts: [
       {
