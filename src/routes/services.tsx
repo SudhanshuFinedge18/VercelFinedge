@@ -905,7 +905,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
   },
   {
     number: "05",
-    title: "Aligning the Right Products",
+    title: "Aligning Investments With Your Goals",
     description:
       "Every investment serves a clear purpose in your plan.",
     image: serviceImg4,
