@@ -1,55 +1,30 @@
-type Logo = {
-  name: string;
-  src?: string;
-  /** Fallback text label used when no image src is given (Govt of India, Armed Forces). */
-  label?: string;
-  /** Tailwind colour class for text-label fallback. */
-  labelColor?: string;
-};
+import accenture from "@/assets/logos/Accenture.svg.asset.json";
+import amazon from "@/assets/logos/Amazon.svg.asset.json";
+import armedForces from "@/assets/logos/Armed_Forces.svg.asset.json";
+import cognizant from "@/assets/logos/Cognizant.svg.asset.json";
+import genpact from "@/assets/logos/Gencpact.svg.asset.json";
+import google from "@/assets/logos/Google.svg.asset.json";
+import govtOfIndia from "@/assets/logos/Govt_of_India.svg.asset.json";
+import hdfc from "@/assets/logos/HDFC_Bank.svg.asset.json";
+import infosys from "@/assets/logos/Infosys.svg.asset.json";
+import linkedin from "@/assets/logos/LinkedIn.svg.asset.json";
 
-// Clearbit logo CDN returns colour logos for most public companies.
-// For non-corporate entities (Govt of India, Armed Forces) we render a
-// styled text mark instead of an image.
+type Logo = { name: string; src: string };
+
 const LOGOS: Logo[] = [
-  { name: "Govt of India", label: "GOVT OF INDIA", labelColor: "text-[#FF9933]" },
-  { name: "Tata Group", src: "https://logo.clearbit.com/tata.com" },
-  { name: "Amazon", src: "https://logo.clearbit.com/amazon.com" },
-  { name: "Google", src: "https://logo.clearbit.com/google.com" },
-  { name: "HDFC Bank", src: "https://logo.clearbit.com/hdfcbank.com" },
-  { name: "Infosys", src: "https://logo.clearbit.com/infosys.com" },
-  { name: "LinkedIn", src: "https://logo.clearbit.com/linkedin.com" },
-  { name: "Oracle", src: "https://logo.clearbit.com/oracle.com" },
-  { name: "Accenture", src: "https://logo.clearbit.com/accenture.com" },
-  { name: "Cognizant", src: "https://logo.clearbit.com/cognizant.com" },
-  { name: "SBI", src: "https://logo.clearbit.com/sbi.co.in" },
-  { name: "Armed Forces", label: "ARMED FORCES", labelColor: "text-[#1B4332]" },
-  { name: "Reliance Group", src: "https://logo.clearbit.com/ril.com" },
-  { name: "Genpact", src: "https://logo.clearbit.com/genpact.com" },
+  { name: "Govt of India", src: govtOfIndia.url },
+  { name: "Amazon", src: amazon.url },
+  { name: "Google", src: google.url },
+  { name: "HDFC Bank", src: hdfc.url },
+  { name: "Infosys", src: infosys.url },
+  { name: "LinkedIn", src: linkedin.url },
+  { name: "Accenture", src: accenture.url },
+  { name: "Cognizant", src: cognizant.url },
+  { name: "Armed Forces", src: armedForces.url },
+  { name: "Genpact", src: genpact.url },
 ];
 
-function LogoItem({ logo }: { logo: Logo }) {
-  if (logo.src) {
-    return (
-      <img
-        src={logo.src}
-        alt={`${logo.name} logo`}
-        loading="lazy"
-        className="h-10 w-auto max-w-[160px] object-contain shrink-0"
-      />
-    );
-  }
-  return (
-    <span
-      aria-label={logo.name}
-      className={`shrink-0 font-display font-bold tracking-[0.12em] text-[15px] leading-none ${logo.labelColor ?? "text-foreground"}`}
-    >
-      {logo.label}
-    </span>
-  );
-}
-
 export default function LogoStrip() {
-  // Duplicate the list for a seamless marquee loop.
   const loop = [...LOGOS, ...LOGOS];
 
   return (
@@ -59,13 +34,16 @@ export default function LogoStrip() {
           Trusted by professionals across leading organizations
         </h2>
 
-        <div
-          className="mt-12 relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-          aria-hidden={false}
-        >
+        <div className="mt-12 relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div className="flex w-max gap-14 lg:gap-20 items-center logo-marquee-track">
             {loop.map((logo, i) => (
-              <LogoItem key={`${logo.name}-${i}`} logo={logo} />
+              <img
+                key={`${logo.name}-${i}`}
+                src={logo.src}
+                alt={`${logo.name} logo`}
+                loading="lazy"
+                className="h-10 w-auto max-w-[160px] object-contain shrink-0"
+              />
             ))}
           </div>
         </div>
