@@ -43,7 +43,7 @@ export default function LogoStrip() {
               src={logo.src}
               alt={`${logo.name} logo`}
               loading="lazy"
-              className="h-14 lg:h-16 w-auto max-w-[220px] object-contain shrink-0"
+              className="h-14 lg:h-16 w-auto object-contain shrink-0"
             />
           ))}
         </div>
