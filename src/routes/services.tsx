@@ -110,6 +110,14 @@ export const Route = createFileRoute("/services")({
           "Explore FinEdge's expert-led services for goal-based investing, portfolio reviews, and financial planning to build, protect, and grow wealth over time.",
       },
       { property: "og:url", content: "https://www.finedge.in/services" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Our Services: Goal-Based Investing, Portfolio Reviews and Expert-Led Planning" },
+      {
+        name: "twitter:description",
+        content:
+          "Explore FinEdge's expert-led services for goal-based investing, portfolio reviews, and financial planning to build, protect, and grow wealth over time.",
+      },
     ],
     links: [
       { rel: "canonical", href: "https://www.finedge.in/services" },
@@ -126,6 +134,52 @@ export const Route = createFileRoute("/services")({
             name: f.question,
             acceptedAnswer: { "@type": "Answer", text: f.answer },
           })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": "https://www.finedge.in/services#webpage",
+          url: "https://www.finedge.in/services",
+          name: "Our Services: Goal-Based Investing, Portfolio Reviews and Expert-Led Planning",
+          description:
+            "Explore FinEdge's expert-led services for goal-based investing, portfolio reviews, and financial planning to build, protect, and grow wealth over time.",
+          isPartOf: { "@id": "https://www.finedge.in/#website" },
+          about: { "@id": "https://www.finedge.in/#organization" },
+          publisher: { "@id": "https://www.finedge.in/#organization" },
+          breadcrumb: { "@id": "https://www.finedge.in/services#breadcrumb" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": "https://www.finedge.in/services#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.finedge.in/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: "https://www.finedge.in/services" },
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "@id": "https://www.finedge.in/services#services-itemlist",
+          name: "FinEdge Core Services",
+          itemListOrder: "https://schema.org/ItemListOrderAscending",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Goal-Based Investing Framework" },
+            { "@type": "ListItem", position: 2, name: "Personalised Investment Planning" },
+            { "@type": "ListItem", position: 3, name: "Digital Wealth Management" },
+            { "@type": "ListItem", position: 4, name: "Time Bound Portfolio Reviews" },
+            { "@type": "ListItem", position: 5, name: "Behavioural Guidance & Investing Discipline" },
+            { "@type": "ListItem", position: 6, name: "NRI Investment Support" },
+          ],
         }),
       },
     ],
