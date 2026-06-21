@@ -1,13 +1,13 @@
-import accenture from "@/assets/logos/Accenture.svg.asset.json";
-import amazon from "@/assets/logos/Amazon.svg.asset.json";
-import armedForces from "@/assets/logos/Armed_Forces.svg.asset.json";
-import cognizant from "@/assets/logos/Cognizant.svg.asset.json";
-import genpact from "@/assets/logos/Gencpact.svg.asset.json";
-import google from "@/assets/logos/Google.svg.asset.json";
-import govtOfIndia from "@/assets/logos/Govt_of_India.svg.asset.json";
-import hdfc from "@/assets/logos/HDFC_Bank.svg.asset.json";
-import infosys from "@/assets/logos/Infosys.svg.asset.json";
-import linkedin from "@/assets/logos/LinkedIn.svg.asset.json";
+import accenture from "@/assets/logos/Accenture.png.asset.json";
+import amazon from "@/assets/logos/Amazon.png.asset.json";
+import armedForces from "@/assets/logos/Armed_Forces.png.asset.json";
+import cognizant from "@/assets/logos/Cognizant.png.asset.json";
+import genpact from "@/assets/logos/Gencpact.png.asset.json";
+import google from "@/assets/logos/Google.png.asset.json";
+import govtOfIndia from "@/assets/logos/Govt_of_India.png.asset.json";
+import hdfc from "@/assets/logos/HDFC_Bank.png.asset.json";
+import infosys from "@/assets/logos/Infosys.png.asset.json";
+import linkedin from "@/assets/logos/LinkedIn.png.asset.json";
 
 type Logo = { name: string; src: string };
 
