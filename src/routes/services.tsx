@@ -192,6 +192,7 @@ type Service = {
   description: string;
   iconSrc: string;
   image: string;
+  imageAlt: string;
   tint: "mint" | "lavender" | "sky" | "peach";
   link: string;
 };
@@ -203,6 +204,7 @@ const SERVICES: Service[] = [
       "Every investment is linked to a specific financial goal, not short-term market noise.",
     iconSrc: serviceIcon32.url,
     image: goalBasedInvesting.url,
+    imageAlt: "Goal-based investing framework illustration showing investments aligned with long-term financial goals",
     tint: "mint",
     link: "https://www.finedge.in/goal-based-investing",
   },
@@ -212,6 +214,7 @@ const SERVICES: Service[] = [
       "Your investment plan is built around your aspirations, timelines, priorities, and risk comfort.",
     iconSrc: serviceIcon33.url,
     image: serviceImg2,
+    imageAlt: "Personalised investment planning illustration reflecting customised portfolios and financial priorities",
     tint: "lavender",
     link: "https://www.finedge.in/customized-investment-solutions",
   },
@@ -221,6 +224,7 @@ const SERVICES: Service[] = [
       "Our proprietary platforms, DiA and Advisor Central connects your goals, portfolio, reviews, and investing journey in one collaborative environment.",
     iconSrc: serviceIcon34.url,
     image: serviceImg3,
+    imageAlt: "Digital wealth management platform connecting financial goals, portfolios, reviews, and decisions",
     tint: "sky",
     link: "https://www.finedge.in/dreams-into-action",
   },
@@ -230,6 +234,7 @@ const SERVICES: Service[] = [
       "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
     iconSrc: serviceIcon35.url,
     image: serviceImg4,
+    imageAlt: "Portfolio review dashboard showing investment monitoring, performance tracking, and periodic reviews",
     tint: "peach",
     link: "https://www.finedge.in/review-my-investment-portfolio",
   },
@@ -239,6 +244,7 @@ const SERVICES: Service[] = [
       "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
     iconSrc: serviceIcon36.url,
     image: serviceImg5,
+    imageAlt: "Behavioural investing illustration representing discipline, emotional balance, and long-term focus",
     tint: "mint",
     link: "https://www.finedge.in/key-to-investing-with-purpose-resilience",
   },
@@ -248,6 +254,7 @@ const SERVICES: Service[] = [
       "For global Indians who want to invest back home with structure, clarity, and long-term purpose.",
     iconSrc: serviceIcon37.url,
     image: serviceImg6,
+    imageAlt: "Global investment network illustration representing NRI investing and cross-border financial planning",
     tint: "lavender",
     link: "https://www.finedge.in/how-should-an-nri-invest-in-india",
   },
@@ -326,11 +333,10 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         <div className="aspect-[16/10] w-full overflow-hidden">
           <img
             src={service.image}
-            alt=""
+            alt={service.imageAlt}
             width={1024}
             height={640}
             loading="lazy"
-            aria-hidden
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           {/* Soft gradient overlay for legibility */}
@@ -730,17 +736,18 @@ function WhoShouldInvestSection() {
 type Goal = {
   title: string;
   iconSrc: string;
+  iconAlt: string;
   href: string;
 };
 
 // Order matches the arc, left → right
 const GOALS: Goal[] = [
-  { title: "Retirement Planning", iconSrc: goalRetirement.url, href: "https://www.finedge.in/retirement-planning" },
-  { title: "Child's Education Planning", iconSrc: goalEducation.url, href: "https://www.finedge.in/how-to-plan-for-your-childs-higher-education" },
-  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, href: "https://www.finedge.in/emergency-fund-planning" },
-  { title: "Wealth Creation", iconSrc: goalWealth.url, href: "https://www.finedge.in/high-growth-portfolio" },
-  { title: "Home Buying Goal", iconSrc: goalHome.url, href: "https://www.finedge.in/home-purchase-planning" },
-  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, href: "https://www.finedge.in/loan-repayment" },
+  { title: "Retirement Planning", iconSrc: goalRetirement.url, iconAlt: "Retirement planning goal icon representing long-term wealth creation and future financial security", href: "https://www.finedge.in/retirement-planning" },
+  { title: "Child's Education Planning", iconSrc: goalEducation.url, iconAlt: "Child education planning icon representing future education funding and goal-based investing", href: "https://www.finedge.in/how-to-plan-for-your-childs-higher-education" },
+  { title: "Emergency Fund Planning", iconSrc: goalEmergency.url, iconAlt: "Emergency fund planning icon representing financial preparedness and contingency savings goals", href: "https://www.finedge.in/emergency-fund-planning" },
+  { title: "Wealth Creation", iconSrc: goalWealth.url, iconAlt: "Wealth creation icon representing long-term investing, financial growth, and portfolio building", href: "https://www.finedge.in/high-growth-portfolio" },
+  { title: "Home Buying Goal", iconSrc: goalHome.url, iconAlt: "Home buying goal icon representing property purchase planning through disciplined investing", href: "https://www.finedge.in/home-purchase-planning" },
+  { title: "Debt Reduction & Loan Repayment", iconSrc: goalLoan.url, iconAlt: "Debt reduction and loan repayment icon representing financial discipline and liability management", href: "https://www.finedge.in/loan-repayment" },
 ];
 
 function GoalsSection() {
@@ -796,8 +803,7 @@ function GoalsSection() {
           {/* Dotted globe backdrop — sits above and slightly behind the diagram */}
           <img
             src={financialGoalsDotmap}
-            alt=""
-            aria-hidden
+            alt="Global financial goals planning illustration showing investors connected across countries and regions"
             width={1670}
             height={940}
             loading="lazy"
@@ -907,7 +913,7 @@ function GoalsSection() {
                     boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
                   }}
                 >
-                  <img src={g.iconSrc} alt="" className="h-6 w-6 object-contain" aria-hidden />
+                  <img src={g.iconSrc} alt={g.iconAlt} className="h-6 w-6 object-contain" />
                 </div>
                 <h3 className="text-[12px] font-semibold leading-tight tracking-tight text-foreground lg:text-[13px]">
                   {g.title}
@@ -922,8 +928,7 @@ function GoalsSection() {
         <div className="relative isolate mt-8 grid grid-cols-2 gap-4 overflow-hidden pt-24 md:hidden">
           <img
             src={financialGoalsDotmap}
-            alt=""
-            aria-hidden
+            alt="Global financial goals planning illustration showing investors connected across countries and regions"
             width={1670}
             height={940}
             loading="lazy"
@@ -958,7 +963,7 @@ function GoalsSection() {
                     boxShadow: `inset 0 0 0 1px rgba(127,209,185,0.35)`,
                   }}
                 >
-                  <img src={g.iconSrc} alt="" className="h-6 w-6 object-contain" aria-hidden />
+                  <img src={g.iconSrc} alt={g.iconAlt} className="h-6 w-6 object-contain" />
                 </div>
                 <h3 className="text-[13px] font-semibold leading-tight text-foreground">
                   {g.title}
@@ -977,6 +982,7 @@ type JourneyStep = {
   title: string;
   description: string;
   image: string;
+  imageAlt: string;
 };
 
 const JOURNEY_STEPS: JourneyStep[] = [
@@ -986,6 +992,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     description:
       "Your investments are shaped around you, not around products.",
     image: journeyPersonalization,
+    imageAlt: "Personalised investment planning illustration showing investor profile and goal-based financial planning",
   },
   {
     number: "02",
@@ -993,6 +1000,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     description:
       "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
     image: journeyFinances,
+    imageAlt: "Financial health dashboard showing income, savings, expenses, and investment planning metrics",
   },
   {
     number: "03",
@@ -1000,6 +1008,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     description:
       "The right expectations and risk understanding help you stay disciplined through market cycles.",
     image: journeyMindset,
+    imageAlt: "Behavioural investing framework illustrating discipline, risk awareness, and long-term investing habits",
   },
   {
     number: "04",
@@ -1007,6 +1016,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     description:
       "A defined purpose helps you stay steady when markets fluctuate.",
     image: journeyGoals,
+    imageAlt: "Financial goals planning dashboard showing education, emergency fund, tax saving, and life goals",
   },
   {
     number: "05",
@@ -1014,6 +1024,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     description:
       "Every investment serves a clear purpose in your plan.",
     image: serviceImg4,
+    imageAlt: "Investment portfolio allocation dashboard linking investments to specific financial goals and priorities",
   },
   {
     number: "06",
@@ -1021,6 +1032,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     description:
       "As life evolves, your plan evolves with it.",
     image: journeyReviews,
+    imageAlt: "Portfolio review framework illustrating periodic investment reviews and goal tracking over time",
   },
 ];
 
@@ -1094,7 +1106,7 @@ function JourneyRow({
               >
                 <img
                   src={step.image}
-                  alt=""
+                  alt={step.imageAlt}
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
