@@ -175,6 +175,18 @@ function HeroSection() {
         }}
       />
 
+      {/* Full-section wave background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.22]"
+        style={{
+          backgroundImage: `url(${dataWaveBg.url})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
       <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-10 text-center sm:px-8 lg:pt-32 lg:pb-14">
         <Reveal delay={80}>
           <h1 className="mx-auto mt-6 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
@@ -201,14 +213,10 @@ function HeroSection() {
       <div className="relative mx-auto -mb-16 max-w-5xl px-5 sm:px-8 lg:-mb-20">
         <Reveal delay={200}>
           <div
-            className="relative overflow-hidden rounded-2xl border border-border/60 bg-background/60 p-8 shadow-2xl backdrop-blur-xl sm:p-12 lg:p-14"
+            className="relative overflow-hidden rounded-2xl border border-border/60 bg-background/90 p-8 shadow-2xl sm:p-12 lg:p-14"
             style={{
               boxShadow:
                 "0 30px 80px -20px color-mix(in oklab, oklch(0.90 0.06 230) 20%, transparent), 0 8px 24px -8px rgba(0,0,0,0.12)",
-              backgroundImage: `url(${dataWaveBg.url})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
             }}
           >
             <div
