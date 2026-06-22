@@ -434,18 +434,25 @@ function SuccessStoriesPage() {
       </section>
 
       {/* CTA fold */}
-      <section className="relative bg-white">
-        <div className="mx-auto max-w-3xl px-6 py-20 lg:py-28 text-center">
-          <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85 font-medium text-balance">
-            Whether you're planning for a child's future, preparing for retirement, managing multiple goals, or simply seeking greater clarity about your finances, every meaningful investing journey begins with understanding what matters most.
-          </p>
-          <div className="mt-10 flex justify-center">
-            <a
-              href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
-            >
-              Get Your Investment Plan <ArrowRight size={16} />
-            </a>
+      <section className="relative px-6 py-12 lg:py-16" style={{ background: 'linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 40%, #f8fafc 100%)' }}>
+        <div className="mx-auto max-w-5xl">
+          <div className="relative rounded-[2rem] border border-border/40 bg-white/90 backdrop-blur-sm shadow-[0_2px_24px_-6px_rgba(0,0,0,0.06)] px-8 py-14 sm:px-14 sm:py-16 lg:px-20 lg:py-20">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.1] tracking-tight text-foreground">
+                Every good investment journey starts with a conversation.
+              </h2>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-muted-foreground max-w-xl">
+                Whether you're planning for a child's future, preparing for retirement, managing multiple goals, or simply seeking greater clarity about your finances, every meaningful investing journey begins with understanding what matters most.
+              </p>
+              <div className="mt-9">
+                <a
+                  href="/signup"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background shadow-lg shadow-foreground/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-foreground/25"
+                >
+                  Get Your Investment Plan <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
