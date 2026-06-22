@@ -18,6 +18,7 @@ function generateCaptcha() {
 export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFormModalProps) {
   const [captcha, setCaptcha] = useState(() => generateCaptcha());
   const [form, setForm] = useState({ name: "", email: "", mobile: "", captchaInput: "" });
+  const [countryCode, setCountryCode] = useState("+91");
   const [fileName, setFileName] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -25,17 +26,19 @@ export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFo
     if (open) {
       setCaptcha(generateCaptcha());
       setForm({ name: "", email: "", mobile: "", captchaInput: "" });
+      setCountryCode("+91");
       setFileName("");
     }
   }, [open]);
 
+  const mobileDigits = form.mobile.replace(/\D/g, "");
   const canSubmit = useMemo(
     () =>
       form.name.trim() &&
       form.email.trim() &&
-      form.mobile.trim() &&
+      isPhoneValid(countryCode, mobileDigits) &&
       form.captchaInput.trim().toLowerCase() === captcha.toLowerCase(),
-    [form, captcha]
+    [form, countryCode, mobileDigits, captcha]
   );
 
   function handleSubmit(e: React.FormEvent) {
