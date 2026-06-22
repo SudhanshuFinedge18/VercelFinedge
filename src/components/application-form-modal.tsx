@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RefreshCw, Upload, ArrowRight } from "lucide-react";
+import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 
 interface ApplicationFormModalProps {
   open: boolean;
