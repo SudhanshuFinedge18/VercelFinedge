@@ -11,18 +11,18 @@ import accentureLogo from "@/assets/logos/Accenture.png.asset.json";
 import wiproLogo from "@/assets/logos/Wipro.png.asset.json";
 import tcsLogo from "@/assets/logos/TCS.png.asset.json";
 
-const LOGO_MAP: Record<string, { url: string; height: number }> = {
-  Google: { url: googleLogo.url, height: 28 },
-  Amazon: { url: amazonLogo.url, height: 28 },
-  Microsoft: { url: microsoftLogo.url, height: 28 },
-  Deloitte: { url: deloitteLogo.url, height: 24 },
-  Infosys: { url: infosysLogo.url, height: 28 },
-  Tata: { url: tataLogo.url, height: 32 },
-  "HDFC Bank": { url: hdfcLogo.url, height: 28 },
-  SBI: { url: sbiLogo.url, height: 32 },
-  Accenture: { url: accentureLogo.url, height: 28 },
-  Wipro: { url: wiproLogo.url, height: 32 },
-  TCS: { url: tcsLogo.url, height: 32 },
+const LOGO_MAP: Record<string, { url: string }> = {
+  Google: { url: googleLogo.url },
+  Amazon: { url: amazonLogo.url },
+  Microsoft: { url: microsoftLogo.url },
+  Deloitte: { url: deloitteLogo.url },
+  Infosys: { url: infosysLogo.url },
+  Tata: { url: tataLogo.url },
+  "HDFC Bank": { url: hdfcLogo.url },
+  SBI: { url: sbiLogo.url },
+  Accenture: { url: accentureLogo.url },
+  Wipro: { url: wiproLogo.url },
+  TCS: { url: tcsLogo.url },
 };
 
 const COMPANIES = [
@@ -100,7 +100,7 @@ export default function TrustedByRibbon() {
                     <div
                       key={name + i + idx}
                       className={[
-                        "flex items-center justify-center px-3 sm:px-6 text-center",
+                        "flex items-center justify-center px-2 sm:px-4 text-center",
                         idx !== slide.length - 1
                           ? "sm:border-r sm:border-border/70"
                           : "",
@@ -110,7 +110,7 @@ export default function TrustedByRibbon() {
                         <img
                           src={LOGO_MAP[name].url}
                           alt={`${name} logo`}
-                          className="max-h-7 sm:max-h-8 w-auto object-contain"
+                          className="h-10 sm:h-12 lg:h-14 w-auto max-w-full object-contain"
                           loading="lazy"
                         />
                       ) : (
