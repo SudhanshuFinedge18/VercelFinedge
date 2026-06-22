@@ -207,7 +207,7 @@ function ReachMap() {
       {/* Floating tags */}
       <FloatingTag
         icon={<UsersIcon className="h-4 w-4" />}
-        value="22,000+"
+        value="21,000+"
         label="Investors"
         className="left-[8%] top-[18%]"
       />
@@ -244,7 +244,7 @@ type Metric = {
 const METRICS: Metric[] = [
   {
     eyebrow: "CLIENTS TRUST US",
-    value: "22,000+",
+    value: "21,000+",
     description: "Investors guided across life stages and goals.",
     icon: <UsersIcon className="h-7 w-7" />,
     iconBg: "bg-[#ECFBF3]",
@@ -315,7 +315,7 @@ export function GlobalReachSection() {
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
               <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                <span className="block">22,000+</span>
+                <span className="block">21,000+</span>
                 <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
                   Investors
                 </span>
