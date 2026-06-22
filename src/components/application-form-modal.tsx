@@ -104,15 +104,32 @@ export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFo
 
             <div>
               <Label htmlFor="mobile" className="sr-only">Mobile Number</Label>
-              <Input
-                id="mobile"
-                type="tel"
-                placeholder="Mobile Number"
-                value={form.mobile}
-                onChange={(e) => setForm((f) => ({ ...f, mobile: e.target.value }))}
-                className="h-12 rounded-xl border-border-strong bg-background"
-                required
-              />
+              <div className="flex h-12 overflow-hidden rounded-xl border border-border-strong bg-background focus-within:border-ring">
+                <div className="flex shrink-0 items-center border-r border-border bg-surface-2/60">
+                  <CountryCodeSelect
+                    value={countryCode}
+                    onChange={(dial) => {
+                      setCountryCode(dial);
+                      setForm((f) => ({ ...f, mobile: "" }));
+                    }}
+                  />
+                </div>
+                <input
+                  id="mobile"
+                  type="tel"
+                  inputMode="tel"
+                  placeholder={countryCode === "+91" ? "10-digit mobile" : "Mobile number"}
+                  value={form.mobile}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      mobile: e.target.value.replace(/\D/g, "").slice(0, maxDigitsFor(countryCode)),
+                    }))
+                  }
+                  className="flex-1 bg-transparent px-4 text-sm text-foreground outline-none"
+                  required
+                />
+              </div>
             </div>
 
             <div>
