@@ -213,10 +213,12 @@ function SuccessStoriesPage() {
             {(["children", "retirement", "wealth", "clarity"] as const).map((key) => (
               <TabsContent key={key} value={key} className="mt-10 lg:mt-12 focus-visible:outline-none">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                  {STORIES[key].map((story, i) => (
-                    <article
-                      key={i}
-                      className="group flex flex-col"
+                  {STORIES[key].map((story) => (
+                    <Link
+                      key={story.slug}
+                      to="/success-stories/$slug"
+                      params={{ slug: story.slug }}
+                      className="group flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 rounded-3xl"
                     >
                       {/* Thumbnail with overlay */}
                       <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
@@ -246,15 +248,14 @@ function SuccessStoriesPage() {
                         </div>
 
                         {/* Circled arrow */}
-                        <a
-                          href="#"
-                          className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white hover:scale-105 transition-transform"
-                          aria-label="Read full story"
+                        <span
+                          className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white group-hover:scale-105 transition-transform"
+                          aria-hidden="true"
                         >
                           <ArrowRight className="h-5 w-5" />
-                        </a>
+                        </span>
                       </div>
-                    </article>
+                    </Link>
                   ))}
                 </div>
               </TabsContent>
