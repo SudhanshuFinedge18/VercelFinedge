@@ -263,28 +263,36 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
             </div>
             <div>
               <ColumnHeading>FinEdge App</ColumnHeading>
-              <ul className="mt-5 space-y-3 text-sm">
-                <li>
-                  <a
-                    href="https://play.google.com/store/apps/details?id=in.finedge&hl=en_IN"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-foreground/85 transition-colors hover:text-primary"
-                  >
-                    Google Play Store
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://apps.apple.com/in/app/finedge-plan-invest-achieve/id6754790154"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-foreground/85 transition-colors hover:text-primary"
-                  >
-                    Apple App Store
-                  </a>
-                </li>
-              </ul>
+              <div className="mt-5 flex flex-col gap-3">
+                <a
+                  href="https://play.google.com/store/apps/details?id=in.finedge&hl=en_IN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Get FinEdge on Google Play"
+                >
+                  <img
+                    src={googlePlayBadge}
+                    alt="Get it on Google Play"
+                    className="h-10 w-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <a
+                  href="https://apps.apple.com/in/app/finedge-plan-invest-achieve/id6754790154"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download FinEdge on the App Store"
+                >
+                  <img
+                    src={appleAppStoreBadge}
+                    alt="Download on the App Store"
+                    className="h-10 w-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </div>
