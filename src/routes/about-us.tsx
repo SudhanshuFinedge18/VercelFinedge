@@ -301,13 +301,21 @@ function WhyBuiltSection() {
                   >
                     <div
                       className={[
-                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-500",
+                        "flex h-14 w-14 items-center justify-center rounded-xl transition-colors duration-500",
                         highlighted
-                          ? "bg-white/10 text-white"
-                          : "bg-primary/10 text-primary",
+                          ? "bg-white/10"
+                          : "bg-primary/5",
                       ].join(" ")}
                     >
-                      <b.icon size={18} strokeWidth={1.75} />
+                      <img
+                        src={b.icon}
+                        alt=""
+                        aria-hidden="true"
+                        className={[
+                          "h-9 w-9 object-contain transition-all duration-500",
+                          highlighted ? "brightness-0 invert" : "",
+                        ].join(" ")}
+                      />
                     </div>
                     <h3 className="mt-6 font-display text-lg font-semibold tracking-tight leading-snug">
                       {b.title}
