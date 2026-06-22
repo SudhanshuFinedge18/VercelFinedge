@@ -1,6 +1,4 @@
 import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
-import googlePlayBadge from "@/assets/google-play-badge.png";
-import appleAppStoreBadge from "@/assets/apple-app-store-badge.png";
 
 type LinkItem = { label: string; href: string };
 
