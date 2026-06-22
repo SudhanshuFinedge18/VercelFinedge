@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/about-us")({
   head: () => ({
     meta: [
       { title: "About Us — FinEdge" },
