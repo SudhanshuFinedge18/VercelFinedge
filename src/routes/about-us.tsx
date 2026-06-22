@@ -175,6 +175,18 @@ function HeroSection() {
         }}
       />
 
+      {/* Full-section wave background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.10]"
+        style={{
+          backgroundImage: `url(${dataWaveBg.url})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
       <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-10 text-center sm:px-8 lg:pt-32 lg:pb-14">
         <Reveal delay={80}>
           <h1 className="mx-auto mt-6 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
