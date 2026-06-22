@@ -274,41 +274,8 @@ function SuccessStoriesPage() {
               </p>
             </div>
 
-            {/* Right: masonry collage */}
-            <div className="relative w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto">
-              <div className="grid grid-cols-2 gap-4 lg:gap-5">
-                {/* Left column */}
-                <div className="flex flex-col gap-4 lg:gap-5 pt-8 lg:pt-12">
-                  <img
-                    src={c1.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[4/5] object-cover rounded-2xl shadow-lg shadow-black/5"
-                    loading="lazy"
-                  />
-                  <img
-                    src={c3.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[5/4] object-cover rounded-2xl shadow-lg shadow-black/5 -translate-x-2 lg:-translate-x-4"
-                    loading="lazy"
-                  />
-                </div>
-                {/* Right column */}
-                <div className="flex flex-col gap-4 lg:gap-5">
-                  <img
-                    src={c2.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[5/4] object-cover rounded-2xl shadow-lg shadow-black/5 translate-x-2 lg:translate-x-4"
-                    loading="lazy"
-                  />
-                  <img
-                    src={c4.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[4/5] object-cover rounded-2xl shadow-lg shadow-black/5"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
+            {/* Right: scrolling masonry collage */}
+            <HeroImageCollage />
 
           </div>
         </div>
