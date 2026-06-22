@@ -226,7 +226,7 @@ const SERVICES: Service[] = [
   {
     title: "Personalised Investment Planning",
     description:
-      "Your investment plan is built around your aspirations, timelines, priorities, and risk comfort.",
+      "Your plan is shaped around your aspirations, timelines, priorities, and risk comfort.",
     iconSrc: serviceIcon33.url,
     image: serviceImg2,
     imageAlt: "Personalised investment planning illustration reflecting customised portfolios and financial priorities",
@@ -236,7 +236,7 @@ const SERVICES: Service[] = [
   {
     title: "Digital Wealth Management",
     description:
-      "Our proprietary platforms, DiA and Advisor Central connects your goals, portfolio, reviews, and investing journey in one collaborative environment.",
+      "Invest virtually with expert support, without being limited by geography.",
     iconSrc: serviceIcon34.url,
     image: serviceImg3,
     imageAlt: "Digital wealth management platform connecting financial goals, portfolios, reviews, and decisions",
