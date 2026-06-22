@@ -1184,8 +1184,16 @@ function JourneyExpandingRow() {
   useEffect(() => {
     if (!inView) return;
     if (isPaused) return;
-    if (nextIndexRef.current >= totalSteps) return;
-    const delay = nextIndexRef.current === 0 ? 400 : 3000;
+
+    if (nextIndexRef.current >= totalSteps) {
+      const restartTimer = window.setTimeout(() => {
+        nextIndexRef.current = 0;
+        setOpenIndices(new Set());
+      }, 3000);
+      return () => window.clearTimeout(restartTimer);
+    }
+
+    const delay = nextIndexRef.current === 0 ? 600 : 3000;
     const timer = window.setTimeout(() => {
       const idx = nextIndexRef.current;
       setOpenIndices(() => new Set([idx]));
