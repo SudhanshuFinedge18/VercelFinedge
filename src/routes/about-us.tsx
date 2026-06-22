@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import beliefPeople from "@/assets/belief-people.png.asset.json";
+import beliefProcess from "@/assets/belief-process.png.asset.json";
+import beliefBehaviour from "@/assets/belief-behaviour.png.asset.json";
+import beliefTechnology from "@/assets/belief-technology.png.asset.json";
 
 const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
