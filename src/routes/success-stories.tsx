@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import GoogleReviews from "@/components/GoogleReviews";
 import TrustedByRibbon from "@/components/TrustedByRibbon";
@@ -430,6 +431,25 @@ function SuccessStoriesPage() {
           </p>
         </div>
       </section>
+
+      {/* CTA fold */}
+      <section className="relative bg-white">
+        <div className="mx-auto max-w-3xl px-6 py-20 lg:py-28 text-center">
+          <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85 font-medium text-balance">
+            Whether you're planning for a child's future, preparing for retirement, managing multiple goals, or simply seeking greater clarity about your finances, every meaningful investing journey begins with understanding what matters most.
+          </p>
+          <div className="mt-10 flex justify-center">
+            <a
+              href="/signup"
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_oklch(0.20_0.02_260/0.45)] transition-transform hover:-translate-y-0.5"
+            >
+              Get Your Investment Plan <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
     </main>
   );
 }
