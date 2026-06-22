@@ -178,7 +178,7 @@ export const Route = createFileRoute("/services")({
             { "@type": "ListItem", position: 3, name: "Digital Wealth Management" },
             { "@type": "ListItem", position: 4, name: "Time Bound Portfolio Reviews" },
             { "@type": "ListItem", position: 5, name: "Behavioural Guidance & Investing Discipline" },
-            { "@type": "ListItem", position: 6, name: "NRI Investment Support" },
+            { "@type": "ListItem", position: 6, name: "Service Support" },
           ],
         }),
       },
@@ -249,7 +249,7 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/key-to-investing-with-purpose-resilience",
   },
   {
-    title: "NRI Investment Support",
+    title: "Service Support",
     description:
       "For global Indians who want to invest back home with structure, clarity, and long-term purpose.",
     iconSrc: serviceIcon37.url,
