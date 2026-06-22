@@ -216,7 +216,7 @@ const SERVICES: Service[] = [
   {
     title: "Goal-Based Investing Framework",
     description:
-      "Every investment is linked to a specific financial goal, not short-term market noise.",
+      "Every investment is mapped to goals like retirement, education, or a home.",
     iconSrc: serviceIcon32.url,
     image: goalBasedInvesting.url,
     imageAlt: "Goal-based investing framework illustration showing investments aligned with long-term financial goals",
