@@ -236,11 +236,38 @@ function HeroSection() {
 /* ---------------- 2. What We Believe ---------------- */
 
 function WhyBuiltSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const startRotation = useCallback((fromIndex: number) => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % BELIEFS.length);
+    }, 3000);
+    setActiveIndex(fromIndex);
+  }, []);
+
+  useEffect(() => {
+    startRotation(0);
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [startRotation]);
+
+  const handleCardEnter = (index: number) => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    setActiveIndex(index);
+  };
+
+  const handleCardLeave = () => {
+    startRotation((activeIndex + 1) % BELIEFS.length);
+  };
+
   return (
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 pt-28 pb-16 sm:px-8 lg:pt-36 lg:pb-24">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: heading + intro + CTA */}
+          {/* Left: heading + intro */}
           <Reveal className="flex items-center">
             <div className="lg:sticky lg:top-28">
               <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
@@ -252,24 +279,28 @@ function WhyBuiltSection() {
             </div>
           </Reveal>
 
-          {/* Right: 2x2 grid with one highlighted card */}
+          {/* Right: 2x2 grid with auto-rotating highlight */}
           <div className="grid gap-5 sm:grid-cols-2">
             {BELIEFS.map((b, i) => {
-              const highlighted = i === 0;
+              const highlighted = i === activeIndex;
               return (
                 <Reveal key={b.title} delay={120 + i * 80}>
                   <div
+                    onMouseEnter={() => handleCardEnter(i)}
+                    onMouseLeave={handleCardLeave}
                     className={[
-                      "h-full rounded-2xl p-6 sm:p-7 transition-all duration-300",
+                      "h-full rounded-2xl p-6 sm:p-7 transition-all duration-500 ease-out cursor-default",
                       highlighted
-                        ? "bg-foreground text-background shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--foreground)_55%,transparent)]"
-                        : "bg-primary/10 text-foreground hover:bg-primary/15",
+                        ? "bg-[#1a2347] text-white shadow-[0_20px_50px_-18px_rgba(26,35,71,0.45)] scale-[1.02]"
+                        : "bg-background text-foreground border border-border/60 hover:border-border-strong/80",
                     ].join(" ")}
                   >
                     <div
                       className={[
-                        "flex h-10 w-10 items-center justify-center rounded-lg",
-                        highlighted ? "bg-background/10 text-background" : "bg-background/60 text-primary",
+                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-500",
+                        highlighted
+                          ? "bg-white/10 text-white"
+                          : "bg-primary/10 text-primary",
                       ].join(" ")}
                     >
                       <b.icon size={18} strokeWidth={1.75} />
@@ -279,8 +310,8 @@ function WhyBuiltSection() {
                     </h3>
                     <p
                       className={[
-                        "mt-2 text-sm leading-relaxed",
-                        highlighted ? "text-background/75" : "text-muted-foreground",
+                        "mt-2 text-sm leading-relaxed transition-colors duration-500",
+                        highlighted ? "text-white/75" : "text-muted-foreground",
                       ].join(" ")}
                     >
                       {b.body}
