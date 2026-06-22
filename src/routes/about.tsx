@@ -175,7 +175,6 @@ function HeroSection() {
         <Reveal>
           <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
             <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[oklch(0.62_0.14_230)] align-middle" />
-            About FinEdge
           </p>
         </Reveal>
         <Reveal delay={80}>
