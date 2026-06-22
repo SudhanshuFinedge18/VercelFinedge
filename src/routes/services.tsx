@@ -254,7 +254,7 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/review-my-investment-portfolio",
   },
   {
-    title: "Behavioural Guidance & Investing Discipline",
+    title: "Behavioural Guidance & Discipline",
     description:
       "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
     iconSrc: serviceIcon36.url,
