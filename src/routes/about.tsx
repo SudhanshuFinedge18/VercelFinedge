@@ -124,13 +124,13 @@ function Reveal({
 function HeroSection() {
   return (
     <section className="relative overflow-hidden border-b border-border bg-background">
-      {/* Layered gradient pattern background */}
+      {/* Layered gradient pattern background — blue, lavender, mint */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%), radial-gradient(60% 50% at 10% 100%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%), radial-gradient(55% 45% at 90% 90%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 70%)",
+            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 22%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 16%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 14%, transparent), transparent 70%)",
         }}
       />
       {/* Subtle grid pattern */}
@@ -145,27 +145,49 @@ function HeroSection() {
             "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent 80%)",
         }}
       />
-      {/* Soft accent blurs */}
+      {/* Soft accent blurs — blue, lavender, mint */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
+        className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
         style={{
           background:
-            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 25%, transparent), transparent 70%)",
+            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.90 0.06 230) 22%, transparent), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 right-[10%] h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.88 0.07 290) 20%, transparent), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[30%] -left-[5%] h-[350px] w-[350px] rounded-full opacity-35 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-48 text-center sm:px-8 lg:pt-32 lg:pb-64">
+      <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-10 text-center sm:px-8 lg:pt-32 lg:pb-14">
         <Reveal>
           <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[oklch(0.62_0.14_230)] align-middle" />
             About FinEdge
           </p>
         </Reveal>
         <Reveal delay={80}>
           <h1 className="mx-auto mt-6 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
             Investing is not just numbers;{" "}
-            <span className="block bg-gradient-to-r from-primary to-foreground bg-clip-text text-transparent">
+            <span
+              className="block bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, oklch(0.62 0.14 230), oklch(0.62 0.18 290), oklch(0.62 0.14 165))",
+              }}
+            >
               life is not an Excel sheet.
             </span>
           </h1>
@@ -177,25 +199,25 @@ function HeroSection() {
         </Reveal>
       </div>
 
-      {/* Glass card overlapping the next section */}
-      <div className="relative mx-auto -mb-32 max-w-5xl px-5 sm:px-8 lg:-mb-40">
+      {/* Glass card — visible in first fold, centred */}
+      <div className="relative mx-auto -mb-16 max-w-5xl px-5 sm:px-8 lg:-mb-20">
         <Reveal delay={200}>
           <div
             className="relative overflow-hidden rounded-2xl border border-border/60 bg-background/60 p-8 shadow-2xl backdrop-blur-xl sm:p-12 lg:p-14"
             style={{
               boxShadow:
-                "0 30px 80px -20px color-mix(in oklab, var(--primary) 25%, transparent), 0 8px 24px -8px rgba(0,0,0,0.15)",
+                "0 30px 80px -20px color-mix(in oklab, oklch(0.90 0.06 230) 20%, transparent), 0 8px 24px -8px rgba(0,0,0,0.12)",
             }}
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-50"
+              className="pointer-events-none absolute inset-0 opacity-40"
               style={{
                 background:
-                  "linear-gradient(135deg, color-mix(in oklab, var(--primary) 6%, transparent), transparent 60%)",
+                  "linear-gradient(135deg, color-mix(in oklab, oklch(0.90 0.06 230) 5%, transparent), transparent 60%)",
               }}
             />
-            <div className="relative">
+            <div className="relative text-center">
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Why we built FinEdge
               </h2>
@@ -223,7 +245,7 @@ function HeroSection() {
 function WhyBuiltSection() {
   return (
     <section className="border-b border-border">
-      <div className="mx-auto max-w-7xl px-5 pt-48 pb-16 sm:px-8 lg:pt-56 lg:pb-24">
+      <div className="mx-auto max-w-7xl px-5 pt-28 pb-16 sm:px-8 lg:pt-36 lg:pb-24">
         <Reveal>
           <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             What we believe
