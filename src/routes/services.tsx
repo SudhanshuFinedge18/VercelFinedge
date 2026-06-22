@@ -246,7 +246,7 @@ const SERVICES: Service[] = [
   {
     title: "Periodic Reviews",
     description:
-      "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
+      "Reviews happen when life changes, returns shift, or alignment needs a check.",
     iconSrc: serviceIcon35.url,
     image: serviceImg4,
     imageAlt: "Portfolio review dashboard showing investment monitoring, performance tracking, and periodic reviews",
@@ -254,9 +254,9 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/review-my-investment-portfolio",
   },
   {
-    title: "Behavioural Guidance & Discipline",
+    title: "Behavioural Guidance",
     description:
-      "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
+      "Conversations and nudges help you avoid impulse and stay committed to your plan.",
     iconSrc: serviceIcon36.url,
     image: serviceImg5,
     imageAlt: "Behavioural investing illustration representing discipline, emotional balance, and long-term focus",
@@ -266,7 +266,7 @@ const SERVICES: Service[] = [
   {
     title: "Service Support",
     description:
-      "For global Indians who want to invest back home with structure, clarity, and long-term purpose.",
+      "End-to-end support for KYC, documentation, nominee updates, and servicing needs.",
     iconSrc: serviceIcon37.url,
     image: serviceImg6,
     imageAlt: "Global investment network illustration representing NRI investing and cross-border financial planning",
