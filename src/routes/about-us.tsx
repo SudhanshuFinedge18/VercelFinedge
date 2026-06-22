@@ -238,66 +238,39 @@ function HeroSection() {
 
 function WhyBuiltSection() {
   return (
-    <section className="border-b border-border bg-surface-2/30">
+    <section className="bg-surface-1">
       <div className="mx-auto max-w-7xl px-5 pt-28 pb-16 sm:px-8 lg:pt-36 lg:pb-24">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: heading + intro + CTA */}
-          <Reveal>
-            <div className="lg:sticky lg:top-28">
-              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-                What we believe
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-                Principles that guide how we advise, how we build, and how we stay aligned with what matters most for every investor we serve.
-              </p>
-              <Link
-                to="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:gap-3 hover:bg-foreground/90"
-              >
-                Talk to us
-                <ArrowRight size={16} strokeWidth={2} />
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Right: 2x2 grid with one highlighted card */}
-          <div className="grid gap-5 sm:grid-cols-2">
-            {BELIEFS.map((b, i) => {
-              const highlighted = i === 0;
-              return (
-                <Reveal key={b.title} delay={120 + i * 80}>
-                  <div
-                    className={[
-                      "h-full rounded-2xl p-6 sm:p-7 transition-all duration-300",
-                      highlighted
-                        ? "bg-foreground text-background shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--foreground)_55%,transparent)]"
-                        : "bg-primary/10 text-foreground hover:bg-primary/15",
-                    ].join(" ")}
-                  >
-                    <div
-                      className={[
-                        "flex h-10 w-10 items-center justify-center rounded-lg",
-                        highlighted ? "bg-background/10 text-background" : "bg-background/60 text-primary",
-                      ].join(" ")}
-                    >
-                      <b.icon size={18} strokeWidth={1.75} />
-                    </div>
-                    <h3 className="mt-6 font-display text-lg font-semibold tracking-tight leading-snug">
-                      {b.title}
-                    </h3>
-                    <p
-                      className={[
-                        "mt-2 text-sm leading-relaxed",
-                        highlighted ? "text-background/75" : "text-muted-foreground",
-                      ].join(" ")}
-                    >
-                      {b.body}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
+        <Reveal>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+              What we believe
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Principles that guide how we advise, how we build, and how we stay aligned with what matters most for every investor we serve.
+            </p>
           </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:gap-6">
+          {BELIEFS.map((b, i) => (
+            <Reveal key={b.title} delay={120 + i * 80}>
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-border-strong bg-surface-2/60 p-6 shadow-[0_1px_8px_-4px_rgba(0,0,0,0.04)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/40 hover:bg-surface hover:shadow-[0_20px_60px_-16px_rgba(0,0,0,0.14)] focus-within:-translate-y-1 focus-within:border-primary/40 active:-translate-y-1 active:border-primary/40 sm:p-7">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-primary to-primary/40 transition-transform duration-500 group-hover:scale-x-100 group-focus-within:scale-x-100 group-active:scale-x-100"
+                />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-strong bg-surface text-primary transition-transform duration-300 group-hover:scale-105">
+                  <b.icon size={20} strokeWidth={1.75} />
+                </div>
+                <h3 className="mt-6 font-display text-lg font-semibold tracking-tight leading-snug">
+                  {b.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {b.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
