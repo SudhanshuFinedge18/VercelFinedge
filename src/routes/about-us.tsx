@@ -242,7 +242,7 @@ function WhyBuiltSection() {
       <div className="mx-auto max-w-7xl px-5 pt-28 pb-16 sm:px-8 lg:pt-36 lg:pb-24">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left: heading + intro + CTA */}
-          <Reveal>
+          <Reveal className="flex items-center">
             <div className="lg:sticky lg:top-28">
               <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
                 What we believe
