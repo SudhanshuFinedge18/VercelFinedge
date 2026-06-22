@@ -1,8 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import googleLogo from "@/assets/logos/Google.png.asset.json";
+import amazonLogo from "@/assets/logos/Amazon.png.asset.json";
+import microsoftLogo from "@/assets/logos/Microsoft.png.asset.json";
+import deloitteLogo from "@/assets/logos/Deloitte.png.asset.json";
+import infosysLogo from "@/assets/logos/Infosys.png.asset.json";
+import tataLogo from "@/assets/logos/Tata.png.asset.json";
+import hdfcLogo from "@/assets/logos/HDFC_Bank.png.asset.json";
+import sbiLogo from "@/assets/logos/SBI.png.asset.json";
+import accentureLogo from "@/assets/logos/Accenture.png.asset.json";
+import wiproLogo from "@/assets/logos/Wipro.png.asset.json";
+import tcsLogo from "@/assets/logos/TCS.png.asset.json";
 
 const LOGO_MAP: Record<string, { url: string; height: number }> = {
   Google: { url: googleLogo.url, height: 28 },
+  Amazon: { url: amazonLogo.url, height: 28 },
+  Microsoft: { url: microsoftLogo.url, height: 28 },
+  Deloitte: { url: deloitteLogo.url, height: 24 },
+  Infosys: { url: infosysLogo.url, height: 28 },
+  Tata: { url: tataLogo.url, height: 32 },
+  "HDFC Bank": { url: hdfcLogo.url, height: 28 },
+  SBI: { url: sbiLogo.url, height: 32 },
+  Accenture: { url: accentureLogo.url, height: 28 },
+  Wipro: { url: wiproLogo.url, height: 32 },
+  TCS: { url: tcsLogo.url, height: 32 },
 };
 
 const COMPANIES = [
