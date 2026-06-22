@@ -178,7 +178,7 @@ function HeroSection() {
       {/* Full-section wave background */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
+        className="pointer-events-none absolute inset-0 opacity-[0.22]"
         style={{
           backgroundImage: `url(${dataWaveBg.url})`,
           backgroundSize: "cover",
