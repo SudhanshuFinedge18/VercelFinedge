@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import googleLogo from "@/assets/logos/Google.png.asset.json";
+
+const LOGO_MAP: Record<string, { url: string; height: number }> = {
+  Google: { url: googleLogo.url, height: 28 },
+};
 
 const COMPANIES = [
   "Google",
@@ -81,9 +86,18 @@ export default function TrustedByRibbon() {
                           : "",
                       ].join(" ")}
                     >
-                      <span className="text-base sm:text-lg font-semibold tracking-tight text-foreground/80 whitespace-nowrap">
-                        {name}
-                      </span>
+                      {LOGO_MAP[name] ? (
+                        <img
+                          src={LOGO_MAP[name].url}
+                          alt={`${name} logo`}
+                          className="max-h-7 sm:max-h-8 w-auto object-contain"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="text-base sm:text-lg font-semibold tracking-tight text-foreground/80 whitespace-nowrap">
+                          {name}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
