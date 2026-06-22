@@ -289,7 +289,7 @@ function SuccessStoriesPage() {
     <main className="bg-white">
       <SiteHeader />
 
-      <section className="relative flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-white">
+      <section className="relative flex min-h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-5rem)] lg:min-h-0 items-start lg:items-center overflow-hidden bg-white">
         {/* Subtle gradient glow behind left text area only */}
         <div
           className="pointer-events-none absolute top-1/2 -translate-y-1/2 left-[5%] w-[55%] max-w-xl h-[70%] opacity-30"
@@ -299,8 +299,8 @@ function SuccessStoriesPage() {
           }}
         />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-8 lg:py-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="relative mx-auto max-w-7xl px-6 pt-6 pb-8 lg:py-10 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-start lg:items-center">
             {/* Left: copy */}
             <div className="text-foreground">
               <h1 className="text-4xl lg:text-5xl xl:text-6xl leading-[1.05] tracking-tight text-foreground">
