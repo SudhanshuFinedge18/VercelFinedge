@@ -32,7 +32,7 @@ export default function TrustedByRibbon() {
         </h2>
       </div>
 
-      <div className="relative w-full overflow-hidden bg-[#f8fafc] border-y border-border/50 py-8 lg:py-10">
+      <div className="relative w-full overflow-hidden trusted-mask bg-[#f8fafc] border-y border-border/50 py-8 lg:py-10">
         <div className="flex animate-marquee whitespace-nowrap">
           {strip.map((logo, i) => (
             <div
