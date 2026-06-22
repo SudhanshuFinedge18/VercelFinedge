@@ -10,6 +10,9 @@ import c1 from "@/assets/clients/image-314.png.asset.json";
 import c2 from "@/assets/clients/image-315.png.asset.json";
 import c3 from "@/assets/clients/image-316.png.asset.json";
 import c4 from "@/assets/clients/image-317.png.asset.json";
+import c5 from "@/assets/clients/client-athens.png.asset.json";
+import c6 from "@/assets/clients/client-family-traditional.png.asset.json";
+import c7 from "@/assets/clients/client-family-garden.png.asset.json";
 import shamWagle from "@/assets/stories/sham-wagle.png.asset.json";
 import shabaniHassanwalia from "@/assets/stories/shabani-hassanwalia.png.asset.json";
 import madhumathySundararaj from "@/assets/stories/madhumathy-sundararaj.png.asset.json";
@@ -245,10 +248,13 @@ const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]>
 
 const COL_LEFT = [
   { src: c1.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
+  { src: c6.url, alt: "FinEdge client", aspect: "aspect-[3/4]" },
   { src: c3.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
+  { src: c5.url, alt: "FinEdge client", aspect: "aspect-[3/2]" },
 ];
 const COL_RIGHT = [
   { src: c2.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
+  { src: c7.url, alt: "FinEdge client", aspect: "aspect-[3/4]" },
   { src: c4.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
 ];
 
