@@ -224,7 +224,7 @@ function Hero() {
         <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 sm:grid-cols-4">
           {[
             { n: 1600, suffix: " Cr+", l: "Assets Under Management" },
-            { n: 22000, suffix: "+", l: "Clients Investing With Purpose" },
+            { n: 21000, suffix: "+", l: "Clients Investing With Purpose" },
             { n: 1800, suffix: "+", l: "Cities with Our Clients" },
             { n: 2000, suffix: "+", l: "Google Reviews" },
           ].map((s) => (
