@@ -130,7 +130,7 @@ function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 22%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 16%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 14%, transparent), transparent 70%)",
+            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 24%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 18%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%), radial-gradient(50% 40% at 70% 20%, color-mix(in oklab, oklch(0.90 0.07 145) 14%, transparent), transparent 70%)",
         }}
       />
       {/* Subtle grid pattern */}
@@ -185,7 +185,7 @@ function HeroSection() {
               className="block bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  "linear-gradient(90deg, oklch(0.62 0.14 230), oklch(0.62 0.18 290), oklch(0.62 0.14 165))",
+                  "linear-gradient(90deg, oklch(0.62 0.14 230), oklch(0.62 0.18 290), oklch(0.62 0.14 165), oklch(0.60 0.16 145))",
               }}
             >
               life is not an Excel sheet.
@@ -217,7 +217,7 @@ function HeroSection() {
                   "linear-gradient(135deg, color-mix(in oklab, oklch(0.90 0.06 230) 5%, transparent), transparent 60%)",
               }}
             />
-            <div className="relative text-center">
+            <div className="relative text-left">
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Why we built FinEdge
               </h2>
