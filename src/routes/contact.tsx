@@ -289,7 +289,7 @@ function SupportForm() {
         <h3 className="text-lg font-semibold tracking-tight">Callback requested</h3>
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
           Our service team will reach you shortly on{" "}
-          <span className="font-medium text-foreground">+91 {phoneDigits}</span>.
+          <span className="font-medium text-foreground">{countryCode} {phoneDigits}</span>.
         </p>
       </div>
     );
