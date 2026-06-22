@@ -397,11 +397,7 @@ function MeansForClientsSection() {
           {/* Left: heading + intro */}
           <Reveal className="flex items-start">
             <div className="lg:sticky lg:top-28">
-              <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-                For Clients
-              </p>
-              <h2 className="mt-3 max-w-md font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+              <h2 className="max-w-md font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
                 What this means for you
               </h2>
               <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
