@@ -97,7 +97,7 @@ function StoryNotFound() {
 }
 
 function ClientCaseStudyPage() {
-  const story = Route.useLoaderData();
+  const story = Route.useLoaderData() as ClientStory;
   const related = getRelatedStories(story.slug, story.goalCategory, 3);
 
   return (
