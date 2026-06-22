@@ -250,13 +250,6 @@ function WhyBuiltSection() {
               <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
                 Principles that guide how we advise, how we build, and how we stay aligned with what matters most for every investor we serve.
               </p>
-              <Link
-                to="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:gap-3 hover:bg-foreground/90"
-              >
-                Talk to us
-                <ArrowRight size={16} strokeWidth={2} />
-              </Link>
             </div>
           </Reveal>
 
