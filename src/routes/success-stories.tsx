@@ -417,35 +417,12 @@ function SuccessStoriesPage() {
       <GoogleReviews />
       <TrustedByRibbon />
 
-      {/* Closing fold — gratitude message with flowing aura background */}
-      <section className="relative overflow-hidden">
-        {/* Soft flowing lavender wave background */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          {/* Large soft blob — top-right flowing down-left */}
-          <div
-            className="absolute -top-[20%] -right-[10%] w-[70%] h-[90%] opacity-40"
-            style={{
-              background: 'radial-gradient(ellipse 60% 50% at 70% 30%, oklch(0.88 0.07 290) 0%, oklch(0.92 0.04 290) 40%, transparent 70%)',
-              filter: 'blur(60px)',
-            }}
-          />
-          {/* Mid blob — bottom-left flowing up-right */}
-          <div
-            className="absolute top-[40%] -left-[15%] w-[60%] h-[80%] opacity-30"
-            style={{
-              background: 'radial-gradient(ellipse 55% 45% at 30% 60%, oklch(0.90 0.06 230) 0%, oklch(0.92 0.04 290) 50%, transparent 75%)',
-              filter: 'blur(70px)',
-            }}
-          />
-          {/* Soft mint accent — subtle counter-balance */}
-          <div
-            className="absolute top-[10%] left-[20%] w-[50%] h-[60%] opacity-20"
-            style={{
-              background: 'radial-gradient(ellipse 50% 40% at 40% 40%, oklch(0.92 0.08 165) 0%, transparent 65%)',
-              filter: 'blur(80px)',
-            }}
-          />
-        </div>
+      {/* Closing fold — gratitude message with careers fold 1 background */}
+      <section
+        className="relative overflow-hidden bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${careersFold1Bg.url})` }}
+      >
+        <div className="absolute inset-0 bg-background/60" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-3xl px-6 py-20 lg:py-28 text-center">
           <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85 font-medium text-balance">
