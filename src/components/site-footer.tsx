@@ -263,7 +263,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
             </div>
             <div>
               <ColumnHeading>FinEdge App</ColumnHeading>
-              <div className="mt-5 flex flex-col items-start gap-2">
+              <div className="mt-5 flex flex-col items-start gap-3">
                 <a
                   href="https://play.google.com/store/apps/details?id=in.finedge&hl=en_IN"
                   target="_blank"
@@ -274,7 +274,8 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
                     src={googlePlayBadge}
                     alt="Get it on Google Play"
                     className="h-16 w-auto"
-                    loading="lazy"
+                    width={1536}
+                    height={1024}
                     decoding="async"
                   />
                 </a>
@@ -288,7 +289,8 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
                     src={appleAppStoreBadge}
                     alt="Download on the App Store"
                     className="h-16 w-auto"
-                    loading="lazy"
+                    width={1536}
+                    height={1024}
                     decoding="async"
                   />
                 </a>
