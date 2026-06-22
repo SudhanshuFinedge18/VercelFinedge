@@ -26,7 +26,7 @@ import aiRelationshipIcon from "@/assets/ai-relationship.png";
 import aiConversationIcon from "@/assets/conversation-behaviour-v2.png.asset.json";
 
 
-const SIGNUP_URL = "https://www.finedge.in/sign-up";
+const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
 
 const META_TITLE =
