@@ -92,6 +92,21 @@ const FAQS = [
     answer:
       "Yes, ongoing support is a core part of how we work with our clients. We maintain regular conversations to stay aligned with your goals and provide guidance as needed. Your portfolio is reviewed periodically to ensure it continues to reflect your evolving financial situation. These reviews are not just time-bound, they are also triggered by meaningful life changes, such as shifts in income, expenses, or responsibilities. Over time, this ongoing engagement helps build a long-term relationship, ensuring that your investment journey remains aligned, relevant, and steady.",
   },
+  {
+    question: "How Does FinEdge Make Money?",
+    answer:
+      "FinEdge is compensated by Asset Management Companies (AMCs) through a portion of the expense ratio associated with the mutual funds held in client portfolios. This compensation helps fund the investing platform, technology, reporting, ongoing support, and the services provided by your dedicated Investment Manager.",
+  },
+  {
+    question: "Does FinEdge Offer Regular or Direct Plans?",
+    answer:
+      "FinEdge's standard investing model is built around Regular Plans, with the cost of our technology platform, reporting, support, and ongoing guidance embedded within the compensation received from AMCs.\n\nDiscussions around Regular and Direct Plans are approached transparently and based on individual circumstances. We believe long-term investing outcomes are influenced by more than cost alone. Factors such as decision-making, discipline, portfolio construction, goal alignment, and ongoing review support also play an important role.",
+  },
+  {
+    question: "Can NRIs Invest In Mutual Funds Through FinEdge?",
+    answer:
+      "Yes. FinEdge supports NRIs investing in India through a fully digital investing experience designed for investors living abroad.\n\nYour investments are aligned to your goals, timelines, and financial situation, while our platform allows you to invest, communicate with your Investment Manager, and track your portfolio from anywhere in the world. We also provide support with KYC, documentation, transactions, and ongoing servicing throughout your investing journey.",
+  },
 ];
 
 export const Route = createFileRoute("/services")({
