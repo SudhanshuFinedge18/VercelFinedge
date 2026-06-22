@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
@@ -123,53 +124,16 @@ function Reveal({
 
 function HeroSection() {
   return (
-    <section className="relative border-b border-border bg-background pb-20 lg:pb-24">
-      {/* Layered gradient pattern background — blue, lavender, mint */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 24%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 18%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%), radial-gradient(50% 40% at 70% 20%, color-mix(in oklab, oklch(0.90 0.07 145) 14%, transparent), transparent 70%)",
-        }}
-      />
-      {/* Subtle grid pattern */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--foreground) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage:
-            "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent 80%)",
-        }}
-      />
-      {/* Soft accent blurs — blue, lavender, mint */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.90 0.06 230) 22%, transparent), transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-24 right-[10%] h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.88 0.07 290) 20%, transparent), transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-[30%] -left-[5%] h-[350px] w-[350px] rounded-full opacity-35 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%)",
-        }}
-      />
+    <section
+      className="relative border-b border-border bg-white pb-20 lg:pb-24"
+      style={{
+        backgroundImage: `url(${dataWaveBg.url})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      <div className="absolute inset-0 bg-white/30 pointer-events-none" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-10 text-center sm:px-8 lg:pt-32 lg:pb-14">
         <Reveal delay={80}>
