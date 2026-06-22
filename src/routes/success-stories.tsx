@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -14,24 +14,9 @@ import c4 from "@/assets/clients/image-317.png.asset.json";
 import c5 from "@/assets/clients/client-athens.png.asset.json";
 import c6 from "@/assets/clients/client-family-traditional.png.asset.json";
 import c7 from "@/assets/clients/client-family-garden.png.asset.json";
-import shamWagle from "@/assets/stories/sham-wagle.png.asset.json";
-import shabaniHassanwalia from "@/assets/stories/shabani-hassanwalia.png.asset.json";
-import madhumathySundararaj from "@/assets/stories/madhumathy-sundararaj.png.asset.json";
-import girishKumar from "@/assets/stories/girish-kumar.png.asset.json";
-import bsDhadwal from "@/assets/stories/bs-dhadwal.jpeg.asset.json";
-import vikrantVerma from "@/assets/stories/vikrant-verma.png.asset.json";
-import rGanesan from "@/assets/stories/r-ganesan.png.asset.json";
-import gururajLaxman from "@/assets/stories/gururaj-laxman.png.asset.json";
-import pratheeshGangadhar from "@/assets/stories/pratheesh-gangadhar.png.asset.json";
-import radhikaBelapurkar from "@/assets/stories/radhika-belapurkar.png.asset.json";
-import rupeshMane from "@/assets/stories/rupesh-mane.jpg.asset.json";
-import kvSunil from "@/assets/stories/kv-sunil.png.asset.json";
-import rajeshKumar from "@/assets/stories/rajesh-kumar.png.asset.json";
-import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
-import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
-import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
 import careersFold1Bg from "@/assets/careers-fold1-bg.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
+import { getStoriesByCategory, type GoalCategory } from "@/data/client-stories";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
