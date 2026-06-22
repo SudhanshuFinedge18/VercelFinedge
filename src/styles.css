@@ -701,3 +701,12 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee-track { animation: none !important; }
 }
+
+/* Hero collage — subtle vertical float */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[float_8s_ease-in-out_infinite\] { animation: none !important; }
+}
