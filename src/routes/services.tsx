@@ -1305,7 +1305,7 @@ function ServicesCTA() {
           style={visible ? { animation: "service-card-in 900ms 400ms cubic-bezier(0.22,1,0.36,1) both" } : { opacity: 0 }}
         >
           <a
-            href="#contact"
+            href="/signup"
             className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-peach)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
           >
             Start Your Goal-Based Investing Journey
@@ -1520,7 +1520,7 @@ function ServicesHero() {
         <div className="mt-9 flex justify-center">
 
           <a
-            href="#contact"
+            href="/signup"
             className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-[color-mix(in_oklab,var(--aura-peach)_28%,white)] px-6 py-3.5 text-sm font-semibold text-foreground shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_12px_30px_-14px_rgba(20,30,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_22px_44px_-18px_rgba(20,30,60,0.32)] sm:text-base"
           >
             Start Your Goal-Based Investing Journey

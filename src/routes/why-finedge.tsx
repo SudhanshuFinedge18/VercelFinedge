@@ -532,7 +532,7 @@ function WhyFinEdgePage() {
             </h2>
             <div className="mt-6 flex justify-center">
               <a
-                href="https://www.finedge.in/sign-up"
+                href="/signup"
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_10px_30px_-12px_rgba(20,30,60,0.45)] transition-transform hover:-translate-y-0.5"
               >
                 Get Your Investment Plan <ArrowRight size={16} />
