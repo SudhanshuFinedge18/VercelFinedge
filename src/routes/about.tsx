@@ -123,7 +123,7 @@ function Reveal({
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative border-b border-border bg-background pb-20 lg:pb-24">
       {/* Layered gradient pattern background — blue, lavender, mint */}
       <div
         aria-hidden
