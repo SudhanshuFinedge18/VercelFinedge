@@ -57,7 +57,6 @@ function AboutPage() {
       <main id="main">
         <HeroSection />
         <WhyBuiltSection />
-        <BeliefsSection />
         <MeansForClientsSection />
         <EcosystemSection />
         <QuietProofSection />
@@ -321,42 +320,6 @@ const BELIEFS = [
   },
 ];
 
-/* ---------------- 3. What We Believe (full card grid) ---------------- */
-
-function BeliefsSection() {
-  return (
-    <section className="border-b border-border bg-surface-2/30">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <Reveal>
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-            Our Philosophy
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            Principles that shape every decision we make
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {BELIEFS.map((b, i) => (
-            <Reveal key={i} delay={i * 90}>
-              <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-primary to-primary/40 transition-transform duration-500 group-hover:scale-x-100"
-                />
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105">
-                  <b.icon size={20} strokeWidth={1.75} />
-                </div>
-                <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{b.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------- 4. What This Means For Clients ---------------- */
 
