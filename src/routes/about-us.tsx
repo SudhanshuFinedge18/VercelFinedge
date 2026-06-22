@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
@@ -238,26 +238,67 @@ function HeroSection() {
 
 function WhyBuiltSection() {
   return (
-    <section className="border-b border-border">
+    <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 pt-28 pb-16 sm:px-8 lg:pt-36 lg:pb-24">
-        <Reveal>
-          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            What we believe
-          </h2>
-          <div className="mt-8 grid gap-8 sm:grid-cols-2">
-            {BELIEFS.map((b, i) => (
-              <Reveal key={b.title} delay={120 + i * 80} className="flex gap-4">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/25">
-                  <b.icon size={16} strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h3 className="font-display text-base font-semibold tracking-tight">{b.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
-                </div>
-              </Reveal>
-            ))}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left: heading + intro + CTA */}
+          <Reveal>
+            <div className="lg:sticky lg:top-28">
+              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+                What we believe
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+                Principles that guide how we advise, how we build, and how we stay aligned with what matters most for every investor we serve.
+              </p>
+              <Link
+                to="/contact"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:gap-3 hover:bg-foreground/90"
+              >
+                Talk to us
+                <ArrowRight size={16} strokeWidth={2} />
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Right: 2x2 grid with one highlighted card */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            {BELIEFS.map((b, i) => {
+              const highlighted = i === 0;
+              return (
+                <Reveal key={b.title} delay={120 + i * 80}>
+                  <div
+                    className={[
+                      "h-full rounded-2xl p-6 sm:p-7 transition-all duration-300",
+                      highlighted
+                        ? "bg-foreground text-background shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--foreground)_55%,transparent)]"
+                        : "bg-primary/10 text-foreground hover:bg-primary/15",
+                    ].join(" ")}
+                  >
+                    <div
+                      className={[
+                        "flex h-10 w-10 items-center justify-center rounded-lg",
+                        highlighted ? "bg-background/10 text-background" : "bg-background/60 text-primary",
+                      ].join(" ")}
+                    >
+                      <b.icon size={18} strokeWidth={1.75} />
+                    </div>
+                    <h3 className="mt-6 font-display text-lg font-semibold tracking-tight leading-snug">
+                      {b.title}
+                    </h3>
+                    <p
+                      className={[
+                        "mt-2 text-sm leading-relaxed",
+                        highlighted ? "text-background/75" : "text-muted-foreground",
+                      ].join(" ")}
+                    >
+                      {b.body}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
