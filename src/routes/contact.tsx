@@ -270,6 +270,7 @@ function SupportForm() {
   }, []);
 
   const [name, setName] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [captchaInput, setCaptchaInput] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -277,7 +278,7 @@ function SupportForm() {
 
   const phoneDigits = phone.replace(/\D/g, "");
   const canSubmit =
-    name.trim().length > 1 && /^\d{10}$/.test(phoneDigits) && captchaInput.length > 0;
+    name.trim().length > 1 && isPhoneValid(countryCode, phoneDigits) && captchaInput.length > 0;
 
   if (submitted) {
     return (
