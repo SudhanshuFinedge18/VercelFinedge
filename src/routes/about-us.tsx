@@ -580,7 +580,7 @@ function StatCard({
 
 function QuietProofSection() {
   return (
-    <section className="border-b border-border">
+    <section className="relative border-b border-border overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
