@@ -172,11 +172,7 @@ function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-10 text-center sm:px-8 lg:pt-32 lg:pb-14">
-        <Reveal>
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[oklch(0.62_0.14_230)] align-middle" />
-          </p>
-        </Reveal>
+        <Reveal />
         <Reveal delay={80}>
           <h1 className="mx-auto mt-6 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
             Investing is not just numbers;{" "}
