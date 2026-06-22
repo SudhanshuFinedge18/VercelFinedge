@@ -370,18 +370,22 @@ const CLIENT_MEANS = [
   {
     title: "Conversations begin with your goals, not with a product.",
     body: "We start by understanding what you are trying to build, what you are responsible for, and what decisions matter most in your life.",
+    Icon: Target,
   },
   {
     title: "Reviews are built on discipline, not just market noise.",
     body: "Our engagement is designed around continuity and thoughtful review, not only around moments of volatility or reaction.",
+    Icon: TrendingUp,
   },
   {
     title: "Guidance is supported by judgment, process, and systems.",
     body: "Human expertise remains central, while our platforms and intelligence layers help preserve context, consistency, and clarity over time.",
+    Icon: Layers,
   },
   {
     title: "The investments stay aligned with your interests.",
     body: "Our client-facing teams do not work under sales, product, or revenue targets. That changes the nature of the relationship and helps keep the focus where it should be — on suitability, long-term alignment, and better decisions.",
+    Icon: Shield,
   },
 ];
 
@@ -389,25 +393,39 @@ function MeansForClientsSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <Reveal>
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-            For Clients
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            What this means for you
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {CLIENT_MEANS.map((item, i) => (
-            <Reveal key={i} delay={i * 90}>
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-surface-2/30 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-2/60 sm:p-8">
-                <span className="absolute left-0 top-6 h-10 w-[3px] rounded-r-full bg-primary/70 transition-all duration-300 group-hover:h-14" />
-                <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left: heading + intro */}
+          <Reveal className="flex items-start">
+            <div className="lg:sticky lg:top-28">
+              <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+                For Clients
+              </p>
+              <h2 className="mt-3 max-w-md font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+                What this means for you
+              </h2>
+              <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
+                A relationship designed around your goals, built on discipline, and supported by systems that keep the journey clear and continuous.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Right: stacked feature cards */}
+          <div className="flex flex-col gap-4">
+            {CLIENT_MEANS.map((item, i) => (
+              <Reveal key={i} delay={i * 90}>
+                <div className="group flex items-start gap-4 rounded-2xl border border-border bg-surface-2/30 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-surface-2/60 sm:p-6">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary/15">
+                    <item.Icon className="h-5 w-5" strokeWidth={2} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
