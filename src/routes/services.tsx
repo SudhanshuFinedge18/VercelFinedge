@@ -271,7 +271,7 @@ const SERVICES: Service[] = [
     image: serviceImg6,
     imageAlt: "Global investment network illustration representing NRI investing and cross-border financial planning",
     tint: "lavender",
-    link: "https://www.finedge.in/how-should-an-nri-invest-in-india",
+    link: "#",
   },
 ];
 
@@ -479,7 +479,7 @@ function ServicesSection() {
               <span className="text-secondary">Invest With Purpose</span>
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-              These six essential pillars bring structure to your investing journey — helping you plan with clarity, invest with discipline, review progress regularly, and stay committed to your long-term financial goals through every market cycle and life stage.
+              These six pillars bring structure to your investing journey, helping you plan with clarity, invest with discipline, and stay committed to your long-term goals.
             </p>
           </div>
 
@@ -1082,7 +1082,7 @@ function JourneyRow({
             style={{
               flexGrow: isActive ? 2.2 : 1,
               transition:
-                "flex-grow 800ms cubic-bezier(0.22,1,0.36,1), box-shadow 500ms ease, border-color 500ms ease",
+                "flex-grow 1000ms cubic-bezier(0.22,1,0.36,1), box-shadow 600ms ease, border-color 600ms ease",
               willChange: "flex-grow",
               animation: `service-card-in 0.6s cubic-bezier(0.22,1,0.36,1) ${globalIdx * 70}ms both`,
             }}
@@ -1115,7 +1115,7 @@ function JourneyRow({
                   opacity: isActive ? 1 : 0,
                   transform: isActive ? "translateX(0)" : "translateX(12px)",
                   transition:
-                    "width 800ms cubic-bezier(0.22,1,0.36,1), opacity 600ms ease 100ms, transform 800ms cubic-bezier(0.22,1,0.36,1)",
+                    "width 1000ms cubic-bezier(0.22,1,0.36,1), opacity 800ms ease 120ms, transform 1000ms cubic-bezier(0.22,1,0.36,1)",
                   willChange: "width, opacity, transform",
                 }}
               >
