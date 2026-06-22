@@ -9,7 +9,7 @@ const NAV: NavItem[] = [
   { label: "Why FinEdge", href: "/why-finedge", internal: true },
   { label: "Services", href: "/services", internal: true },
   { label: "Success Stories", href: "/success-stories", internal: true },
-  { label: "About Us", href: "/about", internal: true },
+  { label: "About Us", href: "/about-us", internal: true },
   { label: "Blog", href: "/blog", internal: true },
   { label: "Careers", href: "/careers", internal: true },
   { label: "Contact Us", href: "/contact", internal: true },
