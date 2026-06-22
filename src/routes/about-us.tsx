@@ -57,7 +57,6 @@ function AboutPage() {
       <main id="main">
         <HeroSection />
         <WhyBuiltSection />
-        <BeliefsSection />
         <MeansForClientsSection />
         <EcosystemSection />
         <QuietProofSection />
