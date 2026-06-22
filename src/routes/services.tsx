@@ -988,9 +988,9 @@ type JourneyStep = {
 const JOURNEY_STEPS: JourneyStep[] = [
   {
     number: "01",
-    title: "Personalization",
+    title: "Personalisation",
     description:
-      "Your investments are shaped around you, not around products.",
+      "Your Investment Manager understands your goals, priorities, and concerns before building a plan around them.",
     image: journeyPersonalization,
     imageAlt: "Personalised investment planning illustration showing investor profile and goal-based financial planning",
   },
@@ -998,15 +998,15 @@ const JOURNEY_STEPS: JourneyStep[] = [
     number: "02",
     title: "Understanding Your Finances",
     description:
-      "A clear view of your income, expenses and financial ratios builds the right foundation for investing.",
+      "A clear view of your income, expenses, assets, and liabilities creates the foundation for better decisions.",
     image: journeyFinances,
     imageAlt: "Financial health dashboard showing income, savings, expenses, and investment planning metrics",
   },
   {
     number: "03",
-    title: "Building the Right Mindset",
+    title: "Building The Right Mindset",
     description:
-      "The right expectations and risk understanding help you stay disciplined through market cycles.",
+      "The right expectations and risk understanding help you stay disciplined through market ups and downs.",
     image: journeyMindset,
     imageAlt: "Behavioural investing framework illustrating discipline, risk awareness, and long-term investing habits",
   },
@@ -1014,23 +1014,23 @@ const JOURNEY_STEPS: JourneyStep[] = [
     number: "04",
     title: "Defining Your Goals",
     description:
-      "A defined purpose helps you stay steady when markets fluctuate.",
+      "Clear goals give every investment a purpose, make progress measurable, and keep you focused through volatility.",
     image: journeyGoals,
     imageAlt: "Financial goals planning dashboard showing education, emergency fund, tax saving, and life goals",
   },
   {
     number: "05",
-    title: "Aligning Investments With Your Goals",
+    title: "Aligning Investments",
     description:
-      "Every investment serves a clear purpose in your plan.",
+      "Investments are selected and aligned based on your goals, risk profile, timelines, and requirements.",
     image: serviceImg4,
     imageAlt: "Investment portfolio allocation dashboard linking investments to specific financial goals and priorities",
   },
   {
     number: "06",
-    title: "Time Bound Reviews",
+    title: "Time-Bound Reviews",
     description:
-      "As life evolves, your plan evolves with it.",
+      "Your plan is reviewed when life changes, return expectations shift, or alignment needs to be reassessed.",
     image: journeyReviews,
     imageAlt: "Portfolio review framework illustrating periodic investment reviews and goal tracking over time",
   },
