@@ -427,9 +427,17 @@ function SuccessStoriesPage() {
         <div className="absolute inset-0 bg-background/60" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-3xl px-6 py-20 lg:py-28 text-center">
-          <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85 font-medium text-balance">
-            The goals may be different, but the foundation is often the same: trust, clarity, and a commitment to long-term thinking. We're grateful to the clients who have placed their confidence in our process and allowed us to be partners in their investing journey.
-          </p>
+          <div className="space-y-5 text-balance">
+            <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85">
+              The goals may be different, but the foundation is often the same:
+            </p>
+            <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground font-semibold">
+              trust, clarity, and a commitment to long-term thinking.
+            </p>
+            <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85">
+              We're grateful to the clients who have placed their confidence in our process and allowed us to be partners in their investing journey.
+            </p>
+          </div>
         </div>
       </section>
 
