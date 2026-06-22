@@ -346,7 +346,7 @@ const BELIEFS = [
   },
   {
     title: "Technology should support judgement, not replace it.",
-    body: "Used well, it should bring structure, continuity, and intelligence to the investing journey — while human judgement remains central.",
+    body: "Used well, it should bring structure, continuity, and intelligence to the investing journey while human judgement remains central.",
     icon: Brain,
   },
 ];
