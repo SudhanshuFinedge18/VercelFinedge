@@ -217,7 +217,7 @@ function HeroSection() {
                   "linear-gradient(135deg, color-mix(in oklab, oklch(0.90 0.06 230) 5%, transparent), transparent 60%)",
               }}
             />
-            <div className="relative text-center">
+            <div className="relative text-left">
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Why we built FinEdge
               </h2>
