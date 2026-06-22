@@ -76,7 +76,7 @@ export function CountryCodeSelect({ value, onChange, className, id, ariaLabel = 
       >
         {COUNTRIES.map((c) => (
           <option key={`${c.code}-${c.dial}`} value={c.dial}>
-            {c.flag}  {c.name} ({c.dial})
+            {c.name} ({c.dial})
           </option>
         ))}
       </select>
