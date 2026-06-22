@@ -52,7 +52,7 @@ const FAQS = [
   {
     question: "Is FinEdge a trusted investment platform?",
     answer:
-      "FinEdge serves more than 22,000 clients across 1,800+ cities and 90+ countries. We have also received 2,000+ Google reviews from clients sharing their experiences with our approach, service, and long-term guidance. Combined with our client-first philosophy and goal-based investing framework, these relationships have helped us earn the trust of investors in India and around the world.",
+      "FinEdge serves more than 21,000 clients across 1,800+ cities and 90+ countries. We have also received 2,000+ Google reviews from clients sharing their experiences with our approach, service, and long-term guidance. Combined with our client-first philosophy and goal-based investing framework, these relationships have helped us earn the trust of investors in India and around the world.",
   },
 ];
 
