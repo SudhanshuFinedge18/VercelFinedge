@@ -29,13 +29,6 @@ export const Route = createFileRoute("/success-stories")({
   }),
   component: SuccessStoriesPage,
 });
-type Story = {
-  name: string;
-  profession: string;
-  title: string;
-  description: string;
-  image: string;
-};
 
 function ScrollImageColumn({
   images,
