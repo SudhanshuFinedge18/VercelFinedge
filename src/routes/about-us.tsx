@@ -205,6 +205,10 @@ function HeroSection() {
             style={{
               boxShadow:
                 "0 30px 80px -20px color-mix(in oklab, oklch(0.90 0.06 230) 20%, transparent), 0 8px 24px -8px rgba(0,0,0,0.12)",
+              backgroundImage: `url(${dataWaveBg.url})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
             }}
           >
             <div
