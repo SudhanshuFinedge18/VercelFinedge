@@ -6,6 +6,12 @@ import infosysLogo from "@/assets/logos/infosys.svg.asset.json";
 import tataLogo from "@/assets/logos/tata.svg.asset.json";
 import hdfcLogo from "@/assets/logos/hdfc.svg.asset.json";
 import govtIndiaLogo from "@/assets/logos/govt-india.svg.asset.json";
+import accentureLogo from "@/assets/logos/accenture.svg.asset.json";
+import cognizantLogo from "@/assets/logos/cognizant.svg.asset.json";
+import sbiLogo from "@/assets/logos/sbi.svg.asset.json";
+import armedForcesLogo from "@/assets/logos/armed-forces.svg.asset.json";
+import relianceLogo from "@/assets/logos/reliance.svg.asset.json";
+import genpactLogo from "@/assets/logos/gencpact.svg.asset.json";
 
 const LOGOS: { name: string; url: string }[] = [
   { name: "Google", url: googleLogo.url },
@@ -16,6 +22,12 @@ const LOGOS: { name: string; url: string }[] = [
   { name: "Tata", url: tataLogo.url },
   { name: "HDFC Bank", url: hdfcLogo.url },
   { name: "Government of India", url: govtIndiaLogo.url },
+  { name: "Accenture", url: accentureLogo.url },
+  { name: "Cognizant", url: cognizantLogo.url },
+  { name: "SBI", url: sbiLogo.url },
+  { name: "Indian Armed Forces", url: armedForcesLogo.url },
+  { name: "Reliance", url: relianceLogo.url },
+  { name: "Genpact", url: genpactLogo.url },
 ];
 
 export default function TrustedByRibbon() {
