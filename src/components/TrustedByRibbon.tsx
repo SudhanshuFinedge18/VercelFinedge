@@ -42,7 +42,7 @@ export default function TrustedByRibbon() {
               <img
                 src={logo.url}
                 alt={`${logo.name} logo`}
-                className="h-10 sm:h-12 w-auto max-w-[160px] object-contain"
+                className="h-12 sm:h-14 lg:h-16 w-auto max-w-[180px] object-contain"
                 loading="lazy"
               />
             </div>
