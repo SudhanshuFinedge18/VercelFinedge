@@ -263,7 +263,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
             </div>
             <div>
               <ColumnHeading>FinEdge App</ColumnHeading>
-              <div className="mt-5 flex flex-col gap-3">
+              <div className="mt-5 flex flex-col items-start gap-2">
                 <a
                   href="https://play.google.com/store/apps/details?id=in.finedge&hl=en_IN"
                   target="_blank"
