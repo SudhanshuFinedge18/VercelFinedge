@@ -273,7 +273,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
                   <img
                     src={googlePlayBadge}
                     alt="Get it on Google Play"
-                    className="h-14 w-auto"
+                    className="h-16 w-auto"
                     loading="lazy"
                     decoding="async"
                   />
@@ -287,7 +287,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
                   <img
                     src={appleAppStoreBadge}
                     alt="Download on the App Store"
-                    className="h-14 w-auto"
+                    className="h-16 w-auto"
                     loading="lazy"
                     decoding="async"
                   />
