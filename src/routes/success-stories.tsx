@@ -31,6 +31,7 @@ import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
 import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
 import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
 import careersFold1Bg from "@/assets/careers-fold1-bg.png.asset.json";
+import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
