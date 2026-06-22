@@ -467,10 +467,6 @@ function EcosystemSection() {
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-            The Ecosystem
-          </p>
           <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             The ecosystem around you
           </h2>
@@ -478,12 +474,16 @@ function EcosystemSection() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ECOSYSTEM.map((item, i) => (
             <Reveal key={i} delay={i * 90}>
-              <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-22px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105">
+              <div
+                tabIndex={0}
+                className="group relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-3xl border border-border bg-background p-7 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-primary/60 hover:bg-primary/5 hover:shadow-[0_30px_60px_-25px_color-mix(in_oklab,var(--primary)_65%,transparent)] focus-visible:-translate-y-2 focus-visible:border-primary/60 focus-visible:bg-primary/5 focus-visible:outline-none active:-translate-y-2 active:border-primary/60 active:bg-primary/5"
+              >
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-primary/0 via-primary to-primary/0 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 text-primary ring-1 ring-primary/25 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:scale-110 group-focus-visible:bg-primary group-focus-visible:text-primary-foreground group-active:scale-110 group-active:bg-primary group-active:text-primary-foreground">
                   <span className="font-display text-sm font-semibold">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                <h3 className="mt-6 font-display text-base font-semibold tracking-tight leading-snug transition-colors duration-500 group-hover:text-primary group-focus-visible:text-primary group-active:text-primary">{item.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
               </div>
             </Reveal>
           ))}
