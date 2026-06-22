@@ -581,7 +581,17 @@ function StatCard({
 function QuietProofSection() {
   return (
     <section className="relative border-b border-border overflow-hidden">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage: `url(${fold6Bg.url})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
