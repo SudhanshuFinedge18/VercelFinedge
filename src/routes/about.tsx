@@ -130,7 +130,7 @@ function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 22%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 16%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 14%, transparent), transparent 70%)",
+            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 24%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 18%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%), radial-gradient(50% 40% at 70% 20%, color-mix(in oklab, oklch(0.90 0.07 145) 14%, transparent), transparent 70%)",
         }}
       />
       {/* Subtle grid pattern */}
