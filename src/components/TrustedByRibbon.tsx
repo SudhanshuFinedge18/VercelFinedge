@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import googleLogo from "@/assets/logos/Google.png.asset.json";
+
+const LOGO_MAP: Record<string, { url: string; height: number }> = {
+  Google: { url: googleLogo.url, height: 28 },
+};
 
 const COMPANIES = [
   "Google",
