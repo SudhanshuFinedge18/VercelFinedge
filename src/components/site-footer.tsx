@@ -1,6 +1,4 @@
 import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
-import googlePlayBadge from "@/assets/google-play-badge.png";
-import appleAppStoreBadge from "@/assets/apple-app-store-badge.png";
 
 type LinkItem = { label: string; href: string };
 
@@ -269,32 +267,30 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Get FinEdge on Google Play"
+                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-background transition-opacity hover:opacity-90"
                 >
-                  <img
-                    src={googlePlayBadge}
-                    alt="Get it on Google Play"
-                    className="h-16 w-auto"
-                    width={1536}
-                    height={1024}
-                    decoding="async"
-                  />
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                    <path fill="#34A853" d="M3.6 2.3C3.2 2.6 3 3.1 3 3.8v16.4c0 .7.2 1.2.6 1.5l9.3-9.7-9.3-9.7z" />
+                    <path fill="#FBBC04" d="M16.8 15.5l-3-3.1 3-3.1 3.7 2.1c1.1.6 1.1 1.7 0 2.3l-3.7 1.8z" />
+                    <path fill="#EA4335" d="M16.8 15.5l-3.9-3.1L3.6 21.7c.5.4 1.2.4 2 0l11.2-6.2z" />
+                    <path fill="#4285F4" d="M16.8 9.3L5.6 2.6c-.8-.5-1.5-.4-2 0l9.3 9.7 3.9-3z" />
+                  </svg>
+                  <span className="text-sm font-medium">PlayStore</span>
                 </a>
                 <a
                   href="https://apps.apple.com/in/app/finedge-plan-invest-achieve/id6754790154"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Download FinEdge on the App Store"
+                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-background transition-opacity hover:opacity-90"
                 >
-                  <img
-                    src={appleAppStoreBadge}
-                    alt="Download on the App Store"
-                    className="h-16 w-auto"
-                    width={1536}
-                    height={1024}
-                    decoding="async"
-                  />
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                    <path d="M16.365 1.43c0 1.14-.46 2.23-1.21 3.02-.8.85-2.11 1.51-3.18 1.43-.13-1.12.42-2.29 1.16-3.06.83-.87 2.24-1.5 3.23-1.39zM20.5 17.13c-.55 1.27-.81 1.83-1.51 2.95-.99 1.57-2.39 3.52-4.12 3.54-1.54.01-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.79-4.04-3.36C.96 16.78.66 11.85 2.4 9.27c1.22-1.81 3.15-2.87 4.96-2.87 1.85 0 3.01.99 4.54.99 1.49 0 2.39-1 4.53-1 1.61 0 3.31.88 4.52 2.39-3.97 2.17-3.32 7.84.55 9.35z" />
+                  </svg>
+                  <span className="text-sm font-medium">AppStore</span>
                 </a>
               </div>
+
             </div>
           </div>
         </div>
