@@ -495,21 +495,105 @@ function EcosystemSection() {
 
 /* ---------------- 6. Quiet Proof ---------------- */
 
+function useCountUp(target: string, duration = 1500, start = false) {
+  const [display, setDisplay] = useState(target);
+  useEffect(() => {
+    if (!start) return;
+    const numericPart = target.replace(/[^0-9]/g, "");
+    const suffix = target.replace(/[0-9,]/g, "");
+    const targetNum = parseInt(numericPart, 10);
+    let startTime: number | null = null;
+    let rafId = 0;
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const current = Math.round(eased * targetNum);
+      setDisplay(current.toLocaleString("en-IN") + suffix);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+    rafId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafId);
+  }, [target, duration, start]);
+  return display;
+}
+
+function StatCard({
+  n,
+  l,
+  delay,
+}: {
+  n: string;
+  l: string;
+  delay: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const count = useCountUp(n, 1800, shown);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setShown(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+      className={[
+        "text-center transition-all duration-700 ease-out motion-reduce:transition-none",
+        shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
+      ].join(" ")}
+    >
+      <p
+        className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
+        style={{
+          backgroundImage:
+            "linear-gradient(135deg, var(--foreground), color-mix(in oklab, var(--primary) 70%, var(--foreground)))",
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+        }}
+      >
+        {count}
+      </p>
+      <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">{l}</p>
+    </div>
+  );
+}
+
 function QuietProofSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-            Quiet Proof
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            Trust is never built through positioning alone
-          </h2>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
+              Quiet Proof
+            </p>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              Trust is never built through positioning alone
+            </h2>
+          </div>
         </Reveal>
         <Reveal delay={100}>
-          <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted-foreground">
             <p>
               It is built slowly, through experience, consistency, and the quality of relationships over time.
             </p>
@@ -529,23 +613,7 @@ function QuietProofSection() {
             { n: "90+", l: "Countries" },
             { n: "2,000+", l: "Google Reviews" },
           ].map((s, i) => (
-            <Reveal key={s.l} delay={i * 100}>
-              <div className="text-left">
-                <p
-                  className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(135deg, var(--foreground), color-mix(in oklab, var(--primary) 70%, var(--foreground)))",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    color: "transparent",
-                  }}
-                >
-                  {s.n}
-                </p>
-                <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">{s.l}</p>
-              </div>
-            </Reveal>
+            <StatCard key={s.l} n={s.n} l={s.l} delay={i * 180} />
           ))}
         </div>
       </div>
