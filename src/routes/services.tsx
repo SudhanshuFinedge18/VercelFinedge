@@ -192,7 +192,7 @@ export const Route = createFileRoute("/services")({
             { "@type": "ListItem", position: 2, name: "Personalised Investment Planning" },
             { "@type": "ListItem", position: 3, name: "Digital Wealth Management" },
             { "@type": "ListItem", position: 4, name: "Periodic Reviews" },
-            { "@type": "ListItem", position: 5, name: "Behavioural Guidance & Discipline" },
+            { "@type": "ListItem", position: 5, name: "Behavioural Guidance" },
             { "@type": "ListItem", position: 6, name: "Service Support" },
           ],
         }),
@@ -216,7 +216,7 @@ const SERVICES: Service[] = [
   {
     title: "Goal-Based Investing Framework",
     description:
-      "Every investment is linked to a specific financial goal, not short-term market noise.",
+      "Every investment is mapped to goals like retirement, education, or a home.",
     iconSrc: serviceIcon32.url,
     image: goalBasedInvesting.url,
     imageAlt: "Goal-based investing framework illustration showing investments aligned with long-term financial goals",
@@ -226,7 +226,7 @@ const SERVICES: Service[] = [
   {
     title: "Personalised Investment Planning",
     description:
-      "Your investment plan is built around your aspirations, timelines, priorities, and risk comfort.",
+      "Your plan is shaped around your aspirations, timelines, priorities, and risk comfort.",
     iconSrc: serviceIcon33.url,
     image: serviceImg2,
     imageAlt: "Personalised investment planning illustration reflecting customised portfolios and financial priorities",
@@ -236,7 +236,7 @@ const SERVICES: Service[] = [
   {
     title: "Digital Wealth Management",
     description:
-      "Our proprietary platforms, DiA and Advisor Central connects your goals, portfolio, reviews, and investing journey in one collaborative environment.",
+      "Invest virtually with expert support, without being limited by geography.",
     iconSrc: serviceIcon34.url,
     image: serviceImg3,
     imageAlt: "Digital wealth management platform connecting financial goals, portfolios, reviews, and decisions",
@@ -246,7 +246,7 @@ const SERVICES: Service[] = [
   {
     title: "Periodic Reviews",
     description:
-      "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
+      "Reviews happen when life changes, returns shift, or alignment needs a check.",
     iconSrc: serviceIcon35.url,
     image: serviceImg4,
     imageAlt: "Portfolio review dashboard showing investment monitoring, performance tracking, and periodic reviews",
@@ -254,9 +254,9 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/review-my-investment-portfolio",
   },
   {
-    title: "Behavioural Guidance & Discipline",
+    title: "Behavioural Guidance",
     description:
-      "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
+      "Conversations and nudges help you avoid impulse and stay committed to your plan.",
     iconSrc: serviceIcon36.url,
     image: serviceImg5,
     imageAlt: "Behavioural investing illustration representing discipline, emotional balance, and long-term focus",
@@ -266,7 +266,7 @@ const SERVICES: Service[] = [
   {
     title: "Service Support",
     description:
-      "For global Indians who want to invest back home with structure, clarity, and long-term purpose.",
+      "End-to-end support for KYC, documentation, nominee updates, and servicing needs.",
     iconSrc: serviceIcon37.url,
     image: serviceImg6,
     imageAlt: "Global investment network illustration representing NRI investing and cross-border financial planning",
