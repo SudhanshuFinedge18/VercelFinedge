@@ -272,7 +272,7 @@ export function SignupForm() {
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const digitsOnly = phone.replace(/\D/g, "");
-  const phoneValid = countryCode === "+91" ? /^\d{10}$/.test(digitsOnly) : digitsOnly.length >= 7;
+  const phoneValid = isPhoneValid(countryCode, digitsOnly);
   const fullPhone = `${countryCode} ${phone}`;
   const canSubmit = name.trim().length > 1 && emailValid && phoneValid && otpVerified && consent;
 
