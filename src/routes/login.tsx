@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { Check } from "lucide-react";
+import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
