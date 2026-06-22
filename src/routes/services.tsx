@@ -866,7 +866,7 @@ function GoalsSection() {
             <div className="mt-5 text-xl font-semibold tracking-tight text-foreground lg:text-[1.35rem]">
               FINANCIAL <span className="text-secondary">GOALS</span>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">Plan today. Achieve tomorrow.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Plan. Invest. Achieve.</p>
             <div className="mx-auto mt-2.5 h-[2px] w-12 bg-secondary/70" />
           </div>
 
