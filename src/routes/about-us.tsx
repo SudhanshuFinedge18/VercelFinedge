@@ -8,6 +8,7 @@ import beliefProcess from "@/assets/belief-process.png.asset.json";
 import beliefBehaviour from "@/assets/belief-behaviour.png.asset.json";
 import beliefTechnology from "@/assets/belief-technology.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
+import fold6Bg from "@/assets/about-us-fold6-bg.png.asset.json";
 
 const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
@@ -579,8 +580,18 @@ function StatCard({
 
 function QuietProofSection() {
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+    <section className="relative border-b border-border overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage: `url(${fold6Bg.url})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
