@@ -100,7 +100,7 @@ export default function TrustedByRibbon() {
                     <div
                       key={name + i + idx}
                       className={[
-                        "flex items-center justify-center px-3 sm:px-6 text-center",
+                        "flex items-center justify-center px-2 sm:px-4 text-center",
                         idx !== slide.length - 1
                           ? "sm:border-r sm:border-border/70"
                           : "",
@@ -110,7 +110,7 @@ export default function TrustedByRibbon() {
                         <img
                           src={LOGO_MAP[name].url}
                           alt={`${name} logo`}
-                          className="max-h-7 sm:max-h-8 w-auto object-contain"
+                          className="h-10 sm:h-12 lg:h-14 w-auto max-w-full object-contain"
                           loading="lazy"
                         />
                       ) : (
