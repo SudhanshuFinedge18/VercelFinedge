@@ -23,16 +23,16 @@ export default function TrustedByRibbon() {
 
   return (
     <section aria-labelledby="trusted-by-heading" className="relative bg-white">
-      <div className="mx-auto max-w-7xl px-6 pt-14 pb-10 lg:pt-20 lg:pb-14">
+      <div className="mx-auto max-w-7xl px-6 pt-10 pb-6 lg:pt-14 lg:pb-8">
         <h2
           id="trusted-by-heading"
-          className="text-center font-semibold tracking-tight text-foreground mb-10"
+          className="text-center font-semibold tracking-tight text-foreground mb-6"
         >
           Trusted by professionals from leading organizations
         </h2>
       </div>
 
-      <div className="relative w-full overflow-hidden trusted-mask bg-[#f8fafc] border-y border-border/50 py-8 lg:py-10">
+      <div className="relative w-full overflow-hidden trusted-mask bg-[#f8fafc] border-y border-border/50 py-5 lg:py-6">
         <div className="flex animate-marquee whitespace-nowrap">
           {strip.map((logo, i) => (
             <div
