@@ -191,8 +191,8 @@ export const Route = createFileRoute("/services")({
             { "@type": "ListItem", position: 1, name: "Goal-Based Investing Framework" },
             { "@type": "ListItem", position: 2, name: "Personalised Investment Planning" },
             { "@type": "ListItem", position: 3, name: "Digital Wealth Management" },
-            { "@type": "ListItem", position: 4, name: "Time Bound Portfolio Reviews" },
-            { "@type": "ListItem", position: 5, name: "Behavioural Guidance & Investing Discipline" },
+            { "@type": "ListItem", position: 4, name: "Periodic Reviews" },
+            { "@type": "ListItem", position: 5, name: "Behavioural Guidance & Discipline" },
             { "@type": "ListItem", position: 6, name: "Service Support" },
           ],
         }),
@@ -244,7 +244,7 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/dreams-into-action",
   },
   {
-    title: "Time Bound Portfolio Reviews",
+    title: "Periodic Reviews",
     description:
       "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
     iconSrc: serviceIcon35.url,
@@ -254,7 +254,7 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/review-my-investment-portfolio",
   },
   {
-    title: "Behavioural Guidance & Investing Discipline",
+    title: "Behavioural Guidance & Discipline",
     description:
       "We help you stay focused through market volatility, avoid impulsive decisions, and remain committed to your plan.",
     iconSrc: serviceIcon36.url,
