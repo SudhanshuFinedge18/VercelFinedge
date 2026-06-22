@@ -246,7 +246,7 @@ export default function GoogleReviews() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
-            What Clients Also Share
+            Trusted and Recommended by Our Clients
           </h2>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
             We have over 2,000+ Google reviews from clients who have shared their experiences.

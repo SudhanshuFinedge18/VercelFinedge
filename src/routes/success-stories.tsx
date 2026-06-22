@@ -283,7 +283,7 @@ function SuccessStoriesPage() {
               trust, clarity, and a commitment to long-term thinking.
             </p>
             <p className="text-lg sm:text-xl lg:text-[1.35rem] leading-relaxed text-foreground/85">
-              We're grateful to the clients who have placed their confidence in our process and allowed us to be partners in their investing journey.
+              We're privileged that clients have placed their confidence in our process and allowed us to be partners in their investing journey.
             </p>
           </div>
         </div>
