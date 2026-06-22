@@ -185,7 +185,7 @@ function HeroSection() {
               className="block bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  "linear-gradient(90deg, oklch(0.62 0.14 230), oklch(0.62 0.18 290), oklch(0.62 0.14 165))",
+                  "linear-gradient(90deg, oklch(0.62 0.14 230), oklch(0.62 0.18 290), oklch(0.62 0.14 165), oklch(0.60 0.16 145))",
               }}
             >
               life is not an Excel sheet.
