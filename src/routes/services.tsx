@@ -192,7 +192,7 @@ export const Route = createFileRoute("/services")({
             { "@type": "ListItem", position: 2, name: "Personalised Investment Planning" },
             { "@type": "ListItem", position: 3, name: "Digital Wealth Management" },
             { "@type": "ListItem", position: 4, name: "Periodic Reviews" },
-            { "@type": "ListItem", position: 5, name: "Behavioural Guidance & Discipline" },
+            { "@type": "ListItem", position: 5, name: "Behavioural Guidance" },
             { "@type": "ListItem", position: 6, name: "Service Support" },
           ],
         }),
