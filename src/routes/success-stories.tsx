@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -14,24 +14,9 @@ import c4 from "@/assets/clients/image-317.png.asset.json";
 import c5 from "@/assets/clients/client-athens.png.asset.json";
 import c6 from "@/assets/clients/client-family-traditional.png.asset.json";
 import c7 from "@/assets/clients/client-family-garden.png.asset.json";
-import shamWagle from "@/assets/stories/sham-wagle.png.asset.json";
-import shabaniHassanwalia from "@/assets/stories/shabani-hassanwalia.png.asset.json";
-import madhumathySundararaj from "@/assets/stories/madhumathy-sundararaj.png.asset.json";
-import girishKumar from "@/assets/stories/girish-kumar.png.asset.json";
-import bsDhadwal from "@/assets/stories/bs-dhadwal.jpeg.asset.json";
-import vikrantVerma from "@/assets/stories/vikrant-verma.png.asset.json";
-import rGanesan from "@/assets/stories/r-ganesan.png.asset.json";
-import gururajLaxman from "@/assets/stories/gururaj-laxman.png.asset.json";
-import pratheeshGangadhar from "@/assets/stories/pratheesh-gangadhar.png.asset.json";
-import radhikaBelapurkar from "@/assets/stories/radhika-belapurkar.png.asset.json";
-import rupeshMane from "@/assets/stories/rupesh-mane.jpg.asset.json";
-import kvSunil from "@/assets/stories/kv-sunil.png.asset.json";
-import rajeshKumar from "@/assets/stories/rajesh-kumar.png.asset.json";
-import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
-import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
-import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
 import careersFold1Bg from "@/assets/careers-fold1-bg.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
+import { getStoriesByCategory, type GoalCategory } from "@/data/client-stories";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
@@ -44,13 +29,6 @@ export const Route = createFileRoute("/success-stories")({
   }),
   component: SuccessStoriesPage,
 });
-type Story = {
-  name: string;
-  profession: string;
-  title: string;
-  description: string;
-  image: string;
-};
 
 function ScrollImageColumn({
   images,
@@ -110,143 +88,11 @@ function ScrollImageColumn({
   );
 }
 
-const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]> = {
-  children: [
-    {
-      name: "Sham Ramesh Wagle",
-      profession: "Retired Professional",
-      title: "Planning milestones with peace of mind",
-      description:
-        "Sham planned for his daughter's education and marriage while also preparing for retirement.",
-      image: shamWagle.url,
-    },
-    {
-      name: "Shabani Hassanwalia",
-      profession: "Chief Editor, The Third Eye at Nirantar",
-      title: "Preparing for her daughter's future",
-      description:
-        "Shabani began planning for her daughter even before adoption was complete, with foresight and care.",
-      image: shabaniHassanwalia.url,
-    },
-    {
-      name: "Madhumathy Sundararaj",
-      profession: "Director – Recruitments, Tekarch",
-      title: "Planning for her son's future",
-      description:
-        "Madhumathy continued investing for her son's education while building retirement security alongside it.",
-      image: madhumathySundararaj.url,
-    },
-    {
-      name: "Girish Kumar",
-      profession: "AGM HR, Admin & Security, Silox India",
-      title: "Supporting his children's dreams",
-      description:
-        "Girish planned for his children's education while staying committed to his family's long-term goals.",
-      image: girishKumar.url,
-    },
-    {
-      name: "B S Dhadwal",
-      profession: "Retired, Ministry of Defence",
-      title: "Planning for his sons' milestones",
-      description:
-        "Mr. Dhadwal planned for his sons' education, career needs, marriage goals, and his own retirement.",
-      image: bsDhadwal.url,
-    },
-  ],
-  retirement: [
-    {
-      name: "Vikrant Verma",
-      profession: "Project Manager, Zones Corporate",
-      title: "Learning to stay invested",
-      description:
-        "Vikrant stayed focused during market uncertainty while planning for retirement and his daughter's education.",
-      image: vikrantVerma.url,
-    },
-    {
-      name: "R Ganesan",
-      profession: "Partner, Consulting Firm",
-      title: "Staying disciplined for retirement",
-      description:
-        "R Ganesan planned for his retirement villa while staying aligned through volatility and uncertainty.",
-      image: rGanesan.url,
-    },
-    {
-      name: "Gururaj Laxman",
-      profession: "Self-Employed Professional",
-      title: "Balancing retirement and family milestones",
-      description:
-        "Gururaj planned for his daughter's wedding while steadily building his retirement corpus.",
-      image: gururajLaxman.url,
-    },
-  ],
-  wealth: [
-    {
-      name: "Pratheesh Gangadhar",
-      profession: "Software Development Manager, Texas Instruments India",
-      title: "Buying a home with clarity",
-      description:
-        "Pratheesh aligned his investments to his home purchase goal and later planned for other family goals.",
-      image: pratheeshGangadhar.url,
-    },
-    {
-      name: "Radhika Belapurkar",
-      profession: "Assistant Professor of Law",
-      title: "Turning a dream home into reality",
-      description:
-        "Radhika planned for her own home through disciplined investing and then began working on loan repayment.",
-      image: radhikaBelapurkar.url,
-    },
-    {
-      name: "Rupesh Mane",
-      profession: "Global Head of Technical Engineering, Proventeq India",
-      title: "Balancing multiple life goals",
-      description:
-        "Rupesh planned across loan repayment, retirement, and his daughters' education and marriage goals.",
-      image: rupeshMane.url,
-    },
-  ],
-  clarity: [
-    {
-      name: "Kurupati Venkata Sunil",
-      profession: "Senior Principal Software Engineer, Dell Computers",
-      title: "Taking control of finances",
-      description:
-        "Sunil worked toward reducing liabilities, improving discipline, and bringing clarity to future goals.",
-      image: kvSunil.url,
-    },
-    {
-      name: "Rajesh Kumar",
-      profession: "Deputy General Manager, Prabha Energy Ltd.",
-      title: "Finding support during uncertainty",
-      description:
-        "Rajesh navigated a difficult career phase with better liquidity planning and emergency preparation.",
-      image: rajeshKumar.url,
-    },
-    {
-      name: "Ankur Arya",
-      profession: "Captain, Merchant Navy",
-      title: "Trust built through the right process",
-      description:
-        "Ankur's story reflects aligned guidance, thoughtful decisions, and a process focused on his goals.",
-      image: ankurArya.url,
-    },
-    {
-      name: "Manish Kumar",
-      profession: "Associate Vice President, WNS Global Services",
-      title: "Understanding his finances better",
-      description:
-        "Manish gained better visibility into his financial situation and started making more informed decisions.",
-      image: manishKumar.url,
-    },
-    {
-      name: "Sujith Mangattu",
-      profession: "Zonal Head, Pfizer",
-      title: "Managing debt with discipline",
-      description:
-        "Sujith worked on reducing debt while continuing to plan for retirement and his son's marriage.",
-      image: sujithMangattu.url,
-    },
-  ],
+const STORIES: Record<GoalCategory, ReturnType<typeof getStoriesByCategory>> = {
+  children: getStoriesByCategory("children"),
+  retirement: getStoriesByCategory("retirement"),
+  wealth: getStoriesByCategory("wealth"),
+  clarity: getStoriesByCategory("clarity"),
 };
 
 const COL_LEFT = [
@@ -367,10 +213,12 @@ function SuccessStoriesPage() {
             {(["children", "retirement", "wealth", "clarity"] as const).map((key) => (
               <TabsContent key={key} value={key} className="mt-10 lg:mt-12 focus-visible:outline-none">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                  {STORIES[key].map((story, i) => (
-                    <article
-                      key={i}
-                      className="group flex flex-col"
+                  {STORIES[key].map((story) => (
+                    <Link
+                      key={story.slug}
+                      to="/success-stories/$slug"
+                      params={{ slug: story.slug }}
+                      className="group flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 rounded-3xl"
                     >
                       {/* Thumbnail with overlay */}
                       <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
@@ -400,15 +248,14 @@ function SuccessStoriesPage() {
                         </div>
 
                         {/* Circled arrow */}
-                        <a
-                          href="#"
-                          className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white hover:scale-105 transition-transform"
-                          aria-label="Read full story"
+                        <span
+                          className="absolute top-6 right-6 lg:top-7 lg:right-7 flex items-center justify-center w-11 h-11 rounded-full border border-white/80 bg-transparent text-white group-hover:scale-105 transition-transform"
+                          aria-hidden="true"
                         >
                           <ArrowRight className="h-5 w-5" />
-                        </a>
+                        </span>
                       </div>
-                    </article>
+                    </Link>
                   ))}
                 </div>
               </TabsContent>

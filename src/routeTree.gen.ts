@@ -19,6 +19,7 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SuccessStoriesSlugRouteImport } from './routes/success-stories.$slug'
 
 const WhyFinedgeRoute = WhyFinedgeRouteImport.update({
   id: '/why-finedge',
@@ -70,6 +71,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuccessStoriesSlugRoute = SuccessStoriesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => SuccessStoriesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,8 +86,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/services': typeof ServicesRoute
   '/signup': typeof SignupRoute
-  '/success-stories': typeof SuccessStoriesRoute
+  '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
+  '/success-stories/$slug': typeof SuccessStoriesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,8 +99,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/services': typeof ServicesRoute
   '/signup': typeof SignupRoute
-  '/success-stories': typeof SuccessStoriesRoute
+  '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
+  '/success-stories/$slug': typeof SuccessStoriesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,8 +113,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/services': typeof ServicesRoute
   '/signup': typeof SignupRoute
-  '/success-stories': typeof SuccessStoriesRoute
+  '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
+  '/success-stories/$slug': typeof SuccessStoriesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success-stories'
     | '/why-finedge'
+    | '/success-stories/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success-stories'
     | '/why-finedge'
+    | '/success-stories/$slug'
   id:
     | '__root__'
     | '/'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success-stories'
     | '/why-finedge'
+    | '/success-stories/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -156,7 +168,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ServicesRoute: typeof ServicesRoute
   SignupRoute: typeof SignupRoute
-  SuccessStoriesRoute: typeof SuccessStoriesRoute
+  SuccessStoriesRoute: typeof SuccessStoriesRouteWithChildren
   WhyFinedgeRoute: typeof WhyFinedgeRoute
 }
 
@@ -232,8 +244,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/success-stories/$slug': {
+      id: '/success-stories/$slug'
+      path: '/$slug'
+      fullPath: '/success-stories/$slug'
+      preLoaderRoute: typeof SuccessStoriesSlugRouteImport
+      parentRoute: typeof SuccessStoriesRoute
+    }
   }
 }
+
+interface SuccessStoriesRouteChildren {
+  SuccessStoriesSlugRoute: typeof SuccessStoriesSlugRoute
+}
+
+const SuccessStoriesRouteChildren: SuccessStoriesRouteChildren = {
+  SuccessStoriesSlugRoute: SuccessStoriesSlugRoute,
+}
+
+const SuccessStoriesRouteWithChildren = SuccessStoriesRoute._addFileChildren(
+  SuccessStoriesRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -244,7 +275,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ServicesRoute: ServicesRoute,
   SignupRoute: SignupRoute,
-  SuccessStoriesRoute: SuccessStoriesRoute,
+  SuccessStoriesRoute: SuccessStoriesRouteWithChildren,
   WhyFinedgeRoute: WhyFinedgeRoute,
 }
 export const routeTree = rootRouteImport
