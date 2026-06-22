@@ -436,7 +436,7 @@ function SuccessStoriesPage() {
       {/* CTA fold */}
       <section className="relative px-6 py-12 lg:py-16" style={{ background: 'linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 40%, #f8fafc 100%)' }}>
         <div className="mx-auto max-w-5xl">
-          <div className="relative rounded-[2rem] border border-border/40 bg-white/90 backdrop-blur-sm shadow-[0_2px_24px_-6px_rgba(0,0,0,0.06)] px-8 py-14 sm:px-14 sm:py-18 lg:px-20 lg:py-20">
+          <div className="relative rounded-[2rem] border border-border/40 bg-white/90 backdrop-blur-sm shadow-[0_2px_24px_-6px_rgba(0,0,0,0.06)] px-8 py-14 sm:px-14 sm:py-16 lg:px-20 lg:py-20">
             <div className="max-w-2xl">
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.1] tracking-tight text-foreground">
                 Every good investment journey starts with a conversation.
