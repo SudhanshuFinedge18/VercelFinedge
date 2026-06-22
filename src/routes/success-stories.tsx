@@ -46,6 +46,64 @@ type Story = {
   image: string;
 };
 
+function ScrollImageColumn({
+  images,
+  speed,
+  direction = "up",
+  className = "",
+  pausedRef,
+}: {
+  images: { src: string; alt: string; aspect: string }[];
+  speed: number;
+  direction?: "up" | "down";
+  className?: string;
+  pausedRef: RefObject<boolean>;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    let raf = 0;
+    let last = performance.now();
+    let offset = direction === "up" ? 0 : -50;
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      if (!pausedRef.current) {
+        offset += (direction === "up" ? -1 : 1) * speed * dt;
+        if (direction === "up" && offset <= -50) offset += 50;
+        if (direction === "down" && offset >= 0) offset -= 50;
+        el.style.transform = `translateY(${offset}%)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [speed, direction, pausedRef]);
+
+  const loop = [...images, ...images];
+
+  return (
+    <div className={`flex-1 min-w-0 ${className}`}>
+      <div ref={ref} className="flex flex-col gap-4 lg:gap-5 will-change-transform">
+        {loop.map((img, i) => (
+          <img
+            key={i}
+            src={img.src}
+            alt={img.alt}
+            className={`w-full ${img.aspect} object-cover rounded-2xl shadow-lg shadow-black/5`}
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]> = {
   children: [
     {
