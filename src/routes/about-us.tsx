@@ -583,10 +583,6 @@ function QuietProofSection() {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-              Quiet Proof
-            </p>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Trust is never built through positioning alone
             </h2>
@@ -628,10 +624,6 @@ function ConvictionSection() {
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-            Our Conviction
-          </p>
           <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             The conviction behind FinEdge
           </h2>
