@@ -459,12 +459,12 @@ function ServicesSection() {
                 : { opacity: 0 }
             }
           >
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
+            <h2 className="text-2xl text-nowrap font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-[1.08]">
               How FinEdge Helps You{" "}
               <span className="text-secondary">Invest With Purpose</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              These six elements help investors plan, invest, review, and stay committed to their financial goals.
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+              These six essential pillars bring structure to your investing journey — helping you plan with clarity, invest with discipline, review progress regularly, and stay committed to your long-term financial goals through every market cycle and life stage.
             </p>
           </div>
 
