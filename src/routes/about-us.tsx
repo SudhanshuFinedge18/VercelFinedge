@@ -220,7 +220,7 @@ function HeroSection() {
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Why We Built FinEdge
               </h2>
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <div className="mt-6 space-y-4 text-justify text-base leading-relaxed text-muted-foreground sm:text-lg">
                 <p>
                   We built FinEdge because we believed investing deserved to feel more thoughtful, more aligned, and more human.
                 </p>
