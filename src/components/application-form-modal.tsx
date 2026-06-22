@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RefreshCw, Upload, ArrowRight } from "lucide-react";
+import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 
 interface ApplicationFormModalProps {
   open: boolean;
@@ -17,6 +18,7 @@ function generateCaptcha() {
 export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFormModalProps) {
   const [captcha, setCaptcha] = useState(() => generateCaptcha());
   const [form, setForm] = useState({ name: "", email: "", mobile: "", captchaInput: "" });
+  const [countryCode, setCountryCode] = useState("+91");
   const [fileName, setFileName] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -24,17 +26,19 @@ export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFo
     if (open) {
       setCaptcha(generateCaptcha());
       setForm({ name: "", email: "", mobile: "", captchaInput: "" });
+      setCountryCode("+91");
       setFileName("");
     }
   }, [open]);
 
+  const mobileDigits = form.mobile.replace(/\D/g, "");
   const canSubmit = useMemo(
     () =>
       form.name.trim() &&
       form.email.trim() &&
-      form.mobile.trim() &&
+      isPhoneValid(countryCode, mobileDigits) &&
       form.captchaInput.trim().toLowerCase() === captcha.toLowerCase(),
-    [form, captcha]
+    [form, countryCode, mobileDigits, captcha]
   );
 
   function handleSubmit(e: React.FormEvent) {
@@ -100,15 +104,32 @@ export function ApplicationFormModal({ open, onOpenChange, role }: ApplicationFo
 
             <div>
               <Label htmlFor="mobile" className="sr-only">Mobile Number</Label>
-              <Input
-                id="mobile"
-                type="tel"
-                placeholder="Mobile Number"
-                value={form.mobile}
-                onChange={(e) => setForm((f) => ({ ...f, mobile: e.target.value }))}
-                className="h-12 rounded-xl border-border-strong bg-background"
-                required
-              />
+              <div className="flex h-12 overflow-hidden rounded-xl border border-border-strong bg-background focus-within:border-ring">
+                <div className="flex shrink-0 items-center border-r border-border bg-surface-2/60">
+                  <CountryCodeSelect
+                    value={countryCode}
+                    onChange={(dial) => {
+                      setCountryCode(dial);
+                      setForm((f) => ({ ...f, mobile: "" }));
+                    }}
+                  />
+                </div>
+                <input
+                  id="mobile"
+                  type="tel"
+                  inputMode="tel"
+                  placeholder={countryCode === "+91" ? "10-digit mobile" : "Mobile number"}
+                  value={form.mobile}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      mobile: e.target.value.replace(/\D/g, "").slice(0, maxDigitsFor(countryCode)),
+                    }))
+                  }
+                  className="flex-1 bg-transparent px-4 text-sm text-foreground outline-none"
+                  required
+                />
+              </div>
             </div>
 
             <div>

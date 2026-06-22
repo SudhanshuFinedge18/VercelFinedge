@@ -14,6 +14,7 @@ import {
   Sparkles,
   LifeBuoy,
 } from "lucide-react";
+import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 import indianArmy from "@/assets/contact-videos/indian-army.png.asset.json";
 import noSalesTargets from "@/assets/contact-videos/no-sales-targets.png.asset.json";
 import personalisation from "@/assets/contact-videos/personalisation.png.asset.json";
@@ -269,6 +270,7 @@ function SupportForm() {
   }, []);
 
   const [name, setName] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [captchaInput, setCaptchaInput] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -276,7 +278,7 @@ function SupportForm() {
 
   const phoneDigits = phone.replace(/\D/g, "");
   const canSubmit =
-    name.trim().length > 1 && /^\d{10}$/.test(phoneDigits) && captchaInput.length > 0;
+    name.trim().length > 1 && isPhoneValid(countryCode, phoneDigits) && captchaInput.length > 0;
 
   if (submitted) {
     return (
@@ -287,7 +289,7 @@ function SupportForm() {
         <h3 className="text-lg font-semibold tracking-tight">Callback requested</h3>
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
           Our service team will reach you shortly on{" "}
-          <span className="font-medium text-foreground">+91 {phoneDigits}</span>.
+          <span className="font-medium text-foreground">{countryCode} {phoneDigits}</span>.
         </p>
       </div>
     );
@@ -321,15 +323,23 @@ function SupportForm() {
       <label className="block">
         <span className="block text-sm font-semibold text-foreground">Contact Number</span>
         <div className="mt-1.5 flex overflow-hidden rounded-xl border border-input bg-surface focus-within:border-ring">
-          <span className="flex shrink-0 items-center border-r border-border bg-surface-2/60 px-3 text-sm font-medium text-foreground">
-            +91
-          </span>
+          <div className="flex shrink-0 items-center border-r border-border bg-surface-2/60">
+            <CountryCodeSelect
+              value={countryCode}
+              onChange={(dial) => {
+                setCountryCode(dial);
+                setPhone("");
+              }}
+            />
+          </div>
           <input
             type="tel"
             inputMode="tel"
             value={phone}
-            onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-            placeholder="10-digit mobile"
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/\D/g, "").slice(0, maxDigitsFor(countryCode)))
+            }
+            placeholder={countryCode === "+91" ? "10-digit mobile" : "Mobile number"}
             className="flex-1 bg-transparent px-4 py-2.5 text-sm text-foreground outline-none"
           />
         </div>

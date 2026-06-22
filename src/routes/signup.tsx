@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Check, Quote } from "lucide-react";
+import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 import radhikaGupta from "@/assets/radhika-gupta.png.asset.json";
 import nileshShah from "@/assets/nilesh-shah.png.asset.json";
 import avinashSatwalekar from "@/assets/avinash-satwalekar.png.asset.json";
@@ -271,7 +272,7 @@ export function SignupForm() {
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const digitsOnly = phone.replace(/\D/g, "");
-  const phoneValid = countryCode === "+91" ? /^\d{10}$/.test(digitsOnly) : digitsOnly.length >= 7;
+  const phoneValid = isPhoneValid(countryCode, digitsOnly);
   const fullPhone = `${countryCode} ${phone}`;
   const canSubmit = name.trim().length > 1 && emailValid && phoneValid && otpVerified && consent;
 
@@ -324,36 +325,25 @@ export function SignupForm() {
       <label className="block">
         <span className="block text-sm font-semibold text-foreground">Phone Number</span>
         <div className="relative mt-1.5 flex overflow-hidden rounded-xl border-2 border-white/80 bg-white shadow-sm transition-colors focus-within:border-foreground/50">
-          <div className="relative flex shrink-0 items-center border-r border-foreground/10 bg-white/60">
-            <select
+          <div className="flex shrink-0 items-center border-r border-foreground/10 bg-white/60 py-1.5">
+            <CountryCodeSelect
               value={countryCode}
-              onChange={(e) => {
-                setCountryCode(e.target.value);
+              onChange={(dial) => {
+                setCountryCode(dial);
                 setPhone("");
                 setOtpSent(false);
                 setOtpVerified(false);
                 setOtp("");
                 setGeneratedOtp(null);
               }}
-              className="cursor-pointer appearance-none bg-transparent py-2.5 pl-3 pr-7 text-sm font-medium text-foreground outline-none"
-            >
-              <option value="+91">+91</option>
-              <option value="+1">+1</option>
-              <option value="+44">+44</option>
-              <option value="+971">+971</option>
-              <option value="+65">+65</option>
-              <option value="+61">+61</option>
-            </select>
-            <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-foreground/50">
-              ▼
-            </span>
+            />
           </div>
           <input
             type="tel"
-            placeholder="10-digit mobile"
+            placeholder={countryCode === "+91" ? "10-digit mobile" : "Mobile number"}
             value={phone}
             onChange={(e) => {
-              const maxLen = countryCode === "+91" ? 10 : 15;
+              const maxLen = maxDigitsFor(countryCode);
               setPhone(e.target.value.replace(/\D/g, "").slice(0, maxLen));
               setOtpSent(false);
               setOtpVerified(false);
@@ -365,6 +355,7 @@ export function SignupForm() {
           />
         </div>
       </label>
+
 
       <Field
         label="OTP"

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { Check } from "lucide-react";
+import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -75,7 +76,10 @@ function LoginPage() {
 }
 
 function LoginForm() {
-  const [identifier, setIdentifier] = useState("");
+  const [mode, setMode] = useState<"mobile" | "email">("mobile");
+  const [countryCode, setCountryCode] = useState("+91");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otpError, setOtpError] = useState<string | null>(null);
@@ -89,10 +93,10 @@ function LoginForm() {
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier.trim());
-  const digits = identifier.replace(/\D/g, "");
-  const isPhone = digits.length >= 7 && /^[+\d\s-]+$/.test(identifier.trim());
-  const identifierValid = isEmail || isPhone;
+  const phoneDigits = phone.replace(/\D/g, "");
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const identifierValid =
+    mode === "mobile" ? isPhoneValid(countryCode, phoneDigits) : isEmailValid;
 
   const handleGenerateOtp = () => {
     if (!identifierValid || cooldown > 0) return;
@@ -131,24 +135,82 @@ function LoginForm() {
 
   return (
     <form className="mt-7 space-y-4" onSubmit={handleLogin}>
-      <label className="block">
-        <span className="block text-sm font-semibold text-foreground">
-          Registered mobile number or email ID
-        </span>
-        <input
-          type="text"
-          placeholder="Enter your registered mobile number or email"
-          value={identifier}
-          onChange={(e) => {
-            setIdentifier(e.target.value);
-            setOtpSent(false);
-            setOtp("");
-            setGeneratedOtp(null);
-            setOtpError(null);
-          }}
-          className="mt-1.5 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
-        />
-      </label>
+      <div className="flex gap-1 rounded-full border border-white/60 bg-white/40 p-1 text-xs font-semibold">
+        {(["mobile", "email"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => {
+              setMode(m);
+              setOtpSent(false);
+              setOtp("");
+              setGeneratedOtp(null);
+              setOtpError(null);
+            }}
+            className={`flex-1 rounded-full px-3 py-1.5 transition-colors ${
+              mode === m
+                ? "bg-foreground text-background"
+                : "text-foreground/70 hover:text-foreground"
+            }`}
+          >
+            {m === "mobile" ? "Mobile" : "Email"}
+          </button>
+        ))}
+      </div>
+
+      {mode === "mobile" ? (
+        <label className="block">
+          <span className="block text-sm font-semibold text-foreground">Registered mobile number</span>
+          <div className="relative mt-1.5 flex overflow-hidden rounded-xl border-2 border-white/80 bg-white shadow-sm transition-colors focus-within:border-foreground/50">
+            <div className="flex shrink-0 items-center border-r border-foreground/10 bg-white/60 py-1.5">
+              <CountryCodeSelect
+                value={countryCode}
+                onChange={(dial) => {
+                  setCountryCode(dial);
+                  setPhone("");
+                  setOtpSent(false);
+                  setOtp("");
+                  setGeneratedOtp(null);
+                  setOtpError(null);
+                }}
+              />
+            </div>
+            <input
+              type="tel"
+              inputMode="tel"
+              placeholder={countryCode === "+91" ? "10-digit mobile" : "Mobile number"}
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value.replace(/\D/g, "").slice(0, maxDigitsFor(countryCode)));
+                setOtpSent(false);
+                setOtp("");
+                setGeneratedOtp(null);
+                setOtpError(null);
+              }}
+              className="flex-1 bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none"
+            />
+          </div>
+        </label>
+      ) : (
+        <label className="block">
+          <span className="block text-sm font-semibold text-foreground">Registered email ID</span>
+          <input
+            type="email"
+            inputMode="email"
+            placeholder="your@email.com"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setOtpSent(false);
+              setOtp("");
+              setGeneratedOtp(null);
+              setOtpError(null);
+            }}
+            className="mt-1.5 w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
+          />
+        </label>
+      )}
+
 
       <label className="block">
         <span className="block text-sm font-semibold text-foreground">OTP</span>
