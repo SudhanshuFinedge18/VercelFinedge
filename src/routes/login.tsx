@@ -76,7 +76,10 @@ function LoginPage() {
 }
 
 function LoginForm() {
-  const [identifier, setIdentifier] = useState("");
+  const [mode, setMode] = useState<"mobile" | "email">("mobile");
+  const [countryCode, setCountryCode] = useState("+91");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otpError, setOtpError] = useState<string | null>(null);
@@ -90,10 +93,10 @@ function LoginForm() {
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier.trim());
-  const digits = identifier.replace(/\D/g, "");
-  const isPhone = digits.length >= 7 && /^[+\d\s-]+$/.test(identifier.trim());
-  const identifierValid = isEmail || isPhone;
+  const phoneDigits = phone.replace(/\D/g, "");
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const identifierValid =
+    mode === "mobile" ? isPhoneValid(countryCode, phoneDigits) : isEmailValid;
 
   const handleGenerateOtp = () => {
     if (!identifierValid || cooldown > 0) return;
