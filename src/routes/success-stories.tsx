@@ -260,13 +260,13 @@ function HeroImageCollage() {
 
   return (
     <div
-      className="relative w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto overflow-hidden"
+      className="relative w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto overflow-hidden h-[55vh] sm:h-[60vh] lg:h-[calc(100dvh-10rem)] lg:max-h-[620px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="grid grid-cols-2 gap-4 lg:gap-5 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
+      <div className="grid grid-cols-2 gap-4 lg:gap-5 h-full [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]">
         <ScrollImageColumn
           images={COL_LEFT}
           speed={1.2}
