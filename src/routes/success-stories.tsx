@@ -5,6 +5,7 @@ import GoogleReviews from "@/components/GoogleReviews";
 import TrustedByRibbon from "@/components/TrustedByRibbon";
 
 import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, type RefObject } from "react";
 import c1 from "@/assets/clients/image-314.png.asset.json";
 import c2 from "@/assets/clients/image-315.png.asset.json";
 import c3 from "@/assets/clients/image-316.png.asset.json";
