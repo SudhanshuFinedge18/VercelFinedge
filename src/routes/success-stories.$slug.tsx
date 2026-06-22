@@ -9,7 +9,9 @@ import {
   CLIENT_STORIES,
 } from "@/data/client-stories";
 
-function loadStory(slug: string) {
+import type { ClientStory, GoalCategory } from "@/data/client-stories";
+
+function loadStory(slug: string): ClientStory {
   const story = getClientBySlug(slug);
   if (!story) throw notFound();
   return story;
