@@ -19,35 +19,34 @@ const LOGOS: { name: string; url: string }[] = [
 ];
 
 export default function TrustedByRibbon() {
+  const strip = [...LOGOS, ...LOGOS];
+
   return (
-    <section
-      aria-labelledby="trusted-by-heading"
-      className="relative bg-white"
-    >
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
+    <section aria-labelledby="trusted-by-heading" className="relative bg-white">
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-10 lg:pt-20 lg:pb-14">
         <h2
           id="trusted-by-heading"
-          className="text-center font-semibold tracking-tight text-foreground"
+          className="text-center font-semibold tracking-tight text-foreground mb-10"
         >
           Trusted by professionals from leading organizations
         </h2>
+      </div>
 
-        <div className="mt-10 rounded-3xl border border-border bg-white shadow-[0_10px_40px_-20px_rgba(15,23,42,0.18)] px-6 sm:px-10 py-10 lg:py-12">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-10 items-center justify-items-center">
-            {LOGOS.map((logo) => (
-              <div
-                key={logo.name}
-                className="flex h-14 w-full items-center justify-center px-2"
-              >
-                <img
-                  src={logo.url}
-                  alt={`${logo.name} logo`}
-                  className="max-h-12 w-auto max-w-[140px] object-contain"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
+      <div className="relative w-full overflow-hidden trusted-mask bg-[#f8fafc] border-y border-border/50 py-8 lg:py-10">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {strip.map((logo, i) => (
+            <div
+              key={`${logo.name}-${i}`}
+              className="flex shrink-0 items-center justify-center px-8 sm:px-12 lg:px-16"
+            >
+              <img
+                src={logo.url}
+                alt={`${logo.name} logo`}
+                className="h-10 sm:h-12 w-auto max-w-[160px] object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>
