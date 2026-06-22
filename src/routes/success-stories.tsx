@@ -31,6 +31,7 @@ import ankurArya from "@/assets/stories/ankur-arya.png.asset.json";
 import manishKumar from "@/assets/stories/manish-kumar.png.asset.json";
 import sujithMangattu from "@/assets/stories/sujith-mangattu.jpg.asset.json";
 import careersFold1Bg from "@/assets/careers-fold1-bg.png.asset.json";
+import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
@@ -297,15 +298,15 @@ function SuccessStoriesPage() {
     <main className="bg-white">
       <SiteHeader />
 
-      <section className="relative flex min-h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-5rem)] lg:min-h-0 items-start lg:items-center overflow-hidden bg-white">
-        {/* Subtle gradient glow behind left text area only */}
-        <div
-          className="pointer-events-none absolute top-1/2 -translate-y-1/2 left-[5%] w-[55%] max-w-xl h-[70%] opacity-30"
-          style={{
-            background: 'radial-gradient(ellipse 55% 45% at 40% 45%, oklch(0.95 0.05 165) 0%, oklch(0.93 0.04 290) 45%, oklch(0.94 0.03 230) 70%, transparent 100%)',
-            filter: 'blur(50px)',
-          }}
-        />
+      <section
+        className="relative flex min-h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-5rem)] lg:min-h-0 items-start lg:items-center overflow-hidden bg-white"
+        style={{
+          backgroundImage: `url(${dataWaveBg.url})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      >
 
         <div className="relative mx-auto max-w-7xl px-6 pt-6 pb-8 lg:py-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-start lg:items-center">
