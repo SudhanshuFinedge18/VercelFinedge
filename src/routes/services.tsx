@@ -244,7 +244,7 @@ const SERVICES: Service[] = [
     link: "https://www.finedge.in/dreams-into-action",
   },
   {
-    title: "Time Bound Portfolio Reviews",
+    title: "Periodic Reviews",
     description:
       "Regular reviews help keep your investments aligned with changing goals, markets, and life priorities.",
     iconSrc: serviceIcon35.url,
