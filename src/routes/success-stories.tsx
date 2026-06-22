@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import GoogleReviews from "@/components/GoogleReviews";
+import TrustedByRibbon from "@/components/TrustedByRibbon";
 
 import { ArrowRight } from "lucide-react";
 import c1 from "@/assets/clients/image-314.png.asset.json";
@@ -336,6 +337,7 @@ function SuccessStoriesPage() {
         </div>
       </section>
       <GoogleReviews />
+      <TrustedByRibbon />
     </main>
   );
 }
