@@ -336,22 +336,22 @@ const BELIEFS = [
   {
     title: "Advice should begin with people, not products.",
     body: "Goals, responsibilities, and real-life context should shape the journey before any investment decision does.",
-    icon: Users,
+    icon: beliefPeople.url,
   },
   {
     title: "Process matters as much as outcomes.",
     body: "Good investing is not built on noise or short-term reactions. It is built on clarity, discipline, and continuity over time.",
-    icon: Target,
+    icon: beliefProcess.url,
   },
   {
     title: "Behaviour matters as much as asset allocation.",
     body: "Long-term wealth is shaped not just by what you invest in, but by how steadily and thoughtfully you stay the course.",
-    icon: Heart,
+    icon: beliefBehaviour.url,
   },
   {
     title: "Technology should support judgement, not replace it.",
     body: "Used well, it should bring structure, continuity, and intelligence to the investing journey while human judgement remains central.",
-    icon: Brain,
+    icon: beliefTechnology.url,
   },
 ];
 
