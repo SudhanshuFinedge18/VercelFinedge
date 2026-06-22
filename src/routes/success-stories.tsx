@@ -153,6 +153,7 @@ function SuccessStoriesPage() {
           backgroundRepeat: 'no-repeat',
         }}
       >
+        <div className="absolute inset-0 bg-white/30 pointer-events-none" />
 
         <div className="relative mx-auto max-w-7xl px-6 pt-6 pb-8 lg:py-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-start lg:items-center">
