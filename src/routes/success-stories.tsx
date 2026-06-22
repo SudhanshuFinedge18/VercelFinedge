@@ -243,6 +243,46 @@ const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]>
   ],
 };
 
+const COL_LEFT = [
+  { src: c1.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
+  { src: c3.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
+];
+const COL_RIGHT = [
+  { src: c2.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
+  { src: c4.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
+];
+
+function HeroImageCollage() {
+  const pausedRef = useRef(false);
+  const setPaused = (v: boolean) => {
+    pausedRef.current = v;
+  };
+
+  return (
+    <div
+      className="relative w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div className="grid grid-cols-2 gap-4 lg:gap-5 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
+        <ScrollImageColumn
+          images={COL_LEFT}
+          speed={1.2}
+          direction="up"
+          pausedRef={pausedRef}
+        />
+        <ScrollImageColumn
+          images={COL_RIGHT}
+          speed={1.5}
+          direction="down"
+          pausedRef={pausedRef}
+        />
+      </div>
+    </div>
+  );
+}
 
 function SuccessStoriesPage() {
   return (
