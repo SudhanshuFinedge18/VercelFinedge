@@ -245,7 +245,7 @@ function HeroSection() {
 function WhyBuiltSection() {
   return (
     <section className="border-b border-border">
-      <div className="mx-auto max-w-7xl px-5 pt-48 pb-16 sm:px-8 lg:pt-56 lg:pb-24">
+      <div className="mx-auto max-w-7xl px-5 pt-28 pb-16 sm:px-8 lg:pt-36 lg:pb-24">
         <Reveal>
           <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             What we believe
