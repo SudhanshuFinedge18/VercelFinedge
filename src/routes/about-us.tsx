@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight, Users, Target, Heart, Brain, MessageSquare } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import beliefPeople from "@/assets/belief-people.png.asset.json";
+import beliefProcess from "@/assets/belief-process.png.asset.json";
+import beliefBehaviour from "@/assets/belief-behaviour.png.asset.json";
+import beliefTechnology from "@/assets/belief-technology.png.asset.json";
 
 const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
@@ -297,13 +301,21 @@ function WhyBuiltSection() {
                   >
                     <div
                       className={[
-                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-500",
+                        "flex h-14 w-14 items-center justify-center rounded-xl transition-colors duration-500",
                         highlighted
-                          ? "bg-white/10 text-white"
-                          : "bg-primary/10 text-primary",
+                          ? "bg-white/10"
+                          : "bg-primary/5",
                       ].join(" ")}
                     >
-                      <b.icon size={18} strokeWidth={1.75} />
+                      <img
+                        src={b.icon}
+                        alt=""
+                        aria-hidden="true"
+                        className={[
+                          "h-9 w-9 object-contain transition-all duration-500",
+                          highlighted ? "brightness-0 invert" : "",
+                        ].join(" ")}
+                      />
                     </div>
                     <h3 className="mt-6 font-display text-lg font-semibold tracking-tight leading-snug">
                       {b.title}
@@ -332,22 +344,22 @@ const BELIEFS = [
   {
     title: "Advice should begin with people, not products.",
     body: "Goals, responsibilities, and real-life context should shape the journey before any investment decision does.",
-    icon: Users,
+    icon: beliefPeople.url,
   },
   {
     title: "Process matters as much as outcomes.",
     body: "Good investing is not built on noise or short-term reactions. It is built on clarity, discipline, and continuity over time.",
-    icon: Target,
+    icon: beliefProcess.url,
   },
   {
     title: "Behaviour matters as much as asset allocation.",
     body: "Long-term wealth is shaped not just by what you invest in, but by how steadily and thoughtfully you stay the course.",
-    icon: Heart,
+    icon: beliefBehaviour.url,
   },
   {
     title: "Technology should support judgement, not replace it.",
     body: "Used well, it should bring structure, continuity, and intelligence to the investing journey while human judgement remains central.",
-    icon: Brain,
+    icon: beliefTechnology.url,
   },
 ];
 
