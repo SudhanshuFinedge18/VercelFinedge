@@ -5,6 +5,7 @@ import GoogleReviews from "@/components/GoogleReviews";
 import TrustedByRibbon from "@/components/TrustedByRibbon";
 
 import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, type RefObject } from "react";
 import c1 from "@/assets/clients/image-314.png.asset.json";
 import c2 from "@/assets/clients/image-315.png.asset.json";
 import c3 from "@/assets/clients/image-316.png.asset.json";
@@ -44,6 +45,64 @@ type Story = {
   description: string;
   image: string;
 };
+
+function ScrollImageColumn({
+  images,
+  speed,
+  direction = "up",
+  className = "",
+  pausedRef,
+}: {
+  images: { src: string; alt: string; aspect: string }[];
+  speed: number;
+  direction?: "up" | "down";
+  className?: string;
+  pausedRef: RefObject<boolean>;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    let raf = 0;
+    let last = performance.now();
+    let offset = direction === "up" ? 0 : -50;
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      if (!pausedRef.current) {
+        offset += (direction === "up" ? -1 : 1) * speed * dt;
+        if (direction === "up" && offset <= -50) offset += 50;
+        if (direction === "down" && offset >= 0) offset -= 50;
+        el.style.transform = `translateY(${offset}%)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [speed, direction, pausedRef]);
+
+  const loop = [...images, ...images];
+
+  return (
+    <div className={`flex-1 min-w-0 ${className}`}>
+      <div ref={ref} className="flex flex-col gap-4 lg:gap-5 will-change-transform">
+        {loop.map((img, i) => (
+          <img
+            key={i}
+            src={img.src}
+            alt={img.alt}
+            className={`w-full ${img.aspect} object-cover rounded-2xl shadow-lg shadow-black/5`}
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]> = {
   children: [
@@ -184,6 +243,46 @@ const STORIES: Record<"children" | "retirement" | "wealth" | "clarity", Story[]>
   ],
 };
 
+const COL_LEFT = [
+  { src: c1.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
+  { src: c3.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
+];
+const COL_RIGHT = [
+  { src: c2.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
+  { src: c4.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
+];
+
+function HeroImageCollage() {
+  const pausedRef = useRef(false);
+  const setPaused = (v: boolean) => {
+    pausedRef.current = v;
+  };
+
+  return (
+    <div
+      className="relative w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div className="grid grid-cols-2 gap-4 lg:gap-5 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
+        <ScrollImageColumn
+          images={COL_LEFT}
+          speed={1.2}
+          direction="up"
+          pausedRef={pausedRef}
+        />
+        <ScrollImageColumn
+          images={COL_RIGHT}
+          speed={1.5}
+          direction="down"
+          pausedRef={pausedRef}
+        />
+      </div>
+    </div>
+  );
+}
 
 function SuccessStoriesPage() {
   return (
@@ -215,41 +314,8 @@ function SuccessStoriesPage() {
               </p>
             </div>
 
-            {/* Right: masonry collage */}
-            <div className="relative w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto">
-              <div className="grid grid-cols-2 gap-4 lg:gap-5">
-                {/* Left column */}
-                <div className="flex flex-col gap-4 lg:gap-5 pt-8 lg:pt-12">
-                  <img
-                    src={c1.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[4/5] object-cover rounded-2xl shadow-lg shadow-black/5"
-                    loading="lazy"
-                  />
-                  <img
-                    src={c3.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[5/4] object-cover rounded-2xl shadow-lg shadow-black/5 -translate-x-2 lg:-translate-x-4"
-                    loading="lazy"
-                  />
-                </div>
-                {/* Right column */}
-                <div className="flex flex-col gap-4 lg:gap-5">
-                  <img
-                    src={c2.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[5/4] object-cover rounded-2xl shadow-lg shadow-black/5 translate-x-2 lg:translate-x-4"
-                    loading="lazy"
-                  />
-                  <img
-                    src={c4.url}
-                    alt="FinEdge client"
-                    className="w-full aspect-[4/5] object-cover rounded-2xl shadow-lg shadow-black/5"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
+            {/* Right: scrolling masonry collage */}
+            <HeroImageCollage />
 
           </div>
         </div>
