@@ -446,6 +446,9 @@ export function SignupForm() {
 }
 
 function ThankYou() {
+  const phoneShort = useGlobalText("contact_phone_display_short", "0124-6619500");
+  const phoneTel = useGlobalText("contact_phone_tel", "+911246619500");
+  const email = useGlobalText("contact_email", "info@finedge.in");
   return (
     <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
       <div className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-lg">
@@ -463,12 +466,12 @@ function ThankYou() {
       </p>
       <p className="mt-2 text-sm text-foreground/70">
         Contact us at{" "}
-        <a href="tel:01246619500" className="font-medium text-foreground hover:underline">
-          0124-6619500
+        <a href={`tel:${phoneTel}`} className="font-medium text-foreground hover:underline">
+          {phoneShort}
         </a>{" "}
         or{" "}
-        <a href="mailto:info@finedge.in" className="font-medium text-foreground hover:underline">
-          info@finedge.in
+        <a href={`mailto:${email}`} className="font-medium text-foreground hover:underline">
+          {email}
         </a>
         .
       </p>
