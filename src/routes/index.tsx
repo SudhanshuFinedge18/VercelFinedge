@@ -245,14 +245,16 @@ function Hero() {
                   varKey={s.varKey}
                   fallback={<AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />}
                 >
-                  {(_formatted, raw) => {
+                  {(formatted, raw) => {
                     const n = raw == null ? null : Number(raw);
                     if (n == null || Number.isNaN(n)) {
                       return <AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />;
                     }
-                    // Preserve the visual counter animation; suffix comes from the
-                    // variable's display_format ("{value} Cr+" -> " Cr+").
-                    const suffix = raw != null ? deriveSuffix(s.varKey, n, raw) : s.fallback.suffix;
+                    // Strip the numeric prefix off the formatted string to get
+                    // the suffix (e.g. "1600 Cr+" -> " Cr+"). Preserves animation.
+                    const suffix = formatted.startsWith(raw)
+                      ? formatted.slice(raw.length)
+                      : s.fallback.suffix;
                     return <AnimatedCounter to={n} suffix={suffix} />;
                   }}
                 </GlobalVar>
