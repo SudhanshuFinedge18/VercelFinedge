@@ -33,7 +33,10 @@ import yasserAsset from "@/assets/testimonials/yasser-khan-hd-thumb.png.asset.js
 import rituAsset from "@/assets/testimonials/ritu-sirohi-hd-thumb.png.asset.json";
 import circuitBg from "@/assets/finedge-circuit-bg.png.asset.json";
 
-const FAQS = [
+import { globalVariablesQueryOptions } from "@/lib/global-variables";
+import type { PublicGlobalVariable } from "@/lib/global-variables";
+
+const FAQS_BASE = [
   {
     question: "How do I choose the right investment advisor?",
     answer:
@@ -49,12 +52,44 @@ const FAQS = [
     answer:
       "A portfolio review should go beyond checking returns. It should assess whether your investments remain aligned with your goals, timelines, risk comfort, and changing life circumstances. The objective is not to react to short-term market movements, but to ensure your portfolio continues to support what you're trying to achieve.",
   },
-  {
-    question: "Is FinEdge a trusted investment platform?",
-    answer:
-      "FinEdge serves more than 21,000 clients across 1,800+ cities and 90+ countries. We have also received 2,000+ Google reviews from clients sharing their experiences with our approach, service, and long-term guidance. Combined with our client-first philosophy and goal-based investing framework, these relationships have helped us earn the trust of investors in India and around the world.",
-  },
 ];
+
+function buildTrustedAnswer(g: {
+  clients: string;
+  cities: string;
+  countries: string;
+  reviews: string;
+}) {
+  return `FinEdge serves more than ${g.clients} clients across ${g.cities} cities and ${g.countries} countries. We have also received ${g.reviews} Google reviews from clients sharing their experiences with our approach, service, and long-term guidance. Combined with our client-first philosophy and goal-based investing framework, these relationships have helped us earn the trust of investors in India and around the world.`;
+}
+
+function buildFaqs(g: {
+  clients: string;
+  cities: string;
+  countries: string;
+  reviews: string;
+}) {
+  return [
+    ...FAQS_BASE,
+    {
+      question: "Is FinEdge a trusted investment platform?",
+      answer: buildTrustedAnswer(g),
+    },
+  ];
+}
+
+function fmtPlus(raw: string, fb: string): string {
+  const n = Number(raw.replace(/[^0-9.]/g, ""));
+  if (!Number.isFinite(n)) return fb;
+  return `${n.toLocaleString("en-IN")}+`;
+}
+
+const STAT_FALLBACK = {
+  clients: "21,000+",
+  cities: "1,800+",
+  countries: "90+",
+  reviews: "2,000+",
+};
 
 export const Route = createFileRoute("/why-finedge")({
   head: () => ({
