@@ -11,6 +11,7 @@ import meansPeople from "@/assets/means-people.png.asset.json";
 import meansGrowth from "@/assets/means-growth.png.asset.json";
 import meansSystems from "@/assets/means-systems.png.asset.json";
 import meansCoins from "@/assets/means-coins.png.asset.json";
+import meansBg from "@/assets/about-means-bg.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 import fold6Bg from "@/assets/about-us-fold6-bg.png.asset.json";
 
@@ -429,7 +430,10 @@ function MeansForClientsSection() {
     }`;
 
   return (
-    <section className="border-b border-border bg-background">
+    <section
+      className="relative border-b border-border bg-background bg-no-repeat bg-cover bg-center"
+      style={{ backgroundImage: `url(${meansBg.url})` }}
+    >
       {/* Mobile / Tablet fallback */}
       <div className="lg:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
