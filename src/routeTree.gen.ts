@@ -24,6 +24,7 @@ import { Route as SuccessStoriesSlugRouteImport } from './routes/success-stories
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
+import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 
 const WhyFinedgeRoute = WhyFinedgeRouteImport.update({
   id: '/why-finedge',
@@ -99,6 +100,11 @@ const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/why-finedge': typeof WhyFinedgeRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/why-finedge': typeof WhyFinedgeRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
+  '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | '/why-finedge'
     | '/admin'
     | '/success-stories/$slug'
+    | '/admin/audit'
     | '/admin/users'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/success-stories'
     | '/why-finedge'
     | '/success-stories/$slug'
+    | '/admin/audit'
     | '/admin/users'
     | '/admin'
   id:
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/why-finedge'
     | '/_authenticated/admin'
     | '/success-stories/$slug'
+    | '/_authenticated/admin/audit'
     | '/_authenticated/admin/users'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
@@ -321,15 +333,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/audit': {
+      id: '/_authenticated/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
