@@ -509,7 +509,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 0)}>
-                  <Target className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[0].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[0].title}</h3>
@@ -526,7 +526,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 2)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 2)}>
-                  <Layers className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[2].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[2].title}</h3>
@@ -543,7 +543,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 3)}>
-                  <Shield className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[3].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[3].title}</h3>
@@ -560,7 +560,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 1)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 1)}>
-                  <TrendingUp className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[1].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[1].title}</h3>
