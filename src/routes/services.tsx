@@ -1343,11 +1343,22 @@ type StatItem = {
   label: string;
 };
 
-const HERO_STATS: StatItem[] = [
+const HERO_STATS_FALLBACK: StatItem[] = [
   { target: 45000, prefix: "₹", suffix: " Cr+", format: "comma", label: "Goals Under Management" },
   { target: 8200, suffix: "+", format: "comma", label: "Retirement Goals" },
   { target: 10200, suffix: "+", format: "comma", label: "Child Education Goals" },
 ];
+
+function useHeroStats(): StatItem[] {
+  const goals = useGlobalNumber("goals_under_management", 45000);
+  const retirement = useGlobalNumber("retirement_goals_total", 8200);
+  const education = useGlobalNumber("child_education_goals_total", 10200);
+  return [
+    { ...HERO_STATS_FALLBACK[0], target: goals },
+    { ...HERO_STATS_FALLBACK[1], target: retirement },
+    { ...HERO_STATS_FALLBACK[2], target: education },
+  ];
+}
 
 function HighlightedStatStrip({ stats }: { stats: StatItem[] }) {
   const stripRef = useRef<HTMLDivElement | null>(null);
@@ -1547,7 +1558,7 @@ function ServicesHero() {
 
         {/* Stats strip — inside hero for single-fold layout */}
         <div className="mt-8 sm:mt-10">
-          <HighlightedStatStrip stats={HERO_STATS} />
+          <HighlightedStatStrip stats={useHeroStats()} />
         </div>
       </div>
     </section>
