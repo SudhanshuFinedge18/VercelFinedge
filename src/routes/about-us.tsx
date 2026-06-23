@@ -477,8 +477,6 @@ function MeansForClientsSection() {
             <circle
               cx="310"
               cy="310"
-              rx="280"
-              cy="310"
               r="280"
               fill="none"
               stroke="currentColor"
