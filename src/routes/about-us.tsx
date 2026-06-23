@@ -821,8 +821,8 @@ function ConvictionSection() {
 
         <Reveal delay={200}>
           <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
-            <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
-            <span className="text-sm text-muted-foreground">Co-founder &amp; COO</span>
+            <span className="text-sm font-semibold text-foreground">{"\n"}</span>
+            <span className="text-sm text-muted-foreground">{"\n"}</span>
           </div>
         </Reveal>
       </div>
