@@ -812,16 +812,16 @@ function ConvictionSection() {
               &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
             </p>
             <div className="mt-6 flex flex-col gap-1">
-              <span className="text-sm font-semibold text-foreground">{"\n"}</span>
-              <span className="text-sm text-muted-foreground">{"\n"}</span>
+              <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
+              <span className="text-sm text-muted-foreground">Founder &amp; CEO @ FinEdge</span>
             </div>
           </blockquote>
         </Reveal>
 
         <Reveal delay={200}>
           <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
-            <span className="text-sm font-semibold text-foreground">{"\n"}</span>
-            <span className="text-sm text-muted-foreground">{"\n"}</span>
+            <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
+            <span className="text-sm text-muted-foreground">Co-founder &amp; Chief Operating Officer at FinEdge</span>
           </div>
         </Reveal>
       </div>
