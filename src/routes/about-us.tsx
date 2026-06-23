@@ -494,11 +494,11 @@ function MeansForClientsSection() {
           <div className="absolute top-1/2 left-1/2 z-20 w-[240px] -translate-x-1/2 -translate-y-1/2">
             <Reveal className="text-center" delay={0}>
               <h2 className="font-display text-xl font-semibold tracking-tight leading-tight">
-                What this means for you
+                The ecosystem around you
               </h2>
               <div className="mx-auto mt-3 h-[2px] w-10 rounded-full bg-primary" />
               <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
-                A relationship designed around your goals, built on discipline, and supported by systems that keep the journey clear and continuous.
+                A connected system of people, platforms, and intelligence working together to keep your investing journey clear, continuous, and aligned.
               </p>
             </Reveal>
           </div>
