@@ -59,6 +59,7 @@ function AdminLayout() {
   const router = useRouter();
   const rolesFn = useServerFn(getMyRoles);
   const loginFn = useServerFn(recordAdminLogin);
+  const signoutFn = useServerFn(recordAdminSignout);
   const [didRecord, setDidRecord] = useState(false);
 
   const { data: me } = useQuery({
@@ -83,6 +84,8 @@ function AdminLayout() {
   }, [didRecord, loginFn]);
 
   const handleSignOut = async () => {
+    // Record BEFORE signing out, while we still have a valid bearer token.
+    await signoutFn().catch(() => {});
     await supabase.auth.signOut();
     sessionStorage.removeItem("finedge.admin.login.recorded");
     router.navigate({ to: "/auth", replace: true });
