@@ -15,6 +15,8 @@ import meansCoins from "@/assets/means-coins.png.asset.json";
 import meansBg from "@/assets/about-means-bg.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 import fold6Bg from "@/assets/about-us-fold6-bg.png.asset.json";
+import harshPhoto from "@/assets/harsh-gahlaut.png.asset.json";
+import mayankPhoto from "@/assets/mayank-bhatnagar.png.asset.json";
 
 const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
