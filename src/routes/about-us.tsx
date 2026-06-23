@@ -314,7 +314,7 @@ function WhyBuiltSection() {
                     className={[
                       "h-full rounded-2xl p-6 sm:p-7 transition-all duration-500 ease-out cursor-default",
                       highlighted
-                        ? "bg-[#1a2347] text-white shadow-[0_20px_50px_-18px_rgba(26,35,71,0.45)] scale-[1.02]"
+                        ? "bg-foreground text-background shadow-[0_20px_50px_-18px_color-mix(in_oklab,var(--foreground)_45%,transparent)] scale-[1.02]"
                         : "bg-background text-foreground border border-border/60 hover:border-border-strong/80",
                     ].join(" ")}
                   >
