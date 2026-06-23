@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { GlobalVar } from "@/components/global-var";
+import { globalVariablesQueryOptions } from "@/lib/global-variables";
 import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
 import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
@@ -36,6 +38,15 @@ const META_DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  // Prefetch global variables so the first paint can render with fresh values.
+  // Fails gracefully — if the fetch errors the page still renders with fallbacks.
+  loader: async ({ context }) => {
+    try {
+      await context.queryClient.prefetchQuery(globalVariablesQueryOptions);
+    } catch {
+      // ignore — page renders fallbacks
+    }
+  },
   head: () => ({
     meta: [
       { title: META_TITLE },
@@ -223,14 +234,28 @@ function Hero() {
 
         <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 sm:grid-cols-4">
           {[
-            { n: 1600, suffix: " Cr+", l: "Assets Under Management" },
-            { n: 21000, suffix: "+", l: "Clients Investing With Purpose" },
-            { n: 1800, suffix: "+", l: "Cities with Our Clients" },
-            { n: 2000, suffix: "+", l: "Google Reviews" },
+            { varKey: "aum_total",            fallback: { n: 1600,  suffix: " Cr+" }, l: "Assets Under Management" },
+            { varKey: "clients_total",        fallback: { n: 21000, suffix: "+" },    l: "Clients Investing With Purpose" },
+            { varKey: "cities_total",         fallback: { n: 1800,  suffix: "+" },    l: "Cities with Our Clients" },
+            { varKey: "google_reviews_total", fallback: { n: 2000,  suffix: "+" },    l: "Google Reviews" },
           ].map((s) => (
             <div key={s.l} className="text-left">
               <dt className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                <AnimatedCounter to={s.n} suffix={s.suffix} />
+                <GlobalVar
+                  varKey={s.varKey}
+                  fallback={<AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />}
+                >
+                  {(formatted, raw) => {
+                    const n = raw == null ? null : Number(raw);
+                    if (raw == null || n == null || Number.isNaN(n)) {
+                      return <AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />;
+                    }
+                    const suffix = formatted.startsWith(raw)
+                      ? formatted.slice(raw.length)
+                      : s.fallback.suffix;
+                    return <AnimatedCounter to={n} suffix={suffix} />;
+                  }}
+                </GlobalVar>
               </dt>
               <dd className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 {s.l}

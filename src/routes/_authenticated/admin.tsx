@@ -46,7 +46,7 @@ const NAV: Array<{
   status: "live" | "soon" | "later";
 }> = [
   { label: "Dashboard", to: "/admin", icon: LayoutDashboard, status: "live" },
-  { label: "Global Variables", icon: Variable, status: "soon" },
+  { label: "Global Variables", to: "/admin/global-variables", icon: Variable, status: "live" },
   { label: "Redirects & Sitemap", icon: Link2, status: "soon" },
   { label: "SEO Manager", icon: Search, status: "soon" },
   { label: "Content", icon: FileText, status: "later" },

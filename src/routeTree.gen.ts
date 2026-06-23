@@ -26,6 +26,7 @@ import { Route as AuthenticatedAdminUnauthorizedRouteImport } from './routes/_au
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
+import { Route as AuthenticatedAdminGlobalVariablesRouteImport } from './routes/_authenticated/admin.global-variables'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 
 const WhyFinedgeRoute = WhyFinedgeRouteImport.update({
@@ -113,6 +114,12 @@ const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminGlobalVariablesRoute =
+  AuthenticatedAdminGlobalVariablesRouteImport.update({
+    id: '/global-variables',
+    path: '/global-variables',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/admin-unauthorized': typeof AuthenticatedAdminUnauthorizedRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/global-variables': typeof AuthenticatedAdminGlobalVariablesRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -153,6 +161,7 @@ export interface FileRoutesByTo {
   '/admin-unauthorized': typeof AuthenticatedAdminUnauthorizedRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/global-variables': typeof AuthenticatedAdminGlobalVariablesRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
@@ -174,6 +183,7 @@ export interface FileRoutesById {
   '/_authenticated/admin-unauthorized': typeof AuthenticatedAdminUnauthorizedRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/_authenticated/admin/global-variables': typeof AuthenticatedAdminGlobalVariablesRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/admin-unauthorized'
     | '/success-stories/$slug'
     | '/admin/audit'
+    | '/admin/global-variables'
     | '/admin/users'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/admin-unauthorized'
     | '/success-stories/$slug'
     | '/admin/audit'
+    | '/admin/global-variables'
     | '/admin/users'
     | '/admin'
   id:
@@ -233,6 +245,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin-unauthorized'
     | '/success-stories/$slug'
     | '/_authenticated/admin/audit'
+    | '/_authenticated/admin/global-variables'
     | '/_authenticated/admin/users'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
@@ -373,6 +386,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/global-variables': {
+      id: '/_authenticated/admin/global-variables'
+      path: '/global-variables'
+      fullPath: '/admin/global-variables'
+      preLoaderRoute: typeof AuthenticatedAdminGlobalVariablesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/audit': {
       id: '/_authenticated/admin/audit'
       path: '/audit'
@@ -385,12 +405,15 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
+  AuthenticatedAdminGlobalVariablesRoute: typeof AuthenticatedAdminGlobalVariablesRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
+  AuthenticatedAdminGlobalVariablesRoute:
+    AuthenticatedAdminGlobalVariablesRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
