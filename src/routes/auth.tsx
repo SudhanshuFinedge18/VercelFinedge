@@ -2,6 +2,8 @@ import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { recordAdminLoginFailed } from "@/lib/admin.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,8 +26,8 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const search = useSearch({ from: "/auth" });
+  const recordFailed = useServerFn(recordAdminLoginFailed);
 
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,19 +45,13 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        toast.success("Signed in");
-      } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}/auth` },
-        });
-        if (error) throw error;
-        toast.success("Account created");
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        // Best-effort audit; do not surface failures.
+        void recordFailed({ data: { email, reason: error.message } }).catch(() => {});
+        throw error;
       }
+      toast.success("Signed in");
       navigate({ to: (search.redirect as never) ?? "/admin" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign in failed");
@@ -71,15 +67,10 @@ function AuthPage() {
           <div className="text-xs uppercase tracking-wider text-muted-foreground">
             FinEdge
           </div>
-          <CardTitle className="text-xl">
-            {mode === "signin" ? "Staff sign in" : "Create staff account"}
-          </CardTitle>
+          <CardTitle className="text-xl">Staff sign in</CardTitle>
           <p className="text-xs text-muted-foreground">
-            Internal admin only. Public site users should use{" "}
-            <a href="/login" className="underline">
-              /login
-            </a>
-            .
+            Internal admin area. New accounts are created by invitation only —
+            contact an existing admin.
           </p>
         </CardHeader>
         <CardContent>
@@ -100,51 +91,16 @@ function AuthPage() {
               <Input
                 id="password"
                 type="password"
-                autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                autoComplete="current-password"
                 required
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              {mode === "signup" && (
-                <p className="text-[11px] text-muted-foreground">
-                  Minimum 8 characters. Checked against the Have-I-Been-Pwned
-                  breach database.
-                </p>
-              )}
             </div>
             <Button type="submit" className="w-full" disabled={busy}>
-              {busy
-                ? "Please wait…"
-                : mode === "signin"
-                  ? "Sign in"
-                  : "Create account"}
+              {busy ? "Please wait…" : "Sign in"}
             </Button>
-            <div className="text-center text-xs text-muted-foreground">
-              {mode === "signin" ? (
-                <>
-                  Don&apos;t have an account?{" "}
-                  <button
-                    type="button"
-                    className="text-primary underline"
-                    onClick={() => setMode("signup")}
-                  >
-                    Create one
-                  </button>
-                </>
-              ) : (
-                <>
-                  Already have an account?{" "}
-                  <button
-                    type="button"
-                    className="text-primary underline"
-                    onClick={() => setMode("signin")}
-                  >
-                    Sign in
-                  </button>
-                </>
-              )}
-            </div>
           </form>
         </CardContent>
       </Card>
