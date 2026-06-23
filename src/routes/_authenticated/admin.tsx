@@ -21,11 +21,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: async () => {
     try {
       const { allowed } = await checkAdminAccess();
-      if (!allowed) throw redirect({ to: "/_authenticated/admin/unauthorized" as never });
+      if (!allowed) throw redirect({ to: "/admin/unauthorized" });
     } catch (e) {
-      // If the call itself fails (network, etc.), send to unauthorized rather than crash.
       if (e && typeof e === "object" && "to" in e) throw e;
-      throw redirect({ to: "/_authenticated/admin/unauthorized" as never });
+      throw redirect({ to: "/admin/unauthorized" });
     }
   },
   component: AdminLayout,
