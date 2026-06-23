@@ -54,12 +54,19 @@ const EXPLORE_COL_3: LinkItem[] = [
   },
 ];
 
-type Social = { label: string; href: string; bg: string; icon: React.ReactNode };
+type Social = {
+  label: string;
+  varKey: string;
+  fallback: string;
+  bg: string;
+  icon: React.ReactNode;
+};
 
 const SOCIALS: Social[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/finedge-official/?viewAsMember=true",
+    varKey: "linkedin_url",
+    fallback: "https://www.linkedin.com/company/finedge-official/?viewAsMember=true",
     bg: "#0A66C2",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -69,7 +76,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/finedge_official/?hl=en",
+    varKey: "instagram_url",
+    fallback: "https://www.instagram.com/finedge_official/?hl=en",
     bg: "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -79,7 +87,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "X",
-    href: "https://x.com/FinEdgeOfficial",
+    varKey: "twitter_url",
+    fallback: "https://x.com/FinEdgeOfficial",
     bg: "#000000",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -89,7 +98,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/FinEdgeOfficial/",
+    varKey: "facebook_url",
+    fallback: "https://www.facebook.com/FinEdgeOfficial/",
     bg: "#1877F2",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -99,7 +109,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
+    varKey: "youtube_url",
+    fallback: "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
     bg: "#FF0000",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -108,6 +119,24 @@ const SOCIALS: Social[] = [
     ),
   },
 ];
+
+function SocialLink({ s }: { s: Social }) {
+  const href = useGlobalText(s.varKey, s.fallback);
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`FinEdge on ${s.label}`}
+      title={s.label}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
+      style={{ background: s.bg }}
+    >
+      {s.icon}
+      <span className="sr-only">{s.label}</span>
+    </a>
+  );
+}
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
