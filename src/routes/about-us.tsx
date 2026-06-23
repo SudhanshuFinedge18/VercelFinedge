@@ -387,23 +387,23 @@ const BELIEFS = [
 
 const CLIENT_MEANS = [
   {
-    title: "Conversations begin with your goals, not with a product.",
-    body: "We start by understanding what you are trying to build, what you are responsible for, and what decisions matter most in your life.",
+    title: "01 — Your Investment Manager remains central.",
+    body: "The relationship begins with a real person who understands your goals, context, concerns, and the decisions that matter most in your life.",
     icon: meansPeople.url,
   },
   {
-    title: "Reviews are built on discipline, not just market noise.",
-    body: "Our engagement is designed around continuity and thoughtful review, not only around moments of volatility or reaction.",
+    title: "02 — Dreams into Action (DiA) brings structure to the journey.",
+    body: "Our proprietary platform helps translate goals, priorities, and possibilities into a more collaborative and visible investing experience.",
     icon: meansGrowth.url,
   },
   {
-    title: "Guidance is supported by judgment, process, and systems.",
-    body: "Human expertise remains central, while our platforms and intelligence layers help preserve context, consistency, and clarity over time.",
+    title: "03 — Continuity is built into the system.",
+    body: "Our processes, platforms, and review frameworks help preserve context and keep the journey thoughtful, not fragmented or reactive.",
     icon: meansSystems.url,
   },
   {
-    title: "The investments stay aligned with your interests.",
-    body: "Our client-facing teams do not work under sales, product, or revenue targets, keeping the focus on suitability and long-term alignment.",
+    title: "04 — Intelligence helps us stay aligned over time.",
+    body: "Our technology and AI-enabled systems help strengthen reviews, communication, and continuity, so the experience remains steady, relevant, and dependable as life and markets evolve.",
     icon: meansCoins.url,
   },
 ];
