@@ -451,7 +451,7 @@ function MeansForClientsSection() {
               <Reveal key={i} delay={i * 90}>
                 <div className={`flex items-start gap-4 ${cardCls(isActive)}`}>
                   <div className={iconCls(isActive)}>
-                    <item.Icon className="h-5 w-5" strokeWidth={2} />
+                    <img src={item.icon} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
