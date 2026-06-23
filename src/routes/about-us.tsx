@@ -500,7 +500,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Top card — Goals (index 0) */}
-          <div className="absolute top-0 left-1/2 z-10 w-[230px] -translate-x-1/2">
+          <div className="absolute top-[115px] left-1/2 z-10 w-[230px] -translate-x-1/2 -translate-y-1/2">
             <Reveal delay={100}>
               <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-3">
@@ -534,7 +534,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Bottom card — Investments aligned (index 3) */}
-          <div className="absolute bottom-0 left-1/2 z-10 w-[230px] -translate-x-1/2">
+          <div className="absolute bottom-[115px] left-1/2 z-10 w-[230px] -translate-x-1/2 translate-y-1/2">
             <Reveal delay={300}>
               <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-3">
