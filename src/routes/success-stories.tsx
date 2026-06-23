@@ -21,11 +21,13 @@ import { getStoriesByCategory, type GoalCategory } from "@/data/client-stories";
 export const Route = createFileRoute("/success-stories")({
   head: () => ({
     meta: [
-      { title: "Client Stories — FinEdge" },
-      { name: "description", content: "Real client experiences shaped by purpose, discipline, and guidance." },
-      { property: "og:title", content: "Client Stories — FinEdge" },
-      { property: "og:description", content: "Real client experiences shaped by purpose, discipline, and guidance." },
+      { title: "Investment Success Stories & Client Experiences | FinEdge" },
+      { name: "description", content: "Read real client stories on retirement, children's education, wealth creation, and investing decisions guided by long-term planning." },
+      { property: "og:title", content: "Investment Success Stories & Client Experiences | FinEdge" },
+      { property: "og:description", content: "Read real client stories on retirement, children's education, wealth creation, and investing decisions guided by long-term planning." },
+      { property: "og:url", content: "https://www.finedge.in/success-stories" },
     ],
+    links: [{ rel: "canonical", href: "https://www.finedge.in/success-stories" }],
   }),
   component: SuccessStoriesPage,
 });
