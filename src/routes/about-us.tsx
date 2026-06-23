@@ -427,7 +427,7 @@ function MeansForClientsSection() {
   return (
     <section className="border-b border-border bg-background">
       {/* Mobile / Tablet fallback */}
-      <div className="xl:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <div className="lg:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
           <div className="text-center mb-10">
             <h2 className="font-display font-semibold tracking-tight">
