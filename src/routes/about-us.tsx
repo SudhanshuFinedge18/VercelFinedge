@@ -430,7 +430,10 @@ function MeansForClientsSection() {
     }`;
 
   return (
-    <section className="border-b border-border bg-background">
+    <section
+      className="relative border-b border-border bg-background bg-no-repeat bg-cover bg-center"
+      style={{ backgroundImage: `url(${meansBg.url})` }}
+    >
       {/* Mobile / Tablet fallback */}
       <div className="lg:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
