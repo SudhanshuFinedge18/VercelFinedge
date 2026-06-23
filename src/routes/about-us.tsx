@@ -431,11 +431,17 @@ function MeansForClientsSection() {
 
   return (
     <section
-      className="relative border-b border-border bg-background bg-no-repeat bg-cover bg-center"
-      style={{ backgroundImage: `url(${meansBg.url})` }}
+      className="relative border-b border-border bg-background"
     >
+      {/* Background image at reduced opacity (~70%) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-no-repeat bg-cover bg-center opacity-70"
+        style={{ backgroundImage: `url(${meansBg.url})` }}
+      />
       {/* Mobile / Tablet fallback */}
-      <div className="lg:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <div className="relative z-10 lg:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+
         <Reveal>
           <div className="text-center mb-10">
             <h2 className="font-display font-semibold tracking-tight">
@@ -469,7 +475,7 @@ function MeansForClientsSection() {
       </div>
 
       {/* Desktop circular hub (xl+) */}
-      <div className="hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
+      <div className="relative z-10 hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
         <div className="relative mx-auto h-[820px] w-full max-w-[820px]">
 
           {/* SVG: dotted circular ring */}
