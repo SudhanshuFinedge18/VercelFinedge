@@ -92,7 +92,32 @@ const STAT_FALLBACK = {
 };
 
 export const Route = createFileRoute("/why-finedge")({
-  head: () => ({
+  loader: async ({ context }) => {
+    let vars: PublicGlobalVariable[] = [];
+    try {
+      vars = (await context.queryClient.ensureQueryData(
+        globalVariablesQueryOptions,
+      )) as PublicGlobalVariable[];
+    } catch {
+      // ignore — page renders fallbacks
+    }
+    const get = (k: string, fb: string) => {
+      const v = vars.find((x) => x.key === k);
+      return v?.value && v.value !== "" ? v.value : fb;
+    };
+    return {
+      stats: {
+        clients: fmtPlus(get("clients_total", "21000"), STAT_FALLBACK.clients),
+        cities: fmtPlus(get("cities_total", "1800"), STAT_FALLBACK.cities),
+        countries: fmtPlus(get("countries_served", "90"), STAT_FALLBACK.countries),
+        reviews: fmtPlus(get("google_reviews_total", "2000"), STAT_FALLBACK.reviews),
+      },
+    };
+  },
+  head: ({ loaderData }) => {
+    const stats = loaderData?.stats ?? STAT_FALLBACK;
+    const faqs = buildFaqs(stats);
+    return {
     meta: [
       { title: "Why Choose FinEdge for Investment Planning in India" },
       {
@@ -149,7 +174,7 @@ export const Route = createFileRoute("/why-finedge")({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "@id": "https://www.finedge.in/why-finedge#faqpage",
-          mainEntity: FAQS.map((f) => ({
+          mainEntity: faqs.map((f) => ({
             "@type": "Question",
             name: f.question,
             acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -157,8 +182,8 @@ export const Route = createFileRoute("/why-finedge")({
         }),
       },
     ],
-
-  }),
+    };
+  },
   component: WhyFinEdgePage,
 });
 
