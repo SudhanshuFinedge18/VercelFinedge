@@ -743,6 +743,9 @@ function QuietProofSection() {
               It is built slowly, through experience, consistency, and the quality of relationships over time.
             </p>
             <QuietProofParagraph />
+            <p>
+              More than any recognition, what matters most to us is this: that clients feel we are serious about their goals, careful in our guidance, and consistent in how we show up for them.
+            </p>
           </div>
         </Reveal>
 
