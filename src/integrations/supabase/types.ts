@@ -59,6 +59,48 @@ export type Database = {
         }
         Relationships: []
       }
+      global_variables: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          display_format: string | null
+          id: string
+          key: string
+          label: string
+          updated_at: string
+          updated_by: string | null
+          value: string | null
+          value_type: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          display_format?: string | null
+          id?: string
+          key: string
+          label: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: string | null
+          value_type?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          display_format?: string | null
+          id?: string
+          key?: string
+          label?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: string | null
+          value_type?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
