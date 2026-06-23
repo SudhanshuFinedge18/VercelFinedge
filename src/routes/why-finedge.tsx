@@ -566,7 +566,7 @@ function WhyFinEdgePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <PageBreadcrumbs />
+      
       <main>
         <div id="trade-offs" />
         <WhyFinEdgeHero />
