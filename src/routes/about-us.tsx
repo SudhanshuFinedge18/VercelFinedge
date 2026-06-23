@@ -403,7 +403,7 @@ const CLIENT_MEANS = [
   },
   {
     title: "The investments stay aligned with your interests.",
-    body: "Our client-facing teams do not work under sales, product, or revenue targets. That changes the nature of the relationship and helps keep the focus where it should be on suitability, long-term alignment, and better decisions.",
+    body: "Our client-facing teams do not work under sales, product, or revenue targets, keeping the focus on suitability and long-term alignment.",
     icon: meansCoins.url,
   },
 ];
