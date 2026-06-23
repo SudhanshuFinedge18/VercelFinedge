@@ -25,7 +25,6 @@ import { Route as SuccessStoriesSlugRouteImport } from './routes/success-stories
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
-import { Route as AuthenticatedAdminUnauthorizedRouteImport } from './routes/_authenticated/admin.unauthorized'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 
 const WhyFinedgeRoute = WhyFinedgeRouteImport.update({
@@ -107,12 +106,6 @@ const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminUnauthorizedRoute =
-  AuthenticatedAdminUnauthorizedRouteImport.update({
-    id: '/unauthorized',
-    path: '/unauthorized',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
 const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
@@ -134,7 +127,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
-  '/admin/unauthorized': typeof AuthenticatedAdminUnauthorizedRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -152,7 +144,6 @@ export interface FileRoutesByTo {
   '/why-finedge': typeof WhyFinedgeRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
-  '/admin/unauthorized': typeof AuthenticatedAdminUnauthorizedRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
@@ -173,7 +164,6 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
-  '/_authenticated/admin/unauthorized': typeof AuthenticatedAdminUnauthorizedRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -194,7 +184,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/success-stories/$slug'
     | '/admin/audit'
-    | '/admin/unauthorized'
     | '/admin/users'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -212,7 +201,6 @@ export interface FileRouteTypes {
     | '/why-finedge'
     | '/success-stories/$slug'
     | '/admin/audit'
-    | '/admin/unauthorized'
     | '/admin/users'
     | '/admin'
   id:
@@ -232,7 +220,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/success-stories/$slug'
     | '/_authenticated/admin/audit'
-    | '/_authenticated/admin/unauthorized'
     | '/_authenticated/admin/users'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
@@ -366,13 +353,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/unauthorized': {
-      id: '/_authenticated/admin/unauthorized'
-      path: '/unauthorized'
-      fullPath: '/admin/unauthorized'
-      preLoaderRoute: typeof AuthenticatedAdminUnauthorizedRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
     '/_authenticated/admin/audit': {
       id: '/_authenticated/admin/audit'
       path: '/audit'
@@ -385,14 +365,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
-  AuthenticatedAdminUnauthorizedRoute: typeof AuthenticatedAdminUnauthorizedRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
-  AuthenticatedAdminUnauthorizedRoute: AuthenticatedAdminUnauthorizedRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
