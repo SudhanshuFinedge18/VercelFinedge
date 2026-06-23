@@ -471,26 +471,6 @@ function MeansForClientsSection() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            {[
-              { x: 560, y: 50, pos: 0 },
-              { x: 62, y: 280, pos: 1 },
-              { x: 1058, y: 280, pos: 2 },
-              { x: 560, y: 510, pos: 3 },
-            ].map((d) => (
-              <line
-                key={d.pos}
-                x1="560"
-                y1="280"
-                x2={d.x}
-                y2={d.y}
-                stroke={activePos === d.pos ? "var(--primary)" : "currentColor"}
-                strokeOpacity={activePos === d.pos ? 0.55 : 0.35}
-                strokeWidth={activePos === d.pos ? 1.5 : 1}
-                strokeDasharray="2 6"
-                strokeLinecap="round"
-                style={{ transition: "stroke 600ms ease, stroke-opacity 600ms ease, stroke-width 600ms ease" }}
-              />
-            ))}
             {/* Dotted guide ellipse */}
             <ellipse
               cx="560"
