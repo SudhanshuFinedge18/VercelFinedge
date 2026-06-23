@@ -128,16 +128,34 @@ const STORIES: Record<GoalCategory, ReturnType<typeof getStoriesByCategory>> = {
 };
 
 const COL_LEFT = [
-  { src: c1.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
-  { src: c6.url, alt: "FinEdge client", aspect: "aspect-[3/4]" },
-  { src: c3.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
-  { src: c5.url, alt: "FinEdge client", aspect: "aspect-[3/2]" },
+  { src: c1.url, alt: "Pratheesh Gangadhar, FinEdge Client Story", aspect: "aspect-[4/5]" },
+  { src: c6.url, alt: "Shabani Hassanwalia, FinEdge Client Story", aspect: "aspect-[3/4]" },
+  { src: c3.url, alt: "Rupesh Mane, FinEdge Client Story", aspect: "aspect-[5/4]" },
+  { src: c5.url, alt: "Vikrant Verma, FinEdge Client Story", aspect: "aspect-[3/2]" },
 ];
 const COL_RIGHT = [
-  { src: c2.url, alt: "FinEdge client", aspect: "aspect-[5/4]" },
-  { src: c7.url, alt: "FinEdge client", aspect: "aspect-[3/4]" },
-  { src: c4.url, alt: "FinEdge client", aspect: "aspect-[4/5]" },
+  { src: c2.url, alt: "Sujeeth Mangattu, FinEdge Client Story", aspect: "aspect-[5/4]" },
+  { src: c7.url, alt: "Madhumathy Sundaraaj, FinEdge Client Story", aspect: "aspect-[3/4]" },
+  { src: c4.url, alt: "Gururaj Laxman, FinEdge Client Story", aspect: "aspect-[4/5]" },
 ];
+
+const THUMB_ALT: Record<string, string> = {
+  "sham-ramesh-wagle": "Sham Ramesh Wagle client story on planning milestones with peace of mind",
+  "shabani-hassanwalia": "Shabani Hassanwalia client story on planning for her daughter's future",
+  "madhumathy-sundararaj": "Madhumathy Sundaraaj client story on planning for her son's future",
+  "girish-kumar": "Girish Kumar client story on supporting his children's education and long-term goals",
+  "bs-dhadwal": "B S Dhadwal client story on planning his sons' milestones and retirement",
+  "vikrant-verma": "Vikrant Verma client story on staying invested for retirement and daughter's education",
+  "r-ganesan": "R Ganesan client story on retirement planning and long-term discipline",
+  "gururaj-laxman": "Gururaj Laxman client story on retirement planning and family milestones",
+  "pratheesh-gangadhar": "Pratheesh Gangadhar client story on home buying and goal-based investing",
+  "radhika-belapurkar": "Radhika Belapurkar client story on buying a home through disciplined investing",
+  "rupesh-mane": "Rupesh Mane client story on balancing multiple life goals and wealth creation",
+  "kurupati-venkata-sunil": "Kurupati Venkata Sunil client story on financial clarity and reducing liabilities",
+  "rajesh-kumar": "Rajesh Kumar client story on financial support and liquidity planning during uncertainty",
+  "ankur-arya": "Ankur Arya client story on trust, financial clarity, and goal-based investing",
+  "manish-kumar": "Manish Kumar client story on understanding finances and making informed decisions",
+};
 
 function HeroImageCollage() {
   const pausedRef = useRef(false);
