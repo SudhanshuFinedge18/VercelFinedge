@@ -104,14 +104,52 @@ function StaffPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Staff &amp; Roles</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Grant or revoke admin, editor, and SEO manager access. The person must
-          sign up via /auth at least once before you can grant them a role.
+          Public sign-ups are disabled. Invite new staff by email — they will
+          receive a magic link to set their password.
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Grant role</CardTitle>
+          <CardTitle className="text-base">Invite new staff</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form
+            className="flex flex-col gap-3 sm:flex-row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!inviteEmail) return;
+              inviteMut.mutate();
+            }}
+          >
+            <Input
+              type="email"
+              placeholder="new.staff@finedge.in"
+              value={inviteEmail}
+              onChange={(e) => setInviteEmail(e.target.value)}
+              className="flex-1"
+              required
+            />
+            <Select value={inviteRole} onValueChange={(v) => setInviteRole(v as RoleName)}>
+              <SelectTrigger className="sm:w-44">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="admin">admin</SelectItem>
+                <SelectItem value="editor">editor</SelectItem>
+                <SelectItem value="seo_manager">seo_manager</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button type="submit" disabled={inviteMut.isPending}>
+              {inviteMut.isPending ? "Inviting…" : "Send invite"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Grant role to existing user</CardTitle>
         </CardHeader>
         <CardContent>
           <form
