@@ -38,3 +38,25 @@ export function useGlobalVariable(key: string) {
   const { data } = useQuery(globalVariablesQueryOptions);
   return data?.find((v) => v.key === key);
 }
+
+/**
+ * Read a global variable as a formatted string. Always returns a string —
+ * the caller's fallback is used when the variable is missing or empty.
+ */
+export function useGlobalText(key: string, fallback: string): string {
+  const v = useGlobalVariable(key);
+  if (!v) return fallback;
+  const formatted = formatGlobalValue(v);
+  return formatted || fallback;
+}
+
+/**
+ * Read a global variable as a number. Returns the fallback when the value
+ * is missing, empty, or not numeric.
+ */
+export function useGlobalNumber(key: string, fallback: number): number {
+  const v = useGlobalVariable(key);
+  if (!v || v.value == null || v.value === "") return fallback;
+  const n = Number(v.value);
+  return Number.isFinite(n) ? n : fallback;
+}
