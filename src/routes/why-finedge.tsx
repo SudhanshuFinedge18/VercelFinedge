@@ -436,7 +436,10 @@ const PAGE_SECTIONS = [
 
 
 function FaqSection() {
+  const { stats } = Route.useLoaderData();
+  const faqs = buildFaqs(stats);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
 
   const handleValueChange = (value: string) => {
     if (!value) return;
@@ -471,7 +474,7 @@ function FaqSection() {
             onValueChange={handleValueChange}
             className="w-full"
           >
-            {FAQS.map((faq, i) => (
+            {faqs.map((faq, i) => (
               <AccordionItem
                 key={i}
                 ref={(el) => { itemRefs.current[i] = el; }}
