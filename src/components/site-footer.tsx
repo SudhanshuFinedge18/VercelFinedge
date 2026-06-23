@@ -223,36 +223,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
 
           <div>
             <ColumnHeading>Contact</ColumnHeading>
-            <ul className="mt-5 space-y-3 text-sm">
-              <li>
-                <a
-                  href="https://maps.app.goo.gl/9FSSJXhmfZfqRdAS9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  Plot No. 14, 3rd Floor, Sector 44,
-                  <br />
-                  Gurugram, Haryana 122003
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+911246619500"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  +91 124 6619500
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:info@finedge.in"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  info@finedge.in
-                </a>
-              </li>
-            </ul>
+            <ContactList />
           </div>
 
           <div>
