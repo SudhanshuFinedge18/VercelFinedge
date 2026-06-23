@@ -772,12 +772,12 @@ function ConvictionSection() {
     <section className="border-b border-border bg-surface-2/30">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
-          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="mx-auto mt-3 max-w-2xl text-center font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             The conviction behind FinEdge
           </h2>
         </Reveal>
         <Reveal delay={100}>
-          <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+          <div className="mx-auto mt-8 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted-foreground">
             <p>
               FinEdge was built on a simple but deeply held belief: long-term investing deserves better than product-pushing, fragmented guidance, or short-term thinking.
             </p>
