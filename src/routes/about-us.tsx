@@ -387,23 +387,23 @@ const BELIEFS = [
 
 const CLIENT_MEANS = [
   {
-    title: "Conversations begin with your goals, not with a product.",
-    body: "We start by understanding what you are trying to build, what you are responsible for, and what decisions matter most in your life.",
+    title: "01 — Your Investment Manager remains central.",
+    body: "The relationship begins with a real person who understands your goals, context, concerns, and the decisions that matter most in your life.",
     icon: meansPeople.url,
   },
   {
-    title: "Reviews are built on discipline, not just market noise.",
-    body: "Our engagement is designed around continuity and thoughtful review, not only around moments of volatility or reaction.",
+    title: "02 — Dreams into Action (DiA) brings structure to the journey.",
+    body: "Our proprietary platform helps translate goals, priorities, and possibilities into a more collaborative and visible investing experience.",
     icon: meansGrowth.url,
   },
   {
-    title: "Guidance is supported by judgment, process, and systems.",
-    body: "Human expertise remains central, while our platforms and intelligence layers help preserve context, consistency, and clarity over time.",
+    title: "03 — Continuity is built into the system.",
+    body: "Our processes, platforms, and review frameworks help preserve context and keep the journey thoughtful, not fragmented or reactive.",
     icon: meansSystems.url,
   },
   {
-    title: "The investments stay aligned with your interests.",
-    body: "Our client-facing teams do not work under sales, product, or revenue targets, keeping the focus on suitability and long-term alignment.",
+    title: "04 — Intelligence helps us stay aligned over time.",
+    body: "Our technology and AI-enabled systems help strengthen reviews, communication, and continuity, so the experience remains steady, relevant, and dependable as life and markets evolve.",
     icon: meansCoins.url,
   },
 ];
@@ -439,10 +439,10 @@ function MeansForClientsSection() {
         <Reveal>
           <div className="text-center mb-10">
             <h2 className="font-display font-semibold tracking-tight">
-              What this means for you
+              The ecosystem around you
             </h2>
             <p className="mt-4 max-w-xl mx-auto text-base leading-relaxed text-muted-foreground">
-              A relationship designed around your goals, built on discipline, and supported by systems that keep the journey clear and continuous.
+              A connected system of people, platforms, and intelligence working together to keep your investing journey clear, continuous, and aligned.
             </p>
           </div>
         </Reveal>
@@ -494,11 +494,11 @@ function MeansForClientsSection() {
           <div className="absolute top-1/2 left-1/2 z-20 w-[240px] -translate-x-1/2 -translate-y-1/2">
             <Reveal className="text-center" delay={0}>
               <h2 className="font-display text-xl font-semibold tracking-tight leading-tight">
-                What this means for you
+                The ecosystem around you
               </h2>
               <div className="mx-auto mt-3 h-[2px] w-10 rounded-full bg-primary" />
               <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
-                A relationship designed around your goals, built on discipline, and supported by systems that keep the journey clear and continuous.
+                A connected system of people, platforms, and intelligence working together to keep your investing journey clear, continuous, and aligned.
               </p>
             </Reveal>
           </div>
