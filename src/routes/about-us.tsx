@@ -813,8 +813,8 @@ function ConvictionSection() {
               &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
             </p>
             <div className="mt-6 flex flex-col gap-1">
-              <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
-              <span className="text-sm text-muted-foreground">Co-founder &amp; CEO</span>
+              <span className="text-sm font-semibold text-foreground">{"\n"}</span>
+              <span className="text-sm text-muted-foreground">{"\n"}</span>
             </div>
           </blockquote>
         </Reveal>
