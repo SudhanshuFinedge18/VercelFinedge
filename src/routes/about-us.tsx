@@ -1,12 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight, MessageSquare, Target, TrendingUp, Layers, Shield } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import beliefPeople from "@/assets/belief-people.png.asset.json";
 import beliefProcess from "@/assets/belief-process.png.asset.json";
 import beliefBehaviour from "@/assets/belief-behaviour.png.asset.json";
 import beliefTechnology from "@/assets/belief-technology.png.asset.json";
+import meansPeople from "@/assets/means-people.png.asset.json";
+import meansGrowth from "@/assets/means-growth.png.asset.json";
+import meansSystems from "@/assets/means-systems.png.asset.json";
+import meansCoins from "@/assets/means-coins.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 import fold6Bg from "@/assets/about-us-fold6-bg.png.asset.json";
 
