@@ -466,18 +466,18 @@ function MeansForClientsSection() {
 
       {/* Desktop circular hub (xl+) */}
       <div className="hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
-        <div className="relative mx-auto h-[620px] w-full max-w-[620px]">
+        <div className="relative mx-auto h-[720px] w-full max-w-[720px]">
 
           {/* SVG: dotted circular ring */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
-            viewBox="0 0 620 620"
+            viewBox="0 0 720 720"
             aria-hidden="true"
           >
             <circle
-              cx="310"
-              cy="310"
-              r="280"
+              cx="360"
+              cy="360"
+              r="330"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
