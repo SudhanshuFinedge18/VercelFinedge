@@ -36,13 +36,13 @@ const NAV: Array<{
   icon: typeof LayoutDashboard;
   status: "live" | "soon" | "later";
 }> = [
-  { label: "Dashboard", to: "/_authenticated/admin", icon: LayoutDashboard, status: "live" },
+  { label: "Dashboard", to: "/admin", icon: LayoutDashboard, status: "live" },
   { label: "Global Variables", icon: Variable, status: "soon" },
   { label: "Redirects & Sitemap", icon: Link2, status: "soon" },
   { label: "SEO Manager", icon: Search, status: "soon" },
   { label: "Content", icon: FileText, status: "later" },
-  { label: "Staff & Roles", to: "/_authenticated/admin/users", icon: Users, status: "live" },
-  { label: "Audit Log", to: "/_authenticated/admin/audit", icon: ScrollText, status: "live" },
+  { label: "Staff & Roles", to: "/admin/users", icon: Users, status: "live" },
+  { label: "Audit Log", to: "/admin/audit", icon: ScrollText, status: "live" },
 ];
 
 function AdminLayout() {
