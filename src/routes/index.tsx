@@ -1895,7 +1895,11 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
 
 
 function GoogleReviewsSection() {
-  const aggregateRating = { ratingValue: "4.7", reviewCount: "2000" };
+  const ratingValue = useGlobalText("google_rating", "4.7");
+  const reviewCountRaw = useGlobalText("google_reviews_total", "2000");
+  // strip non-digits so we have a clean number for schema/meta
+  const reviewCount = reviewCountRaw.replace(/[^0-9]/g, "") || "2000";
+  const reviewCountDisplay = Number(reviewCount).toLocaleString("en-IN");
   const jsonLd = {
     "@context": "https://schema.org",
     "@id": "https://www.finedge.in/#organization",
@@ -1970,9 +1974,9 @@ function GoogleReviewsSection() {
           >
             <meta itemProp="bestRating" content="5" />
             <meta itemProp="worstRating" content="1" />
-            <span itemProp="reviewCount">2,000</span>+ investors rate{" "}
+            <span itemProp="reviewCount">{reviewCountDisplay}</span>+ investors rate{" "}
             <span className="font-semibold text-foreground">
-              FinEdge <span itemProp="ratingValue">4.7</span>
+              FinEdge <span itemProp="ratingValue">{ratingValue}</span>
               <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
             </span>{" "}
             on Google for goal-based investing and disciplined wealth creation.
