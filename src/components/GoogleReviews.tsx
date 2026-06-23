@@ -200,7 +200,7 @@ function ScrollColumn({
   mounted: boolean;
   hiddenOnMobile?: "md" | "lg";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (!mounted) return;
