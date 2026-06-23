@@ -247,11 +247,9 @@ function Hero() {
                 >
                   {(formatted, raw) => {
                     const n = raw == null ? null : Number(raw);
-                    if (n == null || Number.isNaN(n)) {
+                    if (raw == null || n == null || Number.isNaN(n)) {
                       return <AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />;
                     }
-                    // Strip the numeric prefix off the formatted string to get
-                    // the suffix (e.g. "1600 Cr+" -> " Cr+"). Preserves animation.
                     const suffix = formatted.startsWith(raw)
                       ? formatted.slice(raw.length)
                       : s.fallback.suffix;
