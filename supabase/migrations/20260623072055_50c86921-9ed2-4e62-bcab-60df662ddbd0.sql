@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.audit_global_variables_change() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.touch_global_variables_updated_at() FROM PUBLIC, anon, authenticated;
