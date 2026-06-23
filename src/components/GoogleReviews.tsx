@@ -242,20 +242,18 @@ function ScrollColumn({
         : "";
 
   return (
-    <ul
-      className={`flex-1 min-w-0 list-none p-0 m-0 ${hiddenCls} ${className}`}
-    >
-      <div
+    <div className={`flex-1 min-w-0 ${hiddenCls} ${className}`}>
+      <ul
         ref={ref}
-        className={`flex flex-col gap-6 pb-6 ${mounted ? "will-change-transform" : ""}`}
+        className={`flex flex-col gap-6 pb-6 list-none p-0 m-0 ${mounted ? "will-change-transform" : ""}`}
       >
         {list.map((r, i) => (
           <li key={i}>
             <ReviewCard r={r} />
           </li>
         ))}
-      </div>
-    </ul>
+      </ul>
+    </div>
   );
 }
 
