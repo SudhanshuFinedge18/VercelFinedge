@@ -747,7 +747,7 @@ function QuietProofSection() {
           backgroundRepeat: "no-repeat",
         }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-8 lg:pt-24 lg:pb-10">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
