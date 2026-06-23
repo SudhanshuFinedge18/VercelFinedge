@@ -385,6 +385,10 @@ function SupportForm() {
 }
 
 function OfficeCard() {
+  const address = useGlobalText("office_address", OFFICE.address);
+  const email = useGlobalText("contact_email", OFFICE.email);
+  const phoneDisplay = useGlobalText("contact_phone", OFFICE.phoneDisplay);
+  const phoneTel = useGlobalText("contact_phone_tel", OFFICE.phoneTel);
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_1px_0_rgba(0,0,0,0.02),0_24px_60px_-30px_rgba(15,30,60,0.18)]">
       <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-2">
@@ -414,7 +418,7 @@ function OfficeCard() {
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
                 Address
               </p>
-              <p className="mt-1 text-sm text-foreground">{OFFICE.address}</p>
+              <p className="mt-1 text-sm text-foreground">{address}</p>
             </div>
           </li>
           <li className="flex items-start gap-3">
@@ -426,10 +430,10 @@ function OfficeCard() {
                 Email
               </p>
               <a
-                href={`mailto:${OFFICE.email}`}
+                href={`mailto:${email}`}
                 className="mt-1 block text-sm text-foreground hover:text-primary"
               >
-                {OFFICE.email}
+                {email}
               </a>
             </div>
           </li>
@@ -437,11 +441,11 @@ function OfficeCard() {
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <a
-            href={`tel:${OFFICE.phoneTel}`}
+            href={`tel:${phoneTel}`}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
           >
             <Phone className="h-4 w-4" />
-            Call now · {OFFICE.phoneDisplay}
+            Call now · {phoneDisplay}
           </a>
           <a
             href={OFFICE.mapsUrl}
