@@ -483,21 +483,7 @@ function MeansForClientsSection() {
               strokeDasharray="3 8"
               strokeLinecap="round"
             />
-            {[
-              { x: 560, y: 50, pos: 0 },
-              { x: 62, y: 280, pos: 1 },
-              { x: 1058, y: 280, pos: 2 },
-              { x: 560, y: 510, pos: 3 },
-            ].map((d) => (
-              <circle
-                key={d.pos}
-                cx={d.x}
-                cy={d.y}
-                r={activePos === d.pos ? 7 : 5}
-                fill="var(--primary)"
-                style={{ transition: "r 600ms ease" }}
-              />
-            ))}
+          
           </svg>
 
           {/* Center text */}
