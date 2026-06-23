@@ -1,4 +1,6 @@
 import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
+import { useGlobalText } from "@/lib/global-variables";
+
 
 type LinkItem = { label: string; href: string };
 
@@ -52,12 +54,19 @@ const EXPLORE_COL_3: LinkItem[] = [
   },
 ];
 
-type Social = { label: string; href: string; bg: string; icon: React.ReactNode };
+type Social = {
+  label: string;
+  varKey: string;
+  fallback: string;
+  bg: string;
+  icon: React.ReactNode;
+};
 
 const SOCIALS: Social[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/finedge-official/?viewAsMember=true",
+    varKey: "linkedin_url",
+    fallback: "https://www.linkedin.com/company/finedge-official/?viewAsMember=true",
     bg: "#0A66C2",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -67,7 +76,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/finedge_official/?hl=en",
+    varKey: "instagram_url",
+    fallback: "https://www.instagram.com/finedge_official/?hl=en",
     bg: "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -77,7 +87,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "X",
-    href: "https://x.com/FinEdgeOfficial",
+    varKey: "twitter_url",
+    fallback: "https://x.com/FinEdgeOfficial",
     bg: "#000000",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -87,7 +98,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/FinEdgeOfficial/",
+    varKey: "facebook_url",
+    fallback: "https://www.facebook.com/FinEdgeOfficial/",
     bg: "#1877F2",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -97,7 +109,8 @@ const SOCIALS: Social[] = [
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
+    varKey: "youtube_url",
+    fallback: "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
     bg: "#FF0000",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
@@ -106,6 +119,64 @@ const SOCIALS: Social[] = [
     ),
   },
 ];
+
+function SocialLink({ s }: { s: Social }) {
+  const href = useGlobalText(s.varKey, s.fallback);
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`FinEdge on ${s.label}`}
+      title={s.label}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
+      style={{ background: s.bg }}
+    >
+      {s.icon}
+      <span className="sr-only">{s.label}</span>
+    </a>
+  );
+}
+
+function ContactList() {
+  const phoneTel = useGlobalText("contact_phone_tel", "+911246619500");
+  const phoneDisplay = useGlobalText("contact_phone", "+91 124 6619500");
+  const email = useGlobalText("contact_email", "info@finedge.in");
+  const address = useGlobalText(
+    "office_address",
+    "Plot No. 14, 3rd Floor, Sector 44, Gurugram, Haryana 122003",
+  );
+  return (
+    <ul className="mt-5 space-y-3 text-sm">
+      <li>
+        <a
+          href="https://maps.app.goo.gl/9FSSJXhmfZfqRdAS9"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground/85 transition-colors hover:text-primary"
+        >
+          {address}
+        </a>
+      </li>
+      <li>
+        <a
+          href={`tel:${phoneTel}`}
+          className="text-foreground/85 transition-colors hover:text-primary"
+        >
+          {phoneDisplay}
+        </a>
+      </li>
+      <li>
+        <a
+          href={`mailto:${email}`}
+          className="text-foreground/85 transition-colors hover:text-primary"
+        >
+          {email}
+        </a>
+      </li>
+    </ul>
+  );
+}
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -177,18 +248,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
           <ul className="flex flex-wrap items-center gap-3">
             {SOCIALS.map((s) => (
               <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`FinEdge on ${s.label}`}
-                  title={s.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
-                  style={{ background: s.bg }}
-                >
-                  {s.icon}
-                  <span className="sr-only">{s.label}</span>
-                </a>
+                <SocialLink s={s} />
               </li>
             ))}
           </ul>
@@ -203,36 +263,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
 
           <div>
             <ColumnHeading>Contact</ColumnHeading>
-            <ul className="mt-5 space-y-3 text-sm">
-              <li>
-                <a
-                  href="https://maps.app.goo.gl/9FSSJXhmfZfqRdAS9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  Plot No. 14, 3rd Floor, Sector 44,
-                  <br />
-                  Gurugram, Haryana 122003
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+911246619500"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  +91 124 6619500
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:info@finedge.in"
-                  className="text-foreground/85 transition-colors hover:text-primary"
-                >
-                  info@finedge.in
-                </a>
-              </li>
-            </ul>
+            <ContactList />
           </div>
 
           <div>

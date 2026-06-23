@@ -2,6 +2,13 @@
 // Dotted world map (left, India centered & highlighted) + three stacked metric cards (right)
 import * as React from "react";
 import globalReachMap from "@/assets/global-reach-map.png.asset.json";
+import { useGlobalText } from "@/lib/global-variables";
+
+function formatPlus(raw: string, fallback: string): string {
+  const n = Number(raw.replace(/[^0-9.]/g, ""));
+  if (!Number.isFinite(n)) return fallback;
+  return `${n.toLocaleString("en-IN")}+`;
+}
 
 function UsersIcon({ className = "" }: { className?: string }) {
   return (
@@ -194,6 +201,9 @@ function FloatingTag({
 }
 
 function ReachMap() {
+  const investors = formatPlus(useGlobalText("clients_total", "21000"), "21,000+");
+  const cities = formatPlus(useGlobalText("cities_total", "1800"), "1,800+");
+  const countries = formatPlus(useGlobalText("countries_served", "90"), "90+");
   return (
     <div className="relative mx-auto w-full max-w-[680px]">
       {/* Dashed circular wash */}
@@ -207,19 +217,19 @@ function ReachMap() {
       {/* Floating tags */}
       <FloatingTag
         icon={<UsersIcon className="h-4 w-4" />}
-        value="21,000+"
+        value={investors}
         label="Investors"
         className="left-[8%] top-[18%]"
       />
       <FloatingTag
         icon={<PinIcon className="h-4 w-4" />}
-        value="1,800+"
+        value={cities}
         label="Cities"
         className="left-[55%] top-[34%]"
       />
       <FloatingTag
         icon={<GlobeIcon className="h-4 w-4" />}
-        value="90+"
+        value={countries}
         label="Countries"
         className="left-[8%] bottom-[10%]"
       />
@@ -300,6 +310,9 @@ function MetricCard({ m, i }: { m: Metric; i: number }) {
 }
 
 export function GlobalReachSection() {
+  const investors = formatPlus(useGlobalText("clients_total", "21000"), "21,000+");
+  const cities = formatPlus(useGlobalText("cities_total", "1800"), "1,800+");
+  const countries = formatPlus(useGlobalText("countries_served", "90"), "90+");
   return (
     <section className="relative overflow-hidden bg-white px-4 pt-16 pb-6 sm:px-6 sm:pt-20 sm:pb-8 lg:px-8 lg:pt-24 lg:pb-10">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2">
@@ -315,7 +328,7 @@ export function GlobalReachSection() {
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
               <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                <span className="block">21,000+</span>
+                <span className="block">{investors}</span>
                 <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
                   Investors
                 </span>
@@ -323,7 +336,7 @@ export function GlobalReachSection() {
             </div>
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
               <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                <span className="block">1,800+</span>
+                <span className="block">{cities}</span>
                 <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
                   Cities
                 </span>
@@ -331,7 +344,7 @@ export function GlobalReachSection() {
             </div>
             <div className="group cursor-default transition-all duration-300 hover:-translate-y-1">
               <h3 className="text-[1.7rem] font-semibold tracking-tight text-foreground transition-transform duration-300 group-hover:scale-105 sm:text-[2.3rem] lg:text-[2.5rem]">
-                <span className="block">90+</span>
+                <span className="block">{countries}</span>
                 <span className="mt-2 block text-sm font-semibold uppercase tracking-widest text-foreground/55">
                   Countries
                 </span>
@@ -342,7 +355,7 @@ export function GlobalReachSection() {
         <div className="flex items-start justify-center">
           <img
             src={globalReachMap.url}
-            alt="Investor community across India and 90+ countries supported through digital investment planning"
+            alt={`Investor community across India and ${countries} countries supported through digital investment planning`}
             className="h-auto w-full max-w-[680px] -translate-y-[10%]"
           />
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { useGlobalText } from "@/lib/global-variables";
 
 type Review = {
   quote: string;
@@ -260,6 +261,12 @@ function ScrollColumn({
 export default function GoogleReviews() {
   const pausedRef = useRef(false);
   const [mounted, setMounted] = useState(false);
+  const reviewsRaw = useGlobalText("google_reviews_total", "2000");
+  const reviewsNum = Number(reviewsRaw.replace(/[^0-9]/g, ""));
+  const reviewsDisplay = Number.isFinite(reviewsNum)
+    ? `${reviewsNum.toLocaleString("en-IN")}+`
+    : "2,000+";
+
 
   useEffect(() => {
     setMounted(true);
@@ -283,7 +290,7 @@ export default function GoogleReviews() {
             Trusted and Recommended by Our Clients
           </h2>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            We have over 2,000+ Google reviews from clients who have shared their experiences.
+            We have over {reviewsDisplay} Google reviews from clients who have shared their experiences.
             Their reviews reflect the trust, conversations, and long-term relationships built
             over the years.
           </p>

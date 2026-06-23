@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useGlobalText } from "@/lib/global-variables";
 import { ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import beliefPeople from "@/assets/belief-people.png.asset.json";
@@ -741,27 +742,52 @@ function QuietProofSection() {
             <p>
               It is built slowly, through experience, consistency, and the quality of relationships over time.
             </p>
-            <p>
-              Over the years, thousands of people have chosen to invest through FinEdge, including clients across 1,800 locations in India and NRIs across 90 countries. We see that trust reflected not only in our scale, but in the way clients stay with us, review with us, and refer others to us.
-            </p>
+            <QuietProofParagraph />
             <p>
               More than any recognition, what matters most to us is this: that clients feel we are serious about their goals, careful in our guidance, and consistent in how we show up for them.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-10 sm:grid-cols-4">
-          {[
-            { n: "21,000+", l: "Clients" },
-            { n: "1,800+", l: "Locations in India" },
-            { n: "90+", l: "Countries" },
-            { n: "2,000+", l: "Google Reviews" },
-          ].map((s, i) => (
-            <StatCard key={s.l} n={s.n} l={s.l} delay={i * 180} />
-          ))}
-        </div>
+        <QuietProofStats />
       </div>
     </section>
+  );
+}
+
+function fmtPlus(raw: string, fb: string): string {
+  const n = Number(raw.replace(/[^0-9.]/g, ""));
+  if (!Number.isFinite(n)) return fb;
+  return `${n.toLocaleString("en-IN")}+`;
+}
+
+function QuietProofParagraph() {
+  const cities = fmtPlus(useGlobalText("cities_total", "1800"), "1,800+");
+  const countries = fmtPlus(useGlobalText("countries_served", "90"), "90+");
+  return (
+    <p>
+      Over the years, thousands of people have chosen to invest through FinEdge, including clients across {cities} locations in India and NRIs across {countries} countries. We see that trust reflected not only in our scale, but in the way clients stay with us, review with us, and refer others to us.
+    </p>
+  );
+}
+
+function QuietProofStats() {
+  const clients = fmtPlus(useGlobalText("clients_total", "21000"), "21,000+");
+  const cities = fmtPlus(useGlobalText("cities_total", "1800"), "1,800+");
+  const countries = fmtPlus(useGlobalText("countries_served", "90"), "90+");
+  const reviews = fmtPlus(useGlobalText("google_reviews_total", "2000"), "2,000+");
+  const items = [
+    { n: clients, l: "Clients" },
+    { n: cities, l: "Locations in India" },
+    { n: countries, l: "Countries" },
+    { n: reviews, l: "Google Reviews" },
+  ];
+  return (
+    <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-10 sm:grid-cols-4">
+      {items.map((s, i) => (
+        <StatCard key={s.l} n={s.n} l={s.l} delay={i * 180} />
+      ))}
+    </div>
   );
 }
 

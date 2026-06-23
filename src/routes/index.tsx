@@ -15,7 +15,8 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalVar } from "@/components/global-var";
-import { globalVariablesQueryOptions } from "@/lib/global-variables";
+import { globalVariablesQueryOptions, useGlobalText } from "@/lib/global-variables";
+import type { PublicGlobalVariable } from "@/lib/global-variables";
 import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
 import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
@@ -39,15 +40,53 @@ const META_DESCRIPTION =
 export const Route = createFileRoute("/")({
   component: HomePage,
   // Prefetch global variables so the first paint can render with fresh values.
+  // Also expose them to head() so JSON-LD (rating/contact/sameAs) reflects DB.
   // Fails gracefully — if the fetch errors the page still renders with fallbacks.
   loader: async ({ context }) => {
+    let vars: PublicGlobalVariable[] = [];
     try {
-      await context.queryClient.prefetchQuery(globalVariablesQueryOptions);
+      vars = (await context.queryClient.ensureQueryData(
+        globalVariablesQueryOptions,
+      )) as PublicGlobalVariable[];
     } catch {
       // ignore — page renders fallbacks
     }
+    const get = (k: string, fb: string) => {
+      const v = vars.find((x) => x.key === k);
+      return v?.value && v.value !== "" ? v.value : fb;
+    };
+    return {
+      gv: {
+        contactEmail: get("contact_email", "info@finedge.in"),
+        contactPhone: get("contact_phone", "+91-124-6619500"),
+        address: get(
+          "office_address",
+          "Plot no. 14, 3rd Floor, Sector – 44, Gurugram, Haryana 122003, India",
+        ),
+        linkedin: get("linkedin_url", "https://www.linkedin.com/company/finedge-official/"),
+        youtube: get("youtube_url", "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A"),
+        instagram: get("instagram_url", "https://www.instagram.com/finedge_official/"),
+        facebook: get("facebook_url", "https://www.facebook.com/FinEdgeOfficial/"),
+        twitter: get("twitter_url", "https://twitter.com/FinEdgeOfficial"),
+        googleRating: get("google_rating", "4.7"),
+        googleReviewsTotal: get("google_reviews_total", "2000"),
+      },
+    };
   },
-  head: () => ({
+  head: ({ loaderData }) => {
+    const gv = loaderData?.gv ?? {
+      contactEmail: "info@finedge.in",
+      contactPhone: "+91-124-6619500",
+      address: "Plot no. 14, 3rd Floor, Sector – 44, Gurugram, Haryana 122003, India",
+      linkedin: "https://www.linkedin.com/company/finedge-official/",
+      youtube: "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
+      instagram: "https://www.instagram.com/finedge_official/",
+      facebook: "https://www.facebook.com/FinEdgeOfficial/",
+      twitter: "https://twitter.com/FinEdgeOfficial",
+      googleRating: "4.7",
+      googleReviewsTotal: "2000",
+    };
+    return {
     meta: [
       { title: META_TITLE },
       { name: "description", content: META_DESCRIPTION },
@@ -76,8 +115,8 @@ export const Route = createFileRoute("/")({
           description:
             "Human Expertise + AI Intelligence + Technology Infrastructure for goal-based, long-term investing.",
           foundingDate: "2011",
-          email: "info@finedge.in",
-          telephone: "+91-124-6619500",
+          email: gv.contactEmail,
+          telephone: gv.contactPhone,
           address: {
             "@type": "PostalAddress",
             streetAddress: "Plot no. 14, 3rd Floor, Sector – 44",
@@ -89,8 +128,8 @@ export const Route = createFileRoute("/")({
           contactPoint: [
             {
               "@type": "ContactPoint",
-              telephone: "+91-124-6619500",
-              email: "info@finedge.in",
+              telephone: gv.contactPhone,
+              email: gv.contactEmail,
               contactType: "customer service",
               areaServed: "IN",
               availableLanguage: ["en", "hi"],
@@ -106,13 +145,7 @@ export const Route = createFileRoute("/")({
             value: "83676",
           },
           areaServed: "IN",
-          sameAs: [
-            "https://www.linkedin.com/company/finedge-official/",
-            "https://www.youtube.com/channel/UCMckWMenhy2YDvaT3r8Le9A",
-            "https://www.instagram.com/finedge_official/",
-            "https://www.facebook.com/FinEdgeOfficial/",
-            "https://twitter.com/FinEdgeOfficial",
-          ],
+          sameAs: [gv.linkedin, gv.youtube, gv.instagram, gv.facebook, gv.twitter],
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "FinEdge Services",
@@ -128,8 +161,8 @@ export const Route = createFileRoute("/")({
           },
           aggregateRating: {
             "@type": "AggregateRating",
-            ratingValue: "4.7",
-            reviewCount: "2000",
+            ratingValue: gv.googleRating,
+            reviewCount: gv.googleReviewsTotal,
             bestRating: "5",
             worstRating: "1",
           },
@@ -147,8 +180,8 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-
-  }),
+    };
+  },
 });
 
 function HomePage() {
@@ -1862,7 +1895,11 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
 
 
 function GoogleReviewsSection() {
-  const aggregateRating = { ratingValue: "4.7", reviewCount: "2000" };
+  const ratingValue = useGlobalText("google_rating", "4.7");
+  const reviewCountRaw = useGlobalText("google_reviews_total", "2000");
+  // strip non-digits so we have a clean number for schema/meta
+  const reviewCount = reviewCountRaw.replace(/[^0-9]/g, "") || "2000";
+  const reviewCountDisplay = Number(reviewCount).toLocaleString("en-IN");
   const jsonLd = {
     "@context": "https://schema.org",
     "@id": "https://www.finedge.in/#organization",
@@ -1937,9 +1974,9 @@ function GoogleReviewsSection() {
           >
             <meta itemProp="bestRating" content="5" />
             <meta itemProp="worstRating" content="1" />
-            <span itemProp="reviewCount">2,000</span>+ investors rate{" "}
+            <span itemProp="reviewCount">{reviewCountDisplay}</span>+ investors rate{" "}
             <span className="font-semibold text-foreground">
-              FinEdge <span itemProp="ratingValue">4.7</span>
+              FinEdge <span itemProp="ratingValue">{ratingValue}</span>
               <span className="ml-0.5 text-[#f5b301]" aria-hidden>★</span>
             </span>{" "}
             on Google for goal-based investing and disciplined wealth creation.
