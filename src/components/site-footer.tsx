@@ -208,18 +208,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
           <ul className="flex flex-wrap items-center gap-3">
             {SOCIALS.map((s) => (
               <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`FinEdge on ${s.label}`}
-                  title={s.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 hover:shadow-md"
-                  style={{ background: s.bg }}
-                >
-                  {s.icon}
-                  <span className="sr-only">{s.label}</span>
-                </a>
+                <SocialLink s={s} />
               </li>
             ))}
           </ul>
