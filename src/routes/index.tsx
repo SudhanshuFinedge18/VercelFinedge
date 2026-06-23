@@ -234,14 +234,28 @@ function Hero() {
 
         <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 sm:grid-cols-4">
           {[
-            { n: 1600, suffix: " Cr+", l: "Assets Under Management" },
-            { n: 21000, suffix: "+", l: "Clients Investing With Purpose" },
-            { n: 1800, suffix: "+", l: "Cities with Our Clients" },
-            { n: 2000, suffix: "+", l: "Google Reviews" },
+            { varKey: "aum_total",            fallback: { n: 1600,  suffix: " Cr+" }, l: "Assets Under Management" },
+            { varKey: "clients_total",        fallback: { n: 21000, suffix: "+" },    l: "Clients Investing With Purpose" },
+            { varKey: "cities_total",         fallback: { n: 1800,  suffix: "+" },    l: "Cities with Our Clients" },
+            { varKey: "google_reviews_total", fallback: { n: 2000,  suffix: "+" },    l: "Google Reviews" },
           ].map((s) => (
             <div key={s.l} className="text-left">
               <dt className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                <AnimatedCounter to={s.n} suffix={s.suffix} />
+                <GlobalVar
+                  varKey={s.varKey}
+                  fallback={<AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />}
+                >
+                  {(_formatted, raw) => {
+                    const n = raw == null ? null : Number(raw);
+                    if (n == null || Number.isNaN(n)) {
+                      return <AnimatedCounter to={s.fallback.n} suffix={s.fallback.suffix} />;
+                    }
+                    // Preserve the visual counter animation; suffix comes from the
+                    // variable's display_format ("{value} Cr+" -> " Cr+").
+                    const suffix = raw != null ? deriveSuffix(s.varKey, n, raw) : s.fallback.suffix;
+                    return <AnimatedCounter to={n} suffix={suffix} />;
+                  }}
+                </GlobalVar>
               </dt>
               <dd className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 {s.l}
