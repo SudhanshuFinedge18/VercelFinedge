@@ -275,7 +275,7 @@ function SuccessStoriesPage() {
                       <div className="relative overflow-hidden rounded-3xl aspect-[4/5] bg-muted">
                         <img
                           src={story.image}
-                          alt={`${story.name}, ${story.profession}`}
+                          alt={THUMB_ALT[story.slug] ?? `${story.name}, ${story.profession}`}
                           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                           loading="lazy"
                         />
