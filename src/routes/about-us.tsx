@@ -500,7 +500,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Top card — Goals (index 0) */}
-          <div className="absolute top-0 left-1/2 z-10 w-[380px] -translate-x-1/2">
+          <div className="absolute top-0 left-1/2 z-10 w-[230px] -translate-x-1/2">
             <Reveal delay={100}>
               <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-3">
@@ -517,7 +517,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Right card — Guidance (index 2) */}
-          <div className="absolute top-1/2 right-0 z-10 w-[260px] -translate-y-1/2">
+          <div className="absolute top-1/2 right-0 z-10 w-[230px] -translate-y-1/2">
             <Reveal delay={200}>
               <div className={cardCls(activePos === 2)}>
               <div className="flex items-start gap-3">
@@ -534,7 +534,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Bottom card — Investments aligned (index 3) */}
-          <div className="absolute bottom-0 left-1/2 z-10 w-[380px] -translate-x-1/2">
+          <div className="absolute bottom-0 left-1/2 z-10 w-[230px] -translate-x-1/2">
             <Reveal delay={300}>
               <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-3">
@@ -551,7 +551,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Left card — Reviews (index 1) */}
-          <div className="absolute top-1/2 left-0 z-10 w-[260px] -translate-y-1/2">
+          <div className="absolute top-1/2 left-0 z-10 w-[230px] -translate-y-1/2">
             <Reveal delay={400}>
               <div className={cardCls(activePos === 1)}>
               <div className="flex items-start gap-3">
