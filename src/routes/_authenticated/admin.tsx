@@ -168,17 +168,3 @@ function AdminLayout() {
   );
 }
 
-export function AdminUnauthorizedNotice() {
-  return (
-    <div className="flex min-h-[60vh] items-center justify-center">
-      <div className="max-w-md text-center">
-        <ShieldAlert className="mx-auto h-10 w-10 text-muted-foreground" />
-        <h1 className="mt-4 text-xl font-semibold">No admin access</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Your account is signed in but has no admin role assigned. Ask an existing
-          admin to grant you access.
-        </p>
-      </div>
-    </div>
-  );
-}
