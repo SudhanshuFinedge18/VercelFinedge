@@ -1,64 +1,57 @@
-# Individual Client Case Study Template
-
 ## Goal
-One reusable case-study page that renders any client's full story. The story cards under "Explore Client Journeys by Goals" on `/success-stories` link into it, so adding a new client = adding one data entry (no new page file).
 
-## How it works on Lovable / TanStack Start
+Make the Google Reviews section on `/success-stories` (and any shared reuse) fully crawlable and visible without JavaScript. The marquee animation stays, but only as a progressive enhancement layered on top of a static, semantic baseline.
 
-1. **One dynamic route file** — `src/routes/success-stories.$slug.tsx`
-   - File-based routing: the `$slug` segment is the client identifier in the URL.
-   - URLs look like: `/success-stories/rupesh-mane`, `/success-stories/ankur-arya`, etc.
-   - One template component renders all clients; data is looked up by slug.
+## Where this lives
 
-2. **One central data file** — `src/data/client-stories.ts`
-   - Each client = one object: `slug`, `name`, `profession`, `goalCategory` (children/retirement/wealth/clarity), `thumbnailImage`, `heroImage`, plus the structured case-study content (see Template Sections below).
-   - Adding/editing a client = edit this one file. No new components, no new routes.
+- `src/components/GoogleReviews.tsx` — the three-column vertical marquee used on `/success-stories`. This is the section the request describes.
+- `src/routes/index.tsx` `ReviewsCarousel` (lines ~2013–2107) — the homepage carousel. It is a different component, not a marquee, and it currently sets `opacity: 0.72` on off-center cards. Out of scope for this change; flagging only.
 
-3. **Wire up the thumbnails** on `/success-stories`
-   - The existing `STORIES` object in `success-stories.tsx` already has all 4 goal tabs and per-card data. We'll move that into `src/data/client-stories.ts` (single source of truth) and replace the `<a href="#">` arrow + card with a `<Link to="/success-stories/$slug" params={{ slug: story.slug }}>` wrapping the whole card.
-   - Each existing client gets a slug assigned (e.g. "Rupesh Mane" → `rupesh-mane`).
+## What's wrong today (`GoogleReviews.tsx`)
 
-4. **SEO** — the template defines `head()` per client using loader data (unique title, description, og:image from the client's hero photo). Throws `notFound()` for unknown slugs.
+1. The SSR HTML duplicates every review (`loop = [...items, ...items]`) so crawlers see each quote twice — duplicate-content noise.
+2. Cards are wrapped in a transform-driven column. Without JS the transform never resets, which is fine visually, but the duplicated DOM still ships.
+3. The container is `max-h-[640px]` with the parent `<section>` set to `overflow-hidden`, so most cards sit below the clip line. They are in the HTML, but the visual default state hides them.
+4. There is no static, no-JS baseline. The whole layout assumes the marquee runs.
 
-## Case Study Template — Section Structure
+## Approach
 
-A consistent fold sequence every client page follows. Optional sections are skipped automatically if the data field is empty.
+Render a clean, fully visible grid as the SSR baseline. Activate the marquee only after mount, and only then inject the duplicate set needed for a seamless loop.
 
-1. **Hero** — client photo, name, profession, one-line headline (their goal/story title), goal-category chip, breadcrumb back to Client Stories.
-2. **At a glance** — small stat strip: age band, life stage, primary goals (chips), years with FinEdge.
-3. **The starting point** — short paragraph: situation when they joined, what was unclear or unresolved.
-4. **What mattered to them** — 2–4 goal cards (icon + goal name + short note). E.g. daughter's education, retirement, loan closure.
-5. **How we worked together** — 3–4 step process strip (Discovery → Plan → Execution → Ongoing reviews), short text per step.
-6. **The turning points** — 2–3 milestone callouts (e.g. "Restructured EMIs", "Started goal-based SIPs", "Navigated 2020 volatility without exiting").
-7. **In their words** — pull-quote from the client (optional).
-8. **Where they are today** — paragraph on current clarity / progress (no return numbers — YMYL compliance, qualitative outcomes only).
-9. **Related stories** — 3 other clients from the same `goalCategory`, linking to their case-study pages.
-10. **CTA** — same "Every good investment journey starts with a conversation" card already used on `/success-stories`.
+```text
+SSR (no JS)              After hydration
+┌──────┬──────┬──────┐   ┌──────┬──────┬──────┐  ← masked fade top
+│ A1   │ B1   │ C1   │   │ A1   │ B1   │ C1   │
+│ A2   │ B2   │ C2   │   │ A2   │ B2   │ C2   │     scrolling
+│ A3   │ B3   │ C3   │   │ A3   │ B3   │ C3   │
+│ A4   │ B4   │ C4   │   │ A4   │ B4   │ C4   │
+└──────┴──────┴──────┘   │ A1'  │ B1'  │ C1'  │  ← duplicates added
+static grid, fully       │ ...  │ ...  │ ...  │     client-side
+visible, crawlable       └──────┴──────┴──────┘  ← masked fade bottom
+```
 
-## Adding a new client (the workflow you'll use)
+### Changes to `src/components/GoogleReviews.tsx`
 
-1. Open `src/data/client-stories.ts`.
-2. Copy an existing entry, change the `slug`, fill in the fields, drop the images into `src/assets/clients/`.
-3. Save. The new card appears under the right goal tab on `/success-stories` and the page `/success-stories/<slug>` works immediately.
+1. **Remove the SSR duplicate.** Render the single (unduplicated) review list on first paint. The duplicate set used for seamless looping is appended via `useEffect` after mount, so crawlers and no-JS users only see each review once.
+2. **Track a `mounted` flag.** Start `false`; flip to `true` inside `useEffect`. Before mount: no transform, no max-height clipping, normal block flow — the column renders as a tall stack of visible cards.
+3. **Conditional container styles.**
+   - Before mount: the outer flex wrapper drops `max-h-[640px]` and the section drops `overflow-hidden`, so the full stack is in the document flow and visible.
+   - After mount: re-apply `max-h-[640px]`, `overflow-hidden`, and the mask gradient, then start the rAF loop. The mask is CSS-only fade, not opacity on cards.
+4. **Animation guard.** `ScrollColumn`'s effect only runs when `mounted` is true and `prefers-reduced-motion` is not set. Reduced-motion users get the static grid permanently.
+5. **No `opacity: 0`, no `visibility: hidden`, no `display: none` on cards in any state.** `will-change-transform` only applied after mount.
+6. **Markup tightening for crawlers.** Wrap the three columns in a single `<ul>` with `<li>` per review, drop the visual classes that aren't needed (the existing `<a>` card stays). This makes the list semantically clear regardless of the marquee state.
 
-## Technical Details
+### Out of scope (call out, do not change)
 
-- Route: `src/routes/success-stories.$slug.tsx` with `createFileRoute("/success-stories/$slug")`.
-- Loader: looks up client by `params.slug` in the data file; calls `notFound()` if missing.
-- Component reads via `Route.useLoaderData()`; renders sections conditionally based on which optional fields are present.
-- `notFoundComponent` + `errorComponent` defined on the route (required by project rules).
-- Data file is plain TS (no DB needed). If later you want a CMS or Lovable Cloud table, the same template component swaps its data source — page structure doesn't change.
-- Images: continue using the existing `.asset.json` pattern in `src/assets/clients/`.
-- No URL changes to existing pages; `/success-stories` keeps its URL, new pages live underneath it (good for SEO topical clustering).
+- `src/routes/index.tsx` `ReviewsCarousel` sets `opacity: 0.72` and `scale(0.96)` on non-center cards. Per the user's note ("avoid using opacity: 0, hidden states") this is borderline — cards are still readable in the DOM and partially visible. If the user wants the same SSR-first treatment applied there, that's a separate follow-up.
 
-## Files to create / edit
+## Verification
 
-- **Create** `src/data/client-stories.ts` — types + array of all clients (migrated from inline `STORIES` object).
-- **Create** `src/routes/success-stories.$slug.tsx` — the template route + component.
-- **Edit** `src/routes/success-stories.tsx` — import from the new data file; wrap each story card in a `<Link>` to its slug.
+- View source on `/success-stories` and confirm each review's quote text appears exactly once.
+- Disable JavaScript in the browser, reload, and confirm every card is visible and clickable (links open Google Maps), the layout reflows as a static grid, and nothing depends on `transform` or `opacity` to display.
+- Re-enable JS and confirm the marquee animates smoothly with no layout jump on hydration.
+- Re-run the SEO scan from the SEO & AI search tab; nothing here is currently flagged, but the change should not introduce new findings.
 
-## Open questions before I build
+## Files touched
 
-1. Do you want me to assign slugs automatically from names (e.g. "Rupesh Mane" → `rupesh-mane`) or will you provide specific slugs?
-2. For the existing 19 clients listed in `STORIES`, do you want me to populate the full case-study content now (I'd need the content from you), or scaffold the template with a single sample client filled in and the rest using their existing short blurb as placeholder until you supply the long-form content?
-3. Any sections above you want removed or added (e.g. video embed, downloadable plan summary, family member list)?
+- `src/components/GoogleReviews.tsx` — only file modified.

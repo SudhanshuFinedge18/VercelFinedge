@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 type Review = {
   quote: string;
@@ -189,19 +189,27 @@ function ScrollColumn({
   direction = "up",
   className = "",
   pausedRef,
+  mounted,
+  hiddenOnMobile,
 }: {
   items: Review[];
   speed: number;
   direction?: "up" | "down";
   className?: string;
   pausedRef: RefObject<boolean>;
+  mounted: boolean;
+  hiddenOnMobile?: "md" | "lg";
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!mounted) return;
     const el = ref.current;
     if (!el) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
     let raf = 0;
@@ -220,29 +228,57 @@ function ScrollColumn({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [speed, direction, pausedRef]);
+  }, [speed, direction, pausedRef, mounted]);
 
-  const loop = [...items, ...items];
+  // SSR / pre-hydration: render each review once, no duplicates for crawlers.
+  // After mount: render the loop set so the marquee can wrap seamlessly.
+  const list = mounted ? [...items, ...items] : items;
+
+  const hiddenCls =
+    hiddenOnMobile === "md"
+      ? "hidden md:block"
+      : hiddenOnMobile === "lg"
+        ? "hidden lg:block"
+        : "";
 
   return (
-    <div className={`flex-1 min-w-0 ${className}`}>
-      <div ref={ref} className="flex flex-col gap-6 pb-6 will-change-transform">
-        {loop.map((r, i) => (
-          <ReviewCard key={i} r={r} />
+    <ul
+      className={`flex-1 min-w-0 list-none p-0 m-0 ${hiddenCls} ${className}`}
+    >
+      <div
+        ref={ref}
+        className={`flex flex-col gap-6 pb-6 ${mounted ? "will-change-transform" : ""}`}
+      >
+        {list.map((r, i) => (
+          <li key={i}>
+            <ReviewCard r={r} />
+          </li>
         ))}
       </div>
-    </div>
+    </ul>
   );
 }
 
 export default function GoogleReviews() {
   const pausedRef = useRef(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const setPaused = (v: boolean) => {
     pausedRef.current = v;
   };
 
+  // Pre-hydration: full static grid, no clipping, no mask, fully crawlable.
+  // After hydration: re-apply the masked, clipped marquee container.
+  const trackCls = mounted
+    ? "flex justify-center gap-6 max-h-[640px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
+    : "flex justify-center gap-6";
+
   return (
-    <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
+    <section className="relative bg-white py-20 lg:py-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <h2 className="text-balance text-center font-semibold leading-tight tracking-tight text-foreground text-2xl sm:text-3xl lg:text-[2rem]">
@@ -256,15 +292,35 @@ export default function GoogleReviews() {
         </div>
 
         <div
-          className="flex justify-center gap-6 max-h-[640px] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
+          className={trackCls}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
           onBlurCapture={() => setPaused(false)}
         >
-          <ScrollColumn items={COLUMN_A} speed={1.5} direction="up" pausedRef={pausedRef} />
-          <ScrollColumn items={COLUMN_B} speed={1} direction="up" className="hidden md:block" pausedRef={pausedRef} />
-          <ScrollColumn items={COLUMN_C} speed={1.2} direction="up" className="hidden lg:block" pausedRef={pausedRef} />
+          <ScrollColumn
+            items={COLUMN_A}
+            speed={1.5}
+            direction="up"
+            pausedRef={pausedRef}
+            mounted={mounted}
+          />
+          <ScrollColumn
+            items={COLUMN_B}
+            speed={1}
+            direction="up"
+            pausedRef={pausedRef}
+            mounted={mounted}
+            hiddenOnMobile="md"
+          />
+          <ScrollColumn
+            items={COLUMN_C}
+            speed={1.2}
+            direction="up"
+            pausedRef={pausedRef}
+            mounted={mounted}
+            hiddenOnMobile="lg"
+          />
         </div>
       </div>
     </section>
