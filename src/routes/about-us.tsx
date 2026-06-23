@@ -15,6 +15,8 @@ import meansCoins from "@/assets/means-coins.png.asset.json";
 import meansBg from "@/assets/about-means-bg.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 import fold6Bg from "@/assets/about-us-fold6-bg.png.asset.json";
+import harshPhoto from "@/assets/harsh-gahlaut.png.asset.json";
+import mayankPhoto from "@/assets/mayank-bhatnagar.png.asset.json";
 
 const SIGNUP_URL = "/signup";
 const CONTACT_URL = "https://www.finedge.in/contact-us";
@@ -837,17 +839,33 @@ function ConvictionSection() {
             <p className="mt-5 font-display text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
               &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
             </p>
-            <div className="mt-6 flex flex-col gap-1">
-              <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
-              <span className="text-sm text-muted-foreground">Founder &amp; CEO @ FinEdge</span>
+            <div className="mt-6 flex items-center gap-3">
+              <img
+                src={harshPhoto.url}
+                alt="Harsh Gahlaut, Founder & CEO @ FinEdge"
+                className="h-12 w-12 rounded-full object-cover"
+                loading="lazy"
+              />
+              <div className="flex flex-col gap-0.5">
+                <span className="text-sm font-semibold text-foreground">Harsh Gahlaut</span>
+                <span className="text-sm text-muted-foreground">Founder &amp; CEO @ FinEdge</span>
+              </div>
             </div>
           </blockquote>
         </Reveal>
 
         <Reveal delay={200}>
-          <div className="mt-6 flex flex-col gap-1 sm:ml-auto sm:max-w-xs sm:text-right">
-            <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
-            <span className="text-sm text-muted-foreground">Co-founder &amp; Chief Operating Officer at FinEdge</span>
+          <div className="mt-6 flex items-center gap-3 sm:ml-auto sm:max-w-xs sm:flex-row-reverse sm:text-right">
+            <img
+              src={mayankPhoto.url}
+              alt="Mayank Bhatnagar, Co-founder & Chief Operating Officer at FinEdge"
+              className="h-12 w-12 rounded-full object-cover"
+              loading="lazy"
+            />
+            <div className="flex flex-col gap-0.5">
+              <span className="text-sm font-semibold text-foreground">Mayank Bhatnagar</span>
+              <span className="text-sm text-muted-foreground">Co-founder &amp; Chief Operating Officer at FinEdge</span>
+            </div>
           </div>
         </Reveal>
       </div>
