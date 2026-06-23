@@ -36,6 +36,7 @@ function StaffPage() {
   const findFn = useServerFn(findUserByEmail);
   const grantFn = useServerFn(grantRole);
   const revokeFn = useServerFn(revokeRole);
+  const inviteFn = useServerFn(inviteStaff);
 
   const { data: me } = useQuery({ queryKey: ["admin", "me"], queryFn: () => meFn() });
   const isAdmin = me?.roles?.includes("admin");
@@ -46,8 +47,23 @@ function StaffPage() {
     enabled: isAdmin,
   });
 
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteRole, setInviteRole] = useState<RoleName>("editor");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<RoleName>("editor");
+
+  const inviteMut = useMutation({
+    mutationFn: () => inviteFn({ data: { email: inviteEmail, roles: [inviteRole] } }),
+    onSuccess: (r) => {
+      toast.success(
+        r.alreadyExisted ? "User already existed — role granted" : "Invite sent",
+      );
+      setInviteEmail("");
+      qc.invalidateQueries({ queryKey: ["admin", "staff"] });
+      qc.invalidateQueries({ queryKey: ["admin", "audit"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
 
   const grantMut = useMutation({
     mutationFn: async () => {
