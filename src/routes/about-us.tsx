@@ -466,45 +466,41 @@ function MeansForClientsSection() {
 
       {/* Desktop circular hub (xl+) */}
       <div className="hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
-        <div className="relative mx-auto h-[560px] w-full max-w-[1120px] xl:h-[560px] xl:max-w-[1180px]">
+        <div className="relative mx-auto h-[720px] w-full max-w-[720px]">
 
-          {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
+          {/* SVG: dotted circular ring */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
-            viewBox="0 0 1120 560"
-            preserveAspectRatio="none"
+            viewBox="0 0 720 720"
             aria-hidden="true"
           >
-            {/* Dotted guide ellipse */}
-            <ellipse
-              cx="560"
-              cy="280"
-              rx="500"
-              ry="240"
+            <circle
+              cx="360"
+              cy="360"
+              r="330"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeDasharray="3 8"
               strokeLinecap="round"
             />
-          
           </svg>
 
           {/* Center text */}
-          <div className="absolute top-1/2 left-1/2 z-20 w-[360px] -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute top-1/2 left-1/2 z-20 w-[240px] -translate-x-1/2 -translate-y-1/2">
             <Reveal className="text-center" delay={0}>
-              <h2 className="font-display text-2xl font-semibold tracking-tight leading-tight">
+              <h2 className="font-display text-xl font-semibold tracking-tight leading-tight">
                 What this means for you
               </h2>
               <div className="mx-auto mt-3 h-[2px] w-10 rounded-full bg-primary" />
-              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
                 A relationship designed around your goals, built on discipline, and supported by systems that keep the journey clear and continuous.
               </p>
             </Reveal>
           </div>
 
           {/* Top card — Goals (index 0) */}
-          <div className="absolute top-0 left-1/2 z-10 w-[380px] -translate-x-1/2">
+          <div className="absolute top-0 left-1/2 z-10 w-[230px] -translate-x-1/2">
             <Reveal delay={100}>
               <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-3">
@@ -521,7 +517,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Right card — Guidance (index 2) */}
-          <div className="absolute top-1/2 right-0 z-10 w-[260px] -translate-y-1/2">
+          <div className="absolute top-1/2 right-0 z-10 w-[230px] -translate-y-1/2">
             <Reveal delay={200}>
               <div className={cardCls(activePos === 2)}>
               <div className="flex items-start gap-3">
@@ -538,7 +534,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Bottom card — Investments aligned (index 3) */}
-          <div className="absolute bottom-0 left-1/2 z-10 w-[380px] -translate-x-1/2">
+          <div className="absolute bottom-0 left-1/2 z-10 w-[230px] -translate-x-1/2">
             <Reveal delay={300}>
               <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-3">
@@ -555,7 +551,7 @@ function MeansForClientsSection() {
           </div>
 
           {/* Left card — Reviews (index 1) */}
-          <div className="absolute top-1/2 left-0 z-10 w-[260px] -translate-y-1/2">
+          <div className="absolute top-1/2 left-0 z-10 w-[230px] -translate-y-1/2">
             <Reveal delay={400}>
               <div className={cardCls(activePos === 1)}>
               <div className="flex items-start gap-3">
