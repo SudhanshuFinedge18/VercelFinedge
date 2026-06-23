@@ -300,7 +300,7 @@ export function SiteFooter({ compact }: { compact?: boolean }) {
           <p>
             Mutual Fund investments are subject to market risks, read all scheme-related documents carefully. Past performance is not an indicator of future returns. FinEdge is an AMFI-registered Mutual Fund &amp; SIF distributor with ARN - 83676 (valid upto 21-10-29 &amp; SIF validity upto 25-08-28) and has held AMFI registration since October 2011. FinEdge &amp; Dreams into Action (DiA) are registered trademarks under Financial Edge Fintech Private Ltd.
           </p>
-          <p>All rights are reserved with FinEdge. Copyright © 2023</p>
+          <p>All rights are reserved with FinEdge. Copyright © 2026</p>
         </div>
       </div>
     </footer>
