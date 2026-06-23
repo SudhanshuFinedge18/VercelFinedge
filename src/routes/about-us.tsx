@@ -806,9 +806,8 @@ function ConvictionSection() {
                   "linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary) 20%, transparent))",
               }}
             />
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/25">
-              <MessageSquare className="h-5 w-5" strokeWidth={1.75} />
-            </div>
+
+
             <p className="mt-5 font-display text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
               &ldquo;Too many investment journeys begin with products instead of purpose. We wanted to build a model that starts where it should, with the person, their goals, and the life they are trying to build.&rdquo;
             </p>
