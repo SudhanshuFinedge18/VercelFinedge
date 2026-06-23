@@ -17,7 +17,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/admin")({
+export const Route = createFileRoute("/admin")({
   beforeLoad: async () => {
     try {
       const { allowed } = await checkAdminAccess();
@@ -108,7 +108,7 @@ function AdminLayout() {
                   to={item.to as never}
                   className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-accent"
                   activeProps={{ className: "block rounded-md px-3 py-2 text-sm bg-accent font-medium" }}
-                  activeOptions={{ exact: item.to === "/_authenticated/admin" }}
+                  activeOptions={{ exact: item.to === "/admin" }}
                 >
                   {content}
                 </Link>

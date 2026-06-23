@@ -34,7 +34,7 @@ function AuthPage() {
   useEffect(() => {
     void supabase.auth.getUser().then(({ data }) => {
       if (data.user) {
-        navigate({ to: (search.redirect as never) ?? "/_authenticated/admin" });
+        navigate({ to: (search.redirect as never) ?? "/admin" });
       }
     });
   }, [navigate, search.redirect]);
@@ -56,7 +56,7 @@ function AuthPage() {
         if (error) throw error;
         toast.success("Account created");
       }
-      navigate({ to: (search.redirect as never) ?? "/_authenticated/admin" });
+      navigate({ to: (search.redirect as never) ?? "/admin" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign in failed");
     } finally {
