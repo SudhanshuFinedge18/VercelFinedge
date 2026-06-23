@@ -2,6 +2,13 @@
 // Dotted world map (left, India centered & highlighted) + three stacked metric cards (right)
 import * as React from "react";
 import globalReachMap from "@/assets/global-reach-map.png.asset.json";
+import { useGlobalText } from "@/lib/global-variables";
+
+function formatPlus(raw: string, fallback: string): string {
+  const n = Number(raw.replace(/[^0-9.]/g, ""));
+  if (!Number.isFinite(n)) return fallback;
+  return `${n.toLocaleString("en-IN")}+`;
+}
 
 function UsersIcon({ className = "" }: { className?: string }) {
   return (
