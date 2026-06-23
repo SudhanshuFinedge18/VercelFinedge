@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { GlobalVar } from "@/components/global-var";
+import { globalVariablesQueryOptions } from "@/lib/global-variables";
 import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
 import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
