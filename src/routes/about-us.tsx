@@ -1,12 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArrowRight, MessageSquare, Target, TrendingUp, Layers, Shield } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import beliefPeople from "@/assets/belief-people.png.asset.json";
 import beliefProcess from "@/assets/belief-process.png.asset.json";
 import beliefBehaviour from "@/assets/belief-behaviour.png.asset.json";
 import beliefTechnology from "@/assets/belief-technology.png.asset.json";
+import meansPeople from "@/assets/means-people.png.asset.json";
+import meansGrowth from "@/assets/means-growth.png.asset.json";
+import meansSystems from "@/assets/means-systems.png.asset.json";
+import meansCoins from "@/assets/means-coins.png.asset.json";
 import dataWaveBg from "@/assets/data-wave-bg.png.asset.json";
 import fold6Bg from "@/assets/about-us-fold6-bg.png.asset.json";
 
@@ -384,22 +388,22 @@ const CLIENT_MEANS = [
   {
     title: "Conversations begin with your goals, not with a product.",
     body: "We start by understanding what you are trying to build, what you are responsible for, and what decisions matter most in your life.",
-    Icon: Target,
+    icon: meansPeople.url,
   },
   {
     title: "Reviews are built on discipline, not just market noise.",
     body: "Our engagement is designed around continuity and thoughtful review, not only around moments of volatility or reaction.",
-    Icon: TrendingUp,
+    icon: meansGrowth.url,
   },
   {
     title: "Guidance is supported by judgment, process, and systems.",
     body: "Human expertise remains central, while our platforms and intelligence layers help preserve context, consistency, and clarity over time.",
-    Icon: Layers,
+    icon: meansSystems.url,
   },
   {
     title: "The investments stay aligned with your interests.",
     body: "Our client-facing teams do not work under sales, product, or revenue targets. That changes the nature of the relationship and helps keep the focus where it should be on suitability, long-term alignment, and better decisions.",
-    Icon: Shield,
+    icon: meansCoins.url,
   },
 ];
 
@@ -447,7 +451,7 @@ function MeansForClientsSection() {
               <Reveal key={i} delay={i * 90}>
                 <div className={`flex items-start gap-4 ${cardCls(isActive)}`}>
                   <div className={iconCls(isActive)}>
-                    <item.Icon className="h-5 w-5" strokeWidth={2} />
+                    <img src={item.icon} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
@@ -505,7 +509,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 0)}>
-                  <Target className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[0].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[0].title}</h3>
@@ -522,7 +526,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 2)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 2)}>
-                  <Layers className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[2].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[2].title}</h3>
@@ -539,7 +543,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 3)}>
-                  <Shield className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[3].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[3].title}</h3>
@@ -556,7 +560,7 @@ function MeansForClientsSection() {
               <div className={cardCls(activePos === 1)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 1)}>
-                  <TrendingUp className="h-[18px] w-[18px]" strokeWidth={2} />
+                  <img src={CLIENT_MEANS[1].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[1].title}</h3>
