@@ -1,188 +1,179 @@
 
-# FinEdge — CMS, Content & SEO Architecture Plan
+# Foundation Step (Option B) — Auth, Roles, Admin Shell, Audit Log
 
-This plan covers architecture only. No code will be written until you approve.
-
----
-
-## 1. Where the CMS should live
-
-**Recommendation: build the CMS inside this same Lovable project.**
-
-Reasons:
-- The public site and CMS share one database, one type system, one deploy, one auth layer — no cross-project sync, no stale caches, no CORS headaches.
-- TanStack Start gives us SSR for the public site (critical for SEO/YMYL) and authenticated server functions for the admin panel in the same runtime.
-- A separate project only makes sense if non-technical staff need a fully polished editor UI on day one. We can get 90% there with a clean internal admin under `/_authenticated/admin/*`.
-
-Trade-off you should know: we are not building Sanity/Contentful. The admin will be a focused internal tool (forms, lists, rich-text editor, media uploads, preview). If you ever need multi-language workflows, editorial approvals across teams, or a marketing team of 10+ editors, we can later swap the DB layer for Sanity without rebuilding the public site.
+Scope is intentionally narrow: enable backend, set up admin-only authentication, create roles + `has_role()`, build the protected admin shell, and wire the audit log. **No CMS content modules in this step.**
 
 ---
 
-## 2. Backend architecture
+## 1. Enable Lovable Cloud
+- Provisions Postgres, Auth, Storage. No content tables yet.
 
-**Lovable Cloud (Supabase under the hood).** Already the native path for this stack.
+## 2. Database — migration (schema only, no seed data)
 
-- **Postgres** — all content tables, with RLS.
-- **Auth** — admin login via Supabase Auth; roles in a separate `user_roles` table (admin, editor, seo_manager), checked with a `has_role()` security-definer function.
-- **Storage** — buckets for `blog-images`, `client-stories`, `media-mentions`, `og-images`.
-- **Server functions (TanStack `createServerFn`)** — all reads/writes; public reads use a narrow anon-policy publishable client, admin writes use `requireSupabaseAuth` + role check.
-- **No Edge Functions** for app-internal logic. Webhooks (e.g. Ahrefs/Search Console later) go under `src/routes/api/public/*`.
+```sql
+-- Roles enum + separate user_roles table (never on profiles — privilege-escalation risk)
+create type public.app_role as enum ('admin', 'editor', 'seo_manager');
 
----
+create table public.user_roles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role public.app_role not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, role)
+);
 
-## 3. CMS modules (content types)
+grant select on public.user_roles to authenticated;
+grant all on public.user_roles to service_role;
+alter table public.user_roles enable row level security;
 
-| Module | Purpose | Public route |
-|---|---|---|
-| **Blog posts** | Future blogs (existing /blog stays untouched initially — see §5) | `/blog/$slug` (new ones) |
-| **Landing pages** | SEO-only pages, not in nav | `/p/$slug` or custom path field |
-| **Client stories** | Replaces hard-coded success stories | `/success-stories/$slug` |
-| **FAQs** | Reusable Q&A blocks, taggable per page | embedded |
-| **Media mentions** | Press logos + links | embedded on About / Why FinEdge |
-| **Testimonials** | Short quotes with attribution | embedded |
-| **Team members** | Bios for About page | embedded |
-| **Global variables** | AUM, clients, cities, etc. | embedded everywhere |
-| **Redirects** | Old URL → new URL mapping | server middleware |
-| **SEO overrides** | Per-route meta, canonical, robots, JSON-LD, OG image | applied in `head()` |
-| **Navigation** | Header/footer links (optional, low priority) | header/footer |
-| **Media library** | Uploaded images with alt text | referenced everywhere |
+-- Security-definer role check (avoids RLS recursion)
+create or replace function public.has_role(_user_id uuid, _role public.app_role)
+returns boolean
+language sql stable security definer set search_path = public
+as $$
+  select exists (select 1 from public.user_roles
+                 where user_id = _user_id and role = _role)
+$$;
 
----
+-- Any-of helper for admin layout gate
+create or replace function public.has_any_admin_role(_user_id uuid)
+returns boolean
+language sql stable security definer set search_path = public
+as $$
+  select exists (select 1 from public.user_roles
+                 where user_id = _user_id
+                   and role in ('admin','editor','seo_manager'))
+$$;
 
-## 4. Data model (high level)
+-- RLS on user_roles: users can read their own; only admins can write
+create policy "read own roles"
+  on public.user_roles for select to authenticated
+  using (user_id = auth.uid());
 
-```text
-content_items          -- polymorphic base (id, type, slug, status, published_at, author_id, updated_at)
-  └─ blog_posts        -- title, excerpt, body (rich text/MDX), cover_image_id, category, tags[], reading_time
-  └─ landing_pages     -- title, path (custom), hero, sections (jsonb), cta
-  └─ client_stories    -- name, role, summary, body, metrics, photo_id
-  └─ faqs              -- question, answer, category, order, page_tags[]
-  └─ media_mentions    -- outlet, title, url, logo_id, published_on
-  └─ testimonials      -- quote, author, role, photo_id, page_tags[]
-  └─ team_members      -- name, role, bio, photo_id, order
+create policy "admins read all roles"
+  on public.user_roles for select to authenticated
+  using (public.has_role(auth.uid(), 'admin'));
 
-seo_meta               -- one row per route OR per content_item:
-                          title, description, og_title, og_description,
-                          og_image_id, canonical_url, robots (index/noindex),
-                          json_ld (jsonb), updated_at
-                          (route_path UNIQUE for static routes; content_item_id for dynamic)
+create policy "admins manage roles"
+  on public.user_roles for all to authenticated
+  using (public.has_role(auth.uid(), 'admin'))
+  with check (public.has_role(auth.uid(), 'admin'));
 
-redirects              -- from_path UNIQUE, to_path, status_code (301/302), enabled, hits, last_hit_at
+-- Audit log (foundation — used by every future module)
+create table public.audit_log (
+  id bigserial primary key,
+  occurred_at timestamptz not null default now(),
+  actor_id uuid references auth.users(id) on delete set null,
+  actor_email text,
+  action text not null,          -- e.g. 'role.grant','admin.login','content.update'
+  entity_type text,              -- e.g. 'user_roles','blog_post'
+  entity_id text,
+  before jsonb,
+  after jsonb,
+  ip text,
+  user_agent text,
+  notes text
+);
+create index audit_log_occurred_at_idx on public.audit_log (occurred_at desc);
+create index audit_log_entity_idx on public.audit_log (entity_type, entity_id);
 
-global_variables       -- key UNIQUE, value (text), value_type (number/string/currency),
-                          display_format, description, updated_at
-                          e.g. aum_crore=8500, clients_served=12000, cities=120
+grant select, insert on public.audit_log to authenticated;
+grant all on public.audit_log to service_role;
+alter table public.audit_log enable row level security;
 
-media_assets           -- storage_path, alt_text, width, height, mime, caption, uploaded_by
+create policy "admins read audit log"
+  on public.audit_log for select to authenticated
+  using (public.has_role(auth.uid(), 'admin'));
 
-user_roles             -- user_id, role enum('admin','editor','seo_manager')
-audit_log              -- who changed what, when (for YMYL accountability)
+-- Writes only via server functions using service_role; no insert policy for authenticated.
 ```
 
-RLS: public anon SELECT only on published rows + safe columns; all writes require `has_role('admin'|'editor')`. `seo_meta`/`redirects` writeable by `seo_manager` too.
+**No first admin is seeded by migration.** The first admin is granted manually post-deploy (see §7).
+
+## 3. Authentication
+- **Email + password** sign-in for staff only. No public signup UI — `/signup` route stays as-is for the public site if present, but admin accounts are created by an existing admin (or seeded once, see §7).
+- No Google OAuth in this step (staff-only, internal).
+- Auto-confirm emails enabled (internal users).
+- Disable public open signup at the app level for the admin route.
+
+## 4. Routes / files to add
+
+```
+src/routes/
+  auth.tsx                              -- staff sign-in page (email+password)
+  _authenticated/
+    route.tsx                           -- integration-managed gate (ssr:false, redirect to /auth)
+    admin.tsx                           -- admin layout: header + sidebar + <Outlet/>
+                                           beforeLoad: requires has_any_admin_role
+    admin.index.tsx                     -- dashboard shell (placeholders for future modules)
+    admin.users.tsx                     -- list staff + their roles, grant/revoke (admin only)
+    admin.audit.tsx                     -- audit log viewer (admin only)
+    admin.unauthorized.tsx              -- shown if signed-in but no admin role
+
+src/lib/
+  admin.functions.ts                    -- createServerFn wrappers:
+                                           getMyRoles, listStaff, grantRole, revokeRole,
+                                           listAuditLog, recordAuditEvent
+  admin.server.ts                       -- server-only helpers (audit insert via supabaseAdmin)
+
+src/integrations/supabase/              -- auto-generated by Cloud enable
+  client.ts, client.server.ts, auth-middleware.ts, auth-attacher.ts, types.ts
+```
+
+## 5. Admin shell UX (placeholders, not functional modules)
+Dashboard sidebar shows the future structure so you can visualize the system:
+- Dashboard (this step — shows your role, recent audit events)
+- Global Variables — *Coming next*
+- Redirects & Sitemap — *Coming after*
+- SEO Manager — *Coming after*
+- Blogs / Client Stories / FAQs / Media / Testimonials — *Later phases*
+- Staff & Roles (functional this step)
+- Audit Log (functional this step)
+
+## 6. Audit events recorded in this step
+- `admin.login` — on successful sign-in to admin
+- `admin.login_denied` — signed-in user without admin role hit `/admin`
+- `role.grant`, `role.revoke` — staff/role changes (with `before`/`after`)
+- `admin.user_invited` — when an admin creates another staff user (if implemented)
+
+All inserts go through a server function using `supabaseAdmin` after `requireSupabaseAuth` verifies the caller and `has_role('admin')` authorizes the action.
+
+## 7. First admin bootstrap (manual, one-time)
+Because no admin should be auto-created by migration:
+1. After deploy, you sign up via `/auth` (or we create a user in the Cloud Users panel).
+2. We run a one-line SQL in the Cloud SQL editor:
+   `insert into public.user_roles(user_id, role) values ('<your-uuid>', 'admin');`
+3. From then on, all role grants happen in the `Staff & Roles` admin UI and are audit-logged.
+
+## 8. Security assumptions / permissions
+- Roles **never** live on `profiles` or `auth.users`. Always `user_roles` + `has_role()`.
+- `user_roles` writes only via server functions running under `requireSupabaseAuth` + `has_role('admin')` check; client cannot write directly (no insert/update/delete policy for `authenticated`).
+- `audit_log` is append-only from the client perspective (no insert policy for `authenticated`); all writes go through `supabaseAdmin` inside server functions, after the caller is authorized.
+- `supabaseAdmin` is imported **only inside `.handler()` bodies** via `await import(...)`, never at module scope of `*.functions.ts` files (prevents service-role leakage into client bundle).
+- The `_authenticated` layout is integration-managed (`ssr:false`) — we do not author it. Admin role gate lives on `_authenticated/admin.tsx`'s `beforeLoad` and re-checks via a server fn (defence in depth).
+- Staff-only: no public signup into admin. Public site auth (if/when added later) is a separate concern.
+- Audit log captures actor, action, entity, before/after, IP, UA. Retention unlimited for now.
+- Leaked-password (HIBP) protection enabled for staff accounts.
+
+## 9. What will be demoed at pause
+1. Sign-in at `/auth` → redirected into `/admin`.
+2. Admin dashboard shell with sidebar showing future module placeholders.
+3. `Staff & Roles` page: list users, grant/revoke `admin` / `editor` / `seo_manager`.
+4. `Audit Log` page: chronological list of `admin.login`, `role.grant`, etc.
+5. Database tables visible in Cloud: `user_roles`, `audit_log`, plus functions `has_role` and `has_any_admin_role`.
+6. Security recap (this document, §8).
+
+## 10. Explicitly NOT in this step
+- Global variables, `<Stat />`, redirects, sitemap, SEO meta, blogs, client stories, media library — all deferred to subsequent approved steps.
+- Public-site auth changes.
+- Google/Apple sign-in.
+- Email invitations (admins create users in the Cloud panel for now; invitation flow can be added later if desired).
 
 ---
 
-## 5. Preserving existing `/blog` URLs (SEO continuity)
+## Risks / open questions before I build
+- **OK to skip Google sign-in for staff and use email+password only?** (Faster, fewer moving parts. Can add later.)
+- **OK that the first admin is bootstrapped via one SQL line after deploy?** (Standard, secure, audited.)
+- **OK to keep audit log retention unlimited?** (Can add a TTL later.)
 
-**Phase-in, don't cut over.** Existing blogs at `finedge.in/blog/...` keep their current URLs and current rendering until each one is migrated. Specifically:
-
-1. **Audit current blog URLs** — export from Ahrefs/Search Console. Lock the slug list as canonical.
-2. **Map every old URL** into the `redirects` table with `to_path = same path` initially (no-op), so we have full inventory.
-3. **The new `/blog` index page** in this project will read from the CMS *and* render a static fallback list of legacy posts pointing at their current URLs.
-4. **Per-post migration is opt-in.** When a post is recreated in the CMS, the legacy URL stays; new CMS version uses the *same* slug, same canonical, same H1, same meta. Only the rendering layer changes.
-5. **301 redirects** only for URLs that genuinely change (rare). Avoid bulk redirects — every redirect hop costs ranking.
-6. **Sitemap** becomes dynamic (`src/routes/sitemap[.]xml.ts`) and includes both static routes and all published CMS rows.
-7. **Internal linking preserved** — homepage, About, Why FinEdge, footer keep linking to existing high-authority blog URLs.
-
-Net effect: no URL changes on day one, no crawl-path breakage, blogs continue to drive authority.
-
----
-
-## 6. Template-controlled vs CMS-controlled
-
-Keep template-controlled (code) for now:
-- Homepage hero, navigation structure, footer layout, About narrative, Why FinEdge fold structure, Services page structure, design system.
-
-Make CMS-controlled:
-- All numbers/stats (via `global_variables`)
-- Client stories list and detail pages
-- Blog posts (new ones)
-- FAQs, testimonials, media mentions, team bios
-- Per-route SEO meta and OG images
-- Redirects
-- Future landing pages
-
-Rule of thumb: **layout & narrative = code; facts, lists, and SEO = CMS.** This keeps the brand voice tight (per your workspace knowledge: trust > flexibility) while letting marketing edit safely.
-
----
-
-## 7. SEO management layer
-
-Built as an admin module backed by `seo_meta` + `redirects`. Capabilities without dev help:
-
-- Edit title, meta description, OG title/description, OG image (with upload + 1200×630 reminder)
-- Edit canonical URL (default = self, overridable)
-- Toggle `noindex` / `nofollow`
-- Paste/edit JSON-LD (validated; templates for Article, FAQPage, Organization, BreadcrumbList, Review)
-- Manage redirects (301/302, enable/disable, hit counter)
-- Edit image alt text from the media library
-- Bulk view: list every public route + which have missing meta/description/OG image (the "Ahrefs fix" view)
-- Manual "Fix from Ahrefs" import: paste a CSV of issues → flagged in the admin queue
-
-Implementation: `head()` in every route reads `seo_meta` for that route path (with code-level defaults as fallback). Redirects are applied in a TanStack server middleware that checks the table on incoming requests.
-
----
-
-## 8. Global variables
-
-Single `global_variables` table, keyed by short slug. Used via a `<Stat var="aum_crore" />` component (SSR-rendered from a cached server fn). One edit in admin → reflects on homepage, About, Why FinEdge, footer trust strip, etc. Cache for 60s server-side so edits go live within a minute.
-
----
-
-## 9. Implementation sequence
-
-**Phase 0 — Foundations (do first)**
-1. Enable Lovable Cloud.
-2. Create `user_roles`, `has_role()`, audit_log, admin auth gate under `_authenticated/admin/*`.
-3. Build `global_variables` + `<Stat />` component. Migrate existing hard-coded numbers. *(Highest ROI, lowest risk.)*
-4. Build `redirects` table + middleware + dynamic `sitemap.xml` + `robots.txt`.
-5. Build `seo_meta` table + admin UI + wire into every existing route's `head()`.
-
-**Phase 1 — Content modules**
-6. Media library (storage + alt text).
-7. Client stories module → migrate hard-coded `success-stories.*` into CMS.
-8. FAQs, testimonials, media mentions, team members.
-
-**Phase 2 — Blog & landing pages**
-9. Blog posts module with rich-text editor + draft/preview.
-10. Landing pages module with section-based composer.
-11. Migrate legacy blogs opt-in, preserving slugs.
-
-**Phase 3 — Hardening**
-12. Audit log UI, role management UI, Ahrefs CSV import, JSON-LD validators, broken-link checker.
-
----
-
-## 10. Risks to avoid
-
-- **Bulk URL changes during migration** — biggest SEO risk. Don't.
-- **Replacing existing blogs before the new system is proven** — keep both running in parallel.
-- **Auto-generating JSON-LD** — your workspace knowledge explicitly forbids this. We provide templates, editor reviews each one.
-- **Storing roles on profiles table** — privilege escalation risk; use separate `user_roles`.
-- **Hardcoding service-role keys or running admin client in loaders** — server fns only.
-- **`og:image` on `__root.tsx`** — overrides every leaf. Leaf routes only.
-- **Hash-anchor "pages"** — every shareable section must be its own route (already the pattern here).
-- **Putting too much in the CMS too early** — narrative pages stay in code so brand voice doesn't drift.
-- **Skipping the audit log** — YMYL category; every content change must be attributable.
-- **Caching too aggressively on stats** — 60s is a good ceiling; longer and edits feel broken.
-
----
-
-## What I need from you to proceed
-
-1. Approve this architecture.
-2. Confirm Lovable Cloud is OK to enable.
-3. Confirm Phase 0 order (Foundations → Global vars → Redirects/Sitemap → SEO meta) before any content modules.
-
-Once approved I'll start with Phase 0, step 1.
+If those three are fine, I'll execute steps 1–6 in one build pass and stop for your review.
