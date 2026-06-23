@@ -1,4 +1,6 @@
 import finedgeLogo from "@/assets/finedge-logo.png.asset.json";
+import { useGlobalText } from "@/lib/global-variables";
+
 
 type LinkItem = { label: string; href: string };
 
