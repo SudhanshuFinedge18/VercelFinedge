@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalVar } from "@/components/global-var";
 import { globalVariablesQueryOptions, useGlobalText } from "@/lib/global-variables";
+import type { PublicGlobalVariable } from "@/lib/global-variables";
 import etbfsiLogo from "@/assets/awards/etbfsi.png.asset.json";
 import franklinLogo from "@/assets/awards/franklin.png.asset.json";
 import iimcLogo from "@/assets/awards/iimc.png.asset.json";
@@ -42,9 +43,11 @@ export const Route = createFileRoute("/")({
   // Also expose them to head() so JSON-LD (rating/contact/sameAs) reflects DB.
   // Fails gracefully — if the fetch errors the page still renders with fallbacks.
   loader: async ({ context }) => {
-    let vars: Awaited<ReturnType<typeof context.queryClient.ensureQueryData<typeof globalVariablesQueryOptions>>> = [];
+    let vars: PublicGlobalVariable[] = [];
     try {
-      vars = await context.queryClient.ensureQueryData(globalVariablesQueryOptions);
+      vars = (await context.queryClient.ensureQueryData(
+        globalVariablesQueryOptions,
+      )) as PublicGlobalVariable[];
     } catch {
       // ignore — page renders fallbacks
     }
