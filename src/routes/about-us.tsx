@@ -388,22 +388,22 @@ const CLIENT_MEANS = [
   {
     title: "Conversations begin with your goals, not with a product.",
     body: "We start by understanding what you are trying to build, what you are responsible for, and what decisions matter most in your life.",
-    Icon: Target,
+    icon: meansPeople.url,
   },
   {
     title: "Reviews are built on discipline, not just market noise.",
     body: "Our engagement is designed around continuity and thoughtful review, not only around moments of volatility or reaction.",
-    Icon: TrendingUp,
+    icon: meansGrowth.url,
   },
   {
     title: "Guidance is supported by judgment, process, and systems.",
     body: "Human expertise remains central, while our platforms and intelligence layers help preserve context, consistency, and clarity over time.",
-    Icon: Layers,
+    icon: meansSystems.url,
   },
   {
     title: "The investments stay aligned with your interests.",
     body: "Our client-facing teams do not work under sales, product, or revenue targets. That changes the nature of the relationship and helps keep the focus where it should be on suitability, long-term alignment, and better decisions.",
-    Icon: Shield,
+    icon: meansCoins.url,
   },
 ];
 
