@@ -17,7 +17,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: async () => {
     try {
       const { allowed } = await checkAdminAccess();
