@@ -442,7 +442,7 @@ function MeansForClientsSection() {
               The ecosystem around you
             </h2>
             <p className="mt-4 max-w-xl mx-auto text-base leading-relaxed text-muted-foreground">
-              A connected system of people, platforms, and intelligence working together to keep your investing journey clear, continuous, and aligned.
+              {"\n"}
             </p>
           </div>
         </Reveal>
@@ -498,7 +498,7 @@ function MeansForClientsSection() {
               </h2>
               <div className="mx-auto mt-3 h-[2px] w-10 rounded-full bg-primary" />
               <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
-                A connected system of people, platforms, and intelligence working together to keep your investing journey clear, continuous, and aligned.
+                {"\n"}
               </p>
             </Reveal>
           </div>
