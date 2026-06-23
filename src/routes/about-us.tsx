@@ -461,8 +461,9 @@ function MeansForClientsSection() {
       </div>
 
       {/* Desktop circular hub (xl+) */}
-      <div className="hidden xl:block mx-auto max-w-7xl px-8 py-20">
-        <div className="relative mx-auto aspect-square max-w-[900px]">
+      <div className="hidden lg:block mx-auto max-w-7xl px-8 py-20">
+        <div className="relative mx-auto aspect-square w-full max-w-[820px] xl:max-w-[900px]">
+
           {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
