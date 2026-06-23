@@ -134,13 +134,13 @@ function Reveal({
 function HeroSection() {
   return (
     <section className="relative border-b border-border bg-background pb-20 lg:pb-24">
-      {/* Layered gradient pattern background — blue, lavender, mint */}
+      {/* Layered gradient pattern background — FinEdge green/teal palette */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.90 0.06 230) 24%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.88 0.07 290) 18%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%), radial-gradient(50% 40% at 70% 20%, color-mix(in oklab, oklch(0.90 0.07 145) 14%, transparent), transparent 70%)",
+            "radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, oklch(0.92 0.04 165) 28%, transparent), transparent 70%), radial-gradient(60% 50% at 15% 100%, color-mix(in oklab, oklch(0.90 0.05 175) 22%, transparent), transparent 70%), radial-gradient(55% 45% at 85% 90%, color-mix(in oklab, oklch(0.92 0.06 150) 20%, transparent), transparent 70%), radial-gradient(50% 40% at 70% 20%, color-mix(in oklab, oklch(0.90 0.05 145) 16%, transparent), transparent 70%)",
         }}
       />
       {/* Subtle grid pattern */}
@@ -155,13 +155,13 @@ function HeroSection() {
             "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent 80%)",
         }}
       />
-      {/* Soft accent blurs — blue, lavender, mint */}
+      {/* Soft accent blurs — FinEdge greens and soft teal */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
         style={{
           background:
-            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.90 0.06 230) 22%, transparent), transparent 70%)",
+            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.90 0.05 165) 26%, transparent), transparent 70%)",
         }}
       />
       <div
@@ -169,7 +169,7 @@ function HeroSection() {
         className="pointer-events-none absolute -bottom-24 right-[10%] h-[400px] w-[400px] rounded-full opacity-40 blur-3xl"
         style={{
           background:
-            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.88 0.07 290) 20%, transparent), transparent 70%)",
+            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.88 0.06 175) 22%, transparent), transparent 70%)",
         }}
       />
       <div
@@ -177,7 +177,7 @@ function HeroSection() {
         className="pointer-events-none absolute top-[30%] -left-[5%] h-[350px] w-[350px] rounded-full opacity-35 blur-3xl"
         style={{
           background:
-            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.92 0.08 165) 18%, transparent), transparent 70%)",
+            "radial-gradient(closest-side, color-mix(in oklab, oklch(0.92 0.06 150) 20%, transparent), transparent 70%)",
         }}
       />
 
@@ -201,7 +201,7 @@ function HeroSection() {
               className="block bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  "linear-gradient(90deg, oklch(0.62 0.14 230), oklch(0.62 0.18 290), oklch(0.62 0.14 165), oklch(0.60 0.16 145))",
+                  "linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary) 60%, var(--foreground)))",
               }}
             >
               life is not an Excel sheet.
@@ -222,7 +222,7 @@ function HeroSection() {
             className="relative overflow-hidden rounded-2xl border border-border/60 bg-background/90 p-8 shadow-2xl sm:p-12 lg:p-14"
             style={{
               boxShadow:
-                "0 30px 80px -20px color-mix(in oklab, oklch(0.90 0.06 230) 20%, transparent), 0 8px 24px -8px rgba(0,0,0,0.12)",
+                "0 30px 80px -20px color-mix(in oklab, var(--primary) 18%, transparent), 0 8px 24px -8px rgba(15,23,42,0.10)",
             }}
           >
             <div
@@ -230,7 +230,7 @@ function HeroSection() {
               className="pointer-events-none absolute inset-0 opacity-40"
               style={{
                 background:
-                  "linear-gradient(135deg, color-mix(in oklab, oklch(0.90 0.06 230) 5%, transparent), transparent 60%)",
+                  "linear-gradient(135deg, color-mix(in oklab, var(--primary) 6%, transparent), transparent 60%)",
               }}
             />
             <div className="relative text-center">
@@ -314,7 +314,7 @@ function WhyBuiltSection() {
                     className={[
                       "h-full rounded-2xl p-6 sm:p-7 transition-all duration-500 ease-out cursor-default",
                       highlighted
-                        ? "bg-[#1a2347] text-white shadow-[0_20px_50px_-18px_rgba(26,35,71,0.45)] scale-[1.02]"
+                        ? "bg-foreground text-background shadow-[0_20px_50px_-18px_color-mix(in_oklab,var(--foreground)_45%,transparent)] scale-[1.02]"
                         : "bg-background text-foreground border border-border/60 hover:border-border-strong/80",
                     ].join(" ")}
                   >
