@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useGlobalNumber } from "@/lib/global-variables";
 import financialGoalsDotmap from "@/assets/financial-goals-dotmap.png";
 import dottedGlobeBgAsset from "@/assets/dotted-globe-bg.png.asset.json";
 const dottedGlobeBg = dottedGlobeBgAsset.url;
