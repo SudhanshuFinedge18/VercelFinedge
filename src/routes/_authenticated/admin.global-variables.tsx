@@ -71,9 +71,19 @@ function GlobalVariablesPage() {
   const [editing, setEditing] = useState<GlobalVariable | null>(null);
   const [creating, setCreating] = useState(false);
 
+  type UpsertInput = {
+    id?: string;
+    key: string;
+    label: string;
+    value: string | null;
+    value_type: ValueType;
+    display_format: string | null;
+    description: string | null;
+    category: string;
+  };
+
   const upsertMut = useMutation({
-    mutationFn: (input: Parameters<typeof upsertFn>[0]["data"]) =>
-      upsertFn({ data: input }) as Promise<unknown>,
+    mutationFn: (input: UpsertInput) => upsertFn({ data: input }) as Promise<unknown>,
     onSuccess: (_r, vars) => {
       toast.success(vars.id ? "Variable updated" : "Variable created");
       setEditing(null);
