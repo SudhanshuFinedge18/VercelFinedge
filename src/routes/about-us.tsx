@@ -414,13 +414,13 @@ function MeansForClientsSection() {
   const activePos = SEQUENCE[step]; // 0=top,1=left,2=right,3=bottom
 
   const cardCls = (isActive: boolean) =>
-    `rounded-2xl border bg-card p-6 transition-all duration-500 ease-out ${
+    `rounded-xl border bg-card p-3.5 transition-all duration-500 ease-out ${
       isActive
-        ? "border-primary/60 shadow-[0_10px_40px_-10px_color-mix(in_oklab,var(--primary)_45%,transparent)] scale-[1.03] bg-primary/[0.03]"
+        ? "border-primary/60 shadow-[0_10px_32px_-14px_color-mix(in_oklab,var(--primary)_45%,transparent)] scale-[1.015] bg-primary/[0.03]"
         : "border-border shadow-sm"
     }`;
   const iconCls = (isActive: boolean) =>
-    `flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-500 ${
+    `flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-500 ${
       isActive ? "border-primary bg-primary/10 text-primary" : "border-primary/30 text-primary"
     }`;
 
@@ -461,26 +461,26 @@ function MeansForClientsSection() {
       </div>
 
       {/* Desktop circular hub (xl+) */}
-      <div className="hidden lg:block mx-auto max-w-7xl px-8 py-12 xl:py-16">
-        <div className="relative mx-auto w-full max-w-[1080px] xl:max-w-[1180px] aspect-[2/1]">
+      <div className="hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
+        <div className="relative mx-auto h-[600px] w-full max-w-[1120px] xl:h-[600px] xl:max-w-[1180px]">
 
           {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
-            viewBox="0 0 1000 500"
+            viewBox="0 0 1120 600"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             {[
-              { x: 500, y: 40, pos: 0 },
-              { x: 50, y: 250, pos: 1 },
-              { x: 950, y: 250, pos: 2 },
-              { x: 500, y: 460, pos: 3 },
+              { x: 560, y: 50, pos: 0 },
+              { x: 62, y: 300, pos: 1 },
+              { x: 1058, y: 300, pos: 2 },
+              { x: 560, y: 550, pos: 3 },
             ].map((d) => (
               <line
                 key={d.pos}
-                x1="500"
-                y1="250"
+                x1="560"
+                y1="300"
                 x2={d.x}
                 y2={d.y}
                 stroke={activePos === d.pos ? "var(--primary)" : "currentColor"}
@@ -493,10 +493,10 @@ function MeansForClientsSection() {
             ))}
             {/* Dotted guide ellipse */}
             <ellipse
-              cx="500"
-              cy="250"
-              rx="440"
-              ry="200"
+              cx="560"
+              cy="300"
+              rx="500"
+              ry="250"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -504,10 +504,10 @@ function MeansForClientsSection() {
               strokeLinecap="round"
             />
             {[
-              { x: 500, y: 40, pos: 0 },
-              { x: 50, y: 250, pos: 1 },
-              { x: 950, y: 250, pos: 2 },
-              { x: 500, y: 460, pos: 3 },
+              { x: 560, y: 50, pos: 0 },
+              { x: 62, y: 300, pos: 1 },
+              { x: 1058, y: 300, pos: 2 },
+              { x: 560, y: 550, pos: 3 },
             ].map((d) => (
               <circle
                 key={d.pos}
@@ -521,77 +521,85 @@ function MeansForClientsSection() {
           </svg>
 
           {/* Center text */}
-          <Reveal className="absolute top-1/2 left-1/2 z-20 w-[280px] -translate-x-1/2 -translate-y-1/2" delay={0}>
-            <div className="text-center">
-              <h2 className="font-display text-xl font-semibold tracking-tight leading-tight">
+          <div className="absolute top-1/2 left-1/2 z-20 w-[360px] -translate-x-1/2 -translate-y-1/2">
+            <Reveal className="text-center" delay={0}>
+              <h2 className="font-display text-2xl font-semibold tracking-tight leading-tight">
                 What this means for you
               </h2>
               <div className="mx-auto mt-3 h-[2px] w-10 rounded-full bg-primary" />
               <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
                 A relationship designed around your goals, built on discipline, and supported by systems that keep the journey clear and continuous.
               </p>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Top card — Goals (index 0) */}
-          <Reveal className="absolute top-0 left-1/2 z-10 w-[340px] -translate-x-1/2" delay={100}>
-            <div className={cardCls(activePos === 0)}>
+          <div className="absolute top-0 left-1/2 z-10 w-[380px] -translate-x-1/2">
+            <Reveal delay={100}>
+              <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 0)}>
-                  <Target className="h-5 w-5" strokeWidth={2} />
+                  <Target className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-[15px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[0].title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[0].body}</p>
+                  <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[0].title}</h3>
+                  <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[0].body}</p>
                 </div>
               </div>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Right card — Guidance (index 2) */}
-          <Reveal className="absolute top-1/2 right-0 z-10 w-[280px] -translate-y-1/2" delay={200}>
-            <div className={cardCls(activePos === 2)}>
+          <div className="absolute top-1/2 right-0 z-10 w-[260px] -translate-y-1/2">
+            <Reveal delay={200}>
+              <div className={cardCls(activePos === 2)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 2)}>
-                  <Layers className="h-5 w-5" strokeWidth={2} />
+                  <Layers className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-[15px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[2].title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[2].body}</p>
+                  <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[2].title}</h3>
+                  <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[2].body}</p>
                 </div>
               </div>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Bottom card — Investments aligned (index 3) */}
-          <Reveal className="absolute bottom-0 left-1/2 z-10 w-[340px] -translate-x-1/2" delay={300}>
-            <div className={cardCls(activePos === 3)}>
+          <div className="absolute bottom-0 left-1/2 z-10 w-[380px] -translate-x-1/2">
+            <Reveal delay={300}>
+              <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 3)}>
-                  <Shield className="h-5 w-5" strokeWidth={2} />
+                  <Shield className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-[15px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[3].title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[3].body}</p>
+                  <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[3].title}</h3>
+                  <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[3].body}</p>
                 </div>
               </div>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Left card — Reviews (index 1) */}
-          <Reveal className="absolute top-1/2 left-0 z-10 w-[280px] -translate-y-1/2" delay={400}>
-            <div className={cardCls(activePos === 1)}>
+          <div className="absolute top-1/2 left-0 z-10 w-[260px] -translate-y-1/2">
+            <Reveal delay={400}>
+              <div className={cardCls(activePos === 1)}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 1)}>
-                  <TrendingUp className="h-5 w-5" strokeWidth={2} />
+                  <TrendingUp className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-[15px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[1].title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[1].body}</p>
+                  <h3 className="font-display text-[14px] font-semibold tracking-tight leading-snug">{CLIENT_MEANS[1].title}</h3>
+                  <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{CLIENT_MEANS[1].body}</p>
                 </div>
               </div>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>
