@@ -466,28 +466,26 @@ function MeansForClientsSection() {
 
       {/* Desktop circular hub (xl+) */}
       <div className="hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
-        <div className="relative mx-auto h-[560px] w-full max-w-[1120px] xl:h-[560px] xl:max-w-[1180px]">
+        <div className="relative mx-auto h-[620px] w-full max-w-[620px]">
 
-          {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
+          {/* SVG: dotted circular ring */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
-            viewBox="0 0 1120 560"
-            preserveAspectRatio="none"
+            viewBox="0 0 620 620"
             aria-hidden="true"
           >
-            {/* Dotted guide ellipse */}
-            <ellipse
-              cx="560"
-              cy="280"
-              rx="500"
-              ry="240"
+            <circle
+              cx="310"
+              cy="310"
+              rx="280"
+              cy="310"
+              r="280"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeDasharray="3 8"
               strokeLinecap="round"
             />
-          
           </svg>
 
           {/* Center text */}
