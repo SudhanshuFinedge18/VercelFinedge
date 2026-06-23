@@ -138,6 +138,46 @@ function SocialLink({ s }: { s: Social }) {
   );
 }
 
+function ContactList() {
+  const phoneTel = useGlobalText("contact_phone_tel", "+911246619500");
+  const phoneDisplay = useGlobalText("contact_phone", "+91 124 6619500");
+  const email = useGlobalText("contact_email", "info@finedge.in");
+  const address = useGlobalText(
+    "office_address",
+    "Plot No. 14, 3rd Floor, Sector 44, Gurugram, Haryana 122003",
+  );
+  return (
+    <ul className="mt-5 space-y-3 text-sm">
+      <li>
+        <a
+          href="https://maps.app.goo.gl/9FSSJXhmfZfqRdAS9"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground/85 transition-colors hover:text-primary"
+        >
+          {address}
+        </a>
+      </li>
+      <li>
+        <a
+          href={`tel:${phoneTel}`}
+          className="text-foreground/85 transition-colors hover:text-primary"
+        >
+          {phoneDisplay}
+        </a>
+      </li>
+      <li>
+        <a
+          href={`mailto:${email}`}
+          className="text-foreground/85 transition-colors hover:text-primary"
+        >
+          {email}
+        </a>
+      </li>
+    </ul>
+  );
+}
+
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
     <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/70">
