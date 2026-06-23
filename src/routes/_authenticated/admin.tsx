@@ -20,7 +20,6 @@ import {
   Users,
   ScrollText,
   LogOut,
-  ShieldAlert,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
