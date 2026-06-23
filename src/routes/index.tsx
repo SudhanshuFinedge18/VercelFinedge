@@ -36,6 +36,15 @@ const META_DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  // Prefetch global variables so the first paint can render with fresh values.
+  // Fails gracefully — if the fetch errors the page still renders with fallbacks.
+  loader: async ({ context }) => {
+    try {
+      await context.queryClient.prefetchQuery(globalVariablesQueryOptions);
+    } catch {
+      // ignore — page renders fallbacks
+    }
+  },
   head: () => ({
     meta: [
       { title: META_TITLE },
