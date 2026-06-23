@@ -462,25 +462,25 @@ function MeansForClientsSection() {
 
       {/* Desktop circular hub (xl+) */}
       <div className="hidden lg:block mx-auto max-w-7xl px-8 py-4 xl:py-5">
-        <div className="relative mx-auto h-[580px] w-full max-w-[1120px] xl:h-[580px] xl:max-w-[1180px]">
+        <div className="relative mx-auto h-[560px] w-full max-w-[1120px] xl:h-[560px] xl:max-w-[1180px]">
 
           {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
-            viewBox="0 0 1120 580"
+            viewBox="0 0 1120 560"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             {[
               { x: 560, y: 50, pos: 0 },
-              { x: 62, y: 290, pos: 1 },
-              { x: 1058, y: 290, pos: 2 },
-              { x: 560, y: 530, pos: 3 },
+              { x: 62, y: 280, pos: 1 },
+              { x: 1058, y: 280, pos: 2 },
+              { x: 560, y: 510, pos: 3 },
             ].map((d) => (
               <line
                 key={d.pos}
                 x1="560"
-                y1="290"
+                y1="280"
                 x2={d.x}
                 y2={d.y}
                 stroke={activePos === d.pos ? "var(--primary)" : "currentColor"}
@@ -494,7 +494,7 @@ function MeansForClientsSection() {
             {/* Dotted guide ellipse */}
             <ellipse
               cx="560"
-              cy="290"
+              cy="280"
               rx="500"
               ry="240"
               fill="none"
@@ -505,9 +505,9 @@ function MeansForClientsSection() {
             />
             {[
               { x: 560, y: 50, pos: 0 },
-              { x: 62, y: 290, pos: 1 },
-              { x: 1058, y: 290, pos: 2 },
-              { x: 560, y: 530, pos: 3 },
+              { x: 62, y: 280, pos: 1 },
+              { x: 1058, y: 280, pos: 2 },
+              { x: 560, y: 510, pos: 3 },
             ].map((d) => (
               <circle
                 key={d.pos}
