@@ -427,7 +427,7 @@ function MeansForClientsSection() {
   return (
     <section className="border-b border-border bg-background">
       {/* Mobile / Tablet fallback */}
-      <div className="xl:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <div className="lg:hidden mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <Reveal>
           <div className="text-center mb-10">
             <h2 className="font-display font-semibold tracking-tight">
@@ -461,8 +461,9 @@ function MeansForClientsSection() {
       </div>
 
       {/* Desktop circular hub (xl+) */}
-      <div className="hidden xl:block mx-auto max-w-7xl px-8 py-20">
-        <div className="relative mx-auto aspect-square max-w-[900px]">
+      <div className="hidden lg:block mx-auto max-w-7xl px-8 py-20">
+        <div className="relative mx-auto aspect-square w-full max-w-[820px] xl:max-w-[900px]">
+
           {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full text-border"
