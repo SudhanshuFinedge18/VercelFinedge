@@ -28,6 +28,36 @@ export const Route = createFileRoute("/success-stories")({
       { property: "og:url", content: "https://www.finedge.in/success-stories" },
     ],
     links: [{ rel: "canonical", href: "https://www.finedge.in/success-stories" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": "https://www.finedge.in/success-stories#webpage",
+          url: "https://www.finedge.in/success-stories",
+          name: "Investment Success Stories & Client Experiences | FinEdge",
+          description:
+            "Read real client stories on retirement, children's education, wealth creation, and investing decisions guided by long-term planning.",
+          isPartOf: { "@id": "https://www.finedge.in/#website" },
+          about: { "@id": "https://www.finedge.in/#organization" },
+          publisher: { "@id": "https://www.finedge.in/#organization" },
+          inLanguage: "en-IN",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": "https://www.finedge.in/success-stories#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.finedge.in/" },
+            { "@type": "ListItem", position: 2, name: "Success Stories", item: "https://www.finedge.in/success-stories" },
+          ],
+        }),
+      },
+    ],
   }),
   component: SuccessStoriesPage,
 });
