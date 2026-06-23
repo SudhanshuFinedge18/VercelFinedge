@@ -30,11 +30,11 @@ export const Route = createFileRoute("/_authenticated/admin")({
       if (!allowed) {
         // Best-effort audit of the denied access attempt.
         void recordAdminLoginDenied().catch(() => {});
-        throw redirect({ to: "/admin/unauthorized" });
+        throw redirect({ to: "/admin-unauthorized" });
       }
     } catch (e) {
       if (e && typeof e === "object" && "to" in e) throw e;
-      throw redirect({ to: "/admin/unauthorized" });
+      throw redirect({ to: "/admin-unauthorized" });
     }
   },
   component: AdminLayout,
