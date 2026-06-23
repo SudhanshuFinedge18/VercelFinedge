@@ -2,7 +2,13 @@ import { createFileRoute, Link, Outlet, redirect, useRouter } from "@tanstack/re
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { checkAdminAccess, getMyRoles, recordAdminLogin } from "@/lib/admin.functions";
+import {
+  checkAdminAccess,
+  getMyRoles,
+  recordAdminLogin,
+  recordAdminLoginDenied,
+  recordAdminSignout,
+} from "@/lib/admin.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +27,11 @@ export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: async () => {
     try {
       const { allowed } = await checkAdminAccess();
-      if (!allowed) throw redirect({ to: "/admin/unauthorized" });
+      if (!allowed) {
+        // Best-effort audit of the denied access attempt.
+        void recordAdminLoginDenied().catch(() => {});
+        throw redirect({ to: "/admin/unauthorized" });
+      }
     } catch (e) {
       if (e && typeof e === "object" && "to" in e) throw e;
       throw redirect({ to: "/admin/unauthorized" });
