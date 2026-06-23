@@ -404,6 +404,26 @@ const CLIENT_MEANS = [
 ];
 
 function MeansForClientsSection() {
+  // Sequence: Top(0) → Left(1) → Right(2) → Bottom(3)
+  const SEQUENCE = [0, 1, 2, 3] as const;
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setStep((s) => (s + 1) % SEQUENCE.length), 3000);
+    return () => clearInterval(id);
+  }, []);
+  const activePos = SEQUENCE[step]; // 0=top,1=left,2=right,3=bottom
+
+  const cardCls = (isActive: boolean) =>
+    `rounded-2xl border bg-card p-6 transition-all duration-500 ease-out ${
+      isActive
+        ? "border-primary/60 shadow-[0_10px_40px_-10px_color-mix(in_oklab,var(--primary)_45%,transparent)] scale-[1.03] bg-primary/[0.03]"
+        : "border-border shadow-sm"
+    }`;
+  const iconCls = (isActive: boolean) =>
+    `flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-500 ${
+      isActive ? "border-primary bg-primary/10 text-primary" : "border-primary/30 text-primary"
+    }`;
+
   return (
     <section className="border-b border-border bg-background">
       {/* Mobile / Tablet fallback */}
@@ -419,31 +439,58 @@ function MeansForClientsSection() {
           </div>
         </Reveal>
         <div className="grid gap-5 sm:grid-cols-2">
-          {CLIENT_MEANS.map((item, i) => (
-            <Reveal key={i} delay={i * 90}>
-              <div className="flex items-start gap-4 rounded-2xl border border-border bg-surface-2/30 p-5 sm:p-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <item.Icon className="h-5 w-5" strokeWidth={2} />
+          {CLIENT_MEANS.map((item, i) => {
+            // Map data index -> position: 0=top,1=left(Reviews),2=right(Guidance),3=bottom
+            const posMap = [0, 1, 2, 3];
+            const isActive = activePos === posMap[i];
+            return (
+              <Reveal key={i} delay={i * 90}>
+                <div className={`flex items-start gap-4 ${cardCls(isActive)}`}>
+                  <div className={iconCls(isActive)}>
+                    <item.Icon className="h-5 w-5" strokeWidth={2} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 
       {/* Desktop circular hub (xl+) */}
       <div className="hidden xl:block mx-auto max-w-7xl px-8 py-20">
         <div className="relative mx-auto aspect-square max-w-[900px]">
-          {/* SVG dotted circle with green connector dots */}
+          {/* SVG: dotted ring + connector lines from center to each cardinal dot */}
           <svg
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 text-border"
+            className="pointer-events-none absolute inset-0 h-full w-full text-border"
             viewBox="0 0 900 900"
             aria-hidden="true"
           >
+            {/* Connector lines (very subtle), highlighted when active */}
+            {[
+              { x: 450, y: 110, pos: 0 },
+              { x: 110, y: 450, pos: 1 },
+              { x: 790, y: 450, pos: 2 },
+              { x: 450, y: 790, pos: 3 },
+            ].map((d) => (
+              <line
+                key={d.pos}
+                x1="450"
+                y1="450"
+                x2={d.x}
+                y2={d.y}
+                stroke={activePos === d.pos ? "var(--primary)" : "currentColor"}
+                strokeOpacity={activePos === d.pos ? 0.55 : 0.35}
+                strokeWidth={activePos === d.pos ? 1.5 : 1}
+                strokeDasharray="2 6"
+                strokeLinecap="round"
+                style={{ transition: "stroke 600ms ease, stroke-opacity 600ms ease, stroke-width 600ms ease" }}
+              />
+            ))}
+            {/* Dotted guide ring */}
             <circle
               cx="450"
               cy="450"
@@ -454,10 +501,22 @@ function MeansForClientsSection() {
               strokeDasharray="3 8"
               strokeLinecap="round"
             />
-            <circle cx="450" cy="110" r="5" fill="var(--primary)" />
-            <circle cx="790" cy="450" r="5" fill="var(--primary)" />
-            <circle cx="450" cy="790" r="5" fill="var(--primary)" />
-            <circle cx="110" cy="450" r="5" fill="var(--primary)" />
+            {/* Cardinal dots */}
+            {[
+              { x: 450, y: 110, pos: 0 },
+              { x: 110, y: 450, pos: 1 },
+              { x: 790, y: 450, pos: 2 },
+              { x: 450, y: 790, pos: 3 },
+            ].map((d) => (
+              <circle
+                key={d.pos}
+                cx={d.x}
+                cy={d.y}
+                r={activePos === d.pos ? 7 : 5}
+                fill="var(--primary)"
+                style={{ transition: "r 600ms ease" }}
+              />
+            ))}
           </svg>
 
           {/* Center text */}
@@ -473,11 +532,11 @@ function MeansForClientsSection() {
             </div>
           </Reveal>
 
-          {/* Top card */}
+          {/* Top card — Goals (index 0) */}
           <Reveal className="absolute top-[5%] left-1/2 z-10 w-[400px] -translate-x-1/2" delay={100}>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div className={cardCls(activePos === 0)}>
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary/30 text-primary">
+                <div className={iconCls(activePos === 0)}>
                   <Target className="h-5 w-5" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
@@ -488,11 +547,11 @@ function MeansForClientsSection() {
             </div>
           </Reveal>
 
-          {/* Right card */}
+          {/* Right card — Guidance (index 2) */}
           <Reveal className="absolute top-1/2 right-[3%] z-10 w-[300px] -translate-y-1/2" delay={200}>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div className={cardCls(activePos === 2)}>
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary/30 text-primary">
+                <div className={iconCls(activePos === 2)}>
                   <Layers className="h-5 w-5" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
@@ -503,11 +562,11 @@ function MeansForClientsSection() {
             </div>
           </Reveal>
 
-          {/* Bottom card */}
+          {/* Bottom card — Investments aligned (index 3) */}
           <Reveal className="absolute bottom-[5%] left-1/2 z-10 w-[400px] -translate-x-1/2" delay={300}>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div className={cardCls(activePos === 3)}>
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary/30 text-primary">
+                <div className={iconCls(activePos === 3)}>
                   <Shield className="h-5 w-5" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
@@ -518,11 +577,11 @@ function MeansForClientsSection() {
             </div>
           </Reveal>
 
-          {/* Left card */}
+          {/* Left card — Reviews (index 1) */}
           <Reveal className="absolute top-1/2 left-[3%] z-10 w-[300px] -translate-y-1/2" delay={400}>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div className={cardCls(activePos === 1)}>
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary/30 text-primary">
+                <div className={iconCls(activePos === 1)}>
                   <TrendingUp className="h-5 w-5" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
