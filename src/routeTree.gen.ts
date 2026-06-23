@@ -18,8 +18,10 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SuccessStoriesSlugRouteImport } from './routes/success-stories.$slug'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 
 const WhyFinedgeRoute = WhyFinedgeRouteImport.update({
   id: '/why-finedge',
@@ -66,6 +68,10 @@ const AboutUsRoute = AboutUsRouteImport.update({
   path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -75,6 +81,11 @@ const SuccessStoriesSlugRoute = SuccessStoriesSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => SuccessStoriesRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -88,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
 }
 export interface FileRoutesByTo {
@@ -101,11 +113,13 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about-us': typeof AboutUsRoute
   '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
@@ -115,6 +129,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/success-stories': typeof SuccessStoriesRouteWithChildren
   '/why-finedge': typeof WhyFinedgeRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/success-stories/$slug': typeof SuccessStoriesSlugRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +145,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success-stories'
     | '/why-finedge'
+    | '/admin'
     | '/success-stories/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,10 +159,12 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success-stories'
     | '/why-finedge'
+    | '/admin'
     | '/success-stories/$slug'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about-us'
     | '/blog'
     | '/careers'
@@ -156,11 +174,13 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success-stories'
     | '/why-finedge'
+    | '/_authenticated/admin'
     | '/success-stories/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutUsRoute: typeof AboutUsRoute
   BlogRoute: typeof BlogRoute
   CareersRoute: typeof CareersRoute
@@ -237,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -251,8 +278,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuccessStoriesSlugRouteImport
       parentRoute: typeof SuccessStoriesRoute
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface SuccessStoriesRouteChildren {
   SuccessStoriesSlugRoute: typeof SuccessStoriesSlugRoute
@@ -268,6 +313,7 @@ const SuccessStoriesRouteWithChildren = SuccessStoriesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutUsRoute: AboutUsRoute,
   BlogRoute: BlogRoute,
   CareersRoute: CareersRoute,
