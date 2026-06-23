@@ -52,16 +52,7 @@ const journeyPersonalization = journeyPersonalizationAsset.url;
 
 import {
   ChevronRight,
-  Compass,
-  Flag,
-  Hourglass,
-  Plane,
-  Sailboat,
-  GraduationCap,
-  TrendingUp,
-  LifeBuoy,
   Home,
-  Banknote,
   type LucideIcon,
 } from "lucide-react";
 import {
