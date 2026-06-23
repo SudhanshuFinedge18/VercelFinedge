@@ -510,9 +510,9 @@ function MeansForClientsSection() {
           </div>
 
           {/* Top card — Goals (index 0) */}
-          <div className="absolute top-[115px] left-1/2 z-10 w-[230px] -translate-x-1/2 -translate-y-1/2">
-            <Reveal delay={100}>
-              <div className={cardCls(activePos === 0)}>
+          <div className="absolute top-[115px] left-1/2 z-10 h-[260px] w-[240px] -translate-x-1/2 -translate-y-1/2">
+            <Reveal delay={100} className="h-full">
+              <div className={`${cardCls(activePos === 0)} h-full`}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 0)}>
                   <img src={CLIENT_MEANS[0].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
@@ -527,9 +527,9 @@ function MeansForClientsSection() {
           </div>
 
           {/* Right card — Guidance (index 2) */}
-          <div className="absolute top-1/2 right-0 z-10 w-[230px] -translate-y-1/2">
-            <Reveal delay={200}>
-              <div className={cardCls(activePos === 2)}>
+          <div className="absolute top-1/2 right-0 z-10 h-[260px] w-[240px] -translate-y-1/2">
+            <Reveal delay={200} className="h-full">
+              <div className={`${cardCls(activePos === 2)} h-full`}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 2)}>
                   <img src={CLIENT_MEANS[2].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
@@ -544,9 +544,9 @@ function MeansForClientsSection() {
           </div>
 
           {/* Bottom card — Investments aligned (index 3) */}
-          <div className="absolute bottom-[115px] left-1/2 z-10 w-[230px] -translate-x-1/2 translate-y-1/2">
-            <Reveal delay={300}>
-              <div className={cardCls(activePos === 3)}>
+          <div className="absolute bottom-[115px] left-1/2 z-10 h-[260px] w-[240px] -translate-x-1/2 translate-y-1/2">
+            <Reveal delay={300} className="h-full">
+              <div className={`${cardCls(activePos === 3)} h-full`}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 3)}>
                   <img src={CLIENT_MEANS[3].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
@@ -561,9 +561,9 @@ function MeansForClientsSection() {
           </div>
 
           {/* Left card — Reviews (index 1) */}
-          <div className="absolute top-1/2 left-0 z-10 w-[230px] -translate-y-1/2">
-            <Reveal delay={400}>
-              <div className={cardCls(activePos === 1)}>
+          <div className="absolute top-1/2 left-0 z-10 h-[260px] w-[240px] -translate-y-1/2">
+            <Reveal delay={400} className="h-full">
+              <div className={`${cardCls(activePos === 1)} h-full`}>
               <div className="flex items-start gap-3">
                 <div className={iconCls(activePos === 1)}>
                   <img src={CLIENT_MEANS[1].icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] object-contain" />
