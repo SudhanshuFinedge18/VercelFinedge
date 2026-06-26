@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
+import {verifyOtp,sendOtp} from "./../services/auth"
 import { Check } from "lucide-react";
 import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 
@@ -96,30 +97,61 @@ function LoginForm() {
   const phoneDigits = phone.replace(/\D/g, "");
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const identifierValid =
-    mode === "mobile" ? isPhoneValid(countryCode, phoneDigits) : isEmailValid;
+  mode === "mobile" ? isPhoneValid(countryCode, phoneDigits) : isEmailValid;
 
-  const handleGenerateOtp = () => {
-    if (!identifierValid || cooldown > 0) return;
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    setGeneratedOtp(code);
-    setOtpSent(true);
-    setOtpError(null);
-    setCooldown(30);
-    if (typeof window !== "undefined") {
-      console.info("[FinEdge] Demo OTP:", code);
-    }
-  };
+const handleGenerateOtp = async () => {
+  if (!identifierValid || cooldown > 0) return;
+  try {
+    const result = await sendOtp(phoneDigits);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!otpSent) return;
-    if (otp === generatedOtp) {
+    console.log("Send OTP response:", result);
+
+    if (result.success) {
+      setOtpSent(true);
       setOtpError(null);
-      setLoggedIn(true);
+      setCooldown(30);
     } else {
-      setOtpError("Incorrect OTP. Please try again.");
+      setOtpSent(false);
+      setOtpError(
+        result.message || "Failed to send OTP"
+      );
     }
-  };
+  } catch (err) {
+    console.error(err);
+    setOtpSent(false);
+    setOtpError("Server error");
+  }
+    
+};
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try{
+      const result = await verifyOtp(phoneDigits, otp);
+      // console.log("OTP verification result:", result);
+      if(result.status==="success"){
+        setLoggedIn(true);
+        // console.log('RESULT', result);
+        window.location.href = `https://dia.finedge.in/?refAuthToken=${result.refToken}`;
+        // console.log("Opening new tab with URL:", `https://dia.finedge.in/?refAuthToken=${result.authToken}`);
+        if (result.accessToken) {
+          localStorage.setItem(
+            "accessToken",
+            result.accessToken
+          );
+        }
+        // console.log("Access token stored in localStorage:", result.accessToken);
+        setOtpError(null);
+        
+      }else{
+        setOtpError(result.message || "Invalid OTP. Please try again.");
+      }
+    }
+      catch(err){
+        console.error("Error verifying OTP:", err);
+        setOtpError("Failed to verify OTP. Please try again.");
+    }
+  }
 
   if (loggedIn) {
     return (

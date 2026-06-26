@@ -5,11 +5,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { ArrowRight, Check, Quote } from "lucide-react";
 import { CountryCodeSelect, isPhoneValid, maxDigitsFor } from "@/components/country-code-select";
 import { useGlobalText } from "@/lib/global-variables";
+import {sendSignupOtp, createProspect} from "@/services/auth";
 import radhikaGupta from "@/assets/radhika-gupta.png.asset.json";
 import nileshShah from "@/assets/nilesh-shah.png.asset.json";
 import avinashSatwalekar from "@/assets/avinash-satwalekar.png.asset.json";
 import kalpenParekh from "@/assets/kalpen-parekh.png.asset.json";
 import saurabhNanavati from "@/assets/saurabh-nanavati.png.asset.json";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -240,7 +242,7 @@ function Field({
           onChange={(e) => onChange?.(e.target.value)}
           inputMode={inputMode}
           maxLength={maxLength}
-          className="w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 pr-24 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
+          className="w-full rounded-xl border-2 border-white/80 bg-white px-4 py-2.5 pr-40 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-foreground/50 shadow-sm"
         />
         {rightSlot ? (
           <div className="absolute inset-y-0 right-2 flex items-center gap-2">{rightSlot}</div>
@@ -265,6 +267,7 @@ export function SignupForm() {
   // Mock OTP for client-side validation only (no backend wired up yet)
   const [generatedOtp, setGeneratedOtp] = useState<string | null>(null);
 
+
   useEffect(() => {
     if (cooldown <= 0) return;
     const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
@@ -277,21 +280,36 @@ export function SignupForm() {
   const fullPhone = `${countryCode} ${phone}`;
   const canSubmit = name.trim().length > 1 && emailValid && phoneValid && otpVerified && consent;
 
-  const handleGenerateOtp = () => {
-    if (!phoneValid || cooldown > 0) return;
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    setGeneratedOtp(code);
-    setOtpSent(true);
-    setOtpVerified(false);
-    setOtpError(null);
-    setCooldown(30);
-    // Dev hint — surface the mocked OTP so it's testable without a backend
-    if (typeof window !== "undefined") {
-      console.info("[FinEdge] Demo OTP:", code);
-    }
-  };
+  const handleGenerateOtp = async  () => {
+  if (!phoneValid || cooldown > 0) return;
 
-  const handleVerifyOtp = () => {
+  try {
+  const result = await sendSignupOtp(phone, email);
+  // console.log("API RESPONSE:", result);
+
+  if (result.status !== "success") {
+    setOtpError(result.message || "Failed to send OTP");
+    return;
+  }
+
+
+  setGeneratedOtp(String(result.otp));
+  setOtpSent(true);
+  setOtpVerified(false);
+  setOtpError(null);
+  setCooldown(30);
+  // console.log("Signup OTP API Response:", result);
+  // console.log("OTP sent successfully:", result.otp);
+} catch (err) {
+  setOtpError("Failed to send OTP. Please try again later.");
+}
+    // Dev hint — surface the mocked OTP so it's testable without a backend
+    // if (typeof window !== "undefined") {
+    //   console.info("[FinEdge] Demo OTP:", result.otp);
+    // }
+};
+
+  const handleVerifyOtp =  () => {
     if (!otpSent) return;
     if (otp === generatedOtp) {
       setOtpVerified(true);
@@ -305,13 +323,42 @@ export function SignupForm() {
     return <ThankYou />;
   }
 
+
   return (
+    
     <form
       className="space-y-3"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
         if (!canSubmit) return;
-        setSubmitted(true);
+        try{
+          const [firstName, ...rest] = name.trim().split(" ");
+
+          const payload = {
+            firstName,
+            lastName: rest.join(" "),
+            email,
+            mobile: phone,
+            prospectSource: "FIN_EXP",
+          };
+
+          // console.log("Creating prospect:", payload);
+
+          const response = await createProspect(payload);
+          if(response.error){
+            setOtpError(response.error);
+            return;
+          }
+
+          console.log("Prospect response:", response);
+          setSubmitted(true);
+        } catch (error) {
+          
+          console.error("Create Prospect Error:", error);
+          setOtpError("Failed to create prospect. Please try again.");
+        }
+        
+
       }}
     >
       <Field label="Full Name" placeholder="Your full name" value={name} onChange={setName} />
@@ -420,7 +467,7 @@ export function SignupForm() {
           I confirm that I have asked FinEdge to contact me
         </span>
       </label>
-
+      
       <button
         type="submit"
         disabled={!canSubmit}

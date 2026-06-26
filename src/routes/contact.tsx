@@ -282,6 +282,8 @@ function SupportForm() {
     name.trim().length > 1 && isPhoneValid(countryCode, phoneDigits) && captchaInput.length > 0;
 
   if (submitted) {
+    console.log("Form submitted with:", { name, countryCode, phoneDigits });
+
     return (
       <div className="flex flex-col items-center py-6 text-center">
         <div className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white shadow">
