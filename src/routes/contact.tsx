@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SignupForm } from "@/routes/signup";
+// import { contactUs } from "../services/contact";
+import { contactUs } from "../services/auth";
 import {
   ArrowLeft,
   ArrowRight,
@@ -274,15 +276,17 @@ function SupportForm() {
   const [countryCode, setCountryCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [captchaInput, setCaptchaInput] = useState("");
+  const [comment, setComment] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loading,setLoading] = useState(false)
 
   const phoneDigits = phone.replace(/\D/g, "");
   const canSubmit =
-    name.trim().length > 1 && isPhoneValid(countryCode, phoneDigits) && captchaInput.length > 0;
+    name.trim().length > 1 && isPhoneValid(countryCode, phoneDigits) && captchaInput.length > 0 && comment.trim().length>0;
 
   if (submitted) {
-    console.log("Form submitted with:", { name, countryCode, phoneDigits });
+    console.log("Form submitted with:", { name, countryCode, phoneDigits,comment });
 
     return (
       <div className="flex flex-col items-center py-6 text-center">
@@ -301,14 +305,32 @@ function SupportForm() {
   return (
     <form
       className="space-y-4"
-      onSubmit={(e) => {
+      onSubmit={async (e) =>  {
         e.preventDefault();
         if (!canSubmit) return;
         if (parseInt(captchaInput, 10) !== captcha.answer) {
           setError("Captcha doesn't match. Please try again.");
           return;
         }
-        setError(null);
+        try{
+          setLoading(true)
+          setError(null)
+          await contactUs({
+            fullName:name,
+            mobile:phoneDigits,
+            comment,
+          })
+          setSubmitted(true)
+        }
+        catch(err:any){
+          setError(
+            err?.response?.data?.message ||
+          "Something went wrong. Please try again."
+          )
+        }
+        finally{
+          setLoading(false)
+        }
         setSubmitted(true);
       }}
     >
@@ -347,7 +369,18 @@ function SupportForm() {
           />
         </div>
       </label>
-
+            <label className="block">
+      <span className="block text-sm font-semibold text-foreground">
+        Comment
+      </span>
+      <textarea
+        value={comment}
+        onChange={(e) => setComment(e.target.value.slice(0, 1000))}
+        placeholder="Write your comment"
+        rows={5}
+        className="mt-1.5 w-full resize-y rounded-xl border border-input bg-surface px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-ring"
+      />
+    </label>
       <label className="block">
         <span className="block text-sm font-semibold text-foreground">Captcha</span>
         <div className="mt-1.5 flex items-center gap-3">
